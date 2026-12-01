@@ -248,7 +248,7 @@ Notes:
 
 Rooibos is designed around a real device, and a few of its features rely on behavior the engine does not (yet) reproduce. The [sample repo](https://github.com/markwpearce/rooibos-simulator-test) tracks these in detail.
 
-* **`@SGNode(...)` suites can hang.** Node-test suites run every test through Rooibos's Promises library, which needs the SceneGraph event loop to tick while the suite is executing synchronously. A hang prints `>>>>>> It: ...` without the matching `<<<< END It: ...` and never prints `[Rooibos Result]`. Always use a job timeout, and run `@SGNode` suites on a device/other runtime for now.
+* **`@SGNode(...)` suites hung on older engines.** Node-test suites run every test through Rooibos's Promises library, which needs the SceneGraph event loop to tick while the suite is executing synchronously. On `brs-node` 2.2 and earlier this could hang, printing `>>>>>> It: ...` without the matching `<<<< END It: ...` and never printing `[Rooibos Result]`. Recent releases (2.3 and later) run these suites to completion; if one still hangs for you, please open an issue with a minimal repro and keep the job timeout in place.
 * **Suites that wait on real `Task` threads** (e.g. polling a Task's field with `assertAsyncField`) may time out under the CLI even when they pass elsewhere.
 * **`brs-cli --root <dir>` needs a recent engine.** Older releases only loaded the entry file you named; prefer the `.zip` package, which works on every version.
 * **Device-only behavior** (hardware, network conditions, real media) is not simulated. Tag those suites (e.g. `@tags("integration")`) and exclude them with the Rooibos `tags` option on CI.
