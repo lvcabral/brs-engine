@@ -431,6 +431,39 @@ describe("RoBitmap tint cache", () => {
         expect(pixel(red, 3, 3)).toEqual([255, 0, 0, 255]);
     });
 
+    describe("settings that leave the pixels alone keep the tinted copies", () => {
+        const { Interpreter } = brs;
+        const interpreter = new Interpreter();
+        const call = (object, method, ...args) => object.getMethod(method).call(interpreter, ...args);
+        const cases = [
+            [
+                "roRegion.Offset",
+                (bmp, rgn) => call(rgn, "offset", new Int32(4), new Int32(0), new Int32(0), new Int32(0)),
+            ],
+            ["roRegion.Set", (bmp, rgn) => call(rgn, "set", region(bmp, 8, 0, 8, 8))],
+            ["roRegion.SetPretranslation", (bmp, rgn) => call(rgn, "setPretranslation", new Int32(-4), new Int32(-4))],
+            ["roRegion.SetScaleMode", (bmp, rgn) => call(rgn, "setScaleMode", new Int32(1))],
+            ["roRegion.SetWrap", (bmp, rgn) => call(rgn, "setWrap", BrsBoolean.True)],
+            ["roRegion.SetAlphaEnable", (bmp, rgn) => call(rgn, "setAlphaEnable", BrsBoolean.False)],
+            ["roBitmap.SetAlphaEnable", (bmp) => call(bmp, "setAlphaEnable", BrsBoolean.False)],
+        ];
+        for (const [name, change] of cases) {
+            it(name, () => {
+                const bitmap = whiteBitmap(16, 8);
+                const rgn = region(bitmap, 0, 0, 8, 8);
+                const red = bitmap.getRgbaCanvas(RED);
+                const green = bitmap.getRgbaCanvas(GREEN);
+                const counter = countReads(bitmap);
+                change(bitmap, rgn);
+                expect(rgn.getRgbaCanvas(RED)).toBe(red);
+                expect(rgn.getRgbaCanvas(GREEN)).toBe(green);
+                expect(counter.reads).toBe(0);
+                expect(pixel(red)).toEqual([255, 0, 0, 255]);
+                expect(pixel(green)).toEqual([0, 255, 0, 255]);
+            });
+        }
+    });
+
     it("repaints an existing copy instead of adding a scratch canvas past the global budget", () => {
         // Each holds a scratch canvas and its source pixels: 2 x 4M of the 16M budget.
         const full = [whiteBitmap(2000), whiteBitmap(2000)];
