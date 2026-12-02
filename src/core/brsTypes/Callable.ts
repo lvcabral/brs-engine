@@ -14,28 +14,28 @@ let anonCounter = 0;
  * reported by `Callable.toString()`. Some BrightScript libraries identify a function argument
  * by round-tripping it through `toStr()` and then passing that name to `observeField`
  * (e.g. rokucommunity/promises' `observeFieldScoped(node, field, sub(...))`). Anonymous
- * `Callable`s are minted per evaluation, so this map is capped (oldest entries evicted) to keep
- * memory bounded no matter how many anonymous functions an app creates — resolution only ever
- * needs the most recently created ones, since the lookup happens synchronously right after
- * the function value is produced.
+ * `Callable`s are minted per evaluation, so this is a fixed ring of the latest ones (`$anon_N` in
+ * slot `N % ANON_REGISTRY_MAX`, a newer one replacing the older) to keep memory bounded no matter
+ * how many anonymous functions an app creates — resolution only ever needs the most recently
+ * created ones, since the lookup happens synchronously right after the function value is produced.
+ * A ring rather than a Map: function literals are evaluated in hot loops.
  */
-const anonRegistry = new Map<string, Callable>();
 const ANON_REGISTRY_MAX = 1024;
+const anonRegistry = new Array<Callable | undefined>(ANON_REGISTRY_MAX);
 
 /** Registers an anonymous `Callable` so it can be looked up by its generated name. */
-function registerAnonymousCallable(callable: Callable) {
-    anonRegistry.set(callable.getName().toLowerCase(), callable);
-    if (anonRegistry.size > ANON_REGISTRY_MAX) {
-        const oldest = anonRegistry.keys().next().value;
-        if (oldest !== undefined) {
-            anonRegistry.delete(oldest);
-        }
-    }
+function registerAnonymousCallable(callable: Callable, id: number) {
+    anonRegistry[id % ANON_REGISTRY_MAX] = callable;
 }
 
 /** Resolves an anonymous `Callable` previously registered under `name` (case-insensitive). */
 export function resolveAnonymousCallable(name: string): Callable | undefined {
-    return anonRegistry.get(name.toLowerCase());
+    const match = /^\$anon_(\d+)$/i.exec(name);
+    if (!match) {
+        return undefined;
+    }
+    const callable = anonRegistry[Number(match[1]) % ANON_REGISTRY_MAX];
+    return callable?.getName() === `$anon_${match[1]}` ? callable : undefined;
 }
 
 /** An argument to a BrightScript `function` or `sub`. */
@@ -271,7 +271,7 @@ export class Callable implements Brs.BrsValue, Brs.Boxable {
             // costs no memory) so `toStr()` output is stable; unbounded growth is prevented by the
             // capped registry, not by the id scheme.
             this.name = `$anon_${++anonCounter}`;
-            registerAnonymousCallable(this);
+            registerAnonymousCallable(this, anonCounter);
         }
     }
 

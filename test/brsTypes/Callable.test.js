@@ -256,4 +256,38 @@ describe("Callable", () => {
             ).toEqual([]);
         });
     });
+
+    describe("anonymous callables", () => {
+        const { Callable, ValueKind, BrsInvalid, resolveAnonymousCallable } = BrsTypes;
+        const anonymous = () =>
+            new Callable(undefined, {
+                signature: { args: [], returns: ValueKind.Void },
+                impl: () => BrsInvalid.Instance,
+            });
+
+        it("resolves an anonymous callable by its generated name, in any case", () => {
+            const fn = anonymous();
+            expect(fn.getName()).toMatch(/^\$anon_\d+$/);
+            expect(resolveAnonymousCallable(fn.getName())).toBe(fn);
+            expect(resolveAnonymousCallable(fn.getName().toUpperCase())).toBe(fn);
+        });
+
+        it("keeps the latest 1024, so an older one no longer resolves", () => {
+            const old = anonymous();
+            const newer = [];
+            for (let i = 0; i < 1024; i++) {
+                newer.push(anonymous());
+            }
+            expect(resolveAnonymousCallable(old.getName())).toBeUndefined();
+            expect(resolveAnonymousCallable(newer[0].getName())).toBe(newer[0]);
+            expect(resolveAnonymousCallable(newer[1023].getName())).toBe(newer[1023]);
+        });
+
+        it("doesn't resolve names it never generated", () => {
+            anonymous();
+            expect(resolveAnonymousCallable("$anon_999999999")).toBeUndefined();
+            expect(resolveAnonymousCallable("$anon_")).toBeUndefined();
+            expect(resolveAnonymousCallable("myFunction")).toBeUndefined();
+        });
+    });
 });
