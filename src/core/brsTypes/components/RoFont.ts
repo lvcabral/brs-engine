@@ -82,11 +82,24 @@ export class RoFont extends BrsComponent implements BrsValue {
         if (ellipsis && maxWidth && measuredWidth > maxWidth) {
             // Ellipsize the text
             let ellipsisWidth = ctx.measureText(ellipsis).width;
-            let truncatedText = text;
 
-            while (truncatedText.length > 0 && ctx.measureText(truncatedText).width + ellipsisWidth > maxWidth) {
-                truncatedText = truncatedText.slice(0, -1);
+            // Binary search for the longest prefix that fits next to the ellipsis. Dropping one
+            // character at a time and measuring the remainder again is quadratic in the text length.
+            // The cut is the same whenever a longer prefix never measures narrower than a shorter one
+            // (Latin text, kerning included). Where it can (emoji built from several code points, some
+            // joined scripts) the cut may be shorter than the linear scan's; the kept prefix still
+            // fits next to the ellipsis.
+            let fit = 0;
+            let over = text.length; // the full text is known not to fit
+            while (fit + 1 < over) {
+                const mid = (fit + over) >> 1;
+                if (ctx.measureText(text.slice(0, mid)).width + ellipsisWidth > maxWidth) {
+                    over = mid;
+                } else {
+                    fit = mid;
+                }
             }
+            const truncatedText = text.slice(0, fit);
 
             ellipsizedText = truncatedText + ellipsis;
             length = ctx.measureText(ellipsizedText).width;
