@@ -63,6 +63,10 @@ export class BrsComponent {
      * @returns true if the component implements the interface, false otherwise.
      */
     hasInterface(interfaceName: string) {
+        // Interface names all start with "if"; every `obj.field` read asks, so skip building the methods for the rest
+        if (!isInterfaceName(interfaceName)) {
+            return false;
+        }
         this.ensureMethods();
         return this.interfaceMap?.has(interfaceName.toLowerCase()) ?? false;
     }
@@ -238,4 +242,9 @@ export interface BrsIterable extends BrsCollection {
      * Update the iteration index to the next element in the iteration sequence.
      */
     updateNext(): void;
+}
+
+/** Whether `name` can be an interface name (ifArray, ifDraw2D, ...): "if" in any case, followed by more. */
+function isInterfaceName(name: string) {
+    return name.length > 2 && (name.charCodeAt(0) | 32) === 105 && (name.charCodeAt(1) | 32) === 102;
 }
