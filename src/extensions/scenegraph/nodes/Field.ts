@@ -470,7 +470,9 @@ export class Field {
         // Objects are allowed to be set to invalid.
         const fieldIsObject = getValueKindFromFieldType(this.type) === ValueKind.Object;
         if (
-            (fieldIsObject && isInvalid(value)) ||
+            (fieldIsObject && isInvalid(value) && !this.keepsValueOnInvalid()) ||
+            // Invalid assigned to a scalar field is accepted and reset to the type default (see convertValue).
+            (isInvalid(value) && this.scalarDefault() !== undefined) ||
             (isAnyNumber(this.value) && isAnyNumber(value)) ||
             (isBrsString(this.value) && isBrsString(value)) ||
             (isBrsString(this.value) && isAnyNumber(value)) ||
@@ -677,6 +679,8 @@ export class Field {
             value = this.convertNumber(value);
         } else if (isBrsBoolean(value) && this.type === FieldKind.String) {
             value = new BrsString(value.toBoolean() ? "1" : "0");
+        } else if (isInvalid(value) && this.scalarDefault() !== undefined) {
+            value = this.scalarDefault()!;
         } else if (isInvalid(value) && this.type === FieldKind.StringArray) {
             value = new RoArray([]);
         } else if (isBrsString(value) && this.type === FieldKind.Boolean) {
@@ -701,6 +705,40 @@ export class Field {
             value = value.box();
         }
         return value;
+    }
+
+    // A vector2d or vector2darray field keeps its value when invalid is assigned, as on a device.
+    private keepsValueOnInvalid(): boolean {
+        return this.type === FieldKind.Vector2D || this.type === FieldKind.Vector2DArray;
+    }
+
+    /**
+     * The default a field is reset to when invalid is assigned to it, or undefined when the field keeps
+     * its value. A device resets number, boolean and time fields to the type default. It also resets
+     * string and floatarray fields declared by an app, but keeps the value of a built-in string field, since those
+     * include validated enums (horizAlign, loadDisplayMode) and uris, which the engine does not tell
+     * apart from plain strings. Other array, vector and color fields keep their value as well.
+     */
+    private scalarDefault(): BrsType | undefined {
+        switch (this.type) {
+            case FieldKind.String:
+                return this.system ? undefined : new BrsString("");
+            case FieldKind.Int32:
+                return new Int32(0);
+            case FieldKind.Int64:
+                return new Int64(0);
+            case FieldKind.Float:
+                return new Float(0);
+            case FieldKind.Double:
+            case FieldKind.Time:
+                return new Double(0);
+            case FieldKind.Boolean:
+                return BrsBoolean.False;
+            case FieldKind.FloatArray:
+                return this.system ? undefined : new RoArray([]);
+            default:
+                return undefined;
+        }
     }
 
     private convertNumber(value: BrsNumber): BrsType {
