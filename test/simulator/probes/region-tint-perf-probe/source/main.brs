@@ -11,9 +11,12 @@ sub Main()
     end for
     target = CreateObject("roBitmap", {width: 1280, height: 720, AlphaEnable: true})
     tints = [&hFF8080FF, &h80FF80FF]
-    cases = ["none", "SetPretranslation", "Offset", "SetScaleMode", "SetWrap", "region.SetAlphaEnable", "bitmap.SetAlphaEnable"]
+    cases = ["none", "SetPretranslation", "Offset", "SetScaleMode", "SetWrap", "region.SetAlphaEnable", "bitmap.SetAlphaEnable", "scaled.smooth", "rotated.smooth", "transformed.smooth", "distinct.tints"]
     print "PROBE|start"
     for each name in cases
+        for each rgn in regions
+            rgn.SetScaleMode(0)
+        end for
         for pass = 1 to 3
             target.Clear(&h000000FF)
             ms = drawCase(name, target, atlas, regions, tints)
@@ -47,7 +50,21 @@ function drawCase(name as string, target as object, atlas as object, regions as 
         end if
         x = (i * 37) mod 1216 + 32
         y = (i * 53) mod 656 + 32
-        target.DrawObject(x, y, rgn, tints[i mod 2])
+        if name = "scaled.smooth"
+            rgn.SetScaleMode(1)
+            target.DrawScaledObject(x, y, 1.37, 0.81, rgn, tints[i mod 2])
+        else if name = "rotated.smooth"
+            rgn.SetScaleMode(1)
+            target.DrawRotatedObject(x, y, 30, rgn, tints[i mod 2])
+        else if name = "transformed.smooth"
+            rgn.SetScaleMode(1)
+            target.DrawTransformedObject(x, y, 15, 1.6, 2.3, rgn, tints[i mod 2])
+        else if name = "distinct.tints"
+            ' A new color on every draw, as lighting or fog by distance gives.
+            target.DrawObject(x, y, rgn, &hFF0000FF - ((i mod 200) << 16))
+        else
+            target.DrawObject(x, y, rgn, tints[i mod 2])
+        end if
     end for
     return t.TotalMilliseconds()
 end function

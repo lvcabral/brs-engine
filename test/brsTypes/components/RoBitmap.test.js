@@ -483,3 +483,171 @@ describe("RoBitmap tint cache", () => {
         }
     });
 });
+
+describe("RoBitmap area tints for regions", () => {
+    const { RoAssociativeArray, BrsString, Int32, BrsBoolean, RoRegion } = brs.types;
+    const { drawRotatedObject } = brs.types;
+    const TINT = 0xc08040ff;
+
+    function bitmap(width, height) {
+        return new RoBitmap(
+            new RoAssociativeArray([
+                { name: new BrsString("width"), value: new Int32(width) },
+                { name: new BrsString("height"), value: new Int32(height) },
+                { name: new BrsString("alphaEnable"), value: BrsBoolean.True },
+            ])
+        );
+    }
+
+    // Every pixel different, some translucent, so a shifted or missing neighbour shows up.
+    function atlas(width = 512, height = 256) {
+        const bmp = bitmap(width, height);
+        const ctx = bmp.getContext();
+        const image = ctx.createImageData(width, height);
+        for (let y = 0; y < height; y++) {
+            for (let x = 0; x < width; x++) {
+                const i = (y * width + x) * 4;
+                image.data.set([(x * 7) % 256, (y * 13) % 256, ((x + y) * 5) % 256, (x * y) % 3 ? 255 : 128], i);
+            }
+        }
+        ctx.putImageData(image, 0, 0);
+        bmp.makeDirty();
+        return bmp;
+    }
+
+    // What drawing the region from the whole tinted bitmap gives: the region of a bitmap holding those pixels, untinted.
+    function wholeTinted(source) {
+        const copy = bitmap(source.width, source.height);
+        copy.getContext().drawImage(source.getRgbaCanvas(TINT), 0, 0);
+        return copy;
+    }
+
+    function region(bmp, x, y, width, height) {
+        return new RoRegion(bmp, new Int32(x), new Int32(y), new Int32(width), new Int32(height));
+    }
+
+    function target() {
+        const bmp = bitmap(256, 256);
+        bmp.clearCanvas(0x404040ff);
+        return bmp;
+    }
+
+    function pixels(bmp) {
+        return bmp.getContext().getImageData(0, 0, bmp.width, bmp.height).data;
+    }
+
+    // Smooth scaling by a fraction samples from the area's origin rather than the bitmap's, which can round a
+    // channel 1 off (measured in brs-desktop too: under 0.05% of the pixels); everything else is exact.
+    const cases = [
+        ["at 1:1", { rect: [100, 60, 40, 30] }, (dst, rgn, rgba) => dst.drawImage(rgn, 20, 30, 1, 1, rgba)],
+        [
+            "scaled up, smooth",
+            { rect: [100, 60, 40, 30], smooth: true, rounding: 1 },
+            (dst, rgn, rgba) => dst.drawImage(rgn, 3, 5, 2.7, 3.1, rgba),
+        ],
+        [
+            "scaled down, smooth",
+            { rect: [64, 32, 200, 150], smooth: true },
+            (dst, rgn, rgba) => dst.drawImage(rgn, 9, 7, 0.23, 0.31, rgba),
+        ],
+        [
+            "mirrored",
+            { rect: [100, 60, 40, 30], smooth: true, rounding: 1 },
+            (dst, rgn, rgba) => dst.drawImage(rgn, 200, 90, -1.5, 1.5, rgba),
+        ],
+        [
+            "rotated, smooth",
+            { rect: [100, 60, 40, 30], smooth: true },
+            (dst, rgn, rgba) => drawRotatedObject(dst, rgn, 128, 64, 33, rgba),
+        ],
+        [
+            "past the bitmap's edge",
+            { rect: [490, 230, 64, 64], smooth: true, rounding: 1 },
+            (dst, rgn, rgba) => dst.drawImage(rgn, 10, 10, 1.7, 1.7, rgba),
+        ],
+        [
+            "at the bitmap's origin",
+            { rect: [0, 0, 24, 24] },
+            (dst, rgn, rgba) => dst.drawImage(rgn, 10, 10, 1, 1, rgba),
+        ],
+        [
+            "scaled by a whole number, smooth",
+            { rect: [100, 60, 40, 30], smooth: true },
+            (dst, rgn, rgba) => dst.drawImage(rgn, 3, 5, 2, 3, rgba),
+        ],
+        [
+            "wrapping",
+            { rect: [480, 200, 64, 100], wrap: true },
+            (dst, rgn, rgba) => dst.drawImage(rgn, 10, 10, 1, 1, rgba),
+        ],
+    ];
+    for (const [name, { rect, smooth, wrap, rounding = 0 }, draw] of cases) {
+        it(`draws the same pixels as the whole tinted bitmap, ${name}`, () => {
+            const source = atlas();
+            const expected = target();
+            const reference = region(wholeTinted(source), ...rect);
+            const actual = target();
+            const rgn = region(source, ...rect);
+            for (const r of [reference, rgn]) {
+                r.scaleMode = smooth ? 1 : 0;
+                r.wrap = !!wrap;
+            }
+            draw(expected, reference, undefined);
+            draw(actual, rgn, TINT);
+            if (rounding === 0) {
+                expect(pixels(actual)).toEqual(pixels(expected));
+                return;
+            }
+            const [a, e] = [pixels(actual), pixels(expected)];
+            let largest = 0;
+            let changed = 0;
+            for (let i = 0; i < a.length; i++) {
+                largest = Math.max(largest, Math.abs(a[i] - e[i]));
+                changed += a[i] === e[i] ? 0 : 1;
+            }
+            expect(largest).toBeLessThanOrEqual(rounding);
+            expect(changed / a.length).toBeLessThan(0.01);
+        });
+    }
+
+    it("reads back only the area around the region", () => {
+        const source = atlas(2048, 1024);
+        const ctx = source.getContext();
+        const read = ctx.getImageData.bind(ctx);
+        const sizes = [];
+        ctx.getImageData = (x, y, w, h) => {
+            sizes.push(w * h);
+            return read(x, y, w, h);
+        };
+        target().drawImage(region(source, 640, 320, 64, 64), 0, 0, 1, 1, TINT);
+        expect(sizes).toEqual([128 * 128]);
+    });
+
+    it("re-tints the area after the bitmap is drawn into", () => {
+        const source = atlas();
+        const rgn = region(source, 100, 60, 40, 30);
+        target().drawImage(rgn, 0, 0, 1, 1, TINT);
+        source.clearCanvas(0xffffffff);
+        const dst = target();
+        dst.drawImage(rgn, 0, 0, 1, 1, TINT);
+        expect(pixel(dst.getCanvas(), 5, 5)).toEqual([0xc0, 0x80, 0x40, 255]);
+    });
+
+    it("keeps the area tints of one bitmap within the bitmap's size", () => {
+        const source = atlas(1024, 512);
+        const dst = target();
+        for (let i = 0; i < 200; i++) {
+            dst.drawImage(region(source, (i * 61) % 960, (i * 37) % 448, 64, 64), 0, 0, 1, 1, TINT);
+            expect(source.areaTintPixels).toBeLessThanOrEqual(1024 * 512);
+        }
+        source.dispose();
+        expect(source.areaTintPixels).toBe(0);
+    });
+
+    it("tints a region covering most of its bitmap with the whole bitmap", () => {
+        const source = atlas(128, 128);
+        target().drawImage(region(source, 8, 8, 100, 100), 0, 0, 1, 1, TINT);
+        expect(source.areaTints).toBeUndefined();
+        expect(source.tints).toBeDefined();
+    });
+});
