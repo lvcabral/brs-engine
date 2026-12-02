@@ -108,7 +108,7 @@ export const TerminateReasons = ["debug-exit", "end-statement"];
 /** Statements between polls of the shared array for break/pause commands and the render heartbeat. */
 const POLL_STATEMENTS = 64;
 
-/** Longest gap (ms) between those polls when statements run native code, which can block (e.g. `Sleep`). */
+/** Longest gap (ms) between those polls once native code has run (see `isPollOverdue`). */
 const POLL_INTERVAL_MS = 5;
 
 /** The main environment that contains the scope for Main thread */
@@ -580,10 +580,6 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         if (!this.inExitMode()) {
             if (!BrsDevice.tracking) {
                 // Production mode: the Micro Debugger is disabled, so STOP exits the app.
-                this.debugMode = DebugMode.EXIT;
-                throw new Stmt.BlockEnd("debug-exit", statement.location);
-            }
-            if (this.exitBeforeDebugger()) {
                 this.debugMode = DebugMode.EXIT;
                 throw new Stmt.BlockEnd("debug-exit", statement.location);
             }
@@ -2000,14 +1996,9 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
                     }
                     try {
                         const returnValue = callee.callRaw(this, args);
-                        if (callee.isUserDefined()) {
-                            this.popFromStack();
-                        } else {
-                            this.nativeRan = true;
-                        }
+                        if (callee.isUserDefined()) this.popFromStack();
                         return returnValue;
                     } catch (err: any) {
-                        this.nativeRan = true;
                         if (err instanceof RuntimeError) {
                             if (!callee.isUserDefined()) {
                                 // Restore the context for errors from built-in components/functions
@@ -2019,6 +2010,9 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
                             this.popFromStack();
                         }
                         throw err;
+                    } finally {
+                        // Set after the call: statements run inside it (e.g. observers) can clear the flag
+                        if (!callee.isUserDefined()) this.nativeRan = true;
                     }
                 });
                 if (result instanceof Stmt.ReturnValue) {
@@ -2129,8 +2123,8 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
     }
 
     /**
-     * Checks if the time since the last poll exceeds `POLL_INTERVAL_MS`. Only native code can make a few
-     * statements take that long, so the clock isn't read unless some ran.
+     * Checks if the time since the last poll exceeds `POLL_INTERVAL_MS`. Only native code (e.g. `Sleep`) can
+     * make a few statements take that long, so the clock isn't read unless some ran.
      * @returns True if the shared array should be polled before the statement countdown ends
      */
     private isPollOverdue(): boolean {
@@ -2142,16 +2136,6 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
     }
 
     /**
-     * Polls the shared array right before this thread opens the Micro Debugger, whatever the countdown
-     * says: it waits for another thread's debug session to end, so only one is open at a time, and picks
-     * up a pending exit, which the debugger prompt would discard.
-     * @returns True if the app should exit instead of opening the debugger
-     */
-    private exitBeforeDebugger(): boolean {
-        return this.debugMode === DebugMode.NONE && BrsDevice.checkBreakCommand(false) === DebugCommand.EXIT;
-    }
-
-    /**
      * Checks if the interpreter should enter crash debug mode based on the error.
      * @param err The error to check
      */
@@ -2159,10 +2143,6 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         if (this._tryMode || this.inExitMode()) {
             return;
         } else if (this.options.stopOnCrash && err instanceof RuntimeError) {
-            if (this.exitBeforeDebugger()) {
-                this._debugMode = DebugMode.EXIT;
-                return;
-            }
             // Enable Micro Debugger on app crash
             const errNumber = err.errorDetail.errno;
             runDebugger(this, this.location, this.location, err.message, errNumber);

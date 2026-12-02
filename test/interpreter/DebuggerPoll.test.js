@@ -1,6 +1,8 @@
 const brs = require("../../packages/node/bin/brs.node");
-const { BrsDevice, DataType, DataBufferIndex, DebugCommand, createPayloadFromFileMap, executeFile } = brs;
+const { BrsDevice, BufferType, DataType, DataBufferIndex, DebugCommand } = brs;
+const { createPayloadFromFileMap, executeFile } = brs;
 const { allArgs, createMockStreams } = require("../e2e/E2ETests");
+import { saveDataBuffer } from "../../src/api/util.ts";
 
 describe("interpreter shared-array poll", () => {
     let previousArray;
@@ -49,10 +51,7 @@ describe("interpreter shared-array poll", () => {
                 array[DataType.DBT] = -1;
             } else if (index === DataType.DBG) {
                 waits.push("prompt");
-                const text = "exit";
-                for (let i = 0; i <= text.length; i++) {
-                    array[DataBufferIndex + i] = i < text.length ? text.charCodeAt(i) : 0;
-                }
+                saveDataBuffer(array, "exit", BufferType.DEBUG_EXPR);
                 array[DataType.DBG] = DebugCommand.EXPR;
             }
             return "ok";

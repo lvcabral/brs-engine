@@ -357,9 +357,10 @@ a genuinely dropped update is still caught. Regression:
 (64) statements **or** `POLL_INTERVAL_MS` (5 ms), whichever comes first. The time bound is required: one
 statement can block (`Sleep`, a synchronous transfer, a heavy draw), and 64 of those would delay
 break/exit/pause and stall the heartbeat long enough for a false rendezvous timeout. Only native code can
-block, so the clock is read only after a native call or a node field write (`nativeRan`). Anything that
-opens the Micro Debugger (`STOP`, a crash) must poll **unconditionally** first (`exitBeforeDebugger`), or a
-second thread opens its own session over the one in `DBT`, and a pending `EXIT` is swallowed by the prompt.
+block, so the clock is read only after a native call or a node field write (`nativeRan`). A Task's remote
+field _read_ also blocks but isn't flagged: it would put a node check on every `m.x`, and the rendezvous
+wait already checks `pauseIfDebugging()`. `runDebugger` polls **unconditionally** before opening a session,
+or a second thread opens its own over the one in `DBT`, and a pending `EXIT` is swallowed by the prompt.
 Regression: `test/interpreter/DebuggerPoll.test.js`.
 
 ## Debugger halts every thread (`DataType.DBT`)
