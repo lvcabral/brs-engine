@@ -6,8 +6,8 @@ import {
     BrsString,
     BrsType,
     Double,
-    FlexObject,
     Float,
+    Rect,
     Int32,
     Int64,
     isAnyNumber,
@@ -683,6 +683,8 @@ export class Field {
             value = BrsBoolean.from(value.getValue().toLowerCase() === "true");
         } else if (isBrsBoolean(value) && this.type === FieldKind.BoolArray) {
             value = new RoArray([value]);
+        } else if (this.type === FieldKind.FloatArray && value instanceof RoArray) {
+            value = this.convertFloatArray(value);
         } else if (this.type === FieldKind.Rect2D) {
             value = this.convertRect2D(value);
         } else if (this.type === FieldKind.Vector2D) {
@@ -725,8 +727,21 @@ export class Field {
         return newValue;
     }
 
+    // Elements of a floatarray are always Float, even when the source holds whole numbers.
+    private convertFloatArray(value: RoArray): RoArray {
+        return new RoArray(
+            value.elements.map((element: any) => {
+                if (!isAnyNumber(element)) {
+                    return element;
+                }
+                const number = isBoxedNumber(element) ? element.unbox() : element;
+                return new Float(number.getValue()).box();
+            })
+        );
+    }
+
     private convertRect2D(value: BrsType): RoAssociativeArray {
-        const rectObject: FlexObject = { x: 0, y: 0, width: 0, height: 0 };
+        const rectObject: Rect = { x: 0, y: 0, width: 0, height: 0 };
         if (value instanceof RoArray) {
             const rectArray = jsValueOf(value);
             if (
@@ -753,14 +768,24 @@ export class Field {
                 rectObject.height = rectValue.height;
             }
         }
-        return toAssociativeArray(rectObject);
+        return new RoAssociativeArray([
+            { name: new BrsString("x"), value: new Float(rectObject.x) },
+            { name: new BrsString("y"), value: new Float(rectObject.y) },
+            { name: new BrsString("width"), value: new Float(rectObject.width) },
+            { name: new BrsString("height"), value: new Float(rectObject.height) },
+        ]);
     }
 
     private convertVector2D(value: BrsType): RoArray {
         const vectorArray: number[] = [];
         if (value instanceof RoArray) {
             if (value.elements.length === 2 && value.elements.every((item: any) => isAnyNumber(item))) {
-                return value;
+                return new RoArray(
+                    value.elements.map((item: any) => {
+                        const number = isBoxedNumber(item) ? item.unbox() : item;
+                        return new Float(number.getValue()).box();
+                    })
+                );
             }
         } else if (value instanceof RoAssociativeArray) {
             const vecValue = fromAssociativeArray(value);
