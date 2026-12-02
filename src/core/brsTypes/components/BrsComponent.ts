@@ -246,5 +246,5 @@ export interface BrsIterable extends BrsCollection {
 
 /** Whether `name` can be an interface name (ifArray, ifDraw2D, ...): "if" in any case, followed by more. */
 function isInterfaceName(name: string) {
-    return name.length > 2 && (name.charCodeAt(0) | 32) === 105 && (name.charCodeAt(1) | 32) === 102;
+    return name.length > 2 && ((name.codePointAt(0) ?? 0) | 32) === 105 && ((name.codePointAt(1) ?? 0) | 32) === 102;
 }
