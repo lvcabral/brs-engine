@@ -105,6 +105,9 @@ export enum DebugMode {
 /** Reasons for terminating execution */
 export const TerminateReasons = ["debug-exit", "end-statement"];
 
+/** Statements between polls of the shared array for break/pause commands and the render heartbeat. */
+const POLL_STATEMENTS = 64;
+
 /** The main environment that contains the scope for Main thread */
 const MainEnvironment: Environment = new Environment(new RoAssociativeArray([]));
 
@@ -125,6 +128,8 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
     private _activeCallee?: Expr.Expression;
     private _printed = false; // Prevent the warning when no entry point exists
     private _lastStmt: Stmt.Statement | null = null;
+    /** Statements left before the next poll of the shared array (see `checkDebugger`). */
+    private pollCountdown = 1;
 
     location: Location = {
         file: "",
@@ -2089,6 +2094,11 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
             throw new Stmt.BlockEnd("debug-exit", statement.location);
         }
         const inDebugSession = this.debugMode !== DebugMode.NONE;
+        // the poll is atomics on the shared array; every POLL_STATEMENTS is still microseconds apart
+        if (!inDebugSession && --this.pollCountdown > 0) {
+            return;
+        }
+        this.pollCountdown = POLL_STATEMENTS;
         const cmd = BrsDevice.checkBreakCommand(inDebugSession);
         if (cmd === DebugCommand.BREAK) {
             if (!BrsDevice.tracking) {

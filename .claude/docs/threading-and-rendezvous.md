@@ -340,7 +340,8 @@ Timing out on wall clock therefore crashed the app for being slow, and after the
 escalate a dead task thread it killed the whole app.
 
 The render thread publishes a monotonic counter into `DataType.RHB` from `BrsDevice.checkBreakCommand`
-(the per-statement poll; **thread 0 only** — a waiter must not keep its own wait alive). Every blocking
+(the statement poll, every `POLL_STATEMENTS` (64) statements outside a debug session; **thread 0 only** — a
+waiter must not keep its own wait alive). Every blocking
 loop in `nodes/Task.ts` gets its deadline from **`rendezvousDeadline(timeoutMs, label)`**, which
 **restarts the countdown whenever that counter advances** and warns once when a wait outlives the base
 timeout. The timeout then fires only when the render thread stops executing BrightScript entirely — the
