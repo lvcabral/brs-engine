@@ -23,11 +23,26 @@ export class NotFound extends Error {
 /** A counter to assign unique IDs to Environment instances. */
 let envCounter = 0;
 
+/** The scopes `has` checks by default. */
+const AllScopes = [Scope.Global, Scope.Module, Scope.Function];
+
+/** The maps a sub-environment shares with the environment it's created from. */
+interface SharedScopes {
+    global: Map<string, BrsType>;
+    module?: Map<string, BrsType>;
+    locations?: Map<string, Location>;
+}
+
 /** Holds a set of values in multiple scopes and provides access operations to them. */
 export class Environment {
     public readonly id = envCounter++;
-    constructor(mPointer: RoAssociativeArray, rootM?: RoAssociativeArray) {
+    /** `shared` hands a parent's maps down, so a sub-environment doesn't make ones just to replace them */
+    constructor(mPointer: RoAssociativeArray, rootM?: RoAssociativeArray, shared?: SharedScopes) {
         this.rootM = rootM ?? mPointer;
+        this.global = shared?.global ?? new Map<string, BrsType>();
+        this.module = shared?.module ?? new Map<string, BrsType>();
+        this.locations = shared?.locations ?? new Map<string, Location>();
+        this.function = new Map<string, BrsType>();
         this.function.set("m", mPointer);
         mPointer.addReference();
         this.mPointer = mPointer;
@@ -36,18 +51,18 @@ export class Environment {
      * Functions that are always accessible.
      * @see Scope.Global
      */
-    private global = new Map<string, BrsType>();
+    private readonly global: Map<string, BrsType>;
     /**
      * Named functions that are compiled together into a single module.
      * @see Scope.Module
      */
-    private module = new Map<string, BrsType>();
-    private locations = new Map<string, Location>();
+    private readonly module: Map<string, BrsType>;
+    private readonly locations: Map<string, Location>;
     /**
      * Variables and anonymous functions accessible only within a function's body.
      * @see Scope.Function
      */
-    private function = new Map<string, BrsType>();
+    private readonly function: Map<string, BrsType>;
     /** The BrightScript `m` pointer, analogous to JavaScript's `this` pointer. */
     private mPointer: RoAssociativeArray;
     private rootM: RoAssociativeArray;
@@ -177,20 +192,25 @@ export class Environment {
      * @throws a `NotFound` error if no value is stored for `name`
      */
     public get(name: Identifier): BrsType {
-        let lowercaseName = name.text.toLowerCase();
+        const value = this.lookup(name);
+        if (value === undefined) {
+            throw new NotFound(`Undefined variable '${name.text}'`);
+        }
+        return value;
+    }
 
+    /**
+     * Retrieves a variable like `get`, but returns `undefined` when it isn't defined instead of throwing.
+     * @param name the name of the variable to retrieve (in the form of an `Identifier`)
+     * @returns the value stored for `name`, if any
+     */
+    public lookup(name: Identifier): BrsType | undefined {
+        const lowercaseName = name.text.toLowerCase();
         // the special "LINE_NUM" variable always resolves to the line number on which it appears
         if (lowercaseName === "line_num") {
             return new Int32(name.location.start.line);
         }
-
-        let source = [this.function, this.module, this.global].find((scope) => scope.has(lowercaseName));
-
-        if (source) {
-            return source.get(lowercaseName)!;
-        }
-
-        throw new NotFound(`Undefined variable '${name.text}'`);
+        return this.function.get(lowercaseName) ?? this.module.get(lowercaseName) ?? this.global.get(lowercaseName);
     }
 
     /**
@@ -199,24 +219,17 @@ export class Environment {
      * @param scopeFilter the set of scopes with which to limit searches for `name`
      * @returns `true` if this environment contains `name`, otherwise `false`
      */
-    public has(name: Identifier, scopeFilter: Scope[] = [Scope.Global, Scope.Module, Scope.Function]): boolean {
-        if (name.text.toLowerCase() === "m") {
+    public has(name: Identifier, scopeFilter: Scope[] = AllScopes): boolean {
+        const lowercaseName = name.text.toLowerCase();
+        if (lowercaseName === "m") {
             return true; // we always have an `m` scope of some sort!
         }
-
-        let lowercaseName = name.text.toLowerCase();
-        return scopeFilter
-            .map((scopeName) => {
-                switch (scopeName) {
-                    case Scope.Global:
-                        return this.global;
-                    case Scope.Module:
-                        return this.module;
-                    case Scope.Function:
-                        return this.function;
-                }
-            })
-            .some((scope) => scope.has(lowercaseName));
+        for (const scope of scopeFilter) {
+            if (this.getList(scope)?.has(lowercaseName)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -250,16 +263,11 @@ export class Environment {
      * @returns a copy of this environment but with no function-scoped values.
      */
     public createSubEnvironment(includeModuleScope: boolean = true): Environment {
-        let newEnvironment = new Environment(this.mPointer, this.rootM);
-        newEnvironment.global = this.global;
+        const shared = includeModuleScope
+            ? { global: this.global, module: this.module, locations: this.locations }
+            : { global: this.global };
+        const newEnvironment = new Environment(this.mPointer, this.rootM, shared);
         newEnvironment.hostNode = this.hostNode;
-        if (includeModuleScope) {
-            newEnvironment.module = this.module;
-            newEnvironment.locations = this.locations;
-        } else {
-            newEnvironment.module = new Map<string, BrsType>();
-            newEnvironment.locations = new Map<string, Location>();
-        }
         return newEnvironment;
     }
 }
