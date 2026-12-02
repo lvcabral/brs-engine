@@ -55,7 +55,7 @@ import { TypeMismatch } from "../error/TypeMismatch";
 import { generateArgumentMismatchError } from "../error/ArgumentMismatch";
 import * as StdLib from "../stdlib";
 import Long from "long";
-import { Scope, Environment, NotFound } from "./Environment";
+import { Scope, Environment } from "./Environment";
 import { toCallable } from "./BrsFunction";
 import { runDebugger } from "./MicroDebugger";
 import { DataType, DebugCommand, DefaultSounds, LogLevel, numberToHex, parseTextFile } from "../common";
@@ -1903,15 +1903,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
     }
 
     visitVariable(expression: Expr.Variable) {
-        try {
-            return this.environment.get(expression.name);
-        } catch (err: any) {
-            if (err instanceof NotFound) {
-                return Uninitialized.Instance;
-            }
-
-            throw err;
-        }
+        return this.environment.lookup(expression.name) ?? Uninitialized.Instance;
     }
 
     /**
