@@ -161,10 +161,11 @@ describe("Environment", () => {
 
     it("shares the module and global scopes with sub-environments, unless asked for a new module scope", () => {
         const subEnv = env.createSubEnvironment();
-        subEnv.define(Scope.Module, "later", new BrsString("later"));
+        const location = { file: "later.brs", start: { line: 1, column: 0 }, end: { line: 1, column: 5 } };
+        subEnv.define(Scope.Module, "later", new BrsString("later"), location);
         subEnv.define(Scope.Global, "everywhere", new BrsString("everywhere"));
         expect(env.has(identifier("later"))).toBe(true);
-        expect(env.getDefinedLocation("later")).toBe(subEnv.getDefinedLocation("later"));
+        expect(env.getDefinedLocation("later")).toBe(location);
 
         const isolated = env.createSubEnvironment(false);
         expect(isolated.has(identifier("later"))).toBe(false);
