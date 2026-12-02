@@ -108,6 +108,9 @@ export const TerminateReasons = ["debug-exit", "end-statement"];
 /** Statements between polls of the shared array for break/pause commands and the render heartbeat. */
 const POLL_STATEMENTS = 64;
 
+/** Longest gap (ms) between those polls when statements run native code, which can block (e.g. `Sleep`). */
+const POLL_INTERVAL_MS = 5;
+
 /** The main environment that contains the scope for Main thread */
 const MainEnvironment: Environment = new Environment(new RoAssociativeArray([]));
 
@@ -130,6 +133,10 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
     private _lastStmt: Stmt.Statement | null = null;
     /** Statements left before the next poll of the shared array (see `checkDebugger`). */
     private pollCountdown = 1;
+    /** When the shared array was last polled (`performance.now()`). */
+    private lastPoll = 0;
+    /** Native code ran since the clock was last checked, so the next poll may be overdue. */
+    private nativeRan = false;
 
     location: Location = {
         file: "",
@@ -573,6 +580,10 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         if (!this.inExitMode()) {
             if (!BrsDevice.tracking) {
                 // Production mode: the Micro Debugger is disabled, so STOP exits the app.
+                this.debugMode = DebugMode.EXIT;
+                throw new Stmt.BlockEnd("debug-exit", statement.location);
+            }
+            if (this.exitBeforeDebugger()) {
                 this.debugMode = DebugMode.EXIT;
                 throw new Stmt.BlockEnd("debug-exit", statement.location);
             }
@@ -1703,6 +1714,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         try {
             if (isSceneGraphNode(source)) {
                 source.location = this.formatLocation(statement.name.location);
+                this.nativeRan = true;
             }
             source.set(new BrsString(statement.name.text), value, false, "add");
         } catch (err: any) {
@@ -1741,6 +1753,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
             try {
                 if (isSceneGraphNode(source)) {
                     source.location = this.formatLocation(statement.closingSquare.location);
+                    this.nativeRan = true;
                 }
                 source.set(index, value, true, "add");
             } catch (err: any) {
@@ -1987,9 +2000,14 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
                     }
                     try {
                         const returnValue = callee.callRaw(this, args);
-                        if (callee.isUserDefined()) this.popFromStack();
+                        if (callee.isUserDefined()) {
+                            this.popFromStack();
+                        } else {
+                            this.nativeRan = true;
+                        }
                         return returnValue;
                     } catch (err: any) {
+                        this.nativeRan = true;
                         if (err instanceof RuntimeError) {
                             if (!callee.isUserDefined()) {
                                 // Restore the context for errors from built-in components/functions
@@ -2086,11 +2104,12 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
             throw new Stmt.BlockEnd("debug-exit", statement.location);
         }
         const inDebugSession = this.debugMode !== DebugMode.NONE;
-        // the poll is atomics on the shared array; every POLL_STATEMENTS is still microseconds apart
-        if (!inDebugSession && --this.pollCountdown > 0) {
+        // The poll is atomics on the shared array, too costly for every statement
+        if (!inDebugSession && --this.pollCountdown > 0 && !this.isPollOverdue()) {
             return;
         }
         this.pollCountdown = POLL_STATEMENTS;
+        this.lastPoll = performance.now();
         const cmd = BrsDevice.checkBreakCommand(inDebugSession);
         if (cmd === DebugCommand.BREAK) {
             if (!BrsDevice.tracking) {
@@ -2110,6 +2129,29 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
     }
 
     /**
+     * Checks if the time since the last poll exceeds `POLL_INTERVAL_MS`. Only native code can make a few
+     * statements take that long, so the clock isn't read unless some ran.
+     * @returns True if the shared array should be polled before the statement countdown ends
+     */
+    private isPollOverdue(): boolean {
+        if (!this.nativeRan) {
+            return false;
+        }
+        this.nativeRan = false;
+        return performance.now() - this.lastPoll >= POLL_INTERVAL_MS;
+    }
+
+    /**
+     * Polls the shared array right before this thread opens the Micro Debugger, whatever the countdown
+     * says: it waits for another thread's debug session to end, so only one is open at a time, and picks
+     * up a pending exit, which the debugger prompt would discard.
+     * @returns True if the app should exit instead of opening the debugger
+     */
+    private exitBeforeDebugger(): boolean {
+        return this.debugMode === DebugMode.NONE && BrsDevice.checkBreakCommand(false) === DebugCommand.EXIT;
+    }
+
+    /**
      * Checks if the interpreter should enter crash debug mode based on the error.
      * @param err The error to check
      */
@@ -2117,6 +2159,10 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         if (this._tryMode || this.inExitMode()) {
             return;
         } else if (this.options.stopOnCrash && err instanceof RuntimeError) {
+            if (this.exitBeforeDebugger()) {
+                this._debugMode = DebugMode.EXIT;
+                return;
+            }
             // Enable Micro Debugger on app crash
             const errNumber = err.errorDetail.errno;
             runDebugger(this, this.location, this.location, err.message, errNumber);
