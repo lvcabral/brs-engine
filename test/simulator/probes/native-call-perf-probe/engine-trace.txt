@@ -1,0 +1,12 @@
+PROBE|DrawRect|run1|195ms
+PROBE|DrawLine|run1|157ms
+PROBE|DrawObject|run1|215ms
+PROBE|Count|run1|80ms
+PROBE|DrawRect|run2|147ms
+PROBE|DrawLine|run2|148ms
+PROBE|DrawObject|run2|210ms
+PROBE|Count|run2|77ms
+PROBE|DrawRect|run3|146ms
+PROBE|DrawLine|run3|150ms
+PROBE|DrawObject|run3|221ms
+PROBE|Count|run3|78ms

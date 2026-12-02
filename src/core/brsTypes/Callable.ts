@@ -221,6 +221,16 @@ export class Callable implements Brs.BrsValue, Brs.Boxable {
 
         let mutableArgs = [...satisfiedSignature.coercedArgs];
 
+        if (!this.userDefined) {
+            // built-ins take their arguments directly, so there's no environment to define them in
+            for (const [index, param] of signature.args.entries()) {
+                if (param.defaultValue && mutableArgs[index] == null) {
+                    mutableArgs[index] = interpreter.evaluate(param.defaultValue);
+                }
+            }
+            return impl(interpreter, ...mutableArgs);
+        }
+
         return interpreter.inSubEnv((subInterpreter): Brs.BrsType | ReturnValue => {
             // first, we need to evaluate all of the parameter default values
             // and define them in a new environment

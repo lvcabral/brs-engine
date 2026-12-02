@@ -256,4 +256,47 @@ describe("Callable", () => {
             ).toEqual([]);
         });
     });
+
+    describe("built-in calls", () => {
+        const { Callable, StdlibArgument, ValueKind, Int32, BrsInvalid, BrsString } = BrsTypes;
+
+        function builtIn(impl) {
+            return new Callable("builtIn", {
+                signature: {
+                    args: [
+                        new StdlibArgument("value", ValueKind.Int32),
+                        new StdlibArgument("label", ValueKind.String, new BrsString("default")),
+                    ],
+                    returns: ValueKind.Dynamic,
+                },
+                impl,
+            });
+        }
+
+        it("runs in the caller's environment, without defining its parameters there", () => {
+            const interpreter = new Interpreter();
+            const caller = interpreter.environment;
+            let seen;
+            const result = builtIn((inner, value, label) => {
+                seen = inner.environment;
+                return new Int32(value.getValue() + label.value.length);
+            }).call(interpreter, new Int32(3));
+            expect(result.getValue()).toBe(10);
+            expect(seen).toBe(caller);
+            expect(caller.has({ text: "value" })).toBe(false);
+            expect(caller.has({ text: "label" })).toBe(false);
+        });
+
+        it("passes default values for the arguments left out", () => {
+            const interpreter = new Interpreter();
+            let labels = [];
+            const fn = builtIn((_, __, label) => {
+                labels.push(label.value);
+                return BrsInvalid.Instance;
+            });
+            fn.call(interpreter, new Int32(1));
+            fn.call(interpreter, new Int32(1), new BrsString("given"));
+            expect(labels).toEqual(["default", "given"]);
+        });
+    });
 });
