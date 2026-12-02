@@ -323,16 +323,24 @@ function resizeBuffer(width: number, height: number) {
 }
 
 /**
- * Updates the display buffer with new image data.
- * @param buffer ImageData to render on the display
+ * Updates the display buffer with a new frame.
+ * @param buffer frame to render on the display: an ImageBitmap transferred by the worker, or ImageData
  */
-export function updateBuffer(buffer: ImageData) {
+export function updateBuffer(buffer: ImageData | ImageBitmap) {
     if (bufferCtx) {
         resizeBuffer(buffer.width, buffer.height);
-        bufferCtx.putImageData(buffer, 0, 0);
-        createImageBitmap(buffer).then((bitmap) => {
-            lastImage = bitmap;
-        });
+        if (buffer instanceof ImageData) {
+            bufferCtx.putImageData(buffer, 0, 0);
+            createImageBitmap(buffer).then((bitmap) => {
+                lastImage = bitmap;
+            });
+        } else {
+            // Replaces the buffer's pixels, like putImageData, and is kept to draw over a playing video.
+            bufferCtx.clearRect(0, 0, buffer.width, buffer.height);
+            bufferCtx.drawImage(buffer, 0, 0);
+            lastImage?.close();
+            lastImage = buffer;
+        }
         if (!videoLoop) {
             // Deliberately clearCanvas() and not clearDisplay(): this blank is transient, the repaint
             // is queued right below, so it must not be reported as a frame.

@@ -1,0 +1,4 @@
+PROBE|start|1920x1080
+PROBE|run1|frame=39.475ms|swap=1ms
+PROBE|run2|frame=40.91667ms|swap=1ms
+PROBE|run3|frame=40.79167ms|swap=1ms

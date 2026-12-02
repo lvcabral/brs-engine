@@ -51,6 +51,7 @@ export * from "./error/TypeMismatch";
 export * from "./LexerParser";
 export * from "./common";
 export * from "./device/BrsDevice";
+export { postFrame } from "./device/FramePoster";
 export * from "./brsTypes/components/RoFontRegistry";
 export * from "./device/FileSystem";
 export * from "./packageEncryption";
@@ -90,6 +91,7 @@ import * as ExtensionsExports from "./extensions";
 import * as RoFontRegistryExports from "./brsTypes/components/RoFontRegistry";
 import * as FileSystemExports from "./device/FileSystem";
 import * as BackgroundWorkerExports from "./device/BackgroundWorker";
+import * as FramePosterExports from "./device/FramePoster";
 import * as stdlibModule from "./stdlib";
 import * as netlibModule from "./interpreter/Network";
 import { Preprocessor } from "./preprocessor/Preprocessor";
@@ -202,6 +204,7 @@ function createWorkerExports() {
         RoFontRegistryExports,
         FileSystemExports,
         BackgroundWorkerExports,
+        FramePosterExports,
         ExtensionsExports,
         LexerExports,
         ParserExports,

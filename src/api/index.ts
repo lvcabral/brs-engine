@@ -908,7 +908,7 @@ function loadRegistry() {
  * @param event MessageEvent from the worker
  */
 function mainCallback(event: MessageEvent) {
-    if (event.data instanceof ImageData) {
+    if (event.data instanceof ImageData || event.data instanceof ImageBitmap) {
         updateBuffer(event.data);
     } else if (isRegistryData(event.data)) {
         handleRegistryUpdate(event.data);

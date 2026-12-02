@@ -24,6 +24,7 @@ import {
     BrsDraw2D,
     DisplayScreen,
     createNewCanvas,
+    postFrame,
     drawObjectToComponent,
     IfDraw2D,
     releaseCanvas,
@@ -172,7 +173,7 @@ export class RoSGScreen extends BrsComponent implements BrsValue, BrsDraw2D, Dis
     }
     finishDraw(): void {
         if (this.isDirty) {
-            postMessage(this.context.getImageData(0, 0, this.width, this.height));
+            postFrame(this.canvas, this.width, this.height);
             this.isDirty = false;
         }
     }

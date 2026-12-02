@@ -18,6 +18,7 @@ import {
 } from "../interfaces/IfDraw2D";
 import { IfSetMessagePort, IfGetMessagePort } from "../interfaces/IfMessagePort";
 import { BrsDevice, DisplayScreen } from "../../device/BrsDevice";
+import { postFrame } from "../../device/FramePoster";
 
 export class RoScreen extends BrsComponent implements BrsValue, BrsDraw2D, DisplayScreen {
     readonly kind = ValueKind.Object;
@@ -196,7 +197,7 @@ export class RoScreen extends BrsComponent implements BrsValue, BrsDraw2D, Displ
 
     finishDraw(): void {
         if (!this.doubleBuffer && this.isDirty) {
-            postMessage(this.context[0].getImageData(0, 0, this.width, this.height));
+            postFrame(this.canvas[0], this.width, this.height);
             this.isDirty = false;
         }
     }
@@ -219,7 +220,7 @@ export class RoScreen extends BrsComponent implements BrsValue, BrsDraw2D, Displ
     /** Posts the frame on display again: the front buffer, or the only one when single-buffered. */
     restoreDisplay() {
         const shown = this.doubleBuffer ? this.lastBuffer : this.currentBuffer;
-        postMessage(this.context[shown].getImageData(0, 0, this.width, this.height));
+        postFrame(this.canvas[shown], this.width, this.height);
     }
 
     // Control Key Events
@@ -265,7 +266,7 @@ export class RoScreen extends BrsComponent implements BrsValue, BrsDraw2D, Displ
                 while (timeStamp - this.lastMessage < this.maxMs) {
                     timeStamp = performance.now();
                 }
-                postMessage(this.context[this.currentBuffer].getImageData(0, 0, this.width, this.height));
+                postFrame(this.canvas[this.currentBuffer], this.width, this.height);
                 if (this.doubleBuffer) {
                     this.lastBuffer = this.currentBuffer;
                     this.currentBuffer++;
