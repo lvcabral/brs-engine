@@ -6,7 +6,7 @@ sub Main()
     sprite = CreateObject("roBitmap", {width: 8, height: 8, AlphaEnable: false})
     sprite.Clear(&h00FF00FF)
     arr = [1, 2, 3]
-    cases = ["DrawRect", "DrawLine", "DrawObject", "Count"]
+    cases = ["DrawRect", "DrawLine", "DrawObject", "Count", "DrawTempRegion"]
     for pass = 1 to 3
         for each name in cases
             t = CreateObject("roTimespan")
@@ -25,6 +25,10 @@ sub Main()
             else if name = "Count"
                 for i = 1 to 100000
                     n = arr.Count()
+                end for
+            else if name = "DrawTempRegion"
+                for i = 1 to 100000
+                    target.DrawObject(i mod 200, i mod 100, CreateObject("roRegion", sprite, 0, 0, 8, 8))
                 end for
             end if
             print "PROBE|" + name + "|run" + pass.ToStr() + "|" + t.TotalMilliseconds().ToStr() + "ms"

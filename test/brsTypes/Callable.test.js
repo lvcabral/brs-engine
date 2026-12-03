@@ -298,5 +298,61 @@ describe("Callable", () => {
             fn.call(interpreter, new Int32(1), new BrsString("given"));
             expect(labels).toEqual(["default", "given"]);
         });
+
+        describe("component arguments", () => {
+            const { BrsComponent } = BrsTypes;
+
+            function takesObject(impl) {
+                return new Callable("takesObject", {
+                    signature: {
+                        args: [new StdlibArgument("object", ValueKind.Object)],
+                        returns: ValueKind.Dynamic,
+                    },
+                    impl,
+                });
+            }
+
+            function disposable() {
+                const component = new BrsComponent("roTest");
+                component.kind = ValueKind.Object;
+                component.dispose = vi.fn();
+                return component;
+            }
+
+            it("disposes one made just for the call, after it", () => {
+                const temporary = disposable();
+                takesObject((_, object) => {
+                    expect(object.getReferenceCount()).toBe(1);
+                    expect(object.dispose).not.toHaveBeenCalled();
+                    return BrsInvalid.Instance;
+                }).call(new Interpreter(), temporary);
+                expect(temporary.getReferenceCount()).toBe(0);
+                expect(temporary.dispose).toHaveBeenCalledTimes(1);
+            });
+
+            it("keeps one the caller or the built-in holds", () => {
+                const held = disposable();
+                held.addReference();
+                takesObject(() => BrsInvalid.Instance).call(new Interpreter(), held);
+                expect(held.getReferenceCount()).toBe(1);
+
+                const stored = disposable();
+                takesObject((_, object) => {
+                    object.addReference();
+                    return BrsInvalid.Instance;
+                }).call(new Interpreter(), stored);
+                expect(stored.getReferenceCount()).toBe(1);
+                expect(stored.dispose).not.toHaveBeenCalled();
+            });
+
+            it("releases it when the built-in throws", () => {
+                const temporary = disposable();
+                const throws = takesObject(() => {
+                    throw new Error("failed");
+                });
+                expect(() => throws.call(new Interpreter(), temporary)).toThrow("failed");
+                expect(temporary.dispose).toHaveBeenCalledTimes(1);
+            });
+        });
     });
 });

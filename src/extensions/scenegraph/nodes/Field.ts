@@ -925,6 +925,8 @@ export class Field {
         if (!(observer instanceof Callable)) {
             return;
         }
+        // Each run gets its own environment: the registered one is `observeField`'s, whose `m` variable is its
+        // caller's, and a reused one would keep the callback's variables and release their references every run.
         interpreter.inSubEnv((subInterpreter) => {
             callback.running = true;
             subInterpreter.environment.hostNode = hostNode;
@@ -977,7 +979,7 @@ export class Field {
             }
             callback.running = false;
             return BrsInvalid.Instance;
-        }, environment);
+        }, environment.createSubEnvironment());
     }
 }
 

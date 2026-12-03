@@ -222,13 +222,7 @@ export class Callable implements Brs.BrsValue, Brs.Boxable {
         let mutableArgs = [...satisfiedSignature.coercedArgs];
 
         if (!this.userDefined) {
-            // built-ins take their arguments directly, so there's no environment to define them in
-            for (const [index, param] of signature.args.entries()) {
-                if (param.defaultValue && mutableArgs[index] == null) {
-                    mutableArgs[index] = interpreter.evaluate(param.defaultValue);
-                }
-            }
-            return impl(interpreter, ...mutableArgs);
+            return this.callBuiltIn(interpreter, signature, impl, mutableArgs);
         }
 
         return interpreter.inSubEnv((subInterpreter): Brs.BrsType | ReturnValue => {
@@ -250,6 +244,50 @@ export class Callable implements Brs.BrsValue, Brs.Boxable {
             // then return whatever the selected implementation would return
             return impl(subInterpreter, ...mutableArgs);
         });
+    }
+
+    /**
+     * Calls a built-in, which takes its arguments directly, so there's no environment to define them in.
+     * The arguments are still referenced during the call: one made just for it (e.g. an inline `CreateObject`)
+     * has no other reference, and is disposed when this one is released.
+     * @param interpreter the interpreter to execute this callable in.
+     * @param signature the signature the arguments satisfy.
+     * @param impl the implementation to call.
+     * @param args the coerced arguments, to which the missing default values are added.
+     * @returns whatever the implementation returns.
+     */
+    private callBuiltIn(
+        interpreter: Interpreter,
+        signature: Signature,
+        impl: CallableImplementation,
+        args: Brs.BrsType[]
+    ): Brs.BrsType | ReturnValue {
+        const params = signature.args;
+        let referenced = false;
+        for (let i = 0; i < params.length; i++) {
+            const defaultValue = params[i].defaultValue;
+            if (defaultValue && args[i] == null) {
+                args[i] = interpreter.evaluate(defaultValue);
+            }
+            const arg = args[i];
+            if (arg instanceof Brs.BrsComponent) {
+                arg.addReference();
+                referenced = true;
+            }
+        }
+        if (!referenced) {
+            return impl(interpreter, ...args);
+        }
+        try {
+            return impl(interpreter, ...args);
+        } finally {
+            for (let i = 0; i < params.length; i++) {
+                const arg = args[i];
+                if (arg instanceof Brs.BrsComponent) {
+                    arg.removeReference();
+                }
+            }
+        }
     }
 
     /**
