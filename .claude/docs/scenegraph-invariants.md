@@ -976,7 +976,7 @@ capture the **native JS stack** mid-recursion (a temporary depth tripwire dumpin
     > References must stay balanced, because a component's `m` that reaches 0 is disposed with everything it
     > holds: `setM` moves the `m` variable's reference, and assigning `node.m` takes one (a bitmap stored by
     > `init()` used to be released when `init()` returned). A node without a component gets its `m` on the first
-    > access, through the same setter. The node gives the reference back only when its `m` is replaced, since the
+    > access, with a reference too. The node gives the reference back only when its `m` is replaced, since the
     > engine can't tell when a node is gone, so garbage collection reclaims `m`. In Node, `node-canvas` frees a collected
     > canvas only from the event loop, which the app's thread doesn't reach while it runs: components that each
     > hold a large `roBitmap` and are created and removed many times keep that memory until the app ends, as any

@@ -52,7 +52,7 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
     scaleMode: number;
     readonly address: string = nextAddress();
     /** This bitmap's entry in the texture-memory registry (developer mode only). */
-    private texture?: GraphicsTexture;
+    private readonly texture?: GraphicsTexture;
     /** Whether Clear()/the draw functions may modify this bitmap (see `roTextureRequest.SetDrawable`). */
     drawable: boolean = true;
 
