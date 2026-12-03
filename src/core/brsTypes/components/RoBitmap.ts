@@ -172,7 +172,6 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
 
     setCanvasAlpha(enable: boolean) {
         this.alphaEnable = enable;
-        this.makeDirty();
     }
 
     getCanvasAlpha(): boolean {
@@ -183,6 +182,7 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
         return this.drawable;
     }
 
+    /** Only for pixel writes - games change region/alpha settings around every atlas draw, which don't touch pixels */
     makeDirty() {
         this.tints?.markStale();
     }

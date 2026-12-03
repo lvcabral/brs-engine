@@ -164,7 +164,6 @@ export class RoRegion extends BrsComponent implements BrsValue, BrsDraw2D {
                 this.y = newY;
             }
         }
-        this.bitmap.makeDirty();
         // TODO: Check what is the effect on collision parameters
     }
 
@@ -512,7 +511,6 @@ export class RoRegion extends BrsComponent implements BrsValue, BrsDraw2D {
                 this.wrap = srcRegion.wrap;
                 this.collisionCircle = srcRegion.collisionCircle;
                 this.collisionRect = srcRegion.collisionRect;
-                this.bitmap.makeDirty();
                 return BrsInvalid.Instance;
             },
         });
@@ -591,7 +589,6 @@ export class RoRegion extends BrsComponent implements BrsValue, BrsDraw2D {
             impl: (_: Interpreter, translationX: Int32, translationY: Int32) => {
                 this.translationX = translationX.getValue();
                 this.translationY = translationY.getValue();
-                this.bitmap.makeDirty();
                 return BrsInvalid.Instance;
             },
         });
@@ -606,7 +603,6 @@ export class RoRegion extends BrsComponent implements BrsValue, BrsDraw2D {
             },
             impl: (_: Interpreter, scaleMode: Int32) => {
                 this.scaleMode = scaleMode.getValue();
-                this.bitmap.makeDirty();
                 return BrsInvalid.Instance;
             },
         });
@@ -635,7 +631,6 @@ export class RoRegion extends BrsComponent implements BrsValue, BrsDraw2D {
             },
             impl: (_: Interpreter, wrap: BrsBoolean) => {
                 this.wrap = wrap.toBoolean();
-                this.bitmap.makeDirty();
                 return BrsInvalid.Instance;
             },
         });
