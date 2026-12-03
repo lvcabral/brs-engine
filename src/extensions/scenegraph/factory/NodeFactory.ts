@@ -633,6 +633,7 @@ export function initializeNode(
             }
         } finally {
             Field.exitInit();
+            currentEnv?.removeReferences();
         }
         return node;
     } else {
@@ -711,6 +712,7 @@ export function initializeTask(interpreter: Interpreter, taskData: TaskData) {
 
             typeDef = typeDefStack.pop();
         }
+        currentEnv?.removeReferences();
         loadTaskData(interpreter, node, taskData);
         return node;
     } else {

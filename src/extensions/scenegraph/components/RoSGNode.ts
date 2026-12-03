@@ -39,7 +39,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
     // The roHttpAgent (and its ~9 ifHttpAgent Callables) is built on first access. Most nodes never
     // touch it, so allocating it eagerly per node wasted memory on large content trees.
     private lazyHttpAgent?: RoHttpAgent;
-    private scriptM: RoAssociativeArray = new RoAssociativeArray([]);
+    private scriptM?: RoAssociativeArray;
     location: string = "";
 
     constructor(_: AAMember[], readonly nodeSubtype: string = "Node") {
@@ -48,15 +48,19 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
         BrsDevice.addNodeStat(this.nodeType);
     }
 
-    /** The `m` of the component's scripts. */
+    /** The `m` of the component's scripts. A node without a component gets an empty one on the first access. */
     get m(): RoAssociativeArray {
-        return this.scriptM;
+        if (!this.scriptM) {
+            this.m = new RoAssociativeArray([]);
+        }
+        return this.scriptM!;
     }
 
     /** The node holds a reference on its `m`: without it, `m` would be disposed when the first call using it ends. */
     set m(newM: RoAssociativeArray) {
         if (newM !== this.scriptM) {
             newM.addReference();
+            this.scriptM?.removeReference();
             this.scriptM = newM;
         }
     }

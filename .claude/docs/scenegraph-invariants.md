@@ -975,14 +975,21 @@ capture the **native JS stack** mid-recursion (a temporary depth tripwire dumpin
     >
     > References must stay balanced, because a component's `m` that reaches 0 is disposed with everything it
     > holds: `setM` moves the `m` variable's reference, and assigning `node.m` takes one (a bitmap stored by
-    > `init()` used to be released when `init()` returned). The node never gives it back, since the engine can't
-    > tell when a node is gone, so garbage collection reclaims `m`. In Node, `node-canvas` frees a collected
+    > `init()` used to be released when `init()` returned). A node without a component gets its `m` on the first
+    > access, through the same setter. The node gives the reference back only when its `m` is replaced, since the
+    > engine can't tell when a node is gone, so garbage collection reclaims `m`. In Node, `node-canvas` frees a collected
     > canvas only from the event loop, which the app's thread doesn't reach while it runs: components that each
     > hold a large `roBitmap` and are created and removed many times keep that memory until the app ends, as any
     > bitmap in a reference cycle does. Setting the member to `invalid` releases it at once.
     >
+    > In developer mode, `bscs` and `query/r2d2-bitmaps` go on counting what the `m` of a removed component held:
+    > nothing disposes it, and a finalizer runs only when the thread yields. The texture registry (`Graphics.ts`)
+    > keeps descriptors, never the bitmaps, so that it doesn't stop them from being collected. A `WeakRef` to the
+    > bitmap would: its target lives until the current job ends, and an app runs as a single job.
+    >
     > Device-measured, OS 16.1, `test/simulator/probes/native-call-scope-probe` and `.../component-m-probe`.
-    > Regression: `native-call-scope-app` and `component-m-app` in `test/cli/`, `SceneOnKeyEventReturn.test.js`.
+    > Regression: `native-call-scope-app` and `component-m-app` in `test/cli/`, `SceneOnKeyEventReturn.test.js`,
+    > `ComponentM.test.js`, `Graphics.test.js`.
 
     > **A list gives an item its `itemContent` again only for a change the item hasn't seen.**
     > Device-measured, OS 16.1, `test/simulator/probes/rowlist-content-rewrite-probe`:
