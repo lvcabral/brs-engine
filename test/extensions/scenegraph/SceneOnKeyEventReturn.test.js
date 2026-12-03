@@ -10,9 +10,9 @@ const {
     BrsBoolean,
     BrsInvalid,
     Callable,
-    RoAssociativeArray,
     Scope,
     ValueKind,
+    toAssociativeArray,
 } = core;
 
 const source = `
@@ -79,7 +79,7 @@ describe("Scene onKeyEvent return value", () => {
 
     // Device-confirmed by test/simulator/probes/component-m-probe.
     test("keeps its m when the same component runs for another node in between", () => {
-        const named = (name) => new RoAssociativeArray([{ name: new BrsString("name"), value: new BrsString(name) }]);
+        const named = (name) => toAssociativeArray({ name });
         const { environment } = sgRoot.nodeDefMap.get(scene.nodeSubtype.toLowerCase());
         const runSibling = new Callable("runSibling", {
             signature: { args: [], returns: ValueKind.Void },

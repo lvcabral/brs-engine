@@ -59,11 +59,9 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
 
     /** The node holds a reference on its `m`: without it, `m` would be disposed when the first call using it ends. */
     set m(newM: RoAssociativeArray) {
-        if (newM !== this.scriptM) {
-            newM.addReference();
-            this.scriptM?.removeReference();
-            this.scriptM = newM;
-        }
+        newM.addReference();
+        this.scriptM?.removeReference();
+        this.scriptM = newM;
     }
 
     /**

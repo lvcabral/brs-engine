@@ -28,13 +28,13 @@ export interface GraphicsTexture {
 }
 
 /**
- * Descriptors of the bitmaps currently loaded into texture memory, by address. They don't keep the bitmaps
+ * Descriptors of the bitmaps currently loaded into texture memory. They don't keep the bitmaps
  * alive. A `WeakRef` would: its target is kept until the current job ends, and an app runs as a single job.
  */
-const textures = new Map<string, GraphicsTexture>();
+const textures = new Set<GraphicsTexture>();
 
 // Removes the bitmaps collected without being disposed. It runs only when the thread yields to its event loop.
-const collectedTextures = new FinalizationRegistry<string>((address) => textures.delete(address));
+const collectedTextures = new FinalizationRegistry<GraphicsTexture>((texture) => textures.delete(texture));
 
 // Incrementing counter used to generate synthetic pointer-like addresses.
 let addressCounter = 0x1e100000;
@@ -54,18 +54,14 @@ export function nextAddress(): string {
  * @param texture its descriptor
  */
 export function registerTexture(bitmap: object, texture: GraphicsTexture): void {
-    textures.set(texture.address, texture);
-    collectedTextures.register(bitmap, texture.address, bitmap);
+    textures.add(texture);
+    collectedTextures.register(bitmap, texture, texture);
 }
 
-/**
- * Removes a bitmap from the texture-memory registry.
- * @param bitmap the bitmap given to `registerTexture`
- * @param address its address
- */
-export function unregisterTexture(bitmap: object, address: string): void {
-    textures.delete(address);
-    collectedTextures.unregister(bitmap);
+/** Removes a bitmap from the texture-memory registry, given its descriptor. */
+export function unregisterTexture(texture: GraphicsTexture): void {
+    textures.delete(texture);
+    collectedTextures.unregister(texture);
 }
 
 /** Clears the texture-memory registry (used on app shutdown/reset). */
@@ -99,7 +95,7 @@ function toBitmap(texture: GraphicsTexture): GraphicsBitmap {
  */
 export function collectGraphicsData(channelId: string, max: number = MaxTextureMemory): GraphicsData {
     const bitmaps: GraphicsBitmap[] = [];
-    for (const texture of textures.values()) {
+    for (const texture of textures) {
         if (texture.width > 0 && texture.height > 0) {
             bitmaps.push(toBitmap(texture));
         }

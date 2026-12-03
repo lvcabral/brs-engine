@@ -1508,8 +1508,7 @@ describe.concurrent("cli scenegraph", () => {
         let { stdout } = await exec(command, {
             cwd: path.join(__dirname, "resources"),
         });
-        // Device-confirmed by test/simulator/probes/component-m-probe: a bitmap stored in `m` by init() was
-        // released when init() returned, so reading it later crashed the app.
+        // Device trace: test/simulator/probes/component-m-probe
         const intact = "base init=true|init=true|in array=true|child=true";
         const queue = "leftover=<uninitialized>|keys=roInteger";
         expect(stdout.split("\n").map((line) => line.trimEnd())).toEqual([

@@ -22,12 +22,3 @@ function askSibling(args as object) as string
     other = m.sibling.callFunc("getName", {})
     return "before=" + before + "|sibling=" + other + "|after=" + m.name
 end function
-
-function onKeyEvent(key as string, press as boolean) as boolean
-    if not press then return false
-    before = m.name
-    other = m.sibling.callFunc("getName", {})
-    print "PROBE|key|item|" + key + "|before=" + before + "|sibling=" + other + "|after=" + m.name + "|leftover=" + type(leftover)
-    leftover = m.bmp
-    return false
-end function

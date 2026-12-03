@@ -539,7 +539,7 @@ export function initializeNode(
     if (typeDef) {
         //use typeDef object to tack on all the bells & whistles of a custom node
         const typeDefStack = updateTypeDefHierarchy(typeDef);
-        const currentEnv = typeDef.environment?.createSubEnvironment();
+        const componentEnv = typeDef.environment;
 
         // Start from the "basemost" component of the tree.
         typeDef = typeDefStack.pop();
@@ -555,10 +555,6 @@ export function initializeNode(
             node.setNodeParent(parent);
         }
         const mPointer = new RoAssociativeArray([]);
-        if (currentEnv) {
-            currentEnv.setM(new RoAssociativeArray([]));
-            currentEnv.hostNode = node;
-        }
         // Add children, fields and call each init method starting from the
         // "basemost" component of the tree.
         //
@@ -573,13 +569,14 @@ export function initializeNode(
         try {
             while (typeDef) {
                 interpreter.inSubEnv((subInterpreter) => {
+                    subInterpreter.environment.hostNode = node;
                     if (node instanceof Scene) {
                         node.setInitState("initializing");
                     }
                     addChildren(subInterpreter, node!, typeDef!);
                     addFields(subInterpreter, node!, typeDef!);
                     return BrsInvalid.Instance;
-                }, currentEnv);
+                }, componentEnv);
 
                 // Pre-render default state of the tree (layout only — nothing to draw yet).
                 if (node instanceof Scene) {
@@ -624,7 +621,7 @@ export function initializeNode(
                         }
                     }
                     return BrsInvalid.Instance;
-                }, currentEnv);
+                }, componentEnv);
 
                 typeDef = typeDefStack.pop();
             }
@@ -633,7 +630,6 @@ export function initializeNode(
             }
         } finally {
             Field.exitInit();
-            currentEnv?.removeReferences();
         }
         return node;
     } else {
@@ -664,7 +660,7 @@ export function initializeTask(interpreter: Interpreter, taskData: TaskData) {
     if (typeDef) {
         //use typeDef object to tack on all the bells & whistles of a custom node
         const typeDefStack = updateTypeDefHierarchy(typeDef);
-        const currentEnv = typeDef.environment?.createSubEnvironment();
+        const componentEnv = typeDef.environment;
 
         // Start from the "basemost" component of the tree.
         typeDef = typeDefStack.pop();
@@ -679,10 +675,6 @@ export function initializeTask(interpreter: Interpreter, taskData: TaskData) {
         // Create the Task node.
         const node = new Task([], type);
         const mPointer = new RoAssociativeArray([]);
-        if (currentEnv) {
-            currentEnv.setM(new RoAssociativeArray([]));
-            currentEnv.hostNode = node;
-        }
 
         // Configure Threads
         sgRoot.setThread(0, taskData.render);
@@ -694,25 +686,18 @@ export function initializeTask(interpreter: Interpreter, taskData: TaskData) {
         // Add children and fields starting from the "basemost" component of the tree.
         while (typeDef) {
             interpreter.inSubEnv((subInterpreter: Interpreter) => {
+                subInterpreter.environment.hostNode = node;
                 addChildren(subInterpreter, node, typeDef!);
                 addFields(subInterpreter, node, typeDef!);
                 return BrsInvalid.Instance;
-            }, currentEnv);
+            }, componentEnv);
 
-            interpreter.inSubEnv((subInterpreter: Interpreter) => {
-                subInterpreter.environment.hostNode = node;
-
-                mPointer.set(new BrsString("top"), node);
-                mPointer.set(new BrsString("global"), sgRoot.mGlobal);
-                subInterpreter.environment.setM(mPointer);
-                subInterpreter.environment.setRootM(mPointer);
-                node.m = mPointer;
-                return BrsInvalid.Instance;
-            }, currentEnv);
+            mPointer.set(new BrsString("top"), node);
+            mPointer.set(new BrsString("global"), sgRoot.mGlobal);
+            node.m = mPointer;
 
             typeDef = typeDefStack.pop();
         }
-        currentEnv?.removeReferences();
         loadTaskData(interpreter, node, taskData);
         return node;
     } else {

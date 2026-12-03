@@ -1,23 +1,13 @@
 import v8 from "node:v8";
 import vm from "node:vm";
 
-const { BrsDevice, BufferType, DataType } = require("../../packages/node/bin/brs.node.js");
-const { RoBitmap, RoAssociativeArray, BrsString, BrsBoolean, Int32 } = require("../../packages/node/bin/brs.node.js");
+const brs = require("../../packages/node/bin/brs.node.js");
+const { BrsDevice, BufferType, DataType, RoBitmap, toAssociativeArray } = brs;
 
 v8.setFlagsFromString("--expose-gc");
 const gc = vm.runInNewContext("gc");
 
-function newBitmap(name, alpha = true) {
-    const member = (key, value) => ({ name: new BrsString(key), value });
-    return new RoBitmap(
-        new RoAssociativeArray([
-            member("width", new Int32(20)),
-            member("height", new Int32(10)),
-            member("alphaEnable", BrsBoolean.from(alpha)),
-            member("name", new BrsString(name)),
-        ])
-    );
-}
+const newBitmap = (name) => new RoBitmap(toAssociativeArray({ width: 20, height: 10, alphaEnable: true, name }));
 
 /** The bitmaps a `query/r2d2-bitmaps` request gets. */
 function listed() {

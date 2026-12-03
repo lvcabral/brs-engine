@@ -207,7 +207,7 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
 
     dispose() {
         if (this.texture) {
-            unregisterTexture(this, this.address);
+            unregisterTexture(this.texture);
         }
         releaseCanvas(this.canvas);
         this.tints?.release();

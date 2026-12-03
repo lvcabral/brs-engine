@@ -928,8 +928,8 @@ export class Field {
         interpreter.inSubEnv((subInterpreter) => {
             callback.running = true;
             subInterpreter.environment.hostNode = hostNode;
-            // The registered environment's `m` isn't always the component's: an XML `onChange` is registered before
-            // the component's `m` is set.
+            // The registered environment's `m` isn't always the component's: an XML `onChange` has its component
+            // type's, and an observer registered by an object's method has that object.
             subInterpreter.environment.setM(hostNode.m);
             subInterpreter.environment.setRootM(hostNode.m);
             // Check whether the callback is expecting an event parameter.

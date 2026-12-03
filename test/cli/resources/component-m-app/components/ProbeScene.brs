@@ -7,7 +7,6 @@ sub init()
     m.first.callFunc("setup", {name: "first", sibling: m.second})
     m.second.callFunc("setup", {name: "second", sibling: m.first})
     report("init")
-    m.first.setFocus(true)
 end sub
 
 sub onCheck()
@@ -39,17 +38,3 @@ sub onQueueMessage(data as object, info as object)
     print "PROBE|queue|" + data.n.ToStr() + "|leftover=" + type(leftover) + "|keys=" + type(m.keys)
     leftover = m.bmp
 end sub
-
-' Keys the focused Item doesn't handle.
-function onKeyEvent(key as string, press as boolean) as boolean
-    if not press then return false
-    m.keys++
-    print "PROBE|key|scene|" + key + "|leftover=" + type(leftover)
-    leftover = m.bmp
-    if m.keys < 4
-        print "PROBE|await|Right"
-    else
-        m.top.finished = true
-    end if
-    return true
-end function
