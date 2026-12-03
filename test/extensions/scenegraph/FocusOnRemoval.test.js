@@ -264,6 +264,111 @@ describe("focus when the focused node leaves its parent", () => {
         expect(sgRoot.focused).toBe(leaf);
     });
 
+    test("a list that focused itself while detached isn't held until it is mounted, nor after it is removed", () => {
+        // Nothing on the scene's side may refer to a tree the app can still drop: not even a WeakRef, which
+        // keeps its target alive for as long as the app thread runs without yielding.
+        const { holder, leaf } = build();
+        const queue = sgRoot._focusClaims;
+        queue.clear();
+        const view = SGNodeFactory.createNode("Group");
+        const list = labelList(0);
+        list.setNodeFocus(true);
+        view.appendChildToParent(list);
+        expect(queue.size).toBe(0);
+
+        holder.appendChildToParent(view);
+        sgRoot.processFocusClaims();
+        expect(queue.has(list)).toBe(true);
+
+        holder.removeChildByReference(view);
+        sgRoot.processFocusClaims();
+        expect(queue.size).toBe(0);
+
+        // Mounted again, it still claims.
+        list.setValue("content", labelList(2).getValue("content"));
+        holder.appendChildToParent(view);
+        sgRoot.processFocusClaims();
+        expect(sgRoot.focused).toBe(list);
+        expect(sgRoot.focused).not.toBe(leaf);
+        expect(queue.size).toBe(0);
+    });
+
+    test.each(["append", "insert", "replace"])("a list mounted by %s claims its detached focus", (how) => {
+        const { holder } = build();
+        const view = SGNodeFactory.createNode("Group");
+        const list = labelList(2);
+        list.setNodeFocus(true);
+        view.appendChildToParent(list);
+        if (how === "append") {
+            holder.appendChildToParent(view);
+        } else if (how === "insert") {
+            holder.insertChildAtIndex(view, 0);
+        } else {
+            holder.appendChildToParent(SGNodeFactory.createNode("Group"));
+            holder.replaceChildAtIndex(view, 1);
+        }
+        sgRoot.processFocusClaims();
+        expect(sgRoot.focused).toBe(list);
+    });
+
+    test("a view taken out of a detached tree and mounted on its own still claims", () => {
+        const { holder } = build();
+        const outer = SGNodeFactory.createNode("Group");
+        const view = SGNodeFactory.createNode("Group");
+        const list = labelList(2);
+        list.setNodeFocus(true);
+        view.appendChildToParent(list);
+        outer.appendChildToParent(view);
+        outer.removeChildByReference(view);
+        holder.appendChildToParent(view);
+        sgRoot.processFocusClaims();
+        expect(sgRoot.focused).toBe(list);
+    });
+
+    test("of two lists that focused themselves while detached, the last one to do it ends up focused", () => {
+        const { holder } = build();
+        const view = SGNodeFactory.createNode("Group");
+        const first = labelList(2);
+        const second = labelList(2);
+        second.setNodeFocus(true);
+        first.setNodeFocus(true);
+        view.appendChildToParent(first);
+        view.appendChildToParent(second);
+        holder.appendChildToParent(view);
+        sgRoot.processFocusClaims();
+        expect(sgRoot.focused).toBe(first);
+    });
+
+    test("a list in a scene that becomes the screen's scene claims its detached focus", () => {
+        build();
+        const next = SGNodeFactory.createNode("Scene");
+        next.setInitState("initialized");
+        const list = labelList(2);
+        next.appendChildToParent(list);
+        list.setNodeFocus(true);
+        sgRoot.setScene(next);
+        sgRoot.processFocusClaims();
+        expect(sgRoot.focused).toBe(list);
+    });
+
+    test.each(["Dialog", "StandardMessageDialog"])("a list in a %s is queued once the dialog is shown", (type) => {
+        const { scene } = build();
+        const dialog = SGNodeFactory.createNode(type);
+        const list = labelList(0);
+        list.setNodeFocus(true);
+        dialog.appendChildToParent(list);
+        expect(sgRoot._focusClaims.has(list)).toBe(false);
+
+        scene.setValue("dialog", dialog);
+        sgRoot.processFocusClaims();
+        expect(sgRoot._focusClaims.has(list)).toBe(true);
+
+        // A closed dialog keeps the scene as its parent, but isn't on display.
+        dialog.setValue("close", core.BrsBoolean.True);
+        sgRoot.processFocusClaims();
+        expect(sgRoot._focusClaims.has(list)).toBe(false);
+    });
+
     test("a Group that focused itself while detached doesn't claim the focus when mounted", () => {
         // Device (same probe, case A): only lists and grids claim it.
         const { holder, leaf } = build();

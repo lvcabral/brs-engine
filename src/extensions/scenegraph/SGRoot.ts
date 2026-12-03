@@ -151,13 +151,16 @@ export class SGRoot {
      * keyed by address. A rendezvous update targets a node by this address, and on a real Roku any
      * node the other thread holds a reference to stays reachable — even when it is no longer part of
      * the task/scene/global trees (e.g. a per-request callback node that a field stopped pointing
-     * at). WeakRefs keep the registry from retaining nodes; the FinalizationRegistry prunes entries
-     * once a node is collected.
+     * at). The WeakRefs only release a node once its thread yields, which in practice is when it ends
+     * (#1386).
      */
     private readonly _crossThreadNodes = new Map<string, WeakRef<Node>>();
-    /** Nodes waiting to claim a focus they took inside a detached tree (see `Node.claimDetachedFocus`). */
-    private _focusClaims = new Set<WeakRef<Node>>();
-    private _focusClaimNodes = new WeakSet<Node>();
+    /**
+     * Displayed nodes waiting to claim a focus they took inside a detached tree, with the order they took it
+     * in (see `Node.claimDetachedFocus`). Only displayed ones: a `WeakRef` keeps its target alive until the
+     * thread yields, which the app thread never does, so nothing here may refer to a tree that may be dropped.
+     */
+    private readonly _focusClaims = new Map<Node, number>();
     private readonly _crossThreadCleanup = new FinalizationRegistry((address: string) => {
         if (this._crossThreadNodes.get(address)?.deref() === undefined) {
             this._crossThreadNodes.delete(address);
@@ -504,6 +507,7 @@ export class SGRoot {
         this._scene = scene;
         scene.setResolution(this._resolution);
         this.flushDetachedTracking();
+        scene.queueFocusClaims();
     }
 
     /**
@@ -892,19 +896,17 @@ export class SGRoot {
     }
 
     /**
-     * Queues a node that focused itself inside a detached tree, to claim the focus once mounted.
+     * Queues a displayed node that focused itself inside a then-detached tree, to claim the focus.
      * @param node The node
+     * @param order When it focused itself, relative to the others: the last one to do it claims last
      */
-    queueFocusClaim(node: Node) {
-        if (!this._focusClaimNodes.has(node)) {
-            this._focusClaimNodes.add(node);
-            this._focusClaims.add(new WeakRef(node));
-        }
+    queueFocusClaim(node: Node, order: number) {
+        this._focusClaims.set(node, order);
     }
 
     /**
      * Lets each queued node claim its detached focus (`Node.claimDetachedFocus`), dropping the ones that
-     * are done or were collected.
+     * are done.
      * @returns True if any node took the focus or left the queue
      */
     processFocusClaims(): boolean {
@@ -912,13 +914,10 @@ export class SGRoot {
             return false;
         }
         let changed = false;
-        for (const ref of this._focusClaims) {
-            const node = ref.deref();
-            if (!node || node.claimDetachedFocus()) {
-                this._focusClaims.delete(ref);
-                if (node) {
-                    this._focusClaimNodes.delete(node);
-                }
+        const claims = [...this._focusClaims].sort((a, b) => a[1] - b[1]);
+        for (const [node] of claims) {
+            if (node.claimDetachedFocus()) {
+                this._focusClaims.delete(node);
                 changed = true;
             }
         }
@@ -927,8 +926,7 @@ export class SGRoot {
 
     /** Drops every queued focus claim (between app runs). */
     clearFocusClaims() {
-        this._focusClaims = new Set<WeakRef<Node>>();
-        this._focusClaimNodes = new WeakSet<Node>();
+        this._focusClaims.clear();
     }
 
     /**

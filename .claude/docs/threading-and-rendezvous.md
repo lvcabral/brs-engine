@@ -269,9 +269,13 @@ A node's authoritative copy lives on its owner thread, so reading/writing a node
     >     its target tasks), but each port is detached so those notifications are dropped instead of
     >     queued: the task's real port receives via fan-out, and every queued write leaked a full
     >     `roSGNodeEvent` (~9KB). Pre-launch events are swept into the launch payload first. The Task
-    >     keeps the ports its latest launch handed over (`launchedPorts`), and `Field.isPortObserved`
+    >     keeps the ports its latest launch handed over (`threadPorts`), and `Field.isPortObserved`
     >     counts a detached port only when its Task holds it — so a **re-run**, which gets no port,
     >     stops being a fan-out target instead of being sent every write.
+    > -   **The port rebuilt for a task's own `observeField(field, port)` is detached the same way**
+    >     (`Task.detachRebuiltPort`) and joins `threadPorts`, so it still marks the field as waited on. Left
+    >     attached, it queued every event, with its value, for as long as the render copy of the node lived
+    >     (5000 small associative arrays: about 650MB).
     >
     > Regression: `task-port-burst-app` in `test/cli/` (5 pre-launch + 20000 post-launch writes, each
     > received exactly once, bounded wall time); `DirectRendezvous.test.js` pins the batching, slot,

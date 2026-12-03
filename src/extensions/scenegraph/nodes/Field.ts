@@ -38,7 +38,7 @@ import { BrsCallback, FieldKind, isContentNode, isFont } from "../SGTypes";
 import { convertHexColor } from "../SGUtil";
 
 /**
- * Whether a port observer can still receive events (see `detachLaunchedPorts`). Optional-called so
+ * Whether a port observer can still receive events (see `Task.threadPorts`). Optional-called so
  * this bundle still runs against a brs-engine without `isDetached`.
  * @param port The port registered as an observer.
  */
@@ -48,12 +48,12 @@ function isAttachedPort(port: RoMessagePort) {
 
 /**
  * Whether a port observer stands for a port the node's thread can still read: one that is attached,
- * or one a running Task took with it at launch.
+ * or one whose real port is on a running Task's thread.
  * @param port The port registered as an observer.
  * @param scope Node that registered it.
  */
 function isLivePortFor(port: RoMessagePort, scope: Node) {
-    return isAttachedPort(port) || scope.holdsLaunchedPort(port);
+    return isAttachedPort(port) || scope.holdsThreadPort(port);
 }
 
 /**
