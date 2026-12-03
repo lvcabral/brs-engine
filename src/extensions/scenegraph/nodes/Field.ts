@@ -925,11 +925,12 @@ export class Field {
         if (!(observer instanceof Callable)) {
             return;
         }
-        // Each run gets its own environment: the registered one is `observeField`'s, whose `m` variable is its
-        // caller's, and a reused one would keep the callback's variables and release their references every run.
         interpreter.inSubEnv((subInterpreter) => {
             callback.running = true;
             subInterpreter.environment.hostNode = hostNode;
+            // The registered environment's `m` isn't always the component's: an XML `onChange` has its component
+            // type's, and an observer registered by an object's method has that object.
+            subInterpreter.environment.setM(hostNode.m);
             subInterpreter.environment.setRootM(hostNode.m);
             // Check whether the callback is expecting an event parameter.
             const eventSatisfaction = Field.satisfiedByEvent(observer, event);
@@ -979,7 +980,7 @@ export class Field {
             }
             callback.running = false;
             return BrsInvalid.Instance;
-        }, environment.createSubEnvironment());
+        }, environment);
     }
 }
 

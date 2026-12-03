@@ -42,6 +42,21 @@ describe("Environment", () => {
         expect(env.get(identifier("m"))).toBe(newM);
     });
 
+    it("moves the m variable's reference to the new m pointer", () => {
+        const oldM = new RoAssociativeArray([]);
+        const newM = new RoAssociativeArray([]);
+        env = new Environment(oldM);
+        env.setM(newM);
+        expect([oldM.getReferenceCount(), newM.getReferenceCount()]).toEqual([0, 1]);
+
+        // the variable keeps the old one, and so does the reference
+        env.setM(oldM, false);
+        expect([oldM.getReferenceCount(), newM.getReferenceCount()]).toEqual([0, 1]);
+
+        env.removeReferences();
+        expect(newM.getReferenceCount()).toBe(0);
+    });
+
     it("gets and sets root m pointer", () => {
         let newM = new RoAssociativeArray([{ name: new BrsString("id"), value: new Int32(1738) }]);
         env.setRootM(newM);

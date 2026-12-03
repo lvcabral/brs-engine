@@ -320,11 +320,14 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
     }
 
     /**
-     * Temporarily sets an interpreter's environment to the provided one, then
+     * Temporarily sets an interpreter's environment to a new sub-environment, then
      * passes the sub-interpreter to the provided JavaScript function. Always
      * reverts the current interpreter's environment to its original value.
+     *
+     * The sub-environment is new on every call, even when `environment` is given: its variables are released
+     * at the end, and a nested call for the same component must not change this one's `m`.
      * @param func The JavaScript function to execute with the sub interpreter
-     * @param environment Optional environment to run the interpreter in
+     * @param environment Optional environment to create the sub-environment from (defaults to the current one)
      * @returns The result of executing the function in the sub-environment
      */
     inSubEnv<T extends BrsType | Stmt.ReturnValue = BrsType>(
@@ -332,7 +335,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         environment?: Environment
     ): T {
         let originalEnvironment = this._environment;
-        let newEnv = environment ?? this._environment.createSubEnvironment();
+        const newEnv = (environment ?? this._environment).createSubEnvironment();
         let retValue: BrsComponent | undefined = undefined;
         try {
             this._environment = newEnv;

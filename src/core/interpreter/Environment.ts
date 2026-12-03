@@ -124,11 +124,13 @@ export class Environment {
     /**
      * Sets the value of the special `m` variable, which is analogous to JavaScript's `this`.
      * @param newMPointer the new value to be used for the `m` pointer
+     * @param updateFunction whether the `m` variable of this environment changes too (and with it the reference
+     * the variable holds), or only the one its sub-environments get
      */
     public setM(newMPointer: RoAssociativeArray, updateFunction: boolean = true): void {
         this.mPointer = newMPointer;
         if (updateFunction) {
-            this.function.set("m", this.mPointer);
+            this.define(Scope.Function, "m", newMPointer);
         }
     }
 

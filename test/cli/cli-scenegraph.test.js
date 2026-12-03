@@ -1502,6 +1502,30 @@ describe.concurrent("cli scenegraph", () => {
         ]);
     }, 30000);
 
+    it("Keeps what a component's m holds after the call that stored it", async () => {
+        let command = ["node", brsCliPath, "-r component-m-app", "source/main.brs", "-c 0"].join(" ");
+
+        let { stdout } = await exec(command, {
+            cwd: path.join(__dirname, "resources"),
+        });
+        // Device trace: test/simulator/probes/component-m-probe
+        const intact = "base init=true|init=true|in array=true|child=true";
+        const queue = "leftover=<uninitialized>|keys=roInteger";
+        expect(stdout.split("\n").map((line) => line.trimEnd())).toEqual([
+            `PROBE|bitmap|init|${intact}`,
+            `PROBE|bitmap|field change|${intact}`,
+            `PROBE|bitmap|after callFunc|${intact}`,
+            "PROBE|callFunc|before=first|sibling=second|after=first",
+            `PROBE|queue|1|${queue}`,
+            `PROBE|queue|2|${queue}`,
+            `PROBE|queue|3|${queue}`,
+            `PROBE|bitmap|after queue|${intact}`,
+            "------ Finished 'main.brs' execution [EXIT_USER_NAV] ------",
+            "",
+            "",
+        ]);
+    }, 30000);
+
     it("Gives a RowList item its itemContent again only when the content really changed", async () => {
         let command = ["node", brsCliPath, "-r rowlist-content-rewrite-app", "source/main.brs", "-c 0"].join(" ");
 
