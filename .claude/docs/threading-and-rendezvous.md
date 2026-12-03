@@ -340,16 +340,28 @@ Timing out on wall clock therefore crashed the app for being slow, and after the
 escalate a dead task thread it killed the whole app.
 
 The render thread publishes a monotonic counter into `DataType.RHB` from `BrsDevice.checkBreakCommand`
-(the per-statement poll; **thread 0 only** — a waiter must not keep its own wait alive). Every blocking
-loop in `nodes/Task.ts` gets its deadline from **`rendezvousDeadline(timeoutMs, label)`**, which
-**restarts the countdown whenever that counter advances** and warns once when a wait outlives the base
-timeout. The timeout then fires only when the render thread stops executing BrightScript entirely — the
-deadlock it exists to report — while an idle render thread (parked in `wait()`, publishing nothing) still
-trips it, so a genuinely dropped update is still caught. Regression:
+(the statement poll; **thread 0 only** — a waiter must not keep its own wait alive). Every blocking loop
+in `nodes/Task.ts` gets its deadline from **`rendezvousDeadline(timeoutMs, label)`**, which **restarts the
+countdown whenever that counter advances** and warns once when a wait outlives the base timeout. The
+timeout then fires only when the render thread stops executing BrightScript entirely — the deadlock it
+exists to report — while an idle render thread (parked in `wait()`, publishing nothing) still trips it, so
+a genuinely dropped update is still caught. Regression:
 `test/extensions/scenegraph/RendezvousHeartbeat.test.js`.
 
 > `DataBufferIndex` is derived from `DataType.RID` (the first key slot), so status slots can be appended
 > above the key buffer without shifting it.
+
+### The statement poll is throttled by count _and_ by time
+
+`Interpreter.checkDebugger` polls every statement in a debug session, otherwise every `POLL_STATEMENTS`
+(64) statements **or** `POLL_INTERVAL_MS` (5 ms), whichever comes first. The time bound is required: one
+statement can block (`Sleep`, a synchronous transfer, a heavy draw), and 64 of those would delay
+break/exit/pause and stall the heartbeat long enough for a false rendezvous timeout. Only native code can
+block, so the clock is read only after a native call or a node field write (`nativeRan`). A Task's remote
+field _read_ also blocks but isn't flagged: it would put a node check on every `m.x`, and the rendezvous
+wait already checks `pauseIfDebugging()`. `runDebugger` polls **unconditionally** before opening a session,
+or a second thread opens its own over the one in `DBT`, and a pending `EXIT` is swallowed by the prompt.
+Regression: `test/interpreter/DebuggerPoll.test.js`.
 
 ## Debugger halts every thread (`DataType.DBT`)
 
