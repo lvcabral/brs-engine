@@ -1473,6 +1473,35 @@ describe.concurrent("cli scenegraph", () => {
         ]);
     }, 30000);
 
+    it("Runs each observer callback in its own scope, with the component's m", async () => {
+        let command = ["node", brsCliPath, "-r native-call-scope-app", "source/main.brs", "-c 0"].join(" ");
+
+        let { stdout } = await exec(command, {
+            cwd: path.join(__dirname, "resources"),
+        });
+        // Device-confirmed by test/simulator/probes/native-call-scope-probe: `m` is the component's even when an
+        // object's method called observeField, a callback's variables don't outlive its run, and the objects
+        // they point to aren't released by it.
+        const locals = "PROBE|locals|leftover=<uninitialized>|fieldName=<uninitialized>|functionName=<uninitialized>";
+        const componentM = "name=component|global=roSGNode|GetGlobalAA=component";
+        expect(stdout.split("\n").map((line) => line.trimEnd())).toEqual([
+            `PROBE|m|direct|${componentM}`,
+            `PROBE|m|helper|${componentM}`,
+            `PROBE|m|scoped|${componentM}`,
+            `PROBE|m|nested|${componentM}`,
+            `PROBE|m|helper|${componentM}`,
+            locals,
+            locals,
+            locals,
+            "PROBE|held|local|intact=true",
+            "PROBE|held|helper|intact=true",
+            "PROBE|held|root|intact=true",
+            "------ Finished 'main.brs' execution [EXIT_USER_NAV] ------",
+            "",
+            "",
+        ]);
+    }, 30000);
+
     it("Gives a RowList item its itemContent again only when the content really changed", async () => {
         let command = ["node", brsCliPath, "-r rowlist-content-rewrite-app", "source/main.brs", "-c 0"].join(" ");
 

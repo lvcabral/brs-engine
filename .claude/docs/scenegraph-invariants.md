@@ -963,6 +963,14 @@ capture the **native JS stack** mid-recursion (a temporary depth tripwire dumpin
     > its own field loops until memory runs out. Regression:
     > `observer-dispatch-mutation-app` in `test/cli/`.
 
+    > **Each callback run gets its own environment.** `addObserver` captures the environment of the
+    > `observeField` call, whose `m` _variable_ is its caller's: an object's, when a method of that object
+    > registered the observer. `invokeCallable` runs the callback in a sub-environment of it, where `m` is the
+    > component's. Don't run the callback in the captured one: it would keep the callback's variables for the
+    > next run, and `inSubEnv` would release their references after every run, disposing objects the app still
+    > holds (a bitmap loses its pixels). Device-measured, OS 16.1,
+    > `test/simulator/probes/native-call-scope-probe`. Regression: `native-call-scope-app` in `test/cli/`.
+
     > **A list gives an item its `itemContent` again only for a change the item hasn't seen.**
     > Device-measured, OS 16.1, `test/simulator/probes/rowlist-content-rewrite-probe`:
     >
