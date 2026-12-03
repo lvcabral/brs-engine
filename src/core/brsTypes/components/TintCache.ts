@@ -3,8 +3,9 @@ import {
     BrsCanvasContext2D,
     BrsImageData,
     createNewCanvas,
-    drawImageAtPos,
+    drawCanvasRegion,
     putImageAtPos,
+    Rect,
     releaseCanvas,
 } from "../interfaces/IfDraw2D";
 
@@ -99,7 +100,8 @@ interface TintEntry {
 }
 
 /**
- * Tinted copies of one surface (an `roBitmap` or `roAnimatedImage` canvas), keyed by the blend color's RGB.
+ * Tinted copies of one surface (an `roBitmap` or `roAnimatedImage` canvas), or of one area of it, keyed by the blend
+ * color's RGB.
  * The alpha byte is not part of the key: it is the blit's transparency, applied when the copy is drawn.
  *
  * Every surface may keep one copy, so a surface always drawn with the same tint never re-tints. Further
@@ -129,7 +131,12 @@ export class TintCache {
     /** This cache's share of `heldPixels`. */
     private held = 0;
 
-    constructor(private readonly surface: BrsCanvas, private readonly context: BrsCanvasContext2D) {}
+    /** `area` limits the copies to that part of the surface; they are then the area's size, at its origin. */
+    constructor(
+        private readonly surface: BrsCanvas,
+        private readonly context: BrsCanvasContext2D,
+        private readonly area?: Rect
+    ) {}
 
     /** Returns the surface multiplied by `rgba`'s RGB. */
     get(rgba: number): BrsCanvas {
@@ -201,8 +208,16 @@ export class TintCache {
         this.account();
     }
 
-    private get pixels(): number {
-        return this.surface.width * this.surface.height;
+    private get width(): number {
+        return this.area?.width ?? this.surface.width;
+    }
+
+    private get height(): number {
+        return this.area?.height ?? this.surface.height;
+    }
+
+    get pixels(): number {
+        return this.width * this.height;
     }
 
     private get capacity(): number {
@@ -270,7 +285,7 @@ export class TintCache {
     }
 
     private blank(): BrsCanvas {
-        return createNewCanvas(this.surface.width, this.surface.height);
+        return createNewCanvas(this.width, this.height);
     }
 
     private add(key: number, now: number): BrsCanvas {
@@ -328,7 +343,7 @@ export class TintCache {
     }
 
     private paint(canvas: BrsCanvas, key: number) {
-        const { width, height } = this.surface;
+        const { width, height } = this;
         if (canvas.width !== width || canvas.height !== height) {
             canvas.width = width;
             canvas.height = height;
@@ -342,7 +357,18 @@ export class TintCache {
             // Multiplying by white is an identity: copy, so the result stays byte-identical. The canvas may
             // hold an older tint, and a copy blends over what is there.
             ctx.clearRect(0, 0, width, height);
-            drawImageAtPos(this.surface, ctx, 0, 0);
+            drawCanvasRegion(
+                ctx,
+                this.surface,
+                this.area?.x ?? 0,
+                this.area?.y ?? 0,
+                width,
+                height,
+                0,
+                0,
+                width,
+                height
+            );
             return;
         }
         // A per-channel multiply over the un-premultiplied pixels; canvas's `multiply` is a blend, not a
@@ -366,7 +392,7 @@ export class TintCache {
         this.paints++;
         this.multiTint ||= this.paints > 1;
         if (!this.source) {
-            const image = this.context.getImageData(0, 0, width, height);
+            const image = this.context.getImageData(this.area?.x ?? 0, this.area?.y ?? 0, width, height);
             if (!this.multiTint || heldPixels + width * height > GLOBAL_MAX_PIXELS) {
                 return [image, image];
             }

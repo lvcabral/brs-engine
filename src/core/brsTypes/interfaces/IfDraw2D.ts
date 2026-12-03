@@ -1180,9 +1180,13 @@ function applyScaleModeSmoothing(ctx: BrsCanvasContext2D, scaleMode: number) {
     }
 }
 
+function hasTint(rgba?: number): rgba is number {
+    return rgba !== undefined && !Number.isNaN(rgba);
+}
+
 function getCanvasFromDraw2d(object: BrsDraw2D, rgba?: number): BrsCanvas {
     let cvs: BrsCanvas;
-    if (rgba !== undefined && !Number.isNaN(rgba) && !(object instanceof RoScreen)) {
+    if (hasTint(rgba) && !(object instanceof RoScreen)) {
         cvs = object.getRgbaCanvas(rgba);
     } else {
         cvs = object.getCanvas();
@@ -1393,7 +1397,9 @@ export function drawObjectToComponent(
     if (blitAlpha === 0) {
         return isCanvasValid(object.getCanvas()) || loadedWithoutFrame(object);
     }
-    const image = getCanvasFromDraw2d(object, rgba);
+    // A region is tinted with just the area around it, so its chunks are shifted from the bitmap to that area.
+    const areaTint = hasTint(rgba) && object instanceof RoRegion ? object.getAreaTint(rgba) : undefined;
+    const image = areaTint?.canvas ?? getCanvasFromDraw2d(object, rgba);
     if (!isCanvasValid(image)) {
         return loadedWithoutFrame(object);
     }
@@ -1417,6 +1423,10 @@ export function drawObjectToComponent(
 
         const chunks = getDrawChunks(destOffset, allowWrap, object, x, y, scaleX, scaleY);
         for (const chunk of chunks) {
+            if (areaTint) {
+                chunk.sx -= areaTint.x;
+                chunk.sy -= areaTint.y;
+            }
             if (!alphaEnable) {
                 // Use the chunk's own (already-signed) dw/dh, not sw/sh * scaleX/scaleY: a wrap
                 // sub-chunk's sw/sh (eg. missingHorizontal) aren't the same value its dw/dh are
