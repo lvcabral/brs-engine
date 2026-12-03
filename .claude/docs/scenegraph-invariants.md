@@ -963,13 +963,26 @@ capture the **native JS stack** mid-recursion (a temporary depth tripwire dumpin
     > its own field loops until memory runs out. Regression:
     > `observer-dispatch-mutation-app` in `test/cli/`.
 
-    > **Each callback run gets its own environment.** `addObserver` captures the environment of the
-    > `observeField` call, whose `m` _variable_ is its caller's: an object's, when a method of that object
-    > registered the observer. `invokeCallable` runs the callback in a sub-environment of it, where `m` is the
-    > component's. Don't run the callback in the captured one: it would keep the callback's variables for the
-    > next run, and `inSubEnv` would release their references after every run, disposing objects the app still
-    > holds (a bitmap loses its pixels). Device-measured, OS 16.1,
-    > `test/simulator/probes/native-call-scope-probe`. Regression: `native-call-scope-app` in `test/cli/`.
+    > **Every script call gets its own environment, and a node holds a reference on its `m`.**
+    > `inSubEnv(func, environment)` runs in a new sub-environment _of_ the one given, never in it: the given
+    > one is shared (a component type's `ComponentDefinition.environment`, or the one `addObserver` captured).
+    > Running in it kept the call's variables for the next call, released their references each time (a bitmap
+    > still held lost its pixels), and let a nested `callFunc` to a sibling of the same type change the
+    > caller's `m` (`onKeyEvent` went on with the sibling's). So code that needs a value to stay on a shared
+    > environment must set it there, not on `subInterpreter.environment`. A captured environment's `m` may not
+    > be the component's (an XML `onChange` registers before `m` is set, an object's method has its own), so
+    > `invokeCallable` sets it from `hostNode.m`.
+    >
+    > References must stay balanced, because a component's `m` that reaches 0 is disposed with everything it
+    > holds: `setM` moves the `m` variable's reference, and assigning `node.m` takes one (a bitmap stored by
+    > `init()` used to be released when `init()` returned). The node never gives it back, since the engine can't
+    > tell when a node is gone, so garbage collection reclaims `m`. In Node, `node-canvas` frees a collected
+    > canvas only from the event loop, which the app's thread doesn't reach while it runs: components that each
+    > hold a large `roBitmap` and are created and removed many times keep that memory until the app ends, as any
+    > bitmap in a reference cycle does. Setting the member to `invalid` releases it at once.
+    >
+    > Device-measured, OS 16.1, `test/simulator/probes/native-call-scope-probe` and `.../component-m-probe`.
+    > Regression: `native-call-scope-app` and `component-m-app` in `test/cli/`, `SceneOnKeyEventReturn.test.js`.
 
     > **A list gives an item its `itemContent` again only for a change the item hasn't seen.**
     > Device-measured, OS 16.1, `test/simulator/probes/rowlist-content-rewrite-probe`:

@@ -899,6 +899,7 @@ export class Task extends Node {
             return;
         }
         this.callFuncM = buildCallFuncSnapshot(this.m);
+        this.callFuncM.addReference(); // held by the Task, like `m`
     }
 
     /**
