@@ -141,7 +141,7 @@ export class ButtonGroup extends LayoutGroup {
     appendChildToParent(child: BrsType): boolean {
         // Only Button children are managed by the group; custom Group components keep their
         // own text/size/position and are laid out by the inherited LayoutGroup behavior.
-        if (child instanceof Button) {
+        if (child instanceof Button && !child.isSelfOrAncestorOf(this)) {
             const buttonText = child.getValue("text");
             const buttons = this.getValue("buttons");
             if (buttons instanceof RoArray && isBrsString(buttonText)) {

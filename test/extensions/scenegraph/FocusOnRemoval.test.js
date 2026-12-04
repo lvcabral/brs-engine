@@ -417,6 +417,31 @@ describe("focus when the focused node leaves its parent", () => {
         expect(sgRoot.focused).toBe(list);
     });
 
+    test("a list that claimed under a dialog doesn't claim again when its view is moved", () => {
+        const { scene, holder, leaf } = build();
+        const dialog = SGNodeFactory.createNode("StandardMessageDialog");
+        dialog.setValue("buttons", new core.RoArray([new core.BrsString("OK")]));
+        scene.setValue("dialog", dialog);
+        dialog.setNodeFocus(true);
+        const views = [];
+        for (let i = 0; i < 2; i++) {
+            const view = SGNodeFactory.createNode("Group");
+            const list = labelList(2);
+            list.setNodeFocus(true);
+            view.appendChildToParent(list);
+            holder.appendChildToParent(view);
+            views.push({ view, list });
+        }
+        sgRoot.processFocusClaims();
+        dialog.setValue("close", core.BrsBoolean.True);
+        expect(sgRoot.focused).toBe(views[1].list);
+
+        leaf.setNodeFocus(true);
+        scene.appendChildToParent(views[0].view);
+        sgRoot.processFocusClaims();
+        expect(sgRoot.focused).toBe(leaf);
+    });
+
     test("a list inside a closed dialog doesn't claim its detached focus", () => {
         // A closed dialog keeps the scene as its parent without being one of its children.
         const { scene, leaf } = build();

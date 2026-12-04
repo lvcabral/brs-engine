@@ -229,6 +229,8 @@ export class Task extends Node {
      * the task waits on. A re-run launched from the port-less clone of `m` starts with none.
      */
     private threadPorts?: WeakSet<RoMessagePort>;
+    /** Render thread: number of times this Task was activated (see `Field.remotePortObservers`). */
+    runNumber = 0;
     /** Task thread: a fan-out batch is being applied (see `processThreadUpdate`). */
     private applyingFanout = false;
     /**
@@ -461,6 +463,9 @@ export class Task extends Node {
      * Marks the task as active and registers it with sgRoot if not already done.
      */
     private activateTask() {
+        if (!this.active) {
+            this.runNumber++;
+        }
         this.active = true;
         if (this.inThread) return;
         // Create the direct render→task buffers up front — before any field can be synced — so every
@@ -1424,8 +1429,8 @@ export class Task extends Node {
      */
     private trackRemotePortObserver(target: Node, update: ThreadUpdate, args: any) {
         const method = update.key.toLowerCase();
-        const observing = method === "observefield" || method === "observefieldscoped";
-        const unobserving = method === "unobservefield" || method === "unobservefieldscoped";
+        const observing = method.startsWith("observefield");
+        const unobserving = method.startsWith("unobservefield");
         if (!observing && !unobserving) {
             return;
         }
@@ -1443,7 +1448,7 @@ export class Task extends Node {
             return;
         }
         if (observing) {
-            field.addRemotePortObserver(update.id);
+            field.addRemotePortObserver(update.id, this.runNumber);
         } else {
             field.removeRemotePortObserver(update.id);
         }

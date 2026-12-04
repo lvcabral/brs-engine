@@ -106,10 +106,10 @@ describe("task port observer attribution", () => {
     });
 
     describe("observing from the task thread", () => {
-        /** Runs on render an `observe*` call that `task`'s thread made on `target` with a port. */
-        function observeByRendezvous(task, target, method) {
+        /** Runs on render an `observe*` call that `host`, on `task`'s thread, made on `target` with a port. */
+        function observeByRendezvous(task, target, method, host = task) {
             vi.spyOn(sgRoot, "interpreter", "get").mockReturnValue(new Interpreter());
-            vi.spyOn(task, "resolveNode").mockReturnValue(task);
+            vi.spyOn(task, "resolveNode").mockReturnValue(host);
             vi.spyOn(task, "sendThreadUpdate").mockImplementation(() => {});
             task.handleMethodCallRequest(target, {
                 id: task.threadId,
@@ -117,7 +117,7 @@ describe("task port observer attribution", () => {
                 type: "node",
                 key: method,
                 address: target.getAddress(),
-                value: { host: task.getAddress(), args: ["payload", { _component_: "roMessagePort" }] },
+                value: { host: host.getAddress(), args: ["payload", { _component_: "roMessagePort" }] },
             });
         }
 
@@ -146,6 +146,48 @@ describe("task port observer attribution", () => {
                 expect(field.isPortObserved(new Task([], "OtherTask"))).toBe(false);
             }
         );
+
+        test.each(["observeField", "observeFieldScoped", "observeFieldScopedEx"])(
+            "%s from a component that isn't the Task still marks the thread",
+            (method) => {
+                const task = new Task([], "WatcherTask");
+                task.threadId = 5;
+                const helper = new Node([], "Helper");
+                const target = new Node([], "Node");
+                target.setValue("payload", new BrsString(""), false);
+
+                observeByRendezvous(task, target, method, helper);
+                const field = target.resolveField("payload");
+                expect(field.isPortObserved(task)).toBe(false);
+                expect(field.hasRemotePortObserver(5, task.runNumber)).toBe(true);
+            }
+        );
+
+        test("a Task that is run again isn't sent what only its previous run observed", () => {
+            const task = new Task([], "WatcherTask");
+            const run = (control) => task.setValue("control", new BrsString(control));
+            const target = new Node([], "Node");
+            target.setValue("payload", new BrsString(""), false);
+            vi.spyOn(sgRoot, "threadTasks", "get").mockReturnValue([task]);
+            const sent = vi.spyOn(task, "syncRemoteField").mockImplementation(() => {});
+            const fanOut = () => {
+                sent.mockClear();
+                target.fanOutFieldToObservingTasks("payload");
+                return sent.mock.calls.length;
+            };
+
+            run("run");
+            observeByRendezvous(task, target, "observeField");
+            expect(fanOut()).toBe(1);
+            run("run"); // already running: still the same run
+            expect(fanOut()).toBe(1);
+
+            run("stop");
+            run("run");
+            expect(fanOut()).toBe(0);
+            observeByRendezvous(task, target, "observeField");
+            expect(fanOut()).toBe(1);
+        });
     });
 
     describe("carrying observations across a thread boundary", () => {

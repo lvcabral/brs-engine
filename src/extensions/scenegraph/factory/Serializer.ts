@@ -483,9 +483,10 @@ function applyRemotePortObservers(obj: any, node: Node) {
     if (threadId < 0 || !Array.isArray(observed)) {
         return;
     }
+    const run = sgRoot.getThreadTask(threadId)?.runNumber;
     for (const entry of observed) {
         if (typeof entry?.name === "string") {
-            node.resolveField(entry.name.toLowerCase())?.addRemotePortObserver(threadId);
+            node.resolveField(entry.name.toLowerCase())?.addRemotePortObserver(threadId, run);
         }
     }
 }

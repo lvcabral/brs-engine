@@ -627,17 +627,21 @@ export class Field {
      * looking at its observer list — and `isPortObserved` answers true for any scope once a single
      * unscoped port observer exists, which would broadcast every update to every task. Recording
      * the originating thread id makes the fan-out exact.
+     *
+     * The thread id maps to the Task run that observed (`Task.runNumber`): a Task keeps its thread id when
+     * it is run again, but the ports of its earlier runs are gone.
      */
-    private remotePortObservers?: Set<number>;
+    private remotePortObservers?: Map<number, number>;
 
     /**
      * Registers a task thread as a port observer of this field.
      * @param threadId Task thread that called observeField with a port.
+     * @param run The Task's run number.
      */
-    addRemotePortObserver(threadId: number) {
+    addRemotePortObserver(threadId: number, run: number = 0) {
         this.hidden = false;
-        this.remotePortObservers ??= new Set();
-        this.remotePortObservers.add(threadId);
+        this.remotePortObservers ??= new Map();
+        this.remotePortObservers.set(threadId, run);
     }
 
     /**
@@ -651,9 +655,10 @@ export class Field {
     /**
      * Checks whether a task thread observes this field through a port.
      * @param threadId Task thread to test.
+     * @param run The Task's current run number.
      */
-    hasRemotePortObserver(threadId: number) {
-        return this.remotePortObservers?.has(threadId) ?? false;
+    hasRemotePortObserver(threadId: number, run: number = 0) {
+        return this.remotePortObservers?.get(threadId) === run;
     }
 
     /** Raises `transformDetachUsed` when this is an `inheritParentTransform` field set to false. */
