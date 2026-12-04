@@ -64,6 +64,14 @@ export type ChangeOperation = "none" | "insert" | "add" | "remove" | "set" | "cl
 /** The field of a `focusedChild` write held back until its focus transaction is fully committed. */
 type StagedFocus = Field;
 
+/** A focus a node took inside a detached tree (see `Node.detachedFocus`). */
+type DetachedFocus = {
+    /** Whether a mounted ancestor's `setFocus(true)` hands the focus down to the node. */
+    handsDown: boolean;
+    /** Position among the claims made so far, while the node may still claim the live focus. */
+    claimOrder?: number;
+};
+
 /** Reads the RSGPalette `colors` set held directly on `node` (an RSGPalette in its `palette` field). */
 function paletteColorsOf(node: Node): RoAssociativeArray | undefined {
     const palette = node.getValue("palette");
@@ -104,10 +112,12 @@ export class Node extends RoSGNode implements BrsValue {
     private static focusRound: { queue: StagedFocus[]; fields: Set<Field> } | undefined;
     /**
      * Nodes that focused themselves inside a detached tree, while their self-link still stands (any later
-     * `focusedChild` write on the node drops it): true when a mounted ancestor's `setFocus(true)` hands the
-     * focus down to it (see `linkDetachedPath`, `detachedFocusBelow`, `claimDetachedFocus`).
+     * `focusedChild` write on the node drops it). See `linkDetachedPath`, `detachedFocusBelow` and
+     * `claimDetachedFocus`.
      */
-    private static readonly detachedFocus = new WeakMap<Node, boolean>();
+    private static readonly detachedFocus = new WeakMap<Node, DetachedFocus>();
+    /** Number of focus claims made; while 0, attaching a subtree has none to look for. */
+    private static focusClaimCount = 0;
     /** Field registry keyed by lowercase name. */
     protected readonly fields: Map<string, Field>;
     /** Alias definitions pointing to fields on child nodes. */
@@ -907,28 +917,37 @@ export class Node extends RoSGNode implements BrsValue {
         return fallback;
     }
 
-    /**
-     * Assigns a new parent reference.
-     * @param parent Node that is adopting this node.
-     */
-    /**
-     * Whether `focused` (the live focus by default) is this node or one of its descendants, walking up from
-     * it: cheaper than searching the subtree.
-     */
+    /** Whether `focused` (the live focus by default) is this node or one of its descendants. */
     isFocusWithin(focused: unknown = sgRoot.focused): boolean {
-        let node = focused;
-        while (node instanceof Node) {
-            if (node === this) {
+        return this.isSelfOrAncestorOf(focused);
+    }
+
+    /**
+     * Whether `node` is this node or one of its descendants, walking up from it: cheaper than searching the
+     * subtree. If so, this node can't become its child: the tree would loop, and walking it would never end.
+     * A device refuses it too, except in the calls that take an array of nodes (DEVICE-MEASURED,
+     * append-ancestor-probe). Here those skip the node.
+     * @param node The possible descendant.
+     */
+    isSelfOrAncestorOf(node: unknown): boolean {
+        let current = node;
+        while (current instanceof Node) {
+            if (current === this) {
                 return true;
             }
-            node = node.getNodeParent();
+            current = current.getNodeParent();
         }
         return false;
     }
 
+    /**
+     * Assigns a new parent reference.
+     * @param parent Node that is adopting this node.
+     */
     setNodeParent(parent: Node) {
         this.parent = parent;
         this.restoreFocusChainOnAttach();
+        this.queueFocusClaims();
     }
 
     /**
@@ -1532,9 +1551,36 @@ export class Node extends RoSGNode implements BrsValue {
         this.stageFocusedChild(this, staged);
         // A focus requested during a component's init() only writes these links (DEVICE-MEASURED,
         // detached-init-focus-probe S11/S13 vs S12/S14).
-        Node.detachedFocus.set(this, !Field.isConstructing());
+        const taken: DetachedFocus = { handsDown: !Field.isConstructing() };
+        Node.detachedFocus.set(this, taken);
         if (this.detachedFocusClaim() !== "never") {
-            sgRoot.queueFocusClaim(this);
+            Node.focusClaimCount++;
+            taken.claimOrder = Node.focusClaimCount;
+            // A dialog can be on display without having the scene as its parent.
+            this.queueFocusClaims();
+        }
+    }
+
+    /**
+     * Queues the nodes of this subtree that may still claim a focus they took while detached, if it is now
+     * under the scene or its dialog. Runs whenever that may have become true. A detached tree queues nothing,
+     * so one that is never mounted isn't kept alive.
+     */
+    queueFocusClaims() {
+        if (Node.focusClaimCount > 0 && sgRoot.isDisplayRoot(this.findRootNode())) {
+            this.queueFocusClaimsBelow();
+        }
+    }
+
+    private queueFocusClaimsBelow() {
+        const order = Node.detachedFocus.get(this)?.claimOrder;
+        if (order !== undefined) {
+            sgRoot.queueFocusClaim(this, order);
+        }
+        for (const child of this.children) {
+            if (child instanceof Node) {
+                child.queueFocusClaimsBelow();
+            }
         }
     }
 
@@ -1547,19 +1593,22 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
-     * Run each scene pass for a node queued by `linkDetachedPath` (DEVICE-MEASURED,
+     * Run each scene pass for a node queued by `queueFocusClaims` (DEVICE-MEASURED,
      * detached-focus-adoption-probe E/F/H/I/J): a list or grid that focused itself inside a detached tree
      * takes the live focus at the first pass where it is under the scene with content, visible or not,
      * whatever holds the focus then. A plain Group never does (case A).
-     * @returns True when the node is done: it took the focus, or its detached focus is gone.
+     * @returns True when the node is done: it claimed (once per detached focus), its detached focus is gone,
+     *   or it is no longer mounted (mounting it again queues it again).
      */
     claimDetachedFocus(): boolean {
-        if (!Node.detachedFocus.has(this)) {
+        const taken = Node.detachedFocus.get(this);
+        if (taken?.claimOrder === undefined || !this.isMounted()) {
             return true;
         }
-        if (this.detachedFocusClaim() !== "now" || !this.isMounted()) {
+        if (this.detachedFocusClaim() !== "now") {
             return false;
         }
+        taken.claimOrder = undefined;
         const dialog = sgRoot.scene?.dialog;
         if (dialog?.isFocusWithin()) {
             // An open dialog keeps the keys, and the focus comes back to the list when it closes
@@ -1583,7 +1632,7 @@ export class Node extends RoSGNode implements BrsValue {
         }
         // Cheapest first: most calls stop at the first link (none, or this node's own).
         const leaf = Node.chainLeaf(this);
-        if (leaf === undefined || leaf === this || Node.detachedFocus.get(leaf) !== true) {
+        if (leaf === undefined || leaf === this || !Node.detachedFocus.get(leaf)?.handsDown) {
             return undefined;
         }
         // A link left on a node the leaf was removed from doesn't lead to it.
@@ -1856,6 +1905,7 @@ export class Node extends RoSGNode implements BrsValue {
         sgRoot.setChainOwner();
         sgRoot.setLastFocusTarget();
         sgRoot.clearFocusClaims();
+        Node.focusClaimCount = 0;
     }
 
     /**
@@ -2286,7 +2336,7 @@ export class Node extends RoSGNode implements BrsValue {
      * @returns True when the child was appended.
      */
     appendChildToParent(child: BrsType): boolean {
-        if (child instanceof Node) {
+        if (child instanceof Node && !child.isSelfOrAncestorOf(this)) {
             const existingIndex = this.children.indexOf(child);
             if (existingIndex >= 0) {
                 if (existingIndex === this.children.length - 1) {
@@ -2317,7 +2367,7 @@ export class Node extends RoSGNode implements BrsValue {
      * @returns True when replacement succeeded.
      */
     replaceChildAtIndex(newChild: Node, index: number): boolean {
-        if (index < 0 || index >= this.children.length) {
+        if (index < 0 || index >= this.children.length || newChild.isSelfOrAncestorOf(this)) {
             return false;
         }
         const existingIndex = this.children.indexOf(newChild);
@@ -2351,7 +2401,7 @@ export class Node extends RoSGNode implements BrsValue {
      * @returns True when insertion occurred.
      */
     insertChildAtIndex(child: BrsType, index: number): boolean {
-        if (!(child instanceof Node)) {
+        if (!(child instanceof Node) || child.isSelfOrAncestorOf(this)) {
             return false;
         }
         const childrenSize = this.children.length;
@@ -2808,10 +2858,10 @@ export class Node extends RoSGNode implements BrsValue {
 
     /**
      * Whether a detached port observer still stands for a live port on this node's thread (only a
-     * running Task holds one; see `Task.launchedPorts`).
+     * running Task holds one; see `Task.threadPorts`).
      * @param _port The detached port registered as an observer.
      */
-    holdsLaunchedPort(_port: RoMessagePort) {
+    holdsThreadPort(_port: RoMessagePort) {
         return false;
     }
 
@@ -2890,7 +2940,7 @@ export class Node extends RoSGNode implements BrsValue {
             if (
                 task.active &&
                 !excludeThreadIds.includes(task.threadId) &&
-                (field.isPortObserved(task) || field.hasRemotePortObserver(task.threadId))
+                (field.isPortObserved(task) || field.hasRemotePortObserver(task.threadId, task.runNumber))
             ) {
                 task.syncRemoteField(fieldName, value, this.syncType, this.address);
             }

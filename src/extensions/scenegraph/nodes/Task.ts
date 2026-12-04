@@ -223,11 +223,14 @@ export class Task extends Node {
     private pendingFanout: any[] = [];
     private pendingFanoutHead = 0;
     /**
-     * Render thread: the ports handed to the task thread by the latest launch. They are detached
-     * here, but their observer registrations still mark the fields the running task waits on; a
-     * re-run launched from the port-less clone of `m` hands over none.
+     * Render thread: this thread's stand-ins for ports the running task thread waits on, both the ones
+     * handed to it at launch and the ones rebuilt here when it observes a field by rendezvous. They are
+     * detached, since nothing here reads them, but their observer registrations still mark the fields
+     * the task waits on. A re-run launched from the port-less clone of `m` starts with none.
      */
-    private launchedPorts?: Set<RoMessagePort>;
+    private threadPorts?: WeakSet<RoMessagePort>;
+    /** Render thread: number of times this Task was activated (see `Field.remotePortObservers`). */
+    runNumber = 0;
     /** Task thread: a fan-out batch is being applied (see `processThreadUpdate`). */
     private applyingFanout = false;
     /**
@@ -460,6 +463,9 @@ export class Task extends Node {
      * Marks the task as active and registers it with sgRoot if not already done.
      */
     private activateTask() {
+        if (!this.active) {
+            this.runNumber++;
+        }
         this.active = true;
         if (this.inThread) return;
         // Create the direct render→task buffers up front — before any field can be synced — so every
@@ -511,7 +517,7 @@ export class Task extends Node {
         // Fan-out not handed over yet belongs to the run that just ended (or never launched), and
         // `flushFanout` would otherwise deliver it to the next launch.
         this.fanoutQueue.length = 0;
-        this.launchedPorts = undefined;
+        this.threadPorts = undefined;
         this.active = false;
     }
 
@@ -991,8 +997,8 @@ export class Task extends Node {
         return new Array<BrsEvent>();
     }
 
-    holdsLaunchedPort(port: RoMessagePort) {
-        return this.launchedPorts?.has(port) ?? false;
+    holdsThreadPort(port: RoMessagePort) {
+        return this.threadPorts?.has(port) ?? false;
     }
 
     /**
@@ -1030,7 +1036,7 @@ export class Task extends Node {
                 taskData.portEvents = portEvents;
                 this.dropFanoutCoveredByReplay(portEvents);
             }
-            this.launchedPorts = detachLaunchedPorts(this.m);
+            this.threadPorts = new WeakSet(detachLaunchedPorts(this.m));
             postMessage(taskData);
             this.started = true;
         }
@@ -1413,36 +1419,31 @@ export class Task extends Node {
      * Records (or clears) a task thread's port observation when its `observeField`/`unobserveField`
      * call arrives here by rendezvous.
      *
-     * The `roMessagePort` argument does not survive serialization — it is rebuilt as a fresh, empty
-     * port — so the observer this call is about to register on the render copy can never fire.
-     * Remembering *which thread* asked lets `fanOutFieldToObservingTasks` push the value back to
-     * that thread, where the real port lives.
+     * The task's `roMessagePort` doesn't survive serialization: `args` holds a new, empty one. It is detached,
+     * so the observer about to be registered with it doesn't queue events nothing here reads. Remembering
+     * *which thread* asked lets `fanOutFieldToObservingTasks` push the value back to that thread, where the
+     * real port lives.
      * @param target Node the method was called on.
      * @param update Thread update carrying the originating thread id in `id`.
-     * @param args Serialized argument list from the method-call payload.
+     * @param args The call's arguments, rebuilt on this thread.
      */
-    private trackRemotePortObserver(target: Node, update: ThreadUpdate, args: any) {
+    private trackRemotePortObserver(target: Node, update: ThreadUpdate, args: BrsType[]) {
         const method = update.key.toLowerCase();
-        const observing = method === "observefield" || method === "observefieldscoped";
-        const unobserving = method === "unobservefield" || method === "unobservefieldscoped";
-        if (!observing && !unobserving) {
+        const [fieldName, port] = args;
+        // `observeField` is overloaded on its second argument; only the port form needs tracking.
+        const observing = method.startsWith("observefield") && port instanceof RoMessagePort;
+        if ((!observing && !method.startsWith("unobservefield")) || !isBrsString(fieldName)) {
             return;
         }
-        const fieldName = Array.isArray(args) ? args[0] : undefined;
-        if (typeof fieldName !== "string") {
-            return;
-        }
-        const field = target.resolveField(fieldName.toLowerCase());
+        const field = target.resolveField(fieldName.toString().toLowerCase());
         if (!field) {
             return;
         }
-        // `observeField` is overloaded on its second argument; only the port form needs tracking,
-        // and a serialized port is the `{_component_: "roMessagePort"}` stub.
-        if (observing && args[1]?._component_?.toLowerCase() !== "romessageport") {
-            return;
-        }
         if (observing) {
-            field.addRemotePortObserver(update.id);
+            field.addRemotePortObserver(update.id, this.runNumber);
+            port.detach?.();
+            this.threadPorts ??= new WeakSet();
+            this.threadPorts.add(port);
         } else {
             field.removeRemotePortObserver(update.id);
         }
@@ -1479,7 +1480,7 @@ export class Task extends Node {
         const args: BrsType[] = value instanceof RoArray ? value.getElements() : [];
         const location = payload.location ?? sgRoot.interpreter.location;
         if (!this.inThread) {
-            this.trackRemotePortObserver(target, update, payload.args);
+            this.trackRemotePortObserver(target, update, args);
         }
         // Signal the callFuncM snapshot for this one dispatch — see .claude/docs/threading-and-rendezvous.md.
         const snapshotTarget = update.direct === true && target instanceof Task ? target : undefined;

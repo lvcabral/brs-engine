@@ -224,6 +224,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
     abstract getNodeParent(): RoSGNode | BrsInvalid;
     abstract findNodeById(node: RoSGNode, id: string): RoSGNode | BrsInvalid;
     abstract appendChildToParent(child: BrsType): boolean;
+    abstract isSelfOrAncestorOf(node: unknown): boolean;
     abstract addObserver(
         interpreter: Interpreter,
         scope: ObserverScope,
@@ -1547,7 +1548,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                 if (remote !== undefined) {
                     return remote;
                 }
-                if (newParent instanceof RoSGNode && newParent !== this) {
+                if (newParent instanceof RoSGNode && !this.isSelfOrAncestorOf(newParent)) {
                     // TODO: adjustTransform has to be implemented probably by traversing the
                     // entire parent tree to get to the top, calculate the absolute transform
                     // parameters and then use that to adjust the new transform properties.

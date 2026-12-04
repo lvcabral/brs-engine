@@ -378,7 +378,7 @@ export class ArrayGrid extends Group implements UITransition {
             // it — `renderFocus` re-reads the field every draw, because `Node.cloneNode` aliases a
             // node-valued field onto the SAME node while still re-running this constructor, which
             // would desync a cache from the field the moment a grid is cloned.
-            if (!(value instanceof Poster)) {
+            if (!(value instanceof Poster) || value.isSelfOrAncestorOf(this)) {
                 return false;
             }
             value.setNodeParent(this);

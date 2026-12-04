@@ -38,7 +38,7 @@ import { BrsCallback, FieldKind, isContentNode, isFont } from "../SGTypes";
 import { convertHexColor } from "../SGUtil";
 
 /**
- * Whether a port observer can still receive events (see `detachLaunchedPorts`). Optional-called so
+ * Whether a port observer can still receive events (see `Task.threadPorts`). Optional-called so
  * this bundle still runs against a brs-engine without `isDetached`.
  * @param port The port registered as an observer.
  */
@@ -48,12 +48,12 @@ function isAttachedPort(port: RoMessagePort) {
 
 /**
  * Whether a port observer stands for a port the node's thread can still read: one that is attached,
- * or one a running Task took with it at launch.
+ * or one whose real port is on a running Task's thread.
  * @param port The port registered as an observer.
  * @param scope Node that registered it.
  */
 function isLivePortFor(port: RoMessagePort, scope: Node) {
-    return isAttachedPort(port) || scope.holdsLaunchedPort(port);
+    return isAttachedPort(port) || scope.holdsThreadPort(port);
 }
 
 /**
@@ -627,17 +627,21 @@ export class Field {
      * looking at its observer list — and `isPortObserved` answers true for any scope once a single
      * unscoped port observer exists, which would broadcast every update to every task. Recording
      * the originating thread id makes the fan-out exact.
+     *
+     * The thread id maps to the Task run that observed (`Task.runNumber`): a Task keeps its thread id when
+     * it is run again, but the ports of its earlier runs are gone.
      */
-    private remotePortObservers?: Set<number>;
+    private remotePortObservers?: Map<number, number>;
 
     /**
      * Registers a task thread as a port observer of this field.
      * @param threadId Task thread that called observeField with a port.
+     * @param run The Task's run number.
      */
-    addRemotePortObserver(threadId: number) {
+    addRemotePortObserver(threadId: number, run: number) {
         this.hidden = false;
-        this.remotePortObservers ??= new Set();
-        this.remotePortObservers.add(threadId);
+        this.remotePortObservers ??= new Map();
+        this.remotePortObservers.set(threadId, run);
     }
 
     /**
@@ -651,9 +655,10 @@ export class Field {
     /**
      * Checks whether a task thread observes this field through a port.
      * @param threadId Task thread to test.
+     * @param run The Task's current run number.
      */
-    hasRemotePortObserver(threadId: number) {
-        return this.remotePortObservers?.has(threadId) ?? false;
+    hasRemotePortObserver(threadId: number, run: number) {
+        return this.remotePortObservers?.get(threadId) === run;
     }
 
     /** Raises `transformDetachUsed` when this is an `inheritParentTransform` field set to false. */

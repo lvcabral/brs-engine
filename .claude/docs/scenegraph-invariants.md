@@ -2183,12 +2183,24 @@ by a router while another node holds the focus, and receives its items. On the d
 focus at the next pass and the keys follow. A plain `Group` never does this. The row takes it from
 whatever holds the focus, even a node the app focused after the mount, and visible or not. That is why
 `view.setFocus(true)` in the same synchronous call still focuses the view: the claim comes at the next
-pass. `linkDetachedPath` queues any node whose `detachedFocusClaim()` isn't `"never"` (`ArrayGrid`:
-`"now"` once its content has children). `sgRoot.processFocusClaims` runs each scene pass and calls
-`Node.claimDetachedFocus`, which runs the node's own `setNodeFocus(true)` once it is under the scene. A
-claim lapses when the detached-focus record does: the list's next `focusedChild` write. The queue holds
-`WeakRef`s, so a list that is never mounted isn't kept alive.
+pass. `linkDetachedPath` records the focus in `Node.detachedFocus`, and `Node.queueFocusClaims` queues the
+recorded nodes whose `detachedFocusClaim()` isn't `"never"` (`ArrayGrid`: `"now"` once its content has
+children) when their tree comes on display. `sgRoot.processFocusClaims` runs each scene pass and calls
+`Node.claimDetachedFocus`, which runs the node's own `setNodeFocus(true)`. A claim lapses when the
+detached-focus record does: the list's next `focusedChild` write.
 
+-   **Queue only displayed nodes, never a detached tree, not even through a `WeakRef`.** Creating a `WeakRef`
+    or calling `deref()` keeps the target alive until the thread yields, and the app thread runs the whole
+    app without yielding (1,000 dropped lists held that way: about 540MB). The `detachedFocus` `WeakMap` doesn't
+    hold its keys that way.
+-   So `queueFocusClaims` must run wherever a tree can come on display: `setNodeParent`, `scene.dialog`,
+    `sgRoot.setScene`, and `linkDetachedPath` itself (a `Dialog` on display has no parent). It looks through
+    the attached subtree only once some list or grid has taken a detached focus. A node found unmounted at a
+    pass leaves the queue, and mounting it again queues it again.
+-   **A claim is made once per detached focus** (`DetachedFocus.claimOrder` is cleared). The detached-focus record
+    itself can outlive it (a claim under an open dialog only sets the dialog's return focus), so it doesn't mean
+    the list may still claim.
+-   Claims run in the order the nodes took their focus, not tree order, so the last one ends up focused.
 -   "Under the scene" means `Node.isMounted`: each parent holds the node as a child. A list in a closed dialog,
     which keeps the scene as its parent, doesn't claim.
 -   While the scene's dialog holds the focus, the claim makes the list the dialog's return focus
@@ -2196,7 +2208,16 @@ claim lapses when the detached-focus record does: the list's next `focusedChild`
     (probe case N).
 
 Regression: `FocusOnRemoval.test.js`, "a list that focused itself while detached takes the focus once mounted
-with content" and "an open dialog keeps the keys when a list claims".
+with content", "... isn't held until it is mounted, nor after it is removed", "an open dialog keeps the
+keys when a list claims", and "a list that claimed under a dialog doesn't claim again when its view is moved".
+
+**A node can't be attached to itself or to a node below it** (DEVICE-MEASURED, OS 16.1,
+`test/simulator/probes/append-ancestor-probe`). `appendChild`, `insertChild`, `replaceChild` and `reparent` return
+`false` and change nothing. `appendChildren`, `insertChildren` and `replaceChildren` return `true`, and on the
+device they do build the loop. The engine skips that node instead, because parent and child walks assume a tree
+and would never end. A grid's `focusFeedbackPoster` is attached without joining its children, so it ignores a
+Poster that holds the grid (not measured). Any new way of attaching a node needs the same check
+(`isSelfOrAncestorOf`). Regression: `AppendAncestor.test.js`.
 
 **`isInFocusChain()` follows the node's own links** (DEVICE-MEASURED, same probe, and every
 `outletInChain`/`outletFC` line of `focus-probe`): it is true while the node's `focusedChild` is a node, as
