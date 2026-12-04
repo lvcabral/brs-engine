@@ -917,35 +917,33 @@ export class Node extends RoSGNode implements BrsValue {
         return fallback;
     }
 
-    /**
-     * Assigns a new parent reference.
-     * @param parent Node that is adopting this node.
-     */
-    /**
-     * Whether `focused` (the live focus by default) is this node or one of its descendants, walking up from
-     * it: cheaper than searching the subtree.
-     */
+    /** Whether `focused` (the live focus by default) is this node or one of its descendants. */
     isFocusWithin(focused: unknown = sgRoot.focused): boolean {
-        let node = focused;
-        while (node instanceof Node) {
-            if (node === this) {
+        return this.isSelfOrAncestorOf(focused);
+    }
+
+    /**
+     * Whether `node` is this node or one of its descendants, walking up from it: cheaper than searching the
+     * subtree. If so, this node can't become its child: the tree would loop, and walking it would never end.
+     * A device refuses it too, except in the calls that take an array of nodes (DEVICE-MEASURED,
+     * append-ancestor-probe). Here those skip the node.
+     * @param node The possible descendant.
+     */
+    isSelfOrAncestorOf(node: unknown): boolean {
+        let current = node;
+        while (current instanceof Node) {
+            if (current === this) {
                 return true;
             }
-            node = node.getNodeParent();
+            current = current.getNodeParent();
         }
         return false;
     }
 
     /**
-     * Whether `node` is this node or below it, so this node can't become its child: the tree would loop, and
-     * walking it would never end. A device refuses it too, except in the calls that take an array of nodes
-     * (DEVICE-MEASURED, append-ancestor-probe). Here those skip the node.
-     * @param node Prospective parent.
+     * Assigns a new parent reference.
+     * @param parent Node that is adopting this node.
      */
-    isSelfOrAncestorOf(node: RoSGNode): boolean {
-        return this.isFocusWithin(node);
-    }
-
     setNodeParent(parent: Node) {
         this.parent = parent;
         this.restoreFocusChainOnAttach();

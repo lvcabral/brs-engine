@@ -638,7 +638,7 @@ export class Field {
      * @param threadId Task thread that called observeField with a port.
      * @param run The Task's run number.
      */
-    addRemotePortObserver(threadId: number, run: number = 0) {
+    addRemotePortObserver(threadId: number, run: number) {
         this.hidden = false;
         this.remotePortObservers ??= new Map();
         this.remotePortObservers.set(threadId, run);
@@ -657,7 +657,7 @@ export class Field {
      * @param threadId Task thread to test.
      * @param run The Task's current run number.
      */
-    hasRemotePortObserver(threadId: number, run: number = 0) {
+    hasRemotePortObserver(threadId: number, run: number) {
         return this.remotePortObservers?.get(threadId) === run;
     }
 

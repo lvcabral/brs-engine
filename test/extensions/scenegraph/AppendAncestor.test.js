@@ -1,3 +1,5 @@
+const fs = require("fs");
+const path = require("path");
 const scenegraph = require("../../../packages/scenegraph/lib/brs-sg.node.js");
 const core = require("../../../packages/node/bin/brs.node.js");
 
@@ -54,4 +56,18 @@ describe.each(["Group", "ContentNode"])("attaching a %s inside itself", (type) =
         expect(call(b, "replacechildren", new RoArray([a]), new Int32(0))).toBe(true);
         expectTree([x, c]);
     });
+});
+
+test("a grid's focusFeedbackPoster ignores a Poster that holds the grid", () => {
+    // Lists need the common: fonts.
+    const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
+    core.BrsDevice.fileSystem.setup(commonZip.buffer, new ArrayBuffer(1024 * 1024), new ArrayBuffer(1024 * 1024));
+    const poster = SGNodeFactory.createNode("Poster");
+    const list = SGNodeFactory.createNode("LabelList");
+    poster.appendChildToParent(list);
+    const own = list.getValue("focusFeedbackPoster");
+
+    list.setValue("focusFeedbackPoster", poster);
+    expect(list.getValue("focusFeedbackPoster") === own).toBe(true);
+    expect(poster.getNodeParent() === list).toBe(false);
 });

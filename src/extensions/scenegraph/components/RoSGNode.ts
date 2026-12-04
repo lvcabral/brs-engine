@@ -224,7 +224,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
     abstract getNodeParent(): RoSGNode | BrsInvalid;
     abstract findNodeById(node: RoSGNode, id: string): RoSGNode | BrsInvalid;
     abstract appendChildToParent(child: BrsType): boolean;
-    abstract isSelfOrAncestorOf(node: RoSGNode): boolean;
+    abstract isSelfOrAncestorOf(node: unknown): boolean;
     abstract addObserver(
         interpreter: Interpreter,
         scope: ObserverScope,

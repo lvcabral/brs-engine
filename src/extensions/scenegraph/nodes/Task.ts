@@ -1419,52 +1419,33 @@ export class Task extends Node {
      * Records (or clears) a task thread's port observation when its `observeField`/`unobserveField`
      * call arrives here by rendezvous.
      *
-     * The `roMessagePort` argument does not survive serialization — it is rebuilt as a fresh, empty
-     * port (see `detachRebuiltPort`) — so the observer registered on the render copy can't reach the task.
-     * Remembering *which thread* asked lets `fanOutFieldToObservingTasks` push the value back to
-     * that thread, where the real port lives.
+     * The task's `roMessagePort` doesn't survive serialization: `args` holds a new, empty one. It is detached,
+     * so the observer about to be registered with it doesn't queue events nothing here reads. Remembering
+     * *which thread* asked lets `fanOutFieldToObservingTasks` push the value back to that thread, where the
+     * real port lives.
      * @param target Node the method was called on.
      * @param update Thread update carrying the originating thread id in `id`.
-     * @param args Serialized argument list from the method-call payload.
+     * @param args The call's arguments, rebuilt on this thread.
      */
-    private trackRemotePortObserver(target: Node, update: ThreadUpdate, args: any) {
+    private trackRemotePortObserver(target: Node, update: ThreadUpdate, args: BrsType[]) {
         const method = update.key.toLowerCase();
-        const observing = method.startsWith("observefield");
-        const unobserving = method.startsWith("unobservefield");
-        if (!observing && !unobserving) {
+        const [fieldName, port] = args;
+        // `observeField` is overloaded on its second argument; only the port form needs tracking.
+        const observing = method.startsWith("observefield") && port instanceof RoMessagePort;
+        if ((!observing && !method.startsWith("unobservefield")) || !isBrsString(fieldName)) {
             return;
         }
-        const fieldName = Array.isArray(args) ? args[0] : undefined;
-        if (typeof fieldName !== "string") {
-            return;
-        }
-        const field = target.resolveField(fieldName.toLowerCase());
+        const field = target.resolveField(fieldName.toString().toLowerCase());
         if (!field) {
-            return;
-        }
-        // `observeField` is overloaded on its second argument; only the port form needs tracking,
-        // and a serialized port is the `{_component_: "roMessagePort"}` stub.
-        if (observing && args[1]?._component_?.toLowerCase() !== "romessageport") {
             return;
         }
         if (observing) {
             field.addRemotePortObserver(update.id, this.runNumber);
-        } else {
-            field.removeRemotePortObserver(update.id);
-        }
-    }
-
-    /**
-     * Detaches the port rebuilt here for a task thread's `observeField` call, so the observer about to be
-     * registered with it doesn't queue events nothing reads. The task's real port gets them by fan-out.
-     * @param method Name of the method the task thread called.
-     * @param port The call's second argument, ignored unless it is a port.
-     */
-    private detachRebuiltPort(method: string, port: BrsType) {
-        if (port instanceof RoMessagePort && method.toLowerCase().startsWith("observefield")) {
             port.detach?.();
             this.threadPorts ??= new WeakSet();
             this.threadPorts.add(port);
+        } else {
+            field.removeRemotePortObserver(update.id);
         }
     }
 
@@ -1499,8 +1480,7 @@ export class Task extends Node {
         const args: BrsType[] = value instanceof RoArray ? value.getElements() : [];
         const location = payload.location ?? sgRoot.interpreter.location;
         if (!this.inThread) {
-            this.trackRemotePortObserver(target, update, payload.args);
-            this.detachRebuiltPort(update.key, args[1]);
+            this.trackRemotePortObserver(target, update, args);
         }
         // Signal the callFuncM snapshot for this one dispatch — see .claude/docs/threading-and-rendezvous.md.
         const snapshotTarget = update.direct === true && target instanceof Task ? target : undefined;

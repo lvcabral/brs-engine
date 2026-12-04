@@ -273,12 +273,12 @@ A node's authoritative copy lives on its owner thread, so reading/writing a node
     >     counts a detached port only when its Task holds it — so a **re-run**, which gets no port,
     >     stops being a fan-out target instead of being sent every write.
     > -   **The port rebuilt for a task's own `observeField(field, port)` is detached the same way**
-    >     (`Task.detachRebuiltPort`) and joins `threadPorts`, so it still marks the field as waited on. Left
-    >     attached, it queued every event, with its value, for as long as the render copy of the node lived
+    >     (`Task.trackRemotePortObserver`) and joins `threadPorts`, so it still marks the field as waited on. An
+    >     attached one queues every event, with its value, for as long as the render copy of the node lives
     >     (5000 small associative arrays: about 650MB).
     > -   **`Field.remotePortObservers` is per run, not just per thread id** (`Task.runNumber`). A Task keeps its
     >     thread id when it is run again, but the ports of its earlier runs are gone. Every `observeField*`
-    >     variant must be recorded there (`trackRemotePortObserver`): when a component other than the Task
+    >     variant must be recorded there: when a component other than the Task
     >     makes the call, `isPortObserved` can't answer for the Task, and its `wait()` never wakes.
     >
     > Regression: `task-port-burst-app` in `test/cli/` (5 pre-launch + 20000 post-launch writes, each

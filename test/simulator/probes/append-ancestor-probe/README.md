@@ -21,7 +21,7 @@ The number is the tree: 1 `Group`, 2 `ContentNode`, 3 `Group` under the scene.
 
 ## Engine
 
-- The single-node calls match. Before, every case hung.
+- The single-node calls match.
 - The array calls also return `true`, but skip the node that would make the tree loop, since no walk of that
   tree would end.
 - Unrelated: on the device a node just made with `CreateObject` reports the scene as its parent. In the engine

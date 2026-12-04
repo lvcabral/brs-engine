@@ -83,14 +83,14 @@ describe("task port observer attribution", () => {
             target.setValue("isDone", new BrsString(""), false);
             const field = target.resolveField("isdone");
 
-            expect(field.hasRemotePortObserver(7)).toBe(false);
+            expect(field.hasRemotePortObserver(7, 0)).toBe(false);
 
-            field.addRemotePortObserver(7);
-            expect(field.hasRemotePortObserver(7)).toBe(true);
-            expect(field.hasRemotePortObserver(8)).toBe(false);
+            field.addRemotePortObserver(7, 0);
+            expect(field.hasRemotePortObserver(7, 0)).toBe(true);
+            expect(field.hasRemotePortObserver(8, 0)).toBe(false);
 
             field.removeRemotePortObserver(7);
-            expect(field.hasRemotePortObserver(7)).toBe(false);
+            expect(field.hasRemotePortObserver(7, 0)).toBe(false);
         });
 
         test("un-hides a field so a hidden default can still be waited on", () => {
@@ -99,7 +99,7 @@ describe("task port observer attribution", () => {
             const field = target.resolveField("isdone");
             field.setHidden(true);
 
-            field.addRemotePortObserver(3);
+            field.addRemotePortObserver(3, 0);
 
             expect(field.isHidden()).toBe(false);
         });
@@ -228,8 +228,8 @@ describe("task port observer attribution", () => {
                 sgRoot.deserializingThread = prior;
             }
 
-            expect(rebuilt.resolveField("isdone").hasRemotePortObserver(12)).toBe(true);
-            expect(rebuilt.resolveField("isdone").hasRemotePortObserver(13)).toBe(false);
+            expect(rebuilt.resolveField("isdone").hasRemotePortObserver(12, 0)).toBe(true);
+            expect(rebuilt.resolveField("isdone").hasRemotePortObserver(13, 0)).toBe(false);
         });
 
         test("records nothing when the rebuild is not attributed to a thread", () => {
@@ -248,7 +248,7 @@ describe("task port observer attribution", () => {
                 sgRoot.deserializingThread = prior;
             }
 
-            expect(rebuilt.resolveField("isdone").hasRemotePortObserver(0)).toBe(false);
+            expect(rebuilt.resolveField("isdone").hasRemotePortObserver(0, 0)).toBe(false);
         });
     });
 });

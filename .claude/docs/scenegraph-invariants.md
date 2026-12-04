@@ -2191,15 +2191,15 @@ detached-focus record does: the list's next `focusedChild` write.
 
 -   **Queue only displayed nodes, never a detached tree, not even through a `WeakRef`.** Creating a `WeakRef`
     or calling `deref()` keeps the target alive until the thread yields, and the app thread runs the whole
-    app without yielding. A queue of `WeakRef`s filled at `setFocus` kept every such list until the app ended
-    (1,000 dropped lists: about 540MB). The `detachedFocus` `WeakMap` doesn't hold its keys that way.
+    app without yielding (1,000 dropped lists held that way: about 540MB). The `detachedFocus` `WeakMap` doesn't
+    hold its keys that way.
 -   So `queueFocusClaims` must run wherever a tree can come on display: `setNodeParent`, `scene.dialog`,
     `sgRoot.setScene`, and `linkDetachedPath` itself (a `Dialog` on display has no parent). It looks through
     the attached subtree only once some list or grid has taken a detached focus. A node found unmounted at a
     pass leaves the queue, and mounting it again queues it again.
 -   **A claim is made once per detached focus** (`DetachedFocus.claimOrder` is cleared). The detached-focus record
-    itself can outlive it: a claim under an open dialog only sets the dialog's return focus. Queuing by the record
-    alone let such a list take the focus much later, when its view was moved.
+    itself can outlive it (a claim under an open dialog only sets the dialog's return focus), so it doesn't mean
+    the list may still claim.
 -   Claims run in the order the nodes took their focus, not tree order, so the last one ends up focused.
 -   "Under the scene" means `Node.isMounted`: each parent holds the node as a child. A list in a closed dialog,
     which keeps the scene as its parent, doesn't claim.
@@ -2208,15 +2208,16 @@ detached-focus record does: the list's next `focusedChild` write.
     (probe case N).
 
 Regression: `FocusOnRemoval.test.js`, "a list that focused itself while detached takes the focus once mounted
-with content", "... isn't held until it is mounted, nor after it is removed", and "an open dialog keeps the
+with content", "... isn't held until it is mounted, nor after it is removed", "an open dialog keeps the
 keys when a list claims", and "a list that claimed under a dialog doesn't claim again when its view is moved".
 
 **A node can't be attached to itself or to a node below it** (DEVICE-MEASURED, OS 16.1,
 `test/simulator/probes/append-ancestor-probe`). `appendChild`, `insertChild`, `replaceChild` and `reparent` return
 `false` and change nothing. `appendChildren`, `insertChildren` and `replaceChildren` return `true`, and on the
 device they do build the loop. The engine skips that node instead, because parent and child walks assume a tree
-and would never end. Any new way of attaching a node needs the same check (`isSelfOrAncestorOf`). Regression:
-`AppendAncestor.test.js`.
+and would never end. A grid's `focusFeedbackPoster` is attached without joining its children, so it ignores a
+Poster that holds the grid (not measured). Any new way of attaching a node needs the same check
+(`isSelfOrAncestorOf`). Regression: `AppendAncestor.test.js`.
 
 **`isInFocusChain()` follows the node's own links** (DEVICE-MEASURED, same probe, and every
 `outletInChain`/`outletFC` line of `focus-probe`): it is true while the node's `focusedChild` is a node, as

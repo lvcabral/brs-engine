@@ -157,8 +157,7 @@ export class SGRoot {
     private readonly _crossThreadNodes = new Map<string, WeakRef<Node>>();
     /**
      * Displayed nodes waiting to claim a focus they took inside a detached tree, with the order they took it
-     * in (see `Node.claimDetachedFocus`). Only displayed ones: a `WeakRef` keeps its target alive until the
-     * thread yields, which the app thread never does, so nothing here may refer to a tree that may be dropped.
+     * in (see `Node.claimDetachedFocus`). Never add a detached one: it would be kept alive even if dropped.
      */
     private readonly _focusClaims = new Map<Node, number>();
     private readonly _crossThreadCleanup = new FinalizationRegistry((address: string) => {
