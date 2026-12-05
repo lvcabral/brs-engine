@@ -513,8 +513,8 @@ DEVICE-MEASURED (`test/simulator/probes/invalid-field-probe`, full table in its 
 logs a type mismatch (`uri`, `vector2d`, `vector2darray`, `rect2d`, strings that only take some values, unsigned integers).
 
 - `Field.valueForInvalid()` is the only place that decides. `KeptOnInvalid` lists the built-in exceptions by name. Declare
-  a uri field with `type: "uri"`, not `"string"`: both are `FieldKind.String`, and the declared type is what makes the field
-  reject `invalid`.
+  a uri field with `type: "uri"`, not `"string"`: `FieldKind.Uri` is what makes the field reject `invalid`. Everywhere else
+  the two behave the same, so test a kind with `FieldKind.holdsString()` and not `=== FieldKind.String`.
 - Every app write (`node.f = x`, `addReplace`, `setField`, `setFields`, `addFields`, `update`) goes through
   `Node.assignValue`, which resolves `invalid` and only then calls the virtual `setValue`. **Don't call `setValue` directly
   from a new app-facing method.** The `setValue` overrides test the raw value (`isNumberComp`, `isBrsBoolean`), so a raw

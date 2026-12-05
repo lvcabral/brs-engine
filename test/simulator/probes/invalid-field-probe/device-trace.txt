@@ -2203,13 +2203,13 @@ PROBE|set|Label.text|setField|returns=true|""
 PROBE|set|Label.text|setFields|returns=true|""
 PROBE|set|Label.text|addReplace|returns=-|""
 PROBE|set|Label.text|update|returns=-|""
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizAlign": Type mismatch: pkg:/components/behave.brs(95)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizAlign": Type mismatch: pkg:/components/behave.brs(146)
 PROBE|set|Label.horizAlign|index|returns=-|"center"
-BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(97)
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(148)
 PROBE|set|Label.horizAlign|setField|returns=false|"center"
 -- Type mismatch occurred when setting the "horizAlign" field of a "Label" node
 PROBE|set|Label.horizAlign|setFields|returns=true|"center"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizAlign": Type mismatch: pkg:/components/behave.brs(101)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizAlign": Type mismatch: pkg:/components/behave.brs(152)
 PROBE|set|Label.horizAlign|addReplace|returns=-|"center"
 -- Type mismatch occurred when setting the "horizAlign" field of a "Label" node
 PROBE|set|Label.horizAlign|update|returns=-|"center"
@@ -2223,13 +2223,13 @@ PROBE|set|Label.color|setField|returns=true|-1
 PROBE|set|Label.color|setFields|returns=true|-1
 PROBE|set|Label.color|addReplace|returns=-|-1
 PROBE|set|Label.color|update|returns=-|-1
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "translation": Type mismatch: pkg:/components/behave.brs(95)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "translation": Type mismatch: pkg:/components/behave.brs(146)
 PROBE|set|Group.translation|index|returns=-|[3,4]
-BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(97)
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(148)
 PROBE|set|Group.translation|setField|returns=false|[3,4]
 -- Type mismatch occurred when setting the "translation" field of a "RenderableNode" node
 PROBE|set|Group.translation|setFields|returns=true|[3,4]
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "translation": Type mismatch: pkg:/components/behave.brs(101)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "translation": Type mismatch: pkg:/components/behave.brs(152)
 PROBE|set|Group.translation|addReplace|returns=-|[3,4]
 -- Type mismatch occurred when setting the "translation" field of a "RenderableNode" node
 PROBE|set|Group.translation|update|returns=-|[3,4]
@@ -2248,46 +2248,46 @@ PROBE|set|LabelList.jumpToItem|setField|returns=true|0
 PROBE|set|LabelList.jumpToItem|setFields|returns=true|0
 PROBE|set|LabelList.jumpToItem|addReplace|returns=-|0
 PROBE|set|LabelList.jumpToItem|update|returns=-|0
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/behave.brs(95)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/behave.brs(146)
 PROBE|set|Poster.uri|index|returns=-|"pkg:/images/poster.png"
-BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(97)
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(148)
 PROBE|set|Poster.uri|setField|returns=false|"pkg:/images/poster.png"
 -- Type mismatch occurred when setting the "uri" field of a "Poster" node
 PROBE|set|Poster.uri|setFields|returns=true|"pkg:/images/poster.png"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/behave.brs(101)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/behave.brs(152)
 PROBE|set|Poster.uri|addReplace|returns=-|"pkg:/images/poster.png"
 -- Type mismatch occurred when setting the "uri" field of a "Poster" node
 PROBE|set|Poster.uri|update|returns=-|"pkg:/images/poster.png"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "jumpToTime": Type mismatch: pkg:/components/behave.brs(89)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "jumpToTime": Type mismatch: pkg:/components/behave.brs(140)
 PROBE|set|TimeGrid.jumpToTime|index|returns=-|0
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "jumpToTime": Type mismatch: pkg:/components/behave.brs(89)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "jumpToTime": Type mismatch: pkg:/components/behave.brs(140)
 PROBE|set|TimeGrid.jumpToTime|setField|returns=true|0
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "jumpToTime": Type mismatch: pkg:/components/behave.brs(89)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "jumpToTime": Type mismatch: pkg:/components/behave.brs(140)
 PROBE|set|TimeGrid.jumpToTime|setFields|returns=true|0
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "jumpToTime": Type mismatch: pkg:/components/behave.brs(89)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "jumpToTime": Type mismatch: pkg:/components/behave.brs(140)
 PROBE|set|TimeGrid.jumpToTime|addReplace|returns=-|0
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "jumpToTime": Type mismatch: pkg:/components/behave.brs(89)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "jumpToTime": Type mismatch: pkg:/components/behave.brs(140)
 PROBE|set|TimeGrid.jumpToTime|update|returns=-|0
 PROBE|bh|setField|integer <- "1"|returns=true 1
-BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(116)
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(167)
 PROBE|bh|setField|integer <- "abc"|returns=false 5
-BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(116)
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(167)
 PROBE|bh|setField|integer <- {}|returns=false 5
-BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(116)
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(167)
 PROBE|bh|setField|boolean <- "abc"|returns=false true
-BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(116)
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(167)
 PROBE|bh|setField|boolean <- {}|returns=false true
-BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(116)
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(167)
 PROBE|bh|setField|string <- {}|returns=false "abc"
-BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(116)
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(167)
 PROBE|bh|setField|assocarray <- 5|returns=false {a=1}
-BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(116)
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(167)
 PROBE|bh|setField|vector2d <- "abc"|returns=false [1,2]
 PROBE|bh|alias|aliasText|"" child=""
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "aliasAlign": Type mismatch: pkg:/components/behave.brs(125)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "aliasAlign": Type mismatch: pkg:/components/behave.brs(176)
 PROBE|bh|alias|aliasAlign|"center" child="center"
 PROBE|bh|alias|aliasLines|0 child=0
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "aliasUri": Type mismatch: pkg:/components/behave.brs(125)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "aliasUri": Type mismatch: pkg:/components/behave.brs(176)
 PROBE|bh|alias|aliasUri|"pkg:/images/poster.png" child="pkg:/images/poster.png"
 PROBE|bh|poster|loaded|"pkg:/images/poster.png" "ready" bitmap=66.6667x40 rect=0,0,66,40
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/behave.brs(17)
@@ -2325,7 +2325,7 @@ PROBE|bh|list|event|itemFocused=0
 PROBE|bh|list|rowSpacings invalid []|itemFocused=0 jump=5 rect=276,94,248,156
 PROBE|bh|list|event|itemFocused=0
 PROBE|bh|list|numRows invalid 1|itemFocused=0 jump=5 rect=276,94,248,66
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemsize": Type mismatch: pkg:/components/behave.brs(164)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemsize": Type mismatch: pkg:/components/behave.brs(215)
 PROBE|bh|list|event|itemFocused=0
 PROBE|bh|list|itemSize invalid [200,30]|itemFocused=0 jump=5 rect=276,94,248,156
 PROBE|bh|list|event|itemFocused=0
@@ -2346,14 +2346,14 @@ PROBE|bh|list|event|itemFocused=0
 PROBE|bh|list|rowlist start [0,0]|itemFocused=0 jump=-1 rect=278,78,444,164
 PROBE|bh|list|rowlist jump [2,3]|itemFocused=0 jump=-1 rect=278,78,444,164
 PROBE|bh|list|rowlist jump invalid [2,3]|itemFocused=0 jump=-1 rect=278,78,444,164
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rowitemsize": Type mismatch: pkg:/components/behave.brs(209)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rowitemsize": Type mismatch: pkg:/components/behave.brs(260)
 PROBE|bh|list|rowlist rowItemSize invalid [[90,30]]|itemFocused=0 jump=-1 rect=278,78,444,164
 PROBE|bh|timer|running|"start" fired=true
 PROBE|bh|anim|running|"start" "running"
 PROBE|bh|idle|running|"run" "run"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "control": Type mismatch: pkg:/components/behave.brs(235)
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "control": Type mismatch: pkg:/components/behave.brs(236)
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "control": Type mismatch: pkg:/components/behave.brs(237)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "control": Type mismatch: pkg:/components/behave.brs(286)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "control": Type mismatch: pkg:/components/behave.brs(287)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "control": Type mismatch: pkg:/components/behave.brs(288)
 PROBE|bh|timer|invalid|"start" fired=true
 PROBE|bh|anim|invalid|"start" "running"
 PROBE|bh|idle|invalid|"run" "run"
@@ -2361,7 +2361,7 @@ PROBE|bh|timer|duration invalid|0 fired=true
 PROBE|bh|buttons|focusButton 2|2 focused=2
 PROBE|bh|buttons|focusButton invalid|0 focused=0
 PROBE|bh|pinpad|6|6 rect=0,0,272,300
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "pinlength": Type mismatch: pkg:/components/behave.brs(269)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "pinlength": Type mismatch: pkg:/components/behave.brs(320)
 PROBE|bh|pinpad|invalid|6 rect=0,0,272,300
 -- Type mismatch occurred when setting the "horizalign" field of a "Label" node
 -- Type mismatch occurred when setting the "translation" field of a "Label" node
@@ -2371,4 +2371,304 @@ PROBE|bh|task|horizAlign|"center"
 PROBE|bh|task|numLines|0
 PROBE|bh|task|translation|[9,9]
 PROBE|bh|task|content.title|""
+PROBE|bh|added|node.integer|task reads 3 then 0
+PROBE|bh|added|node.longinteger|task reads 3 then 0
+PROBE|bh|added|node.float|task reads 0.5 then 0
+PROBE|bh|added|node.double|task reads 0.5 then 0
+PROBE|bh|added|node.boolean|task reads true then false
+PROBE|bh|added|node.string|task reads "probe" then ""
+-- Type mismatch occurred when setting the "f_uri" field of a "Node" node
+PROBE|bh|added|node.uri|task reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|node.time|task reads 12345 then 0
+PROBE|bh|added|node.color|task reads 287454020 then -1
+-- Type mismatch occurred when setting the "f_vector2d" field of a "Node" node
+PROBE|bh|added|node.vector2d|task reads [11,12] then [11,12]
+-- Type mismatch occurred when setting the "f_rect2d" field of a "Node" node
+PROBE|bh|added|node.rect2d|task reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|node.intarray|task reads [5,6] then []
+PROBE|bh|added|node.floatarray|task reads [1.5,2.5] then []
+PROBE|bh|added|node.boolarray|task reads [true,false] then []
+PROBE|bh|added|node.stringarray|task reads ["a","b"] then []
+PROBE|bh|added|node.colorarray|task reads [5,6] then [-1]
+PROBE|bh|added|node.timearray|task reads [5,6] then [0]
+-- Type mismatch occurred when setting the "f_vector2darray" field of a "Node" node
+PROBE|bh|added|node.vector2darray|task reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|node.array|task reads [1,2] then invalid
+PROBE|bh|added|node.assocarray|task reads {a=1} then invalid
+PROBE|bh|added|node.whole|task reads 0.5 0.5
+PROBE|bh|added|label.integer|task reads 3 then 0
+PROBE|bh|added|label.longinteger|task reads 3 then 0
+PROBE|bh|added|label.float|task reads 0.5 then 0
+PROBE|bh|added|label.double|task reads 0.5 then 0
+PROBE|bh|added|label.boolean|task reads true then false
+PROBE|bh|added|label.string|task reads "probe" then ""
+-- Type mismatch occurred when setting the "f_uri" field of a "Label" node
+PROBE|bh|added|label.uri|task reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|label.time|task reads 12345 then 0
+PROBE|bh|added|label.color|task reads 287454020 then -1
+-- Type mismatch occurred when setting the "f_vector2d" field of a "Label" node
+PROBE|bh|added|label.vector2d|task reads [11,12] then [11,12]
+-- Type mismatch occurred when setting the "f_rect2d" field of a "Label" node
+PROBE|bh|added|label.rect2d|task reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|label.intarray|task reads [5,6] then []
+PROBE|bh|added|label.floatarray|task reads [1.5,2.5] then []
+PROBE|bh|added|label.boolarray|task reads [true,false] then []
+PROBE|bh|added|label.stringarray|task reads ["a","b"] then []
+PROBE|bh|added|label.colorarray|task reads [5,6] then [-1]
+PROBE|bh|added|label.timearray|task reads [5,6] then [0]
+-- Type mismatch occurred when setting the "f_vector2darray" field of a "Label" node
+PROBE|bh|added|label.vector2darray|task reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|label.array|task reads [1,2] then invalid
+PROBE|bh|added|label.assocarray|task reads {a=1} then invalid
+PROBE|bh|added|label.whole|task reads 0.5 0.5
+PROBE|bh|added|layout.integer|task reads 3 then 0
+PROBE|bh|added|layout.longinteger|task reads 3 then 0
+PROBE|bh|added|layout.float|task reads 0.5 then 0
+PROBE|bh|added|layout.double|task reads 0.5 then 0
+PROBE|bh|added|layout.boolean|task reads true then false
+PROBE|bh|added|layout.string|task reads "probe" then ""
+-- Type mismatch occurred when setting the "f_uri" field of a "LayoutGroup" node
+PROBE|bh|added|layout.uri|task reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|layout.time|task reads 12345 then 0
+PROBE|bh|added|layout.color|task reads 287454020 then -1
+-- Type mismatch occurred when setting the "f_vector2d" field of a "LayoutGroup" node
+PROBE|bh|added|layout.vector2d|task reads [11,12] then [11,12]
+-- Type mismatch occurred when setting the "f_rect2d" field of a "LayoutGroup" node
+PROBE|bh|added|layout.rect2d|task reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|layout.intarray|task reads [5,6] then []
+PROBE|bh|added|layout.floatarray|task reads [1.5,2.5] then []
+PROBE|bh|added|layout.boolarray|task reads [true,false] then []
+PROBE|bh|added|layout.stringarray|task reads ["a","b"] then []
+PROBE|bh|added|layout.colorarray|task reads [5,6] then [-1]
+PROBE|bh|added|layout.timearray|task reads [5,6] then [0]
+-- Type mismatch occurred when setting the "f_vector2darray" field of a "LayoutGroup" node
+PROBE|bh|added|layout.vector2darray|task reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|layout.array|task reads [1,2] then invalid
+PROBE|bh|added|layout.assocarray|task reads {a=1} then invalid
+PROBE|bh|added|layout.whole|task reads 0.5 0.5
+PROBE|bh|added|shared.integer|task reads 3 then 0
+PROBE|bh|added|shared.longinteger|task reads 3 then 0
+PROBE|bh|added|shared.float|task reads 0.5 then 0
+PROBE|bh|added|shared.double|task reads 0.5 then 0
+PROBE|bh|added|shared.boolean|task reads true then false
+PROBE|bh|added|shared.string|task reads "probe" then ""
+-- Type mismatch occurred when setting the "f_uri" field of a "Node" node
+PROBE|bh|added|shared.uri|task reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|shared.time|task reads 12345 then 0
+PROBE|bh|added|shared.color|task reads 287454020 then -1
+-- Type mismatch occurred when setting the "f_vector2d" field of a "Node" node
+PROBE|bh|added|shared.vector2d|task reads [11,12] then [11,12]
+-- Type mismatch occurred when setting the "f_rect2d" field of a "Node" node
+PROBE|bh|added|shared.rect2d|task reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|shared.intarray|task reads [5,6] then []
+PROBE|bh|added|shared.floatarray|task reads [1.5,2.5] then []
+PROBE|bh|added|shared.boolarray|task reads [true,false] then []
+PROBE|bh|added|shared.stringarray|task reads ["a","b"] then []
+PROBE|bh|added|shared.colorarray|task reads [5,6] then [-1]
+PROBE|bh|added|shared.timearray|task reads [5,6] then [0]
+-- Type mismatch occurred when setting the "f_vector2darray" field of a "Node" node
+PROBE|bh|added|shared.vector2darray|task reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|shared.array|task reads [1,2] then invalid
+PROBE|bh|added|shared.assocarray|task reads {a=1} then invalid
+PROBE|bh|added|shared.whole|task reads 0.5 0.5
+PROBE|bh|added|global.integer|task reads 3 then 0
+PROBE|bh|added|global.longinteger|task reads 3 then 0
+PROBE|bh|added|global.float|task reads 0.5 then 0
+PROBE|bh|added|global.double|task reads 0.5 then 0
+PROBE|bh|added|global.boolean|task reads true then false
+PROBE|bh|added|global.string|task reads "probe" then ""
+-- Type mismatch occurred when setting the "f_uri" field of a "Node" node
+PROBE|bh|added|global.uri|task reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|global.time|task reads 12345 then 0
+PROBE|bh|added|global.color|task reads 287454020 then -1
+-- Type mismatch occurred when setting the "f_vector2d" field of a "Node" node
+PROBE|bh|added|global.vector2d|task reads [11,12] then [11,12]
+-- Type mismatch occurred when setting the "f_rect2d" field of a "Node" node
+PROBE|bh|added|global.rect2d|task reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|global.intarray|task reads [5,6] then []
+PROBE|bh|added|global.floatarray|task reads [1.5,2.5] then []
+PROBE|bh|added|global.boolarray|task reads [true,false] then []
+PROBE|bh|added|global.stringarray|task reads ["a","b"] then []
+PROBE|bh|added|global.colorarray|task reads [5,6] then [-1]
+PROBE|bh|added|global.timearray|task reads [5,6] then [0]
+-- Type mismatch occurred when setting the "f_vector2darray" field of a "Node" node
+PROBE|bh|added|global.vector2darray|task reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|global.array|task reads [1,2] then invalid
+PROBE|bh|added|global.assocarray|task reads {a=1} then invalid
+PROBE|bh|added|global.whole|task reads 0.5 0.5
+PROBE|bh|added|own.integer|task reads 3 then 0
+PROBE|bh|added|own.longinteger|task reads 3 then 0
+PROBE|bh|added|own.float|task reads 0.5 then 0
+PROBE|bh|added|own.double|task reads 0.5 then 0
+PROBE|bh|added|own.boolean|task reads true then false
+PROBE|bh|added|own.string|task reads "probe" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_uri": Type mismatch: pkg:/components/AdderTask.xml(37)
+PROBE|bh|added|own.uri|task reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|own.time|task reads 12345 then 0
+PROBE|bh|added|own.color|task reads 287454020 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_vector2d": Type mismatch: pkg:/components/AdderTask.xml(37)
+PROBE|bh|added|own.vector2d|task reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_rect2d": Type mismatch: pkg:/components/AdderTask.xml(37)
+PROBE|bh|added|own.rect2d|task reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|own.intarray|task reads [5,6] then []
+PROBE|bh|added|own.floatarray|task reads [1.5,2.5] then []
+PROBE|bh|added|own.boolarray|task reads [true,false] then []
+PROBE|bh|added|own.stringarray|task reads ["a","b"] then []
+PROBE|bh|added|own.colorarray|task reads [5,6] then [-1]
+PROBE|bh|added|own.timearray|task reads [5,6] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_vector2darray": Type mismatch: pkg:/components/AdderTask.xml(37)
+PROBE|bh|added|own.vector2darray|task reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|own.array|task reads [1,2] then invalid
+PROBE|bh|added|own.assocarray|task reads {a=1} then invalid
+PROBE|bh|added|own.whole|task reads 0.5 0.5
+PROBE|bh|added|node.whole|0.5 0.5
+PROBE|bh|added|node.integer|render reads 0 then 0
+PROBE|bh|added|node.longinteger|render reads 0 then 0
+PROBE|bh|added|node.float|render reads 0 then 0
+PROBE|bh|added|node.double|render reads 0 then 0
+PROBE|bh|added|node.boolean|render reads false then false
+PROBE|bh|added|node.string|render reads "" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_uri": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|node.uri|render reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|node.time|render reads 0 then 0
+PROBE|bh|added|node.color|render reads -1 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_vector2d": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|node.vector2d|render reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_rect2d": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|node.rect2d|render reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|node.intarray|render reads [] then []
+PROBE|bh|added|node.floatarray|render reads [] then []
+PROBE|bh|added|node.boolarray|render reads [] then []
+PROBE|bh|added|node.stringarray|render reads [] then []
+PROBE|bh|added|node.colorarray|render reads [-1] then [-1]
+PROBE|bh|added|node.timearray|render reads [0] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_vector2darray": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|node.vector2darray|render reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|node.array|render reads invalid then invalid
+PROBE|bh|added|node.assocarray|render reads invalid then invalid
+PROBE|bh|added|label.whole|0.5 0.5
+PROBE|bh|added|label.integer|render reads 0 then 0
+PROBE|bh|added|label.longinteger|render reads 0 then 0
+PROBE|bh|added|label.float|render reads 0 then 0
+PROBE|bh|added|label.double|render reads 0 then 0
+PROBE|bh|added|label.boolean|render reads false then false
+PROBE|bh|added|label.string|render reads "" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_uri": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|label.uri|render reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|label.time|render reads 0 then 0
+PROBE|bh|added|label.color|render reads -1 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_vector2d": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|label.vector2d|render reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_rect2d": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|label.rect2d|render reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|label.intarray|render reads [] then []
+PROBE|bh|added|label.floatarray|render reads [] then []
+PROBE|bh|added|label.boolarray|render reads [] then []
+PROBE|bh|added|label.stringarray|render reads [] then []
+PROBE|bh|added|label.colorarray|render reads [-1] then [-1]
+PROBE|bh|added|label.timearray|render reads [0] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_vector2darray": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|label.vector2darray|render reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|label.array|render reads invalid then invalid
+PROBE|bh|added|label.assocarray|render reads invalid then invalid
+PROBE|bh|added|layout.whole|0.5 0.5
+PROBE|bh|added|layout.integer|render reads 0 then 0
+PROBE|bh|added|layout.longinteger|render reads 0 then 0
+PROBE|bh|added|layout.float|render reads 0 then 0
+PROBE|bh|added|layout.double|render reads 0 then 0
+PROBE|bh|added|layout.boolean|render reads false then false
+PROBE|bh|added|layout.string|render reads "" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_uri": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|layout.uri|render reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|layout.time|render reads 0 then 0
+PROBE|bh|added|layout.color|render reads -1 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_vector2d": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|layout.vector2d|render reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_rect2d": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|layout.rect2d|render reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|layout.intarray|render reads [] then []
+PROBE|bh|added|layout.floatarray|render reads [] then []
+PROBE|bh|added|layout.boolarray|render reads [] then []
+PROBE|bh|added|layout.stringarray|render reads [] then []
+PROBE|bh|added|layout.colorarray|render reads [-1] then [-1]
+PROBE|bh|added|layout.timearray|render reads [0] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_vector2darray": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|layout.vector2darray|render reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|layout.array|render reads invalid then invalid
+PROBE|bh|added|layout.assocarray|render reads invalid then invalid
+PROBE|bh|added|shared.whole|0.5 0.5
+PROBE|bh|added|shared.integer|render reads 0 then 0
+PROBE|bh|added|shared.longinteger|render reads 0 then 0
+PROBE|bh|added|shared.float|render reads 0 then 0
+PROBE|bh|added|shared.double|render reads 0 then 0
+PROBE|bh|added|shared.boolean|render reads false then false
+PROBE|bh|added|shared.string|render reads "" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_uri": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|shared.uri|render reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|shared.time|render reads 0 then 0
+PROBE|bh|added|shared.color|render reads -1 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_vector2d": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|shared.vector2d|render reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_rect2d": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|shared.rect2d|render reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|shared.intarray|render reads [] then []
+PROBE|bh|added|shared.floatarray|render reads [] then []
+PROBE|bh|added|shared.boolarray|render reads [] then []
+PROBE|bh|added|shared.stringarray|render reads [] then []
+PROBE|bh|added|shared.colorarray|render reads [-1] then [-1]
+PROBE|bh|added|shared.timearray|render reads [0] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_vector2darray": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|shared.vector2darray|render reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|shared.array|render reads invalid then invalid
+PROBE|bh|added|shared.assocarray|render reads invalid then invalid
+PROBE|bh|added|global.whole|0.5 0.5
+PROBE|bh|added|global.integer|render reads 0 then 0
+PROBE|bh|added|global.longinteger|render reads 0 then 0
+PROBE|bh|added|global.float|render reads 0 then 0
+PROBE|bh|added|global.double|render reads 0 then 0
+PROBE|bh|added|global.boolean|render reads false then false
+PROBE|bh|added|global.string|render reads "" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_uri": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|global.uri|render reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|global.time|render reads 0 then 0
+PROBE|bh|added|global.color|render reads -1 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_vector2d": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|global.vector2d|render reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_rect2d": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|global.rect2d|render reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|global.intarray|render reads [] then []
+PROBE|bh|added|global.floatarray|render reads [] then []
+PROBE|bh|added|global.boolarray|render reads [] then []
+PROBE|bh|added|global.stringarray|render reads [] then []
+PROBE|bh|added|global.colorarray|render reads [-1] then [-1]
+PROBE|bh|added|global.timearray|render reads [0] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_vector2darray": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|global.vector2darray|render reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|global.array|render reads invalid then invalid
+PROBE|bh|added|global.assocarray|render reads invalid then invalid
+PROBE|bh|added|own.whole|0.5 0.5
+PROBE|bh|added|own.integer|render reads 0 then 0
+PROBE|bh|added|own.longinteger|render reads 0 then 0
+PROBE|bh|added|own.float|render reads 0 then 0
+PROBE|bh|added|own.double|render reads 0 then 0
+PROBE|bh|added|own.boolean|render reads false then false
+PROBE|bh|added|own.string|render reads "" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_uri": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|own.uri|render reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|own.time|render reads 0 then 0
+PROBE|bh|added|own.color|render reads -1 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_vector2d": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|own.vector2d|render reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_rect2d": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|own.rect2d|render reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|own.intarray|render reads [] then []
+PROBE|bh|added|own.floatarray|render reads [] then []
+PROBE|bh|added|own.boolarray|render reads [] then []
+PROBE|bh|added|own.stringarray|render reads [] then []
+PROBE|bh|added|own.colorarray|render reads [-1] then [-1]
+PROBE|bh|added|own.timearray|render reads [0] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f_vector2darray": Type mismatch: pkg:/components/behave.brs(123)
+PROBE|bh|added|own.vector2darray|render reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|own.array|render reads invalid then invalid
+PROBE|bh|added|own.assocarray|render reads invalid then invalid
 PROBE|done

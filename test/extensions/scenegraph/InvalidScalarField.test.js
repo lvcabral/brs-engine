@@ -4,19 +4,7 @@ const scenegraph = require("../../../packages/scenegraph/lib/brs-sg.node.js");
 const core = require("../../../packages/node/bin/brs.node.js");
 
 const { SGNodeFactory } = scenegraph;
-const {
-    BrsDevice,
-    BrsString,
-    BrsInvalid,
-    BrsBoolean,
-    Int32,
-    Int64,
-    Float,
-    Double,
-    RoArray,
-    RoAssociativeArray,
-    isInvalid,
-} = core;
+const { BrsDevice, BrsString, BrsInvalid, BrsBoolean, Int32, Int64, Float, Double, RoArray, RoAssociativeArray } = core;
 
 /**
  * Assigning `invalid` writes the type's default, or is rejected with a type mismatch when the field does not take it.
@@ -49,20 +37,21 @@ describe("invalid assigned to a SceneGraph field", () => {
         vi.restoreAllMocks();
     });
 
-    function setThenInvalid(type, name, value) {
-        const node = SGNodeFactory.createNode(type);
+    function assignThenInvalid(node, name, value) {
         assign(node, name, value);
         assign(node, name, BrsInvalid.Instance);
         return node.getValueJS(name);
+    }
+
+    function setThenInvalid(type, name, value) {
+        return assignThenInvalid(SGNodeFactory.createNode(type), name, value);
     }
 
     describe("fields added by an app", () => {
         function addedThenInvalid(type, value) {
             const node = SGNodeFactory.createNode("Node");
             node.addNodeField("f", type, false);
-            assign(node, "f", value);
-            assign(node, "f", BrsInvalid.Instance);
-            return node.getValueJS("f");
+            return assignThenInvalid(node, "f", value);
         }
 
         test.each([
@@ -108,11 +97,7 @@ describe("invalid assigned to a SceneGraph field", () => {
             ["assocarray", () => new RoAssociativeArray([])],
             ["array", () => ints(1, 2)],
         ])("%s holds invalid", (type, value) => {
-            const node = SGNodeFactory.createNode("Node");
-            node.addNodeField("f", type, false);
-            assign(node, "f", value());
-            assign(node, "f", BrsInvalid.Instance);
-            expect(isInvalid(node.getValue("f"))).toBe(true);
+            expect(addedThenInvalid(type, value())).toBeNull();
         });
 
         test("a copied uri field still keeps its value", () => {

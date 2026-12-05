@@ -9,7 +9,7 @@ PROBE|sw|Fields.aliasAlign|string|"left"|"center"|"center"|n=0
 PROBE|sw|Fields.aliasLines|integer|0|3|0|n=1
 PROBE|sw|Fields.aliasText|string|""|"probe"|""|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Fields.aliasUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Fields.aliasUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Fields.aliasUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Fields.childRenderOrder": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|Fields.childRenderOrder|string|"renderLast"|"renderFirst"|"renderFirst"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Fields.clippingRect": Type mismatch! pkg:/components/MainScene.brs(133)
@@ -34,7 +34,7 @@ PROBE|sw|Fields.fStringArray|stringarray|[]|["a","b"]|[]|n=1
 PROBE|sw|Fields.fTime|time|7|12345|0|n=1
 PROBE|sw|Fields.fTimeArray|timearray|[]|[5,6]|[0]|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Fields.fUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Fields.fUri|string|"pkg:/images/poster.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Fields.fUri|uri|"pkg:/images/poster.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Fields.fVector2d": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|Fields.fVector2d|vector2d|[7,8]|[11,12]|[11,12]|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Fields.fVector2dArray": Type mismatch! pkg:/components/MainScene.brs(133)
@@ -94,7 +94,7 @@ PROBE|sw|MaskGroup.maskOffset|vector2d|[0,0]|[11,12]|[11,12]|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "MaskGroup.maskSize": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|MaskGroup.maskSize|vector2d|[0,0]|[11,12]|[11,12]|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "MaskGroup.maskUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|MaskGroup.maskUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MaskGroup.maskUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|TargetGroup|fields=36
 PROBE|sw|TargetGroup.advancing|boolean|false|true|false|n=1
 PROBE|sw|TargetGroup.animateToItem|integer|0|3|0|n=1
@@ -143,18 +143,18 @@ PROBE|sw|ButtonGroup.buttons|stringarray|[]|["a","b"]|[]|n=1
 PROBE|sw|ButtonGroup.buttonSelected|integer|0|3|0|n=1
 PROBE|sw|ButtonGroup.focusBitmapBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ButtonGroup.focusBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ButtonGroup.focusBitmapUri|string|"common:/images/focus_list.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ButtonGroup.focusBitmapUri|uri|"common:/images/focus_list.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ButtonGroup.focusButton|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ButtonGroup.focusedIconUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ButtonGroup.focusedIconUri|string|"common:/images/HD/icon_generic.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ButtonGroup.focusedIconUri|uri|"common:/images/HD/icon_generic.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ButtonGroup.focusedTextColor|color|640034559|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ButtonGroup.focusFootprintBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ButtonGroup.focusFootprintBitmapUri|string|"common:/images/focus_footprint.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ButtonGroup.focusFootprintBitmapUri|uri|"common:/images/focus_footprint.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ButtonGroup.focusFootprintBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ButtonGroup.horizAlignment": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|ButtonGroup.horizAlignment|string|"left"|"center"|"center"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ButtonGroup.iconUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ButtonGroup.iconUri|string|"common:/images/HD/icon_generic.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ButtonGroup.iconUri|uri|"common:/images/HD/icon_generic.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ButtonGroup.itemSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ButtonGroup.layoutDirection": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|ButtonGroup.layoutDirection|string|"vert"|"horiz"|"horiz"|n=0
@@ -168,16 +168,16 @@ PROBE|sw|Button|fields=34
 PROBE|sw|Button.buttonSelected|boolean|false|true|false|n=1
 PROBE|sw|Button.focusBitmapBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Button.focusBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Button.focusBitmapUri|string|"common:/images/focus_list.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Button.focusBitmapUri|uri|"common:/images/focus_list.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Button.focusedIconUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Button.focusedIconUri|string|"common:/images/HD/icon_generic.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Button.focusedIconUri|uri|"common:/images/HD/icon_generic.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|Button.focusedTextColor|color|640034559|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Button.focusFootprintBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Button.focusFootprintBitmapUri|string|"common:/images/focus_footprint.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Button.focusFootprintBitmapUri|uri|"common:/images/focus_footprint.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|Button.focusFootprintBlendColor|color|-1|287454020|-1|n=1
 PROBE|sw|Button.height|float|64|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Button.iconUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Button.iconUri|string|"common:/images/HD/icon_generic.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Button.iconUri|uri|"common:/images/HD/icon_generic.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|Button.maxWidth|float|32767|0.5|0|n=1
 PROBE|sw|Button.minWidth|float|250|0.5|0|n=1
 PROBE|sw|Button.showFocusFootprint|boolean|false|true|false|n=1
@@ -200,7 +200,7 @@ PROBE|sw|Panel.maskOffset|vector2d|[0,0]|[11,12]|[11,12]|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Panel.maskSize": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|Panel.maskSize|vector2d|[0,0]|[11,12]|[11,12]|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Panel.maskUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Panel.maskUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Panel.maskUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|Panel.optionsAvailable|boolean|false|true|false|n=1
 PROBE|sw|Panel.overhangTitle|string|""|"probe"|""|n=1
 PROBE|sw|Panel.overhangVisible|boolean|true|true|false|n=1
@@ -214,11 +214,11 @@ PROBE|sw|PanelSet.arrowVertOffset|integer|-99999|3|0|n=1
 PROBE|sw|PanelSet.height|float|605|0.5|0|n=1
 PROBE|sw|PanelSet.isGoingBack|boolean|false|false|false|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PanelSet.leftArrowBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|PanelSet.leftArrowBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PanelSet.leftArrowBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|PanelSet.leftPanelIndex|integer|0|3|0|n=1
 PROBE|sw|PanelSet.numPanels|integer|0|0|0|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PanelSet.rightArrowBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|PanelSet.rightArrowBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PanelSet.rightArrowBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|PanelSet.slideDuration|float|0.5|0.5|0|n=1
 PROBE|sw|PanelSet.slidingStatus|boolean|false|false|false|n=0
 PROBE|sw|PanelSet.width|float|1280|0.5|0|n=1
@@ -241,7 +241,7 @@ PROBE|sw|ListPanel.maskOffset|vector2d|[0,0]|[11,12]|[11,12]|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ListPanel.maskSize": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|ListPanel.maskSize|vector2d|[0,0]|[11,12]|[11,12]|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ListPanel.maskUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ListPanel.maskUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ListPanel.maskUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ListPanel.optionsAvailable|boolean|false|true|false|n=1
 PROBE|sw|ListPanel.overhangTitle|string|""|"probe"|""|n=1
 PROBE|sw|ListPanel.overhangVisible|boolean|true|true|false|n=1
@@ -270,7 +270,7 @@ PROBE|sw|GridPanel.maskOffset|vector2d|[0,0]|[11,12]|[11,12]|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "GridPanel.maskSize": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|GridPanel.maskSize|vector2d|[0,0]|[11,12]|[11,12]|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "GridPanel.maskUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|GridPanel.maskUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|GridPanel.maskUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|GridPanel.optionsAvailable|boolean|false|true|false|n=1
 PROBE|sw|GridPanel.overhangTitle|string|""|"probe"|""|n=1
 PROBE|sw|GridPanel.overhangVisible|boolean|true|true|false|n=1
@@ -282,21 +282,21 @@ PROBE|sw|GridPanel.suppressLeftArrow|boolean|false|true|false|n=1
 PROBE|sw|GridPanel.width|float|645|0.5|0|n=1
 PROBE|sw|Dialog|fields=44
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Dialog.backgroundUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Dialog.backgroundUri|string|"common:/images/dialog_background.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Dialog.backgroundUri|uri|"common:/images/dialog_background.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|Dialog.bulletText|stringarray|[]|["a","b"]|[]|n=1
 PROBE|sw|Dialog.bulletTextColor|color|-572662273|287454020|-1|n=1
 PROBE|sw|Dialog.buttonFocused|integer|0|3|0|n=1
 PROBE|sw|Dialog.buttons|stringarray|skipped
 PROBE|sw|Dialog.buttonSelected|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Dialog.dividerUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Dialog.dividerUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Dialog.dividerUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|Dialog.focusButton|integer|skipped
 PROBE|sw|Dialog.graphicHeight|float|0|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Dialog.graphicUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Dialog.graphicUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Dialog.graphicUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|Dialog.graphicWidth|float|0|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Dialog.iconUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Dialog.iconUri|string|"common:/images/HD/icon_dialog_info.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Dialog.iconUri|uri|"common:/images/HD/icon_dialog_info.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|Dialog.maxHeight|float|-1|0.5|0|n=1
 PROBE|sw|Dialog.message|string|""|"probe"|""|n=1
 PROBE|sw|Dialog.messageColor|color|-572662273|287454020|-1|n=1
@@ -307,21 +307,21 @@ PROBE|sw|Dialog.titleColor|color|-572662273|287454020|-1|n=1
 PROBE|sw|Dialog.width|float|700|0.5|0|n=1
 PROBE|sw|KeyboardDialog|fields=46
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "KeyboardDialog.backgroundUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|KeyboardDialog.backgroundUri|string|"common:/images/dialog_background.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|KeyboardDialog.backgroundUri|uri|"common:/images/dialog_background.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|KeyboardDialog.bulletText|stringarray|[]|["a","b"]|[]|n=1
 PROBE|sw|KeyboardDialog.bulletTextColor|color|-572662273|287454020|-1|n=1
 PROBE|sw|KeyboardDialog.buttonFocused|integer|0|3|0|n=1
 PROBE|sw|KeyboardDialog.buttons|stringarray|skipped
 PROBE|sw|KeyboardDialog.buttonSelected|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "KeyboardDialog.dividerUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|KeyboardDialog.dividerUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|KeyboardDialog.dividerUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|KeyboardDialog.focusButton|integer|skipped
 PROBE|sw|KeyboardDialog.graphicHeight|float|0|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "KeyboardDialog.graphicUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|KeyboardDialog.graphicUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|KeyboardDialog.graphicUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|KeyboardDialog.graphicWidth|float|0|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "KeyboardDialog.iconUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|KeyboardDialog.iconUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|KeyboardDialog.iconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|KeyboardDialog.maxHeight|float|-1|0.5|0|n=1
 PROBE|sw|KeyboardDialog.message|string|skipped
 PROBE|sw|KeyboardDialog.messageColor|color|-572662273|287454020|-1|n=1
@@ -334,17 +334,17 @@ PROBE|sw|KeyboardDialog.width|float|1020|0.5|0|n=1
 PROBE|sw|PinPad|fields=33
 PROBE|sw|PinPad.focusBitmapBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PinPad.focusBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|PinPad.focusBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PinPad.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|PinPad.focusedKeyColor|color|255|287454020|-1|n=1
 PROBE|sw|PinPad.focusVisible|boolean|true|true|false|n=1
 PROBE|sw|PinPad.height|float|300|0.5|0|n=1
 PROBE|sw|PinPad.itemFocused|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PinPad.keyboardBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|PinPad.keyboardBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PinPad.keyboardBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|PinPad.keyColor|color|-1|287454020|-1|n=1
 PROBE|sw|PinPad.pin|string|""|"probe"|""|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PinPad.pinDisplayBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|PinPad.pinDisplayBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PinPad.pinDisplayBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|PinPad.pinDisplayTextColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PinPad.pinLength": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|PinPad.pinLength|integer|4|3|3|n=0
@@ -353,21 +353,21 @@ PROBE|sw|PinPad.showPinDisplay|boolean|true|true|false|n=1
 PROBE|sw|PinPad.width|float|272|0.5|0|n=1
 PROBE|sw|PinDialog|fields=48
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PinDialog.backgroundUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|PinDialog.backgroundUri|string|"common:/images/dialog_background.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PinDialog.backgroundUri|uri|"common:/images/dialog_background.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|PinDialog.bulletText|stringarray|[]|["a","b"]|[]|n=1
 PROBE|sw|PinDialog.bulletTextColor|color|-572662273|287454020|-1|n=1
 PROBE|sw|PinDialog.buttonFocused|integer|0|3|0|n=1
 PROBE|sw|PinDialog.buttons|stringarray|skipped
 PROBE|sw|PinDialog.buttonSelected|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PinDialog.dividerUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|PinDialog.dividerUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PinDialog.dividerUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|PinDialog.focusButton|integer|skipped
 PROBE|sw|PinDialog.graphicHeight|float|0|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PinDialog.graphicUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|PinDialog.graphicUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PinDialog.graphicUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|PinDialog.graphicWidth|float|0|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PinDialog.iconUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|PinDialog.iconUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PinDialog.iconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|PinDialog.maxHeight|float|-1|0.5|0|n=1
 PROBE|sw|PinDialog.message|string|""|"probe"|""|n=1
 PROBE|sw|PinDialog.messageColor|color|-572662273|287454020|-1|n=1
@@ -382,17 +382,17 @@ PROBE|sw|PinDialog.width|float|660|0.5|0|n=1
 PROBE|sw|ParentalControlPinPad|fields=34
 PROBE|sw|ParentalControlPinPad.focusBitmapBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ParentalControlPinPad.focusBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ParentalControlPinPad.focusBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ParentalControlPinPad.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ParentalControlPinPad.focusedKeyColor|color|255|287454020|-1|n=1
 PROBE|sw|ParentalControlPinPad.focusVisible|boolean|true|true|false|n=1
 PROBE|sw|ParentalControlPinPad.height|float|300|0.5|0|n=1
 PROBE|sw|ParentalControlPinPad.itemFocused|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ParentalControlPinPad.keyboardBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ParentalControlPinPad.keyboardBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ParentalControlPinPad.keyboardBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ParentalControlPinPad.keyColor|color|-1|287454020|-1|n=1
 PROBE|sw|ParentalControlPinPad.pin|string|""|""|""|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ParentalControlPinPad.pinDisplayBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ParentalControlPinPad.pinDisplayBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ParentalControlPinPad.pinDisplayBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ParentalControlPinPad.pinDisplayTextColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ParentalControlPinPad.pinLength": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|ParentalControlPinPad.pinLength|integer|4|4|4|n=0
@@ -402,21 +402,21 @@ PROBE|sw|ParentalControlPinPad.showPinDisplay|boolean|true|true|false|n=1
 PROBE|sw|ParentalControlPinPad.width|float|272|0.5|0|n=1
 PROBE|sw|ProgressDialog|fields=45
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ProgressDialog.backgroundUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ProgressDialog.backgroundUri|string|"common:/images/dialog_background.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ProgressDialog.backgroundUri|uri|"common:/images/dialog_background.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ProgressDialog.bulletText|stringarray|[]|["a","b"]|[]|n=1
 PROBE|sw|ProgressDialog.bulletTextColor|color|-572662273|287454020|-1|n=1
 PROBE|sw|ProgressDialog.buttonFocused|integer|0|3|0|n=1
 PROBE|sw|ProgressDialog.buttons|stringarray|skipped
 PROBE|sw|ProgressDialog.buttonSelected|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ProgressDialog.dividerUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ProgressDialog.dividerUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ProgressDialog.dividerUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ProgressDialog.focusButton|integer|skipped
 PROBE|sw|ProgressDialog.graphicHeight|float|0|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ProgressDialog.graphicUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ProgressDialog.graphicUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ProgressDialog.graphicUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ProgressDialog.graphicWidth|float|0|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ProgressDialog.iconUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ProgressDialog.iconUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ProgressDialog.iconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ProgressDialog.maxHeight|float|-1|0.5|0|n=1
 PROBE|sw|ProgressDialog.message|string|""|"probe"|""|n=1
 PROBE|sw|ProgressDialog.messageColor|color|-572662273|287454020|-1|n=1
@@ -492,16 +492,16 @@ PROBE|sw|StdDlgButton.buttonSelected|boolean|false|true|false|n=1
 PROBE|sw|StdDlgButton.disabled|boolean|false|true|false|n=1
 PROBE|sw|StdDlgButton.focusBitmapBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "StdDlgButton.focusBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|StdDlgButton.focusBitmapUri|string|"common:/images/focus_list.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|StdDlgButton.focusBitmapUri|uri|"common:/images/focus_list.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "StdDlgButton.focusedIconUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|StdDlgButton.focusedIconUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|StdDlgButton.focusedIconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|StdDlgButton.focusedTextColor|color|640034559|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "StdDlgButton.focusFootprintBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|StdDlgButton.focusFootprintBitmapUri|string|"common:/images/focus_footprint.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|StdDlgButton.focusFootprintBitmapUri|uri|"common:/images/focus_footprint.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|StdDlgButton.focusFootprintBlendColor|color|-1|287454020|-1|n=1
 PROBE|sw|StdDlgButton.height|float|64|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "StdDlgButton.iconUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|StdDlgButton.iconUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|StdDlgButton.iconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|StdDlgButton.maxWidth|float|32767|0.5|0|n=1
 PROBE|sw|StdDlgButton.minWidth|float|250|0.5|0|n=1
 PROBE|sw|StdDlgButton.showFocusFootprint|boolean|false|true|false|n=1
@@ -539,10 +539,10 @@ PROBE|sw|StdDlgTextItem.scrollable|boolean|false|true|false|n=1
 PROBE|sw|StdDlgTextItem.text|string|""|"probe"|""|n=1
 PROBE|sw|StdDlgTitleArea|fields=23
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "StdDlgTitleArea.primaryIcon": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|StdDlgTitleArea.primaryIcon|string|""|"probe"|"probe"|n=0
+PROBE|sw|StdDlgTitleArea.primaryIcon|uri|""|"probe"|"probe"|n=0
 PROBE|sw|StdDlgTitleArea.primaryIconVertOffset|float|0|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "StdDlgTitleArea.secondaryIcon": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|StdDlgTitleArea.secondaryIcon|string|""|"probe"|"probe"|n=0
+PROBE|sw|StdDlgTitleArea.secondaryIcon|uri|""|"probe"|"probe"|n=0
 PROBE|sw|StdDlgTitleArea.secondaryIconVertOffset|float|0|0.5|0|n=1
 PROBE|sw|StdDlgTitleArea.text|string|invalid|invalid|invalid|n=0
 PROBE|sw|Rectangle|fields=23
@@ -559,34 +559,34 @@ PROBE|sw|Poster.bitmapWidth|float|0|0.5|0|n=1
 PROBE|sw|Poster.blendColor|color|-1|287454020|-1|n=1
 PROBE|sw|Poster.failedBitmapOpacity|float|1|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Poster.failedBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Poster.failedBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Poster.failedBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|Poster.height|float|0|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Poster.loadDisplayMode": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|Poster.loadDisplayMode|string|"noScale"|"limitSize"|"limitSize"|n=0
 PROBE|sw|Poster.loadHeight|float|0|0.5|0|n=1
 PROBE|sw|Poster.loadingBitmapOpacity|float|1|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Poster.loadingBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Poster.loadingBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Poster.loadingBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Poster.loadStatus": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|Poster.loadStatus|string|"none"|"probe"|"probe"|n=0
 PROBE|sw|Poster.loadSync|boolean|false|true|false|n=1
 PROBE|sw|Poster.loadWidth|float|0|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Poster.uri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Poster.uri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Poster.uri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|Poster.width|float|0|0.5|0|n=1
 PROBE|sw|AnimatedImage|fields=35
 PROBE|sw|AnimatedImage.audioGuideText|string|""|"probe"|""|n=1
 PROBE|sw|AnimatedImage.error|string|""|"probe"|""|n=1
 PROBE|sw|AnimatedImage.failedBitmapOpacity|float|1|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "AnimatedImage.failedBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|AnimatedImage.failedBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|AnimatedImage.failedBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|AnimatedImage.height|float|0|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "AnimatedImage.loadDisplayMode": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|AnimatedImage.loadDisplayMode|string|"scaleToFit"|"limitSize"|"limitSize"|n=0
 PROBE|sw|AnimatedImage.loadHeight|float|0|0.5|0|n=1
 PROBE|sw|AnimatedImage.loadingBitmapOpacity|float|1|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "AnimatedImage.loadingBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|AnimatedImage.loadingBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|AnimatedImage.loadingBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|AnimatedImage.loadWidth|float|0|0.5|0|n=1
 PROBE|sw|AnimatedImage.mediaHeight|float|0|0.5|0|n=1
 PROBE|sw|AnimatedImage.mediaWidth|float|0|0.5|0|n=1
@@ -594,7 +594,7 @@ PROBE|sw|AnimatedImage.mimeType|string|""|"probe"|""|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "AnimatedImage.state": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|AnimatedImage.state|string|"stop"|"probe"|"probe"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "AnimatedImage.uri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|AnimatedImage.uri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|AnimatedImage.uri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|AnimatedImage.width|float|0|0.5|0|n=1
 PROBE|sw|Label|fields=35
 PROBE|sw|Label.color|color|-572662273|287454020|-1|n=1
@@ -619,7 +619,7 @@ PROBE|sw|SimpleLabel|fields=24
 PROBE|sw|SimpleLabel.color|color|-572662273|287454020|-1|n=1
 PROBE|sw|SimpleLabel.fontSize|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "SimpleLabel.fontUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|SimpleLabel.fontUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|SimpleLabel.fontUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "SimpleLabel.horizOrigin": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|SimpleLabel.horizOrigin|string|"left"|"center"|"center"|n=0
 PROBE|sw|SimpleLabel.text|string|""|"probe"|""|n=1
@@ -695,11 +695,11 @@ BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ScrollableText.horizAlign": Type mism
 PROBE|sw|ScrollableText.horizAlign|string|"left"|"center"|"center"|n=0
 PROBE|sw|ScrollableText.lineSpacing|float|6|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ScrollableText.scrollbarThumbBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ScrollableText.scrollbarThumbBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ScrollableText.scrollbarThumbBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ScrollableText.scrollbarThumbBlendColor|color|-1|287454020|-1|n=1
 PROBE|sw|ScrollableText.scrollbarThumbFocusedBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ScrollableText.scrollbarTrackBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ScrollableText.scrollbarTrackBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ScrollableText.scrollbarTrackBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ScrollableText.scrollbarTrackBlendColor|color|-1|287454020|-1|n=1
 PROBE|sw|ScrollableText.text|string|""|"probe"|""|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ScrollableText.vertAlign": Type mismatch! pkg:/components/MainScene.brs(133)
@@ -718,7 +718,7 @@ PROBE|sw|Font|fields=7
 PROBE|sw|Font.fallbackGlyph|string|""|"probe"|""|n=1
 PROBE|sw|Font.size|integer|24|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Font.uri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Font.uri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Font.uri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|PosterGrid|fields=86
 PROBE|sw|PosterGrid.animateToItem|integer|-1|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PosterGrid.basePosterSize": Type mismatch! pkg:/components/MainScene.brs(133)
@@ -728,7 +728,7 @@ PROBE|sw|PosterGrid.caption1NumLines|integer|0|3|0|n=1
 PROBE|sw|PosterGrid.caption2Color|color|-572662273|287454020|-1|n=1
 PROBE|sw|PosterGrid.caption2NumLines|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PosterGrid.captionBackgroundBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|PosterGrid.captionBackgroundBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PosterGrid.captionBackgroundBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PosterGrid.captionHorizAlignment": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|PosterGrid.captionHorizAlignment|string|"center"|"left"|"left"|n=0
 PROBE|sw|PosterGrid.captionLineSpacing|float|0|0.5|0|n=1
@@ -746,14 +746,14 @@ PROBE|sw|PosterGrid.enableCaptionScrolling|boolean|true|true|false|n=1
 PROBE|sw|PosterGrid.fadeFocusFeedbackWhenAutoScrolling|boolean|false|true|false|n=1
 PROBE|sw|PosterGrid.failedBitmapOpacity|float|1|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PosterGrid.failedBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|PosterGrid.failedBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PosterGrid.failedBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|PosterGrid.fixedLayout|boolean|false|true|false|n=1
 PROBE|sw|PosterGrid.focusBitmapBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PosterGrid.focusBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|PosterGrid.focusBitmapUri|string|"common:/images/focus_grid.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PosterGrid.focusBitmapUri|uri|"common:/images/focus_grid.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|PosterGrid.focusColumn|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PosterGrid.focusFootprintBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|PosterGrid.focusFootprintBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PosterGrid.focusFootprintBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|PosterGrid.focusFootprintBlendColor|color|-1|287454020|-1|n=1
 PROBE|sw|PosterGrid.focusRow|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PosterGrid.horizFocusAnimationStyle": Type mismatch! pkg:/components/MainScene.brs(133)
@@ -761,7 +761,7 @@ PROBE|sw|PosterGrid.horizFocusAnimationStyle|string|"floatingFocus"|"floatingFoc
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PosterGrid.horizFocusDirection": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|PosterGrid.horizFocusDirection|string|"none"|"left"|"left"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PosterGrid.imageWellBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|PosterGrid.imageWellBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PosterGrid.imageWellBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PosterGrid.itemClippingRect": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|PosterGrid.itemClippingRect|rect2d|{height=0,width=0,x=0,y=0}|{height=4,width=3,x=1,y=2}|{height=4,width=3,x=1,y=2}|n=0
 PROBE|sw|PosterGrid.itemFocused|integer|-1|3|0|n=1
@@ -774,7 +774,7 @@ PROBE|sw|PosterGrid.itemUnfocused|integer|-1|3|0|n=1
 PROBE|sw|PosterGrid.jumpToItem|integer|-1|3|0|n=1
 PROBE|sw|PosterGrid.loadingBitmapOpacity|float|1|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PosterGrid.loadingBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|PosterGrid.loadingBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PosterGrid.loadingBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|PosterGrid.numColumns|integer|0|3|1|n=1
 PROBE|sw|PosterGrid.numRenderPasses|integer|1|3|0|n=1
 PROBE|sw|PosterGrid.numRows|integer|12|3|1|n=1
@@ -784,7 +784,7 @@ PROBE|sw|PosterGrid.rowHeights|floatarray|[]|[1.5,2.5]|[]|n=1
 PROBE|sw|PosterGrid.rowSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
 PROBE|sw|PosterGrid.scrollingStatus|boolean|false|true|false|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PosterGrid.sectionDividerBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|PosterGrid.sectionDividerBitmapUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PosterGrid.sectionDividerBitmapUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|PosterGrid.sectionDividerHeight|float|40|0.5|0|n=1
 PROBE|sw|PosterGrid.sectionDividerLeftOffset|float|0|0.5|0|n=1
 PROBE|sw|PosterGrid.sectionDividerMinWidth|float|117|0.5|0|n=1
@@ -799,7 +799,7 @@ PROBE|sw|PosterGrid.vertFocusAnimationStyle|string|"fixedFocusWrap"|"floatingFoc
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PosterGrid.vertFocusDirection": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|PosterGrid.vertFocusDirection|string|"none"|"up"|"up"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PosterGrid.wrapDividerBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|PosterGrid.wrapDividerBitmapUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PosterGrid.wrapDividerBitmapUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|PosterGrid.wrapDividerHeight|float|24|0.5|0|n=1
 PROBE|sw|PosterGrid.wrapDividerWidth|float|0|0.5|0|n=1
 PROBE|sw|LabelList|fields=71
@@ -817,11 +817,11 @@ PROBE|sw|LabelList.fadeFocusFeedbackWhenAutoScrolling|boolean|false|true|false|n
 PROBE|sw|LabelList.fixedLayout|boolean|false|true|false|n=1
 PROBE|sw|LabelList.focusBitmapBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "LabelList.focusBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|LabelList.focusBitmapUri|string|"common:/images/focus_list.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|LabelList.focusBitmapUri|uri|"common:/images/focus_list.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|LabelList.focusColumn|integer|0|3|0|n=1
 PROBE|sw|LabelList.focusedColor|color|640034559|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "LabelList.focusFootprintBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|LabelList.focusFootprintBitmapUri|string|"common:/images/focus_footprint.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|LabelList.focusFootprintBitmapUri|uri|"common:/images/focus_footprint.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|LabelList.focusFootprintBlendColor|color|-1|287454020|-1|n=1
 PROBE|sw|LabelList.focusRow|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "LabelList.horizFocusAnimationStyle": Type mismatch! pkg:/components/MainScene.brs(133)
@@ -845,7 +845,7 @@ PROBE|sw|LabelList.rowHeights|floatarray|[]|[1.5,2.5]|[]|n=1
 PROBE|sw|LabelList.rowSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
 PROBE|sw|LabelList.scrollingStatus|boolean|false|true|false|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "LabelList.sectionDividerBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|LabelList.sectionDividerBitmapUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|LabelList.sectionDividerBitmapUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|LabelList.sectionDividerHeight|float|40|0.5|0|n=1
 PROBE|sw|LabelList.sectionDividerLeftOffset|float|0|0.5|0|n=1
 PROBE|sw|LabelList.sectionDividerMinWidth|float|117|0.5|0|n=1
@@ -860,13 +860,13 @@ PROBE|sw|LabelList.vertFocusAnimationStyle|string|"fixedFocusWrap"|"floatingFocu
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "LabelList.vertFocusDirection": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|LabelList.vertFocusDirection|string|"none"|"up"|"up"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "LabelList.wrapDividerBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|LabelList.wrapDividerBitmapUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|LabelList.wrapDividerBitmapUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|LabelList.wrapDividerHeight|float|24|0.5|0|n=1
 PROBE|sw|LabelList.wrapDividerWidth|float|0|0.5|0|n=1
 PROBE|sw|CheckList|fields=77
 PROBE|sw|CheckList.animateToItem|integer|-1|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "CheckList.checkedIconUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|CheckList.checkedIconUri|string|"common:/images/HD/icon_checkboxON.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|CheckList.checkedIconUri|uri|"common:/images/HD/icon_checkboxON.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|CheckList.checkedState|boolarray|[]|[true,false]|[true,false]|n=0
 PROBE|sw|CheckList.checkOnSelect|boolean|true|true|false|n=1
 PROBE|sw|CheckList.color|color|-572662273|287454020|-1|n=1
@@ -882,15 +882,15 @@ PROBE|sw|CheckList.fadeFocusFeedbackWhenAutoScrolling|boolean|false|true|false|n
 PROBE|sw|CheckList.fixedLayout|boolean|false|true|false|n=1
 PROBE|sw|CheckList.focusBitmapBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "CheckList.focusBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|CheckList.focusBitmapUri|string|"common:/images/focus_list.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|CheckList.focusBitmapUri|uri|"common:/images/focus_list.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|CheckList.focusColumn|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "CheckList.focusedCheckedIconUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|CheckList.focusedCheckedIconUri|string|"common:/images/HD/icon_checkboxON.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|CheckList.focusedCheckedIconUri|uri|"common:/images/HD/icon_checkboxON.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|CheckList.focusedColor|color|640034559|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "CheckList.focusedUncheckedIconUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|CheckList.focusedUncheckedIconUri|string|"common:/images/HD/icon_checkboxOFF.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|CheckList.focusedUncheckedIconUri|uri|"common:/images/HD/icon_checkboxOFF.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "CheckList.focusFootprintBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|CheckList.focusFootprintBitmapUri|string|"common:/images/focus_footprint.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|CheckList.focusFootprintBitmapUri|uri|"common:/images/focus_footprint.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|CheckList.focusFootprintBlendColor|color|-1|287454020|-1|n=1
 PROBE|sw|CheckList.focusRow|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "CheckList.horizFocusAnimationStyle": Type mismatch! pkg:/components/MainScene.brs(133)
@@ -914,7 +914,7 @@ PROBE|sw|CheckList.rowHeights|floatarray|[]|[1.5,2.5]|[]|n=1
 PROBE|sw|CheckList.rowSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
 PROBE|sw|CheckList.scrollingStatus|boolean|false|true|false|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "CheckList.sectionDividerBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|CheckList.sectionDividerBitmapUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|CheckList.sectionDividerBitmapUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|CheckList.sectionDividerHeight|float|40|0.5|0|n=1
 PROBE|sw|CheckList.sectionDividerLeftOffset|float|0|0.5|0|n=1
 PROBE|sw|CheckList.sectionDividerMinWidth|float|117|0.5|0|n=1
@@ -925,19 +925,19 @@ PROBE|sw|CheckList.skipFocusAnimations|boolean|false|true|false|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "CheckList.textHorizAlign": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|CheckList.textHorizAlign|string|"left"|"center"|"center"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "CheckList.uncheckedIconUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|CheckList.uncheckedIconUri|string|"common:/images/HD/icon_checkboxOFF.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|CheckList.uncheckedIconUri|uri|"common:/images/HD/icon_checkboxOFF.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "CheckList.vertFocusAnimationStyle": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|CheckList.vertFocusAnimationStyle|string|"fixedFocusWrap"|"floatingFocus"|"floatingFocus"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "CheckList.vertFocusDirection": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|CheckList.vertFocusDirection|string|"none"|"up"|"up"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "CheckList.wrapDividerBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|CheckList.wrapDividerBitmapUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|CheckList.wrapDividerBitmapUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|CheckList.wrapDividerHeight|float|24|0.5|0|n=1
 PROBE|sw|CheckList.wrapDividerWidth|float|0|0.5|0|n=1
 PROBE|sw|RadioButtonList|fields=75
 PROBE|sw|RadioButtonList.animateToItem|integer|-1|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "RadioButtonList.checkedIconUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|RadioButtonList.checkedIconUri|string|"common:/images/HD/icon_checkmark.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RadioButtonList.checkedIconUri|uri|"common:/images/HD/icon_checkmark.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|RadioButtonList.checkedItem|integer|-1|3|0|n=1
 PROBE|sw|RadioButtonList.checkOnSelect|boolean|true|true|false|n=1
 PROBE|sw|RadioButtonList.color|color|-572662273|287454020|-1|n=1
@@ -953,13 +953,13 @@ PROBE|sw|RadioButtonList.fadeFocusFeedbackWhenAutoScrolling|boolean|false|true|f
 PROBE|sw|RadioButtonList.fixedLayout|boolean|false|true|false|n=1
 PROBE|sw|RadioButtonList.focusBitmapBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "RadioButtonList.focusBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|RadioButtonList.focusBitmapUri|string|"common:/images/focus_list.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RadioButtonList.focusBitmapUri|uri|"common:/images/focus_list.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|RadioButtonList.focusColumn|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "RadioButtonList.focusedCheckedIconUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|RadioButtonList.focusedCheckedIconUri|string|"common:/images/HD/icon_checkmark.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RadioButtonList.focusedCheckedIconUri|uri|"common:/images/HD/icon_checkmark.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|RadioButtonList.focusedColor|color|640034559|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "RadioButtonList.focusFootprintBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|RadioButtonList.focusFootprintBitmapUri|string|"common:/images/focus_footprint.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RadioButtonList.focusFootprintBitmapUri|uri|"common:/images/focus_footprint.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|RadioButtonList.focusFootprintBlendColor|color|-1|287454020|-1|n=1
 PROBE|sw|RadioButtonList.focusRow|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "RadioButtonList.horizFocusAnimationStyle": Type mismatch! pkg:/components/MainScene.brs(133)
@@ -983,7 +983,7 @@ PROBE|sw|RadioButtonList.rowHeights|floatarray|[]|[1.5,2.5]|[]|n=1
 PROBE|sw|RadioButtonList.rowSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
 PROBE|sw|RadioButtonList.scrollingStatus|boolean|false|true|false|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "RadioButtonList.sectionDividerBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|RadioButtonList.sectionDividerBitmapUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RadioButtonList.sectionDividerBitmapUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|RadioButtonList.sectionDividerHeight|float|40|0.5|0|n=1
 PROBE|sw|RadioButtonList.sectionDividerLeftOffset|float|0|0.5|0|n=1
 PROBE|sw|RadioButtonList.sectionDividerMinWidth|float|117|0.5|0|n=1
@@ -998,7 +998,7 @@ PROBE|sw|RadioButtonList.vertFocusAnimationStyle|string|"fixedFocusWrap"|"floati
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "RadioButtonList.vertFocusDirection": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|RadioButtonList.vertFocusDirection|string|"none"|"up"|"up"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "RadioButtonList.wrapDividerBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|RadioButtonList.wrapDividerBitmapUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RadioButtonList.wrapDividerBitmapUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|RadioButtonList.wrapDividerHeight|float|24|0.5|0|n=1
 PROBE|sw|RadioButtonList.wrapDividerWidth|float|0|0.5|0|n=1
 PROBE|sw|MarkupList|fields=67
@@ -1015,10 +1015,10 @@ PROBE|sw|MarkupList.fadeFocusFeedbackWhenAutoScrolling|boolean|false|true|false|
 PROBE|sw|MarkupList.fixedLayout|boolean|false|true|false|n=1
 PROBE|sw|MarkupList.focusBitmapBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "MarkupList.focusBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|MarkupList.focusBitmapUri|string|"common:/images/focus_list.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MarkupList.focusBitmapUri|uri|"common:/images/focus_list.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|MarkupList.focusColumn|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "MarkupList.focusFootprintBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|MarkupList.focusFootprintBitmapUri|string|"common:/images/focus_footprint.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MarkupList.focusFootprintBitmapUri|uri|"common:/images/focus_footprint.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|MarkupList.focusFootprintBlendColor|color|-1|287454020|-1|n=1
 PROBE|sw|MarkupList.focusRow|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "MarkupList.horizFocusAnimationStyle": Type mismatch! pkg:/components/MainScene.brs(133)
@@ -1043,7 +1043,7 @@ PROBE|sw|MarkupList.rowHeights|floatarray|[]|[1.5,2.5]|[]|n=1
 PROBE|sw|MarkupList.rowSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
 PROBE|sw|MarkupList.scrollingStatus|boolean|false|true|false|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "MarkupList.sectionDividerBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|MarkupList.sectionDividerBitmapUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MarkupList.sectionDividerBitmapUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|MarkupList.sectionDividerHeight|float|40|0.5|0|n=1
 PROBE|sw|MarkupList.sectionDividerLeftOffset|float|0|0.5|0|n=1
 PROBE|sw|MarkupList.sectionDividerMinWidth|float|117|0.5|0|n=1
@@ -1056,7 +1056,7 @@ PROBE|sw|MarkupList.vertFocusAnimationStyle|string|"fixedFocusWrap"|"floatingFoc
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "MarkupList.vertFocusDirection": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|MarkupList.vertFocusDirection|string|"none"|"up"|"up"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "MarkupList.wrapDividerBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|MarkupList.wrapDividerBitmapUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MarkupList.wrapDividerBitmapUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|MarkupList.wrapDividerHeight|float|24|0.5|0|n=1
 PROBE|sw|MarkupList.wrapDividerWidth|float|0|0.5|0|n=1
 PROBE|sw|MarkupGrid|fields=67
@@ -1073,10 +1073,10 @@ PROBE|sw|MarkupGrid.fadeFocusFeedbackWhenAutoScrolling|boolean|false|true|false|
 PROBE|sw|MarkupGrid.fixedLayout|boolean|false|true|false|n=1
 PROBE|sw|MarkupGrid.focusBitmapBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "MarkupGrid.focusBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|MarkupGrid.focusBitmapUri|string|"common:/images/focus_grid.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MarkupGrid.focusBitmapUri|uri|"common:/images/focus_grid.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|MarkupGrid.focusColumn|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "MarkupGrid.focusFootprintBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|MarkupGrid.focusFootprintBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MarkupGrid.focusFootprintBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|MarkupGrid.focusFootprintBlendColor|color|-1|287454020|-1|n=1
 PROBE|sw|MarkupGrid.focusRow|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "MarkupGrid.horizFocusAnimationStyle": Type mismatch! pkg:/components/MainScene.brs(133)
@@ -1101,7 +1101,7 @@ PROBE|sw|MarkupGrid.rowHeights|floatarray|[]|[1.5,2.5]|[]|n=1
 PROBE|sw|MarkupGrid.rowSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
 PROBE|sw|MarkupGrid.scrollingStatus|boolean|false|true|false|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "MarkupGrid.sectionDividerBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|MarkupGrid.sectionDividerBitmapUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MarkupGrid.sectionDividerBitmapUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|MarkupGrid.sectionDividerHeight|float|40|0.5|0|n=1
 PROBE|sw|MarkupGrid.sectionDividerLeftOffset|float|0|0.5|0|n=1
 PROBE|sw|MarkupGrid.sectionDividerMinWidth|float|117|0.5|0|n=1
@@ -1114,7 +1114,7 @@ PROBE|sw|MarkupGrid.vertFocusAnimationStyle|string|"fixedFocusWrap"|"floatingFoc
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "MarkupGrid.vertFocusDirection": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|MarkupGrid.vertFocusDirection|string|"none"|"up"|"up"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "MarkupGrid.wrapDividerBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|MarkupGrid.wrapDividerBitmapUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MarkupGrid.wrapDividerBitmapUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|MarkupGrid.wrapDividerHeight|float|24|0.5|0|n=1
 PROBE|sw|MarkupGrid.wrapDividerWidth|float|0|0.5|0|n=1
 PROBE|sw|RowList|fields=84
@@ -1131,10 +1131,10 @@ PROBE|sw|RowList.fadeFocusFeedbackWhenAutoScrolling|boolean|false|true|false|n=1
 PROBE|sw|RowList.fixedLayout|boolean|false|true|false|n=1
 PROBE|sw|RowList.focusBitmapBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "RowList.focusBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|RowList.focusBitmapUri|string|"common:/images/focus_grid.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RowList.focusBitmapUri|uri|"common:/images/focus_grid.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|RowList.focusColumn|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "RowList.focusFootprintBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|RowList.focusFootprintBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RowList.focusFootprintBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|RowList.focusFootprintBlendColor|color|-1|287454020|-1|n=1
 PROBE|sw|RowList.focusRow|integer|0|3|0|n=1
 PROBE|sw|RowList.focusXOffset|floatarray|[0,0]|[1.5,2.5]|[]|n=1
@@ -1175,7 +1175,7 @@ PROBE|sw|RowList.rowSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
 PROBE|sw|RowList.rowTitleComponentName|string|""|"probe"|""|n=1
 PROBE|sw|RowList.scrollingStatus|boolean|false|true|false|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "RowList.sectionDividerBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|RowList.sectionDividerBitmapUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RowList.sectionDividerBitmapUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|RowList.sectionDividerHeight|float|40|0.5|0|n=1
 PROBE|sw|RowList.sectionDividerLeftOffset|float|0|0.5|0|n=1
 PROBE|sw|RowList.sectionDividerMinWidth|float|117|0.5|0|n=1
@@ -1192,7 +1192,7 @@ PROBE|sw|RowList.vertFocusAnimationStyle|string|"fixedFocus"|"floatingFocus"|"fl
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "RowList.vertFocusDirection": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|RowList.vertFocusDirection|string|"none"|"up"|"up"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "RowList.wrapDividerBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|RowList.wrapDividerBitmapUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RowList.wrapDividerBitmapUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|RowList.wrapDividerHeight|float|24|0.5|0|n=1
 PROBE|sw|RowList.wrapDividerWidth|float|0|0.5|0|n=1
 PROBE|sw|ZoomRowList|fields=102
@@ -1212,10 +1212,10 @@ PROBE|sw|ZoomRowList.fadeOutAboveFocus|string|"focusIsAtTop"|"probe"|"probe"|n=0
 PROBE|sw|ZoomRowList.fixedLayout|boolean|false|true|false|n=1
 PROBE|sw|ZoomRowList.focusBitmapBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ZoomRowList.focusBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ZoomRowList.focusBitmapUri|string|"common:/images/focus_grid.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ZoomRowList.focusBitmapUri|uri|"common:/images/focus_grid.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ZoomRowList.focusColumn|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ZoomRowList.focusFootprintBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ZoomRowList.focusFootprintBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ZoomRowList.focusFootprintBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ZoomRowList.focusFootprintBlendColor|color|-1|287454020|-1|n=1
 PROBE|sw|ZoomRowList.focusRow|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ZoomRowList.horizFocusAnimationStyle": Type mismatch! pkg:/components/MainScene.brs(133)
@@ -1268,7 +1268,7 @@ PROBE|sw|ZoomRowList.rowWidth|float|0|0.5|0|n=1
 PROBE|sw|ZoomRowList.rowZoomHeight|floatarray|[]|[1.5,2.5]|[]|n=1
 PROBE|sw|ZoomRowList.scrollingStatus|boolean|false|true|false|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ZoomRowList.sectionDividerBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ZoomRowList.sectionDividerBitmapUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ZoomRowList.sectionDividerBitmapUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ZoomRowList.sectionDividerHeight|float|40|0.5|0|n=1
 PROBE|sw|ZoomRowList.sectionDividerLeftOffset|float|0|0.5|0|n=1
 PROBE|sw|ZoomRowList.sectionDividerMinWidth|float|117|0.5|0|n=1
@@ -1288,7 +1288,7 @@ BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ZoomRowList.vertFocusDirection": Type
 PROBE|sw|ZoomRowList.vertFocusDirection|string|"none"|"up"|"up"|n=0
 PROBE|sw|ZoomRowList.wrap|boolean|true|true|false|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ZoomRowList.wrapDividerBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ZoomRowList.wrapDividerBitmapUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ZoomRowList.wrapDividerBitmapUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ZoomRowList.wrapDividerHeight|float|36|0.5|0|n=1
 PROBE|sw|ZoomRowList.wrapDividerWidth|float|0|0.5|0|n=1
 PROBE|sw|TimeGrid|fields=132
@@ -1299,7 +1299,7 @@ PROBE|sw|TimeGrid.automaticLoadingDataFeedback|boolean|true|true|false|n=1
 PROBE|sw|TimeGrid.channelFocused|integer|0|3|0|n=1
 PROBE|sw|TimeGrid.channelInfoAlignment|string|"left"|"right"|""|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "TimeGrid.channelInfoBackgroundBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|TimeGrid.channelInfoBackgroundBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.channelInfoBackgroundBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|TimeGrid.channelInfoColumnLabel|string|""|"probe"|""|n=1
 PROBE|sw|TimeGrid.channelInfoComponentName|string|""|"probe"|""|n=1
 PROBE|sw|TimeGrid.channelInfoFocusable|boolean|false|true|false|n=1
@@ -1326,10 +1326,10 @@ PROBE|sw|TimeGrid.fillProgramGaps|boolean|false|true|false|n=1
 PROBE|sw|TimeGrid.fixedLayout|boolean|false|true|false|n=1
 PROBE|sw|TimeGrid.focusBitmapBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "TimeGrid.focusBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|TimeGrid.focusBitmapUri|string|"common:/images/focus_grid.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.focusBitmapUri|uri|"common:/images/focus_grid.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|TimeGrid.focusColumn|integer|0|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "TimeGrid.focusFootprintBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|TimeGrid.focusFootprintBitmapUri|string|"common:/images/focus_footprint.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.focusFootprintBitmapUri|uri|"common:/images/focus_footprint.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|TimeGrid.focusFootprintBlendColor|color|-1|287454020|-1|n=1
 PROBE|sw|TimeGrid.focusRow|integer|0|3|0|n=1
 PROBE|sw|TimeGrid.height|float|0|0.5|0|n=1
@@ -1358,11 +1358,11 @@ PROBE|sw|TimeGrid.loadingDataText|string|"Loading Data…"|"probe"|""|n=1
 PROBE|sw|TimeGrid.maxDays|integer|7|3|0|n=1
 PROBE|sw|TimeGrid.minimumNowBarOffset|integer|300|3|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "TimeGrid.nextBackgroundBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|TimeGrid.nextBackgroundBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.nextBackgroundBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "TimeGrid.nowBackgroundBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|TimeGrid.nowBackgroundBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.nowBackgroundBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "TimeGrid.nowBarBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|TimeGrid.nowBarBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.nowBarBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|TimeGrid.nowBarBlendColor|color|-1|287454020|-1|n=1
 PROBE|sw|TimeGrid.nowBarHeight|float|0|0.5|0|n=1
 PROBE|sw|TimeGrid.nowBarOffset|integer|0|3|0|n=1
@@ -1373,13 +1373,13 @@ PROBE|sw|TimeGrid.numColumns|integer|0|3|1|n=1
 PROBE|sw|TimeGrid.numRenderPasses|integer|1|3|0|n=1
 PROBE|sw|TimeGrid.numRows|integer|0|3|1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "TimeGrid.overlayBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|TimeGrid.overlayBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.overlayBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|TimeGrid.overlayHeight|float|0|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "TimeGrid.pastTimeScreenBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|TimeGrid.pastTimeScreenBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.pastTimeScreenBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|TimeGrid.pastTimeScreenBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "TimeGrid.programBackgroundBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|TimeGrid.programBackgroundBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.programBackgroundBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|TimeGrid.programFocused|integer|0|3|0|n=1
 PROBE|sw|TimeGrid.programFocusedDetails|assocarray|{focusChannelIndex=0,focusIndex=0}|{a=1}|invalid|n=1
 PROBE|sw|TimeGrid.programHorizMargin|float|14|0.5|0|n=1
@@ -1395,7 +1395,7 @@ PROBE|sw|TimeGrid.rowHeights|floatarray|[]|[1.5,2.5]|[]|n=1
 PROBE|sw|TimeGrid.rowSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
 PROBE|sw|TimeGrid.scrollingStatus|boolean|false|true|false|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "TimeGrid.sectionDividerBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|TimeGrid.sectionDividerBitmapUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.sectionDividerBitmapUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|TimeGrid.sectionDividerHeight|float|40|0.5|0|n=1
 PROBE|sw|TimeGrid.sectionDividerLeftOffset|float|0|0.5|0|n=1
 PROBE|sw|TimeGrid.sectionDividerMinWidth|float|117|0.5|0|n=1
@@ -1406,7 +1406,7 @@ PROBE|sw|TimeGrid.showLoadingDataFeedback|boolean|false|true|false|n=1
 PROBE|sw|TimeGrid.showPastTimeScreen|boolean|true|true|false|n=1
 PROBE|sw|TimeGrid.skipFocusAnimations|boolean|false|true|false|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "TimeGrid.timeBarBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|TimeGrid.timeBarBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.timeBarBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|TimeGrid.timeBarHeight|float|50|0.5|0|n=1
 PROBE|sw|TimeGrid.timeLabelColor|color|-103|287454020|-1|n=1
 PROBE|sw|TimeGrid.timeLabelOffset|float|14|0.5|0|n=1
@@ -1416,7 +1416,7 @@ BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "TimeGrid.vertFocusDirection": Type mi
 PROBE|sw|TimeGrid.vertFocusDirection|string|"none"|"up"|"up"|n=0
 PROBE|sw|TimeGrid.width|float|0|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "TimeGrid.wrapDividerBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|TimeGrid.wrapDividerBitmapUri|string|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.wrapDividerBitmapUri|uri|"common:/images/dividerHorizontal.9.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|TimeGrid.wrapDividerHeight|float|24|0.5|0|n=1
 PROBE|sw|TimeGrid.wrapDividerWidth|float|0|0.5|0|n=1
 PROBE|sw|Timer|fields=8
@@ -1428,22 +1428,22 @@ PROBE|sw|Timer.repeat|boolean|false|true|false|n=1
 PROBE|sw|Keyboard|fields=28
 PROBE|sw|Keyboard.focusBitmapBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Keyboard.focusBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Keyboard.focusBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Keyboard.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|Keyboard.focusedKeyColor|color|255|287454020|-1|n=1
 PROBE|sw|Keyboard.height|float|302|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Keyboard.keyboardBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Keyboard.keyboardBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Keyboard.keyboardBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|Keyboard.keyColor|color|-1|287454020|-1|n=1
 PROBE|sw|Keyboard.showTextEditBox|boolean|true|true|false|n=1
 PROBE|sw|Keyboard.text|string|""|"probe"|""|n=1
 PROBE|sw|Keyboard.width|float|942|0.5|0|n=1
 PROBE|sw|MiniKeyboard|fields=28
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "MiniKeyboard.focusBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|MiniKeyboard.focusBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MiniKeyboard.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|MiniKeyboard.focusedKeyColor|color|255|287454020|-1|n=1
 PROBE|sw|MiniKeyboard.height|float|470|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "MiniKeyboard.keyboardBitmapUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|MiniKeyboard.keyboardBitmapUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MiniKeyboard.keyboardBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|MiniKeyboard.keyColor|color|-1|287454020|-1|n=1
 PROBE|sw|MiniKeyboard.lowerCase|boolean|true|true|false|n=1
 PROBE|sw|MiniKeyboard.showTextEditBox|boolean|true|true|false|n=1
@@ -1482,7 +1482,7 @@ PROBE|sw|DynamicKeyGrid.focusVisible|boolean|true|true|false|n=1
 PROBE|sw|DynamicKeyGrid.horizWrap|boolean|false|true|false|n=1
 PROBE|sw|DynamicKeyGrid.jumpToKey|array|[]|[]|invalid|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "DynamicKeyGrid.keyDefinitionUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|DynamicKeyGrid.keyDefinitionUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|DynamicKeyGrid.keyDefinitionUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|DynamicKeyGrid.keyFocused|string|""|"probe"|""|n=1
 PROBE|sw|DynamicKeyGrid.keySelected|string|""|"probe"|""|n=1
 PROBE|sw|DynamicKeyGrid.mode|string|""|"probe"|""|n=1
@@ -1490,7 +1490,7 @@ PROBE|sw|DynamicKeyGrid.vertWrap|boolean|false|true|false|n=1
 PROBE|sw|TextEditBox|fields=29
 PROBE|sw|TextEditBox.active|boolean|false|true|false|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "TextEditBox.backgroundUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|TextEditBox.backgroundUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TextEditBox.backgroundUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|TextEditBox.clearOnDownKey|boolean|true|true|false|n=1
 PROBE|sw|TextEditBox.color|color|invalid|invalid|invalid|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "TextEditBox.cursorPosition": Type mismatch! pkg:/components/MainScene.brs(133)
@@ -1505,7 +1505,7 @@ PROBE|sw|TextEditBox.width|float|-1|0.5|0|n=1
 PROBE|sw|VoiceTextEditBox|fields=34
 PROBE|sw|VoiceTextEditBox.active|boolean|false|true|false|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "VoiceTextEditBox.backgroundUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|VoiceTextEditBox.backgroundUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|VoiceTextEditBox.backgroundUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|VoiceTextEditBox.clearOnDownKey|boolean|true|true|false|n=1
 PROBE|sw|VoiceTextEditBox.color|color|invalid|invalid|invalid|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "VoiceTextEditBox.cursorPosition": Type mismatch! pkg:/components/MainScene.brs(133)
@@ -1525,17 +1525,17 @@ PROBE|sw|VoiceTextEditBox.voiceToolTipWidth|float|214|0.5|0|n=1
 PROBE|sw|VoiceTextEditBox.width|float|-1|0.5|0|n=1
 PROBE|sw|Overhang|fields=41
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Overhang.backgroundUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Overhang.backgroundUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Overhang.backgroundUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|Overhang.clockColor|color|-16843009|287454020|-1|n=1
 PROBE|sw|Overhang.clockText|string|""|"probe"|""|n=1
 PROBE|sw|Overhang.color|color|0|287454020|-1|n=1
 PROBE|sw|Overhang.height|float|115|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Overhang.leftDividerUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Overhang.leftDividerUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Overhang.leftDividerUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|Overhang.leftDividerVertOffset|float|0|0.5|0|n=1
 PROBE|sw|Overhang.logoBaselineOffset|float|0|0.5|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Overhang.logoUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Overhang.logoUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Overhang.logoUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|Overhang.optionsAvailable|boolean|false|true|false|n=1
 PROBE|sw|Overhang.optionsColor|color|-16843009|287454020|-1|n=1
 PROBE|sw|Overhang.optionsDimColor|color|-16843111|287454020|-1|n=1
@@ -1544,7 +1544,7 @@ PROBE|sw|Overhang.optionsIconDimColor|color|-1|287454020|-1|n=1
 PROBE|sw|Overhang.optionsMaxWidth|float|0|0.5|0|n=1
 PROBE|sw|Overhang.optionsText|string|""|"probe"|""|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Overhang.rightDividerUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Overhang.rightDividerUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Overhang.rightDividerUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|Overhang.rightDividerVertOffset|float|0|0.5|0|n=1
 PROBE|sw|Overhang.showClock|boolean|true|true|false|n=1
 PROBE|sw|Overhang.showOptions|boolean|false|true|false|n=1
@@ -1636,7 +1636,7 @@ PROBE|sw|Video.timedMetaData2|assocarray|invalid|{a=1}|invalid|n=1
 PROBE|sw|Video.timedMetaDataSelectionKeys|stringarray|[]|["a","b"]|[]|n=1
 PROBE|sw|Video.timeToStartStreaming|time|0|12345|0|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Video.trickPlayBackgroundOverlay": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|Video.trickPlayBackgroundOverlay|string|""|"probe"|"probe"|n=0
+PROBE|sw|Video.trickPlayBackgroundOverlay|uri|""|"probe"|"probe"|n=0
 PROBE|sw|Video.videoFormat|string|""|"probe"|""|n=1
 PROBE|sw|Video.width|float|0|0.5|0|n=1
 PROBE|sw|Audio|fields=23
@@ -1664,32 +1664,32 @@ PROBE|sw|SoundEffect.loadStatus|string|"none"|"probe"|"probe"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "SoundEffect.state": Type mismatch! pkg:/components/MainScene.brs(133)
 PROBE|sw|SoundEffect.state|string|"none"|"probe"|"probe"|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "SoundEffect.uri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|SoundEffect.uri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|SoundEffect.uri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|SoundEffect.volume|integer|50|3|0|n=1
 PROBE|sw|TrickPlayBar|fields=27
 PROBE|sw|TrickPlayBar.blendColor|color|invalid|invalid|invalid|n=0
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "TrickPlayBar.filledBarImageUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|TrickPlayBar.filledBarImageUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TrickPlayBar.filledBarImageUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|TrickPlayBar.hashMarkBlendColor|color|-1|287454020|-1|n=1
 PROBE|sw|TrickPlayBar.hashMarkPositions|floatarray|[]|[1.5,2.5]|[]|n=1
 PROBE|sw|TrickPlayBar.liveFilledBarBlendColor|color|-1|287454020|-1|n=1
 PROBE|sw|TrickPlayBar.textColor|color|-16843009|287454020|-1|n=1
 PROBE|sw|TrickPlayBar.thumbBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "TrickPlayBar.trackImageUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|TrickPlayBar.trackImageUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TrickPlayBar.trackImageUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|TrickPlayBar.width|integer|1144|3|0|n=1
 PROBE|sw|ProgressBar|fields=27
 PROBE|sw|ProgressBar.emptyBarBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ProgressBar.emptyBarImageUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ProgressBar.emptyBarImageUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ProgressBar.emptyBarImageUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ProgressBar.filledBarBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ProgressBar.filledBarImageUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ProgressBar.filledBarImageUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ProgressBar.filledBarImageUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ProgressBar.height|float|0|0.5|0|n=1
 PROBE|sw|ProgressBar.percentage|integer|0|3|0|n=1
 PROBE|sw|ProgressBar.trackBlendColor|color|-1|287454020|-1|n=1
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "ProgressBar.trackImageUri": Type mismatch! pkg:/components/MainScene.brs(133)
-PROBE|sw|ProgressBar.trackImageUri|string|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ProgressBar.trackImageUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
 PROBE|sw|ProgressBar.width|float|0|0.5|0|n=1
 PROBE|sw|Animation|fields=14
 PROBE|sw|Animation.delay|float|0|0.5|0|n=1
@@ -1735,7 +1735,7 @@ PROBE|sw|ColorFieldInterpolator.reverse|boolean|false|true|false|n=1
 PROBE|sw|BusySpinner|fields=23
 PROBE|sw|BusySpinner.clockwise|boolean|true|true|false|n=1
 PROBE|sw|BusySpinner.spinInterval|float|2|0.5|0|n=1
-PROBE|sw|BusySpinner.uri|string|skipped
+PROBE|sw|BusySpinner.uri|uri|skipped
 PROBE|sw|added.a_integer|integer|0|3|0|n=1
 PROBE|sw|added.a_longinteger|longinteger|0|3|0|n=1
 PROBE|sw|added.a_float|float|0|0.5|0|n=1
@@ -1815,15 +1815,15 @@ PROBE|set|Label.text|setField|returns=true|""
 PROBE|set|Label.text|setFields|returns=true|""
 PROBE|set|Label.text|addReplace|returns=-|""
 PROBE|set|Label.text|update|returns=-|""
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Label.horizAlign": Type mismatch! pkg:/components/behave.brs(95)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Label.horizAlign": Type mismatch! pkg:/components/behave.brs(146)
 PROBE|set|Label.horizAlign|index|returns=-|"center"
-BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(97)
+BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(148)
 PROBE|set|Label.horizAlign|setField|returns=false|"center"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Label.horizAlign": Type mismatch! pkg:/components/behave.brs(99)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Label.horizAlign": Type mismatch! pkg:/components/behave.brs(150)
 PROBE|set|Label.horizAlign|setFields|returns=true|"center"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Label.horizAlign": Type mismatch! pkg:/components/behave.brs(101)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Label.horizAlign": Type mismatch! pkg:/components/behave.brs(152)
 PROBE|set|Label.horizAlign|addReplace|returns=-|"center"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Label.horizAlign": Type mismatch! pkg:/components/behave.brs(103)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Label.horizAlign": Type mismatch! pkg:/components/behave.brs(154)
 PROBE|set|Label.horizAlign|update|returns=-|"center"
 PROBE|set|Label.numLines|index|returns=-|0
 PROBE|set|Label.numLines|setField|returns=true|0
@@ -1835,15 +1835,15 @@ PROBE|set|Label.color|setField|returns=true|-1
 PROBE|set|Label.color|setFields|returns=true|-1
 PROBE|set|Label.color|addReplace|returns=-|-1
 PROBE|set|Label.color|update|returns=-|-1
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Group.translation": Type mismatch! pkg:/components/behave.brs(95)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Group.translation": Type mismatch! pkg:/components/behave.brs(146)
 PROBE|set|Group.translation|index|returns=-|[3,4]
-BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(97)
+BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(148)
 PROBE|set|Group.translation|setField|returns=false|[3,4]
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Group.translation": Type mismatch! pkg:/components/behave.brs(99)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Group.translation": Type mismatch! pkg:/components/behave.brs(150)
 PROBE|set|Group.translation|setFields|returns=true|[3,4]
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Group.translation": Type mismatch! pkg:/components/behave.brs(101)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Group.translation": Type mismatch! pkg:/components/behave.brs(152)
 PROBE|set|Group.translation|addReplace|returns=-|[3,4]
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Group.translation": Type mismatch! pkg:/components/behave.brs(103)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Group.translation": Type mismatch! pkg:/components/behave.brs(154)
 PROBE|set|Group.translation|update|returns=-|[3,4]
 PROBE|set|Group.visible|index|returns=-|false
 PROBE|set|Group.visible|setField|returns=true|false
@@ -1860,41 +1860,41 @@ PROBE|set|LabelList.jumpToItem|setField|returns=true|0
 PROBE|set|LabelList.jumpToItem|setFields|returns=true|0
 PROBE|set|LabelList.jumpToItem|addReplace|returns=-|0
 PROBE|set|LabelList.jumpToItem|update|returns=-|0
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Poster.uri": Type mismatch! pkg:/components/behave.brs(95)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Poster.uri": Type mismatch! pkg:/components/behave.brs(146)
 PROBE|set|Poster.uri|index|returns=-|"pkg:/images/poster.png"
-BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(97)
+BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(148)
 PROBE|set|Poster.uri|setField|returns=false|"pkg:/images/poster.png"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Poster.uri": Type mismatch! pkg:/components/behave.brs(99)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Poster.uri": Type mismatch! pkg:/components/behave.brs(150)
 PROBE|set|Poster.uri|setFields|returns=true|"pkg:/images/poster.png"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Poster.uri": Type mismatch! pkg:/components/behave.brs(101)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Poster.uri": Type mismatch! pkg:/components/behave.brs(152)
 PROBE|set|Poster.uri|addReplace|returns=-|"pkg:/images/poster.png"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Poster.uri": Type mismatch! pkg:/components/behave.brs(103)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Poster.uri": Type mismatch! pkg:/components/behave.brs(154)
 PROBE|set|Poster.uri|update|returns=-|"pkg:/images/poster.png"
 PROBE|set|TimeGrid.jumpToTime|index|returns=-|""
 PROBE|set|TimeGrid.jumpToTime|setField|returns=true|""
 PROBE|set|TimeGrid.jumpToTime|setFields|returns=true|""
 PROBE|set|TimeGrid.jumpToTime|addReplace|returns=-|""
 PROBE|set|TimeGrid.jumpToTime|update|returns=-|""
-BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(116)
+BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(167)
 PROBE|bh|setField|integer <- "1"|returns=true 5
-BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(116)
+BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(167)
 PROBE|bh|setField|integer <- "abc"|returns=true 5
-BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(116)
+BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(167)
 PROBE|bh|setField|integer <- {}|returns=true 5
 PROBE|bh|setField|boolean <- "abc"|returns=true false
-BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(116)
+BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(167)
 PROBE|bh|setField|boolean <- {}|returns=true true
-BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(116)
+BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(167)
 PROBE|bh|setField|string <- {}|returns=true "abc"
-BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(116)
+BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(167)
 PROBE|bh|setField|assocarray <- 5|returns=true {a=1}
-BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(116)
+BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: pkg:/components/behave.brs(167)
 PROBE|bh|setField|vector2d <- "abc"|returns=true [1,2]
 PROBE|bh|alias|aliasText|"" child=""
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Fields.aliasAlign": Type mismatch! pkg:/components/behave.brs(125)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Fields.aliasAlign": Type mismatch! pkg:/components/behave.brs(176)
 PROBE|bh|alias|aliasAlign|"center" child="center"
 PROBE|bh|alias|aliasLines|0 child=0
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Fields.aliasUri": Type mismatch! pkg:/components/behave.brs(125)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Fields.aliasUri": Type mismatch! pkg:/components/behave.brs(176)
 PROBE|bh|alias|aliasUri|"pkg:/images/poster.png" child="pkg:/images/poster.png"
 PROBE|bh|poster|loaded|"pkg:/images/poster.png" "ready" bitmap=100x60 rect=0,0,100,60
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Poster.uri": Type mismatch! pkg:/components/behave.brs(17)
@@ -1927,7 +1927,7 @@ PROBE|bh|list|rowHeights set|itemFocused=0 jump=5 rect=276,96,248,422
 PROBE|bh|list|rowHeights invalid []|itemFocused=0 jump=5 rect=276,96,248,332
 PROBE|bh|list|rowSpacings invalid []|itemFocused=0 jump=5 rect=276,96,248,152
 PROBE|bh|list|numRows invalid 1|itemFocused=0 jump=5 rect=276,96,248,38
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "LabelList.itemSize": Type mismatch! pkg:/components/behave.brs(164)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "LabelList.itemSize": Type mismatch! pkg:/components/behave.brs(215)
 PROBE|bh|list|itemSize invalid [200,30]|itemFocused=0 jump=5 rect=276,96,248,152
 PROBE|bh|list|event|itemFocused=0
 PROBE|bh|list|event|itemFocused=0
@@ -1941,14 +1941,14 @@ PROBE|bh|list|event|itemFocused=0
 PROBE|bh|list|rowlist start [0,0]|itemFocused=0 jump=-1 rect=278,78,444,164
 PROBE|bh|list|rowlist jump [2,3]|itemFocused=0 jump=-1 rect=278,78,444,164
 PROBE|bh|list|rowlist jump invalid [2,3]|itemFocused=0 jump=-1 rect=278,78,444,164
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "RowList.rowItemSize": Type mismatch! pkg:/components/behave.brs(209)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "RowList.rowItemSize": Type mismatch! pkg:/components/behave.brs(260)
 PROBE|bh|list|rowlist rowItemSize invalid [[90,30]]|itemFocused=0 jump=-1 rect=278,78,444,164
 PROBE|bh|timer|running|"start" fired=true
 PROBE|bh|anim|running|"start" "running"
 PROBE|bh|idle|running|"run" "run"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Timer.control": Type mismatch! pkg:/components/behave.brs(235)
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Animation.control": Type mismatch! pkg:/components/behave.brs(236)
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "IdleTask.control": Type mismatch! pkg:/components/behave.brs(237)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Timer.control": Type mismatch! pkg:/components/behave.brs(286)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Animation.control": Type mismatch! pkg:/components/behave.brs(287)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "IdleTask.control": Type mismatch! pkg:/components/behave.brs(288)
 PROBE|bh|timer|invalid|"start" fired=true
 PROBE|bh|anim|invalid|"start" "running"
 PROBE|bh|idle|invalid|"run" "run"
@@ -1956,7 +1956,7 @@ PROBE|bh|timer|duration invalid|0 fired=true
 PROBE|bh|buttons|focusButton 2|2 focused=2
 PROBE|bh|buttons|focusButton invalid|0 focused=0
 PROBE|bh|pinpad|6|6 rect=0,0,272,300
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PinPad.pinLength": Type mismatch! pkg:/components/behave.brs(269)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "PinPad.pinLength": Type mismatch! pkg:/components/behave.brs(320)
 PROBE|bh|pinpad|invalid|6 rect=0,0,272,300
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Label.horizAlign": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/WriterTask.xml(13)
 BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Label.translation": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/WriterTask.xml(15)
@@ -1966,4 +1966,304 @@ PROBE|bh|task|horizAlign|"center"
 PROBE|bh|task|numLines|0
 PROBE|bh|task|translation|[9,9]
 PROBE|bh|task|content.title|""
+PROBE|bh|added|node.integer|task reads 3 then 0
+PROBE|bh|added|node.longinteger|task reads 3 then 0
+PROBE|bh|added|node.float|task reads 0.5 then 0
+PROBE|bh|added|node.double|task reads 0.5 then 0
+PROBE|bh|added|node.boolean|task reads true then false
+PROBE|bh|added|node.string|task reads "probe" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_uri": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|node.uri|task reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|node.time|task reads 12345 then 0
+PROBE|bh|added|node.color|task reads 287454020 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_vector2d": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|node.vector2d|task reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_rect2d": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|node.rect2d|task reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|node.intarray|task reads [5,6] then []
+PROBE|bh|added|node.floatarray|task reads [1.5,2.5] then []
+PROBE|bh|added|node.boolarray|task reads [true,false] then []
+PROBE|bh|added|node.stringarray|task reads ["a","b"] then []
+PROBE|bh|added|node.colorarray|task reads [5,6] then [-1]
+PROBE|bh|added|node.timearray|task reads [5,6] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_vector2darray": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|node.vector2darray|task reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|node.array|task reads [1,2] then invalid
+PROBE|bh|added|node.assocarray|task reads {a=1} then invalid
+PROBE|bh|added|node.whole|task reads 0.5 0.5
+PROBE|bh|added|label.integer|task reads 3 then 0
+PROBE|bh|added|label.longinteger|task reads 3 then 0
+PROBE|bh|added|label.float|task reads 0.5 then 0
+PROBE|bh|added|label.double|task reads 0.5 then 0
+PROBE|bh|added|label.boolean|task reads true then false
+PROBE|bh|added|label.string|task reads "probe" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Label.f_uri": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|label.uri|task reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|label.time|task reads 12345 then 0
+PROBE|bh|added|label.color|task reads 287454020 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Label.f_vector2d": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|label.vector2d|task reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Label.f_rect2d": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|label.rect2d|task reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|label.intarray|task reads [5,6] then []
+PROBE|bh|added|label.floatarray|task reads [1.5,2.5] then []
+PROBE|bh|added|label.boolarray|task reads [true,false] then []
+PROBE|bh|added|label.stringarray|task reads ["a","b"] then []
+PROBE|bh|added|label.colorarray|task reads [5,6] then [-1]
+PROBE|bh|added|label.timearray|task reads [5,6] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Label.f_vector2darray": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|label.vector2darray|task reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|label.array|task reads [1,2] then invalid
+PROBE|bh|added|label.assocarray|task reads {a=1} then invalid
+PROBE|bh|added|label.whole|task reads 0.5 0.5
+PROBE|bh|added|layout.integer|task reads 3 then 0
+PROBE|bh|added|layout.longinteger|task reads 3 then 0
+PROBE|bh|added|layout.float|task reads 0.5 then 0
+PROBE|bh|added|layout.double|task reads 0.5 then 0
+PROBE|bh|added|layout.boolean|task reads true then false
+PROBE|bh|added|layout.string|task reads "probe" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "LayoutGroup.f_uri": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|layout.uri|task reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|layout.time|task reads 12345 then 0
+PROBE|bh|added|layout.color|task reads 287454020 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "LayoutGroup.f_vector2d": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|layout.vector2d|task reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "LayoutGroup.f_rect2d": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|layout.rect2d|task reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|layout.intarray|task reads [5,6] then []
+PROBE|bh|added|layout.floatarray|task reads [1.5,2.5] then []
+PROBE|bh|added|layout.boolarray|task reads [true,false] then []
+PROBE|bh|added|layout.stringarray|task reads ["a","b"] then []
+PROBE|bh|added|layout.colorarray|task reads [5,6] then [-1]
+PROBE|bh|added|layout.timearray|task reads [5,6] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "LayoutGroup.f_vector2darray": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|layout.vector2darray|task reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|layout.array|task reads [1,2] then invalid
+PROBE|bh|added|layout.assocarray|task reads {a=1} then invalid
+PROBE|bh|added|layout.whole|task reads 0.5 0.5
+PROBE|bh|added|shared.integer|task reads 3 then 0
+PROBE|bh|added|shared.longinteger|task reads 3 then 0
+PROBE|bh|added|shared.float|task reads 0.5 then 0
+PROBE|bh|added|shared.double|task reads 0.5 then 0
+PROBE|bh|added|shared.boolean|task reads true then false
+PROBE|bh|added|shared.string|task reads "probe" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_uri": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|shared.uri|task reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|shared.time|task reads 12345 then 0
+PROBE|bh|added|shared.color|task reads 287454020 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_vector2d": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|shared.vector2d|task reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_rect2d": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|shared.rect2d|task reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|shared.intarray|task reads [5,6] then []
+PROBE|bh|added|shared.floatarray|task reads [1.5,2.5] then []
+PROBE|bh|added|shared.boolarray|task reads [true,false] then []
+PROBE|bh|added|shared.stringarray|task reads ["a","b"] then []
+PROBE|bh|added|shared.colorarray|task reads [5,6] then [-1]
+PROBE|bh|added|shared.timearray|task reads [5,6] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_vector2darray": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|shared.vector2darray|task reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|shared.array|task reads [1,2] then invalid
+PROBE|bh|added|shared.assocarray|task reads {a=1} then invalid
+PROBE|bh|added|shared.whole|task reads 0.5 0.5
+PROBE|bh|added|global.integer|task reads 3 then 0
+PROBE|bh|added|global.longinteger|task reads 3 then 0
+PROBE|bh|added|global.float|task reads 0.5 then 0
+PROBE|bh|added|global.double|task reads 0.5 then 0
+PROBE|bh|added|global.boolean|task reads true then false
+PROBE|bh|added|global.string|task reads "probe" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_uri": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|global.uri|task reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|global.time|task reads 12345 then 0
+PROBE|bh|added|global.color|task reads 287454020 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_vector2d": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|global.vector2d|task reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_rect2d": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|global.rect2d|task reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|global.intarray|task reads [5,6] then []
+PROBE|bh|added|global.floatarray|task reads [1.5,2.5] then []
+PROBE|bh|added|global.boolarray|task reads [true,false] then []
+PROBE|bh|added|global.stringarray|task reads ["a","b"] then []
+PROBE|bh|added|global.colorarray|task reads [5,6] then [-1]
+PROBE|bh|added|global.timearray|task reads [5,6] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_vector2darray": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|global.vector2darray|task reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|global.array|task reads [1,2] then invalid
+PROBE|bh|added|global.assocarray|task reads {a=1} then invalid
+PROBE|bh|added|global.whole|task reads 0.5 0.5
+PROBE|bh|added|own.integer|task reads 3 then 0
+PROBE|bh|added|own.longinteger|task reads 3 then 0
+PROBE|bh|added|own.float|task reads 0.5 then 0
+PROBE|bh|added|own.double|task reads 0.5 then 0
+PROBE|bh|added|own.boolean|task reads true then false
+PROBE|bh|added|own.string|task reads "probe" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_uri": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|own.uri|task reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|own.time|task reads 12345 then 0
+PROBE|bh|added|own.color|task reads 287454020 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_vector2d": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|own.vector2d|task reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_rect2d": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|own.rect2d|task reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|own.intarray|task reads [5,6] then []
+PROBE|bh|added|own.floatarray|task reads [1.5,2.5] then []
+PROBE|bh|added|own.boolarray|task reads [true,false] then []
+PROBE|bh|added|own.stringarray|task reads ["a","b"] then []
+PROBE|bh|added|own.colorarray|task reads [5,6] then [-1]
+PROBE|bh|added|own.timearray|task reads [5,6] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_vector2darray": Type mismatch! pkg:/test/simulator/probes/invalid-field-probe/components/AdderTask.xml(35)
+PROBE|bh|added|own.vector2darray|task reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|own.array|task reads [1,2] then invalid
+PROBE|bh|added|own.assocarray|task reads {a=1} then invalid
+PROBE|bh|added|own.whole|task reads 0.5 0.5
+PROBE|bh|added|node.whole|0.5 0.5
+PROBE|bh|added|node.integer|render reads 0 then 0
+PROBE|bh|added|node.longinteger|render reads 0 then 0
+PROBE|bh|added|node.float|render reads 0 then 0
+PROBE|bh|added|node.double|render reads 0 then 0
+PROBE|bh|added|node.boolean|render reads false then false
+PROBE|bh|added|node.string|render reads "" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_uri": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|node.uri|render reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|node.time|render reads 0 then 0
+PROBE|bh|added|node.color|render reads -1 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_vector2d": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|node.vector2d|render reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_rect2d": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|node.rect2d|render reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|node.intarray|render reads [] then []
+PROBE|bh|added|node.floatarray|render reads [] then []
+PROBE|bh|added|node.boolarray|render reads [] then []
+PROBE|bh|added|node.stringarray|render reads [] then []
+PROBE|bh|added|node.colorarray|render reads [-1] then [-1]
+PROBE|bh|added|node.timearray|render reads [0] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_vector2darray": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|node.vector2darray|render reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|node.array|render reads invalid then invalid
+PROBE|bh|added|node.assocarray|render reads invalid then invalid
+PROBE|bh|added|label.whole|0.5 0.5
+PROBE|bh|added|label.integer|render reads 0 then 0
+PROBE|bh|added|label.longinteger|render reads 0 then 0
+PROBE|bh|added|label.float|render reads 0 then 0
+PROBE|bh|added|label.double|render reads 0 then 0
+PROBE|bh|added|label.boolean|render reads false then false
+PROBE|bh|added|label.string|render reads "" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Label.f_uri": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|label.uri|render reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|label.time|render reads 0 then 0
+PROBE|bh|added|label.color|render reads -1 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Label.f_vector2d": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|label.vector2d|render reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Label.f_rect2d": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|label.rect2d|render reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|label.intarray|render reads [] then []
+PROBE|bh|added|label.floatarray|render reads [] then []
+PROBE|bh|added|label.boolarray|render reads [] then []
+PROBE|bh|added|label.stringarray|render reads [] then []
+PROBE|bh|added|label.colorarray|render reads [-1] then [-1]
+PROBE|bh|added|label.timearray|render reads [0] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Label.f_vector2darray": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|label.vector2darray|render reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|label.array|render reads invalid then invalid
+PROBE|bh|added|label.assocarray|render reads invalid then invalid
+PROBE|bh|added|layout.whole|0.5 0.5
+PROBE|bh|added|layout.integer|render reads 0 then 0
+PROBE|bh|added|layout.longinteger|render reads 0 then 0
+PROBE|bh|added|layout.float|render reads 0 then 0
+PROBE|bh|added|layout.double|render reads 0 then 0
+PROBE|bh|added|layout.boolean|render reads false then false
+PROBE|bh|added|layout.string|render reads "" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "LayoutGroup.f_uri": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|layout.uri|render reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|layout.time|render reads 0 then 0
+PROBE|bh|added|layout.color|render reads -1 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "LayoutGroup.f_vector2d": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|layout.vector2d|render reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "LayoutGroup.f_rect2d": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|layout.rect2d|render reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|layout.intarray|render reads [] then []
+PROBE|bh|added|layout.floatarray|render reads [] then []
+PROBE|bh|added|layout.boolarray|render reads [] then []
+PROBE|bh|added|layout.stringarray|render reads [] then []
+PROBE|bh|added|layout.colorarray|render reads [-1] then [-1]
+PROBE|bh|added|layout.timearray|render reads [0] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "LayoutGroup.f_vector2darray": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|layout.vector2darray|render reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|layout.array|render reads invalid then invalid
+PROBE|bh|added|layout.assocarray|render reads invalid then invalid
+PROBE|bh|added|shared.whole|0.5 0.5
+PROBE|bh|added|shared.integer|render reads 0 then 0
+PROBE|bh|added|shared.longinteger|render reads 0 then 0
+PROBE|bh|added|shared.float|render reads 0 then 0
+PROBE|bh|added|shared.double|render reads 0 then 0
+PROBE|bh|added|shared.boolean|render reads false then false
+PROBE|bh|added|shared.string|render reads "" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_uri": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|shared.uri|render reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|shared.time|render reads 0 then 0
+PROBE|bh|added|shared.color|render reads -1 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_vector2d": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|shared.vector2d|render reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_rect2d": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|shared.rect2d|render reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|shared.intarray|render reads [] then []
+PROBE|bh|added|shared.floatarray|render reads [] then []
+PROBE|bh|added|shared.boolarray|render reads [] then []
+PROBE|bh|added|shared.stringarray|render reads [] then []
+PROBE|bh|added|shared.colorarray|render reads [-1] then [-1]
+PROBE|bh|added|shared.timearray|render reads [0] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_vector2darray": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|shared.vector2darray|render reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|shared.array|render reads invalid then invalid
+PROBE|bh|added|shared.assocarray|render reads invalid then invalid
+PROBE|bh|added|global.whole|0.5 0.5
+PROBE|bh|added|global.integer|render reads 0 then 0
+PROBE|bh|added|global.longinteger|render reads 0 then 0
+PROBE|bh|added|global.float|render reads 0 then 0
+PROBE|bh|added|global.double|render reads 0 then 0
+PROBE|bh|added|global.boolean|render reads false then false
+PROBE|bh|added|global.string|render reads "" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_uri": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|global.uri|render reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|global.time|render reads 0 then 0
+PROBE|bh|added|global.color|render reads -1 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_vector2d": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|global.vector2d|render reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_rect2d": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|global.rect2d|render reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|global.intarray|render reads [] then []
+PROBE|bh|added|global.floatarray|render reads [] then []
+PROBE|bh|added|global.boolarray|render reads [] then []
+PROBE|bh|added|global.stringarray|render reads [] then []
+PROBE|bh|added|global.colorarray|render reads [-1] then [-1]
+PROBE|bh|added|global.timearray|render reads [0] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_vector2darray": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|global.vector2darray|render reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|global.array|render reads invalid then invalid
+PROBE|bh|added|global.assocarray|render reads invalid then invalid
+PROBE|bh|added|own.whole|0.5 0.5
+PROBE|bh|added|own.integer|render reads 0 then 0
+PROBE|bh|added|own.longinteger|render reads 0 then 0
+PROBE|bh|added|own.float|render reads 0 then 0
+PROBE|bh|added|own.double|render reads 0 then 0
+PROBE|bh|added|own.boolean|render reads false then false
+PROBE|bh|added|own.string|render reads "" then ""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_uri": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|own.uri|render reads "pkg:/images/poster.png" then "pkg:/images/poster.png"
+PROBE|bh|added|own.time|render reads 0 then 0
+PROBE|bh|added|own.color|render reads -1 then -1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_vector2d": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|own.vector2d|render reads [11,12] then [11,12]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_rect2d": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|own.rect2d|render reads {height=4,width=3,x=1,y=2} then {height=4,width=3,x=1,y=2}
+PROBE|bh|added|own.intarray|render reads [] then []
+PROBE|bh|added|own.floatarray|render reads [] then []
+PROBE|bh|added|own.boolarray|render reads [] then []
+PROBE|bh|added|own.stringarray|render reads [] then []
+PROBE|bh|added|own.colorarray|render reads [-1] then [-1]
+PROBE|bh|added|own.timearray|render reads [0] then [0]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "Node.f_vector2darray": Type mismatch! pkg:/components/behave.brs(123)
+PROBE|bh|added|own.vector2darray|render reads [[1,2],[3,4]] then [[1,2],[3,4]]
+PROBE|bh|added|own.array|render reads invalid then invalid
+PROBE|bh|added|own.assocarray|render reads invalid then invalid
 PROBE|done

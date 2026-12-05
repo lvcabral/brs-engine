@@ -511,7 +511,7 @@ export class Node extends RoSGNode implements BrsValue {
         const mapKey = index.toLowerCase();
         const fieldType = kind ?? FieldKind.fromBrsType(value);
         let field = this.resolveField(mapKey);
-        if (field && field.getType() !== FieldKind.String && isBrsString(value)) {
+        if (field && !FieldKind.holdsString(field.getType()) && isBrsString(value)) {
             value = getBrsValueFromFieldType(field.getType(), value.getValue(), field.getValue());
         }
         let errorMsg = "";
@@ -578,6 +578,7 @@ export class Node extends RoSGNode implements BrsValue {
      * @param fieldName Field name to mutate.
      * @param value Value to assign.
      * @param hidden Optional hidden flag override applied when creating the field.
+     * @param kind Declared type, used when creating the field. Inferred from the value when omitted.
      */
     setValueSilent(fieldName: string, value: BrsType, hidden?: boolean, kind?: FieldKind) {
         const mapKey = fieldName.toLowerCase();
@@ -588,9 +589,9 @@ export class Node extends RoSGNode implements BrsValue {
                 field.setHidden(hidden);
             }
         } else {
-            // Prefer the value-inferred kind; fall back to the explicit kind (e.g. from serialized
-            // field metadata) so fields holding `invalid` are still created with their declared type.
-            const fieldType = FieldKind.fromBrsType(value) ?? kind;
+            // The declared kind wins: a color holds an integer and a vector2d an array, so the value alone
+            // would create the field with another type.
+            const fieldType = kind ?? FieldKind.fromBrsType(value);
             if (fieldType) {
                 field = new Field(fieldName, value, fieldType, false, false, hidden ?? false);
             }
@@ -752,9 +753,6 @@ export class Node extends RoSGNode implements BrsValue {
                 this.setValueSilent(fieldName, defaultValue, undefined, fieldKind);
             } else {
                 this.setValue(fieldName, defaultValue, alwaysNotify, fieldKind, sync);
-            }
-            if (type.toLowerCase() === "uri") {
-                this.fields.get(fieldName.toLowerCase())?.markUri();
             }
             this.makeDirty();
         }
@@ -2627,12 +2625,7 @@ export class Node extends RoSGNode implements BrsValue {
                     spec.set(mapKey, field);
                 }
             } else {
-                const value = getBrsValueFromFieldType(field.type, field.value);
-                const isUri = field.type === "uri";
-                this.fields.set(
-                    mapKey,
-                    new Field(field.name, value, fieldType, !!field.alwaysNotify, true, false, false, isUri)
-                );
+                this.fields.set(mapKey, this.fieldFromModel(field, fieldType));
             }
         }
         this.hiddenFieldSpec = spec;
@@ -2658,15 +2651,19 @@ export class Node extends RoSGNode implements BrsValue {
         if (!fieldType) {
             return undefined;
         }
-        const value = getBrsValueFromFieldType(model.type, model.value);
         // Materialize with the model's real flags (system + hidden), reproducing exactly the eager
         // `Field` the constructor used to create. The field's own getValue/setValue/addObserver clear
         // `hidden` on first real access, just as before — so a type-check-only resolve (canAcceptValue)
         // leaves it hidden and it stays out of getFields until genuinely read or written.
-        const isUri = model.type === "uri";
-        const field = new Field(model.name, value, fieldType, !!model.alwaysNotify, true, !!model.hidden, false, isUri);
+        const field = this.fieldFromModel(model, fieldType);
         this.fields.set(mapKey, field);
         return field;
+    }
+
+    /** Builds the system field a built-in default declares. */
+    private fieldFromModel(model: FieldModel, kind: FieldKind): Field {
+        const value = getBrsValueFromFieldType(model.type, model.value);
+        return new Field(model.name, value, kind, !!model.alwaysNotify, true, !!model.hidden);
     }
 
     /**

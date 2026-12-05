@@ -69,11 +69,62 @@ function behaveStep() as boolean
         say("task", "numLines", show(m.target.numLines))
         say("task", "translation", show(m.target.translation))
         say("task", "content.title", show(m.taskContent.title))
-    else if b > 81
+    else if b = 82
+        startAdder()
+    else if b = 83
+        if not m.adder.finished
+            m.b-- ' still running: look again at the next step
+        else
+            showAdded()
+        end if
+    else if b > 83
         return false
     end if
     return true
 end function
+
+' Fields added with addField(), then `invalid` written from a Task. The Task adds the fields to `node`, `label` and
+' `layout`, which render created, and to a node of its own. Render adds the fields of `shared`
+' and of `global`, which the Task reads from m.global.
+sub startAdder()
+    m.adder = CreateObject("roSGNode", "AdderTask")
+    m.adder.node = CreateObject("roSGNode", "Node")
+    m.adder.label = add("Label", {})
+    m.adder.layout = add("LayoutGroup", {})
+    m.adder.shared = nodeWithFields()
+    m.global.addFields({ probeNode: nodeWithFields() })
+    m.adder.control = "run"
+end sub
+
+' One field per type, plus two that hold a whole number: their type doesn't show in the value.
+function nodeWithFields() as object
+    node = CreateObject("roSGNode", "Node")
+    for each kind in addedKinds()
+        node.addField("f_" + kind, kind, false)
+        node["f_" + kind] = sampleFor("f_" + kind, kind)
+    end for
+    node.addField("wholeFloat", "float", false)
+    node.addField("wholeDouble", "double", false)
+    node.wholeFloat = 3
+    node.wholeDouble = 3
+    return node
+end function
+
+' What render reads afterwards, and again after render writes a value and `invalid` itself.
+sub showAdded()
+    for each where in ["node", "label", "layout", "shared", "global", "own"]
+        node = m.adder[where]
+        if where = "global" then node = m.global.probeNode
+        say("added", where + ".whole", show(node.wholeFloat) + " " + show(node.wholeDouble))
+        for each kind in addedKinds()
+            key = "f_" + kind
+            before = show(node[key])
+            node[key] = sampleFor(key, kind)
+            node[key] = invalid
+            say("added", where + "." + kind, "render reads " + before + " then " + show(node[key]))
+        end for
+    end for
+end sub
 
 ' Every way to write a field, for one field of each kind. Type mismatch messages show up between the lines.
 sub setters()

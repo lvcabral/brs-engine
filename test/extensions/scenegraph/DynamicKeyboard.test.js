@@ -66,7 +66,7 @@ describe("Dynamic voice keyboards", () => {
             const grid = SGNodeFactory.createNode("DynamicKeyGrid");
             const fields = grid.getNodeFields();
             const expected = [
-                ["keyDefinitionUri", "string", ""], // "uri" fields are stored as the String kind
+                ["keyDefinitionUri", "uri", ""],
                 ["mode", "string", ""],
                 ["focusVisible", "boolean", true],
                 ["horizWrap", "boolean", false],

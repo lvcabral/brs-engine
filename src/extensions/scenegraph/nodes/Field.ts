@@ -31,7 +31,7 @@ import {
 } from "brs-engine";
 import { Node } from "./Node";
 import { RoSGNodeEvent } from "../events/RoSGNodeEvent";
-import { getValueKindFromFieldType } from "../factory/NodeFactory";
+import { getBrsValueFromFieldType, getValueKindFromFieldType } from "../factory/NodeFactory";
 import { fromAssociativeArray, toAssociativeArray, jsValueOf } from "../factory/Serializer";
 import { BrsCallback, FieldKind, isContentNode, isFont } from "../SGTypes";
 import { convertHexColor } from "../SGUtil";
@@ -324,8 +324,7 @@ export class Field {
         private readonly alwaysNotify: boolean = false,
         private readonly system: boolean = false,
         private hidden: boolean = false,
-        private valueRef: boolean = false,
-        private uri: boolean = false
+        private valueRef: boolean = false
     ) {
         this.value = this.convertValue(value);
         this.noteTransformDetach();
@@ -352,11 +351,6 @@ export class Field {
 
     isSystem() {
         return this.system;
-    }
-
-    /** Marks a string field declared with the `uri` type, which doesn't take `invalid`. */
-    markUri() {
-        this.uri = true;
     }
 
     isAlwaysNotify() {
@@ -387,7 +381,7 @@ export class Field {
     /**
      * Builds an independent Field with this one's metadata and value — every attribute travels by
      * construction, so a newly added one cannot silently vanish from a copy the way hand-passing the
-     * positional constructor arguments dropped `valueRef`. A container value is copied so the new
+     * 7 positional constructor arguments dropped `valueRef`. A container value is copied so the new
      * Field owns its storage (a by-ref field would otherwise hand the same AA to both
      * `orig.getRef()` and `clone.getRef()`). NOT carried: `container` and the observer collections.
      * @returns An independent Field with this field's name, type, flags and value.
@@ -397,16 +391,7 @@ export class Field {
             this.value instanceof RoAssociativeArray || this.value instanceof RoArray
                 ? this.value.deepCopy()
                 : this.value;
-        return new Field(
-            this.name,
-            owned,
-            this.type,
-            this.alwaysNotify,
-            this.system,
-            this.hidden,
-            this.valueRef,
-            this.uri
-        );
+        return new Field(this.name, owned, this.type, this.alwaysNotify, this.system, this.hidden, this.valueRef);
     }
 
     /**
@@ -550,7 +535,7 @@ export class Field {
             (isBrsBoolean(this.value) && isBrsString(value))
         ) {
             return true;
-        } else if (this.type === FieldKind.String && isStringComp(value)) {
+        } else if (FieldKind.holdsString(this.type) && isStringComp(value)) {
             return true;
         } else if (this.type === FieldKind.StringArray && value instanceof RoArray) {
             return value.elements.every((element) => isBrsString(element));
@@ -743,14 +728,18 @@ export class Field {
 
     private convertValue(value: BrsType) {
         if (isInvalid(value)) {
-            value = this.valueForInvalid() ?? value;
+            // Keeps the caller's `invalid` when that is what the field holds: every new node has such fields.
+            const stored = this.valueForInvalid();
+            if (stored && !isInvalid(stored)) {
+                value = stored;
+            }
         }
         if (isAnyNumber(value) && value.kind !== getValueKindFromFieldType(this.type)) {
             if (isBoxedNumber(value)) {
                 value = value.unbox();
             }
             value = this.convertNumber(value);
-        } else if (isBrsBoolean(value) && this.type === FieldKind.String) {
+        } else if (isBrsBoolean(value) && FieldKind.holdsString(this.type)) {
             value = new BrsString(value.toBoolean() ? "1" : "0");
         } else if (isBrsString(value) && this.type === FieldKind.Boolean) {
             value = BrsBoolean.from(value.getValue().toLowerCase() === "true");
@@ -764,7 +753,7 @@ export class Field {
             value = this.convertVector2DArray(value);
         } else if (this.type === FieldKind.ColorArray && value instanceof RoArray) {
             value = this.convertColorArray(value);
-        } else if (this.type === FieldKind.String && isStringComp(value)) {
+        } else if (FieldKind.holdsString(this.type) && isStringComp(value)) {
             value = new BrsString(value.getValue());
         } else if (this.type === FieldKind.Font && value instanceof Node && !isFont(value)) {
             // A device stores invalid for a node that is not a Font, without a type mismatch warning.
@@ -781,10 +770,11 @@ export class Field {
      * the field doesn't take `invalid` and keeps its value. DEVICE-MEASURED, `invalid-field-probe`.
      */
     valueForInvalid(): BrsType | undefined {
-        if (this.uri || (this.system && KeptOnInvalid.has(this.name.toLowerCase()))) {
+        if (this.system && KeptOnInvalid.has(this.name.toLowerCase())) {
             return undefined;
         }
         switch (this.type) {
+            case FieldKind.Uri:
             case FieldKind.Vector2D:
             case FieldKind.Vector2DArray:
             case FieldKind.Rect2D:
@@ -792,33 +782,20 @@ export class Field {
             case FieldKind.Interface:
             case FieldKind.Object:
                 return undefined;
-            case FieldKind.String:
-                return new BrsString("");
-            case FieldKind.Int32:
-                // A grid has at least one row and one column.
-                return new Int32(this.system && GridCounts.has(this.name.toLowerCase()) ? 1 : 0);
-            case FieldKind.Int64:
-                return new Int64(0);
-            case FieldKind.Float:
-                return new Float(0);
-            case FieldKind.Double:
-            case FieldKind.Time:
-                return new Double(0);
-            case FieldKind.Boolean:
-                return BrsBoolean.False;
-            case FieldKind.Color:
-                return new Int32(-1);
-            case FieldKind.IntArray:
-            case FieldKind.FloatArray:
-            case FieldKind.BoolArray:
-            case FieldKind.StringArray:
-                return new RoArray([]);
+            case FieldKind.Node:
+            case FieldKind.Font:
+            case FieldKind.Array:
+            case FieldKind.AssocArray:
+                return BrsInvalid.Instance;
             case FieldKind.ColorArray:
                 return new RoArray([new Int32(-1).box()]);
             case FieldKind.TimeArray:
                 return new RoArray([new Double(0).box()]);
             default:
-                return BrsInvalid.Instance;
+                // A grid has at least one row and one column.
+                return this.system && GridCounts.has(this.name.toLowerCase())
+                    ? new Int32(1)
+                    : getBrsValueFromFieldType(this.type);
         }
     }
 
@@ -832,7 +809,7 @@ export class Field {
             newValue = new Int64(value.getValue());
         } else if (this.type === FieldKind.Double) {
             newValue = new Double(value.getValue());
-        } else if (this.type === FieldKind.String) {
+        } else if (FieldKind.holdsString(this.type)) {
             newValue = new BrsString(value.toString());
         } else if (this.type === FieldKind.IntArray || this.type === FieldKind.ColorArray) {
             newValue = new RoArray([new Int32(value.getValue()).box()]);

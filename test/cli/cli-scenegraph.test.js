@@ -1175,6 +1175,22 @@ describe.concurrent("cli scenegraph", () => {
         expect(lines).toContain("=== Task Global Observe Repro Complete ===");
     }, 30000);
 
+    it("Keeps the declared type of added fields on both sides of a Task", async () => {
+        let command = ["node", brsCliPath, "-r task-added-field-types-app", "source/main.brs", "-c 0"].join(" ");
+
+        let { stdout } = await exec(command, {
+            cwd: path.join(__dirname, "resources"),
+        });
+        // As on a device (invalid-field-probe). A copy typed after its value would reset the color to 0, lose the
+        // uri and the rect2d, and cut 0.5 to 0 in the float that held 3.
+        const lines = stdout.split("\n").map((line) => line.trimEnd());
+        for (const where of ["label", "shared", "own"]) {
+            expect(lines).toContain(`${where} after the task: [-1,"pkg:/a.png",3,[],0.5]`);
+            expect(lines).toContain(`${where} after render: [-1,"pkg:/a.png",3,[],3]`);
+        }
+        expect(lines).toContain("=== Complete ===");
+    }, 30000);
+
     it("Rendezvouses a m.global field another task added after this task's own launch (#1219)", async () => {
         let command = ["node", brsCliPath, "-r task-global-late-field-app", "source/main.brs", "-c 0"].join(" ");
 

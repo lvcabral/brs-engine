@@ -224,9 +224,9 @@ export class Group extends Node {
         }
     }
 
-    setValueSilent(fieldName: string, value: BrsType): void {
+    setValueSilent(fieldName: string, value: BrsType, hidden?: boolean, kind?: FieldKind): void {
         this.isDirty = true;
-        super.setValueSilent(fieldName, value);
+        super.setValueSilent(fieldName, value, hidden, kind);
     }
 
     getDimensions() {

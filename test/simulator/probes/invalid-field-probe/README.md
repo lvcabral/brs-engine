@@ -70,7 +70,10 @@ doesn't tell which.
 - A rejected write leaves everything alone: a `Poster` keeps its image, `loadStatus` and bitmap size, and a running
   Timer, Animation or Task keeps running after `control = invalid`.
 - A rejected write logs a type mismatch on every path. `setField()` returns `false` for it, `setFields()` returns `true`.
-- Aliases follow the field they point to. A write from a Task gives the same results.
+- Aliases follow the field they point to.
+- The thread makes no difference (`added` lines): fields added with `addField()` by render or by a Task, on a node of either
+  one or on a node in `m.global`, keep their declared type on both, so `invalid` gives the results above everywhere. A Task
+  can also write 0.5 to a float or double that render set to 3.
 
 The engine matches all of the above (`valueForInvalid` in `Field.ts`, `assignValue` in `Node.ts`). What still differs in
 `engine-trace.txt`:
