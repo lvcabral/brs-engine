@@ -5,8 +5,11 @@ import { Label } from "./Label";
 import { Font } from "./Font";
 import { rotateTranslation } from "../SGUtil";
 
-const utf8 = new TextEncoder();
+const utf8Encoder = new TextEncoder();
 const utf8Decoder = new TextDecoder();
+const Ellipsis = utf8Encoder.encode("...");
+const BoundaryEllipsis = utf8Encoder.encode(" ...");
+const Space = 0x20;
 
 /**
  * MonospaceLabel draws a single line of text with every character spaced at a fixed
@@ -16,7 +19,8 @@ const utf8Decoder = new TextDecoder();
  *
  * A device lays the text out per UTF-8 byte: every byte takes a cell, only ASCII bytes draw a
  * glyph, and the ellipsis cut counts bytes. It always ellipsizes with "...", ignoring the
- * inherited `ellipsisText` (test/simulator/probes/monospace-grapheme-probe).
+ * inherited `ellipsisText`. With `ellipsizeOnBoundary` it matches break characters byte by byte
+ * (test/simulator/probes/monospace-grapheme-probe).
  */
 export class MonospaceLabel extends Label {
     readonly defaultFields: FieldModel[] = [
@@ -70,17 +74,16 @@ export class MonospaceLabel extends Label {
         // If characterWidth is zero, use the natural width of the font's 'M' character.
         const cellWidth = characterWidth > 0 ? characterWidth : drawFont.measureTextWidth("M").width;
 
-        let cells = utf8.encode(text);
+        let cells = utf8Encoder.encode(text);
         let ellipsized = false;
         if (rect.width > 0 && cellWidth > 0 && cells.length * cellWidth > rect.width) {
-            const ellipsisCells = utf8.encode("...");
             const maxCells = Math.floor(rect.width / cellWidth);
-            let kept = withoutPartialSequence(cells.subarray(0, Math.max(0, maxCells - ellipsisCells.length)));
-            if (ellipsizeOnBoundary) {
-                // a break byte can match inside another character's sequence
-                kept = withoutPartialSequence(this.trimToBoundary(kept, wordBreakChars));
-            }
-            cells = new Uint8Array([...kept, ...ellipsisCells]);
+            const tail = ellipsizeOnBoundary ? BoundaryEllipsis : Ellipsis;
+            const head = cells.subarray(0, Math.max(0, maxCells - tail.length));
+            const kept = ellipsizeOnBoundary ? keptToBoundary(head, wordBreakChars) : withoutPartialSequence(head);
+            cells = new Uint8Array(kept.length + tail.length);
+            cells.set(kept);
+            cells.set(tail, kept.length);
             text = utf8Decoder.decode(cells);
             ellipsized = true;
         }
@@ -134,13 +137,20 @@ export class MonospaceLabel extends Label {
         this.setEllipsized(ellipsized);
         return { text, width: totalWidth, height: lineHeight, ellipsized };
     }
+}
 
-    /** Trims trailing partial word back to the last word-break byte (space, hyphen, or any in wordBreakChars). */
-    private trimToBoundary(cells: Uint8Array, wordBreakChars: string): Uint8Array {
-        const breakSet = new Set(utf8.encode(" -" + wordBreakChars));
-        const last = cells.findLastIndex((cell) => breakSet.has(cell));
-        return last === -1 ? cells : cells.subarray(0, last);
+/**
+ * Keeps `cells` up to the last break byte (space, hyphen or any byte of `wordBreakChars`, even
+ * one inside another character), dropping a space but keeping any other break. Keeps nothing
+ * when there is no break.
+ */
+function keptToBoundary(cells: Uint8Array, wordBreakChars: string): Uint8Array {
+    const breakBytes = utf8Encoder.encode(" -" + wordBreakChars);
+    const last = cells.findLastIndex((cell) => breakBytes.includes(cell));
+    if (last === -1) {
+        return cells.subarray(0, 0);
     }
+    return cells.subarray(0, cells[last] === Space ? last : last + 1);
 }
 
 /** Drops a UTF-8 sequence cut short at the end of `cells`: its bytes take no cells. */

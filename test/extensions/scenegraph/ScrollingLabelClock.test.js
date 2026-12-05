@@ -115,23 +115,20 @@ describe("ScrollingLabel marquee across pass kinds", () => {
     });
 
     test("text less than a rounded pixel wider than maxWidth stays ellipsized at rest", () => {
-        // Find a text whose width rounds down to a whole pixel W yet still overflows W.
-        let label;
-        for (let n = 5; n < 60 && !label; n++) {
-            const text = "Wide " + "il".repeat(n);
+        const measured = (text, width = 0) => {
             const probe = SGNodeFactory.createNode("Label");
+            probe.setValue("width", new Int32(width));
             probe.setValue("text", new BrsString(text));
-            const rounded = probe.getMeasured().width;
-            const boxed = SGNodeFactory.createNode("Label");
-            boxed.setValue("width", new Int32(rounded));
-            boxed.setValue("text", new BrsString(text));
-            if (boxed.getMeasured().ellipsized) {
-                label = SGNodeFactory.createNode("ScrollingLabel");
-                label.setValue("maxWidth", new Int32(rounded));
-                label.setValue("text", new BrsString(text));
-            }
-        }
-        expect(label).toBeDefined();
+            return probe.getMeasured();
+        };
+        // A text whose width rounds down to a whole pixel W yet still overflows W.
+        const text = Array.from({ length: 55 }, (_, i) => "Wide " + "il".repeat(i + 5)).find(
+            (t) => measured(t, measured(t).width).ellipsized
+        );
+        expect(text).toBeDefined();
+        const label = SGNodeFactory.createNode("ScrollingLabel");
+        label.setValue("maxWidth", new Int32(measured(text).width));
+        label.setValue("text", new BrsString(text));
         const atRest = paintAndCapture(label);
         expect(atRest.text.endsWith("...")).toBe(true);
         for (const step of [3000, 500, 1500, 3000]) {

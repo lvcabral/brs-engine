@@ -24,18 +24,23 @@ function createNode(type, fields) {
     return node;
 }
 
-/** Renders the node with a stub draw surface, returning the drawn texts in order. */
-function drawnTexts(node) {
-    const texts = [];
+/** Renders the node with a stub draw surface, returning each drawn text and its x, in order. */
+function drawnRuns(node) {
+    const runs = [];
     const draw2D = {
         pushClip() {},
         popClip() {},
-        doDrawRotatedText(text) {
-            texts.push(text);
+        doDrawRotatedText(text, x) {
+            runs.push({ text, x });
         },
     };
     node.renderNode(fakeInterpreter, [0, 0], 0, 1, draw2D);
-    return texts;
+    return runs;
+}
+
+/** The texts drawn by the node, in order. */
+function drawnTexts(node) {
+    return drawnRuns(node).map((run) => run.text);
 }
 
 /** The width of a text in FONT with no width limit. */
@@ -93,14 +98,7 @@ describe("text fitting cuts between whole characters", () => {
             horizAlign: new BrsString("right"),
             text: new BrsString("Wrapped text that runs well past two lines of this narrow box"),
         });
-        const lines = [];
-        const draw2D = {
-            doDrawRotatedText(text, x) {
-                lines.push({ text, x });
-            },
-        };
-        label.renderNode(fakeInterpreter, [0, 0], 0, 1, draw2D);
-        const last = lines.at(-1);
+        const last = drawnRuns(label).at(-1);
         expect(last.text.endsWith("...")).toBe(true);
         expect(last.x + widthOf(last.text)).toBeCloseTo(200, 0);
     });

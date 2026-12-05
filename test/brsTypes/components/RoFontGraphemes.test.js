@@ -4,9 +4,10 @@
  * pins that assumption against the runtime's segmenter, so a Unicode or ICU change that makes a
  * character in that range join a neighbour fails here instead of silently splitting clusters.
  */
+const { graphemeBoundaries } = require("../../testUtils/textFitting");
+
 describe("RoFont grapheme fast path", () => {
-    const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
-    const count = (text) => [...segmenter.segment(text)].length;
+    const count = (text) => graphemeBoundaries(text).length - 1;
 
     it("treats every character below U+0300 except CR as a cluster of its own", () => {
         const joining = [];

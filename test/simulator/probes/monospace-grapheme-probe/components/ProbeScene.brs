@@ -19,33 +19,30 @@ sub init()
         ["cut-ascii", "abcdefghijkl", 280],
         ["cut-ellipsis-char", "abcdefghijkl", 280, Chr(8230)], ' ellipsisText = U+2026
         ["cut-ellipsis-ascii", "abcdefghijkl", 280, "~~"],
+        ' ellipsizeOnBoundary: [name, text, width, ellipsisText, wordBreakChars]
+        ["boundary-space", "ab cdefghijkl", 280, invalid, ""],
+        ["boundary-hyphen", "ab-cdefghijkl", 280, invalid, ""],
+        ' en dash break char (E2 80 93); right single quote (E2 80 99) shares its 0x80 byte
+        ["boundary-dash", "ab" + Chr(8217) + "cdefgh", 400, invalid, Chr(8211)],
+    ]
+    ' ellipsizeOnBoundary rows, second column. Break bytes are matched one byte at a time:
+    ' U+07DF (DF 9F) shares its 9F byte with the emoji's F0 9F 98 80.
+    boundary = [
+        ["boundary-early-hyphen", "a-bcdefghij", 280, invalid, ""],
+        ["boundary-last-hyphen", "abc-efghij", 280, invalid, ""],
+        ["boundary-none", "abcdefghijkl", 280, invalid, ""],
+        ["boundary-emoji", "ab" + smile + "cdefghij", 400, invalid, Chr(&h7DF)],
     ]
     m.labels = []
     y = 40
     for each c in cases
-        caption = m.top.createChild("Label")
-        caption.font = "font:SmallestSystemFont"
-        caption.color = "0xA0A0A0FF"
-        caption.text = c[0]
-        caption.translation = [60, y + 14]
-        if c[2] > 0
-            bar = m.top.createChild("Rectangle")
-            bar.color = "0x3080FFFF"
-            bar.translation = [360, y - 4]
-            bar.width = c[2]
-            bar.height = 4
-        end if
-        label = m.top.createChild("MonospaceLabel")
-        label.font = "font:LargeSystemFont"
-        label.color = "0xFFFFFFFF"
-        label.characterWidth = 40
-        label.width = c[2]
-        if c.Count() > 3 then label.ellipsisText = c[3]
-        label.text = c[1]
-        label.translation = [360, y]
-        print "PROBE|"; c[0]; "|width="; label.localBoundingRect().width; "|ellipsized="; label.isTextEllipsized
-        m.labels.push([c[0], label])
-        y = y + 86
+        addRow(c, 60, 360, y)
+        y = y + 70
+    end for
+    y = 180
+    for each c in boundary
+        addRow(c, 960, 1300, y)
+        y = y + 90
     end for
     ' A plain Label as a control for when isTextEllipsized is set.
     plain = m.top.createChild("Label")
@@ -59,6 +56,37 @@ sub init()
     m.timer.duration = 1
     m.timer.observeField("fire", "onRendered")
     m.timer.control = "start"
+end sub
+
+' One captioned MonospaceLabel: [name, text, width, ellipsisText, wordBreakChars]. A width
+' draws a bar above the label; a wordBreakChars entry turns on ellipsizeOnBoundary.
+sub addRow(c as object, captionX as integer, x as integer, y as integer)
+    caption = m.top.createChild("Label")
+    caption.font = "font:SmallestSystemFont"
+    caption.color = "0xA0A0A0FF"
+    caption.text = c[0]
+    caption.translation = [captionX, y + 10]
+    if c[2] > 0
+        bar = m.top.createChild("Rectangle")
+        bar.color = "0x3080FFFF"
+        bar.translation = [x, y - 4]
+        bar.width = c[2]
+        bar.height = 4
+    end if
+    label = m.top.createChild("MonospaceLabel")
+    label.font = "font:LargeSystemFont"
+    label.color = "0xFFFFFFFF"
+    label.characterWidth = 40
+    label.width = c[2]
+    if c.Count() > 3 and c[3] <> invalid then label.ellipsisText = c[3]
+    if c.Count() > 4
+        label.ellipsizeOnBoundary = true
+        label.wordBreakChars = c[4]
+    end if
+    label.text = c[1]
+    label.translation = [x, y]
+    print "PROBE|"; c[0]; "|width="; label.localBoundingRect().width; "|ellipsized="; label.isTextEllipsized
+    m.labels.push([c[0], label])
 end sub
 
 ' isTextEllipsized again after the labels have been rendered.

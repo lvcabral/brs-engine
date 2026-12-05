@@ -33,8 +33,18 @@ The device lays MonospaceLabel text out per **UTF-8 byte**:
         bytes of 😀, and shows `A...` with the dots in cells 1–3.
 -   **`ellipsisText` is ignored.** Both custom ellipsis rows draw `abcd...`, exactly like the
     default row, so a MonospaceLabel always ellipsizes with `...`.
+-   **`ellipsizeOnBoundary` reserves `" ..."` and matches break bytes.** The `boundary-*` rows
+    (four of them in the second column) show the rule:
+    -   The device looks for the last break byte in the first `floor(width / characterWidth) − 4`
+        bytes. Break bytes are space, `-`, and every byte of `wordBreakChars`, even when that
+        byte sits inside another character.
+    -   It keeps the text up to that byte, without a space but with any other break, then adds
+        `" ..."`. `ab cd…` becomes `ab ...` and `ab-cd…` becomes `ab- ...`.
+    -   A matched byte inside a character keeps its sequence's first bytes as empty cells. With
+        `wordBreakChars` = U+07DF (DF 9F), `ab😀…` keeps `ab` + F0 9F.
+    -   With no break in that range, nothing is kept and only `" ..."` is drawn.
 -   **`isTextEllipsized` is `false` until the label renders, then `true`.** The plain Label control
     behaves the same way. The engine sets it as soon as the label is measured, so the trace lines
     printed from `init()` differ. The values read after rendering (`PROBE|rendered|…`) match.
 
-The engine matches every width, every glyph position and every post-render value.
+The engine matches every width, every glyph position and every post-render value, in all 19 rows.
