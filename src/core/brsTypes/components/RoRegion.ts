@@ -218,12 +218,15 @@ export class RoRegion extends BrsComponent implements BrsValue, BrsDraw2D {
         return this.bitmap.getCanvas();
     }
 
-    /** The region's tinted area of its bitmap and that area's origin, or `undefined` to tint the whole bitmap. */
-    getAreaTint(rgba: number): { canvas: BrsCanvas; x: number; y: number } | undefined {
+    /**
+     * The region's tinted area of its bitmap and that area's origin, or `undefined` to tint the whole bitmap.
+     * `smoothScale` is the draw's smallest scale when it is smoothed.
+     */
+    getAreaTint(rgba: number, smoothScale?: number): { canvas: BrsCanvas; x: number; y: number } | undefined {
         if (this.wrap || !(this.bitmap instanceof RoBitmap)) {
             return undefined;
         }
-        return this.bitmap.getAreaTint(rgba, this.x, this.y, this.width, this.height);
+        return this.bitmap.getAreaTint(rgba, this.x, this.y, this.width, this.height, smoothScale);
     }
 
     setCanvasAlpha(alphaEnable: boolean) {

@@ -1184,6 +1184,12 @@ function hasTint(rgba?: number): rgba is number {
     return rgba !== undefined && !Number.isNaN(rgba);
 }
 
+/** The smallest scale a draw with `scaleX`/`scaleY` lands at, through the context's transform (e.g. a rotation). */
+function drawnScale(ctx: BrsCanvasContext2D, scaleX: number, scaleY: number): number {
+    const m = ctx.getTransform();
+    return Math.min(Math.hypot(m.a, m.b) * Math.abs(scaleX), Math.hypot(m.c, m.d) * Math.abs(scaleY));
+}
+
 function getCanvasFromDraw2d(object: BrsDraw2D, rgba?: number): BrsCanvas {
     let cvs: BrsCanvas;
     if (hasTint(rgba) && !(object instanceof RoScreen)) {
@@ -1397,8 +1403,12 @@ export function drawObjectToComponent(
     if (blitAlpha === 0) {
         return isCanvasValid(object.getCanvas()) || loadedWithoutFrame(object);
     }
+    const smoothing = scaleMode ?? object.scaleMode;
     // A region is tinted with just the area around it, so its chunks are shifted from the bitmap to that area.
-    const areaTint = hasTint(rgba) && object instanceof RoRegion ? object.getAreaTint(rgba) : undefined;
+    const areaTint =
+        hasTint(rgba) && object instanceof RoRegion
+            ? object.getAreaTint(rgba, smoothing === 1 ? drawnScale(ctx, scaleX, scaleY) : undefined)
+            : undefined;
     const image = areaTint?.canvas ?? getCanvasFromDraw2d(object, rgba);
     if (!isCanvasValid(image)) {
         return loadedWithoutFrame(object);
@@ -1414,7 +1424,7 @@ export function drawObjectToComponent(
     // copies the whole drawing state on every single blit, and shares its stack with `pushClip`.
     const alphaSet = setContextGlobalAlpha(ctx, blitAlpha);
     try {
-        applyScaleModeSmoothing(ctx, scaleMode ?? object.scaleMode);
+        applyScaleModeSmoothing(ctx, smoothing);
 
         const destOffset = getDrawOffset(component);
 

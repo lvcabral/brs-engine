@@ -485,7 +485,7 @@ describe("RoBitmap tint cache", () => {
 });
 
 describe("RoBitmap area tints for regions", () => {
-    const { RoAssociativeArray, BrsString, Int32, BrsBoolean, RoRegion } = brs.types;
+    const { RoAssociativeArray, BrsString, Int32, BrsBoolean, RoRegion, sweepIdleTints } = brs.types;
     const { drawRotatedObject } = brs.types;
     const TINT = 0xc08040ff;
 
@@ -576,6 +576,16 @@ describe("RoBitmap area tints for regions", () => {
             (dst, rgn, rgba) => dst.drawImage(rgn, 3, 5, 2, 3, rgba),
         ],
         [
+            "with a negative width and height",
+            { rect: [180, 130, -80, -20] },
+            (dst, rgn, rgba) => dst.drawImage(rgn, 60, 50, 1, 1, rgba),
+        ],
+        [
+            "scaled far down, smooth",
+            { rect: [64, 32, 128, 128], smooth: true },
+            (dst, rgn, rgba) => dst.drawImage(rgn, 9, 7, 0.02, 0.02, rgba),
+        ],
+        [
             "wrapping",
             { rect: [480, 200, 64, 100], wrap: true },
             (dst, rgn, rgba) => dst.drawImage(rgn, 10, 10, 1, 1, rgba),
@@ -642,6 +652,86 @@ describe("RoBitmap area tints for regions", () => {
         }
         source.dispose();
         expect(source.areaTintPixels).toBe(0);
+    });
+
+    it("tints the whole bitmap once instead of cycling through more areas than fit", () => {
+        // 64 distinct 32x32 tiles: each pads to a 96x96 area, far more than a 256x256 bitmap's worth.
+        const source = atlas(256, 256);
+        const dst = target();
+        const tiles = [];
+        for (let i = 0; i < 64; i++) {
+            tiles.push(region(source, (i % 8) * 32, Math.floor(i / 8) * 32, 32, 32));
+        }
+        for (const tile of tiles) {
+            dst.drawImage(tile, 0, 0, 1, 1, TINT);
+        }
+        expect(source.areaTintPixels).toBeLessThanOrEqual(256 * 256);
+        const counter = countReads(source);
+        for (let frame = 0; frame < 3; frame++) {
+            for (const tile of tiles) {
+                dst.drawImage(tile, 0, 0, 1, 1, TINT);
+            }
+        }
+        expect(counter.reads).toBe(0);
+    });
+
+    it("draws a region from the whole bitmap's tint when it already has it", () => {
+        const source = atlas();
+        source.getRgbaCanvas(TINT);
+        target().drawImage(region(source, 100, 60, 40, 30), 0, 0, 1, 1, TINT);
+        expect(source.areaTints).toBeUndefined();
+    });
+
+    it("tints the whole bitmap for a smooth draw scaled below the area's padding", () => {
+        for (const smooth of [true, false]) {
+            const source = atlas();
+            const rgn = region(source, 100, 60, 40, 30);
+            rgn.scaleMode = smooth ? 1 : 0;
+            target().drawImage(rgn, 0, 0, 0.02, 0.02, TINT);
+            expect(source.areaTints?.size).toBe(smooth ? undefined : 1);
+        }
+    });
+
+    it("releases idle area tints, and makes room for new areas with them", () => {
+        let now = performance.now() + 1e7;
+        sweepIdleTints(now);
+        const source = atlas(256, 256);
+        const dst = target();
+        // Seven 96x96 areas fill the 256x256 budget.
+        const first = [];
+        for (let i = 0; i < 7; i++) {
+            first.push(region(source, (i % 4) * 64 + 32, Math.floor(i / 4) * 128 + 32, 32, 32));
+        }
+        for (const tile of first) {
+            dst.drawImage(tile, 0, 0, 1, 1, TINT);
+        }
+        const caches = [...source.areaTints.values()];
+        expect(caches.length).toBe(7);
+        now += 2000;
+        sweepIdleTints(now);
+        // The sweep released every copy, the first ones included.
+        for (const cache of caches) {
+            expect(cache.entries.size).toBe(0);
+        }
+        // An area at a new place replaces idle ones rather than falling back to the whole bitmap.
+        dst.drawImage(region(source, 200, 200, 32, 32), 0, 0, 1, 1, TINT);
+        expect(source.tints).toBeUndefined();
+        expect(source.areaTints.size).toBeLessThanOrEqual(7);
+        source.dispose();
+    });
+
+    it("re-tints an area after any pixel write, without visiting each area on the write", () => {
+        const source = atlas();
+        const rgn = region(source, 100, 60, 40, 30);
+        const dst = target();
+        dst.drawImage(rgn, 0, 0, 1, 1, TINT);
+        const cache = [...source.areaTints.values()][0];
+        const markStale = vi.spyOn(cache, "markStale");
+        source.drawImage(region(atlas(), 0, 0, 8, 8), 0, 0, 1, 1);
+        expect(markStale).not.toHaveBeenCalled();
+        const counter = countReads(source);
+        dst.drawImage(rgn, 0, 0, 1, 1, TINT);
+        expect(counter.reads).toBe(1);
     });
 
     it("tints a region covering most of its bitmap with the whole bitmap", () => {

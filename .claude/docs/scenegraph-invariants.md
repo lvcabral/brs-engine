@@ -389,6 +389,17 @@ faded toward WHITE rather than merely fading (measured drift `[+29,+77,+103]`), 
 _invisible_ draw instead of an untinted one. Regressions:
 `test/extensions/scenegraph/BlendColorAlpha.test.js`, `Poster.test.js`, `SGUtil.test.js`.
 
+**A tinted region draw tints only a padded area of its bitmap** (`RoBitmap.getAreaTint`): the region plus
+32px each side, aligned to a 32px grid, so filtering and mipmaps see the same neighbours as a draw from the
+whole tinted bitmap. Output is identical to the whole tint **except** smooth draws at a fractional scale
+(scaled, rotated, transformed), where sampling from the area's origin can round a channel by 1 (under 0.05%
+of pixels; `test/simulator/probes/region-tint-perf-probe`). That drift is accepted. The whole bitmap is
+still tinted when it already has that tint, for wrapping regions or ones over 1/4 of the bitmap, for
+smooth draws scaled below 1/32 (mipmaps would sample past the padding), and when a new area would not fit
+next to the areas in use. In that last case it must **not** evict an active area: a game cycling through
+more tiles than fit would then re-tint every tile every frame. Only idle areas are released. Regressions:
+the area-tint block in `test/brsTypes/components/RoBitmap.test.js`.
+
 ## `LayoutGroup.layoutDirection` is an enum, and its rejected state is HORIZONTAL
 
 **Device-measured** (probe channel: `Samples/layoutgroup-probe`, 12 spellings × XML-attribute and

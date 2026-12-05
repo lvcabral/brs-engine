@@ -92,6 +92,15 @@ export function sweepIdleTints(now = performance.now()) {
     }
 }
 
+/**
+ * One area of a bitmap that a `TintCache` tints instead of the whole bitmap. `owner.pixelVersion` changes on
+ * every pixel write, so the area's copies go stale without the bitmap marking each of its area caches.
+ */
+export interface TintArea {
+    rect: Rect;
+    owner: { readonly pixelVersion: number };
+}
+
 interface TintEntry {
     canvas: BrsCanvas;
     /** The `TintCache.epoch` the copy was painted in; older copies hold stale pixels. */
@@ -109,6 +118,9 @@ interface TintEntry {
  * are released after `IDLE_MS` without use. A tint that gets no copy is painted into a scratch canvas, which
  * becomes the tint's copy when it is drawn again before another tint takes it.
  * The surface's pixels are kept between tints only while it is painted with two tints between changes.
+ *
+ * An area cache counts every copy, its first included, in the global budget, and the sweep releases all of
+ * them once idle: a bitmap can have many area caches, and nothing else would free their first copies.
  */
 export class TintCache {
     private readonly entries = new Map<number, TintEntry>();
@@ -131,15 +143,24 @@ export class TintCache {
     /** This cache's share of `heldPixels`. */
     private held = 0;
 
+    /** The owner's `pixelVersion` the copies of an area cache were painted from. */
+    private seenVersion: number;
+
     /** `area` limits the copies to that part of the surface; they are then the area's size, at its origin. */
     constructor(
         private readonly surface: BrsCanvas,
         private readonly context: BrsCanvasContext2D,
-        private readonly area?: Rect
-    ) {}
+        private readonly area?: TintArea
+    ) {
+        this.seenVersion = area?.owner.pixelVersion ?? 0;
+    }
 
     /** Returns the surface multiplied by `rgba`'s RGB. */
     get(rgba: number): BrsCanvas {
+        if (this.area && this.area.owner.pixelVersion !== this.seenVersion) {
+            this.seenVersion = this.area.owner.pixelVersion;
+            this.stale = true;
+        }
         if (this.stale) {
             this.refresh();
         }
@@ -159,6 +180,17 @@ export class TintCache {
         const canvas = entry?.canvas ?? this.claim(key, now);
         this.paint(canvas, key);
         return canvas;
+    }
+
+    /** Whether `rgba`'s copy is painted from the surface's current pixels, so `get` returns it without painting. */
+    has(rgba: number): boolean {
+        const entry = this.entries.get(rgba >>> 8);
+        return !this.stale && entry?.epoch === this.epoch;
+    }
+
+    /** Whether the cache went unused for `IDLE_MS`, so the sweep has released or will release its copies. */
+    isIdle(): boolean {
+        return this.lastUsed < clock - IDLE_MS;
     }
 
     /** Marks every copy stale: the surface's pixels or size changed. */
@@ -181,7 +213,10 @@ export class TintCache {
         this.account();
     }
 
-    /** Releases copies, the scratch canvas and the kept pixels unused for `IDLE_MS`, keeping the latest copy. */
+    /**
+     * Releases copies, the scratch canvas and the kept pixels unused for `IDLE_MS`, keeping the latest copy
+     * unless this is an area cache.
+     */
     trim(now: number) {
         const idleSince = now - IDLE_MS;
         let latest: TintEntry | undefined;
@@ -190,8 +225,9 @@ export class TintCache {
                 latest = entry;
             }
         }
+        const kept = this.area ? undefined : latest;
         for (const [key, entry] of this.entries) {
-            if (entry !== latest && entry.lastUsed < idleSince) {
+            if (entry !== kept && entry.lastUsed < idleSince) {
                 releaseCanvas(entry.canvas);
                 this.entries.delete(key);
             }
@@ -209,11 +245,11 @@ export class TintCache {
     }
 
     private get width(): number {
-        return this.area?.width ?? this.surface.width;
+        return this.area?.rect.width ?? this.surface.width;
     }
 
     private get height(): number {
-        return this.area?.height ?? this.surface.height;
+        return this.area?.rect.height ?? this.surface.height;
     }
 
     get pixels(): number {
@@ -331,7 +367,8 @@ export class TintCache {
 
     /** Updates this cache's share of `heldPixels` and its place in the sweep. */
     private account() {
-        const copies = Math.max(0, this.entries.size - 1) + (this.scratch ? 1 : 0) + (this.source ? 1 : 0);
+        const free = this.area ? 0 : 1;
+        const copies = Math.max(0, this.entries.size - free) + (this.scratch ? 1 : 0) + (this.source ? 1 : 0);
         const held = copies * this.pixels;
         heldPixels += held - this.held;
         this.held = held;
@@ -360,8 +397,8 @@ export class TintCache {
             drawCanvasRegion(
                 ctx,
                 this.surface,
-                this.area?.x ?? 0,
-                this.area?.y ?? 0,
+                this.area?.rect.x ?? 0,
+                this.area?.rect.y ?? 0,
                 width,
                 height,
                 0,
@@ -392,7 +429,7 @@ export class TintCache {
         this.paints++;
         this.multiTint ||= this.paints > 1;
         if (!this.source) {
-            const image = this.context.getImageData(this.area?.x ?? 0, this.area?.y ?? 0, width, height);
+            const image = this.context.getImageData(this.area?.rect.x ?? 0, this.area?.rect.y ?? 0, width, height);
             if (!this.multiTint || heldPixels + width * height > GLOBAL_MAX_PIXELS) {
                 return [image, image];
             }
