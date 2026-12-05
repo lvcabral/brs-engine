@@ -6,6 +6,7 @@ import { Interpreter } from "../../interpreter";
 import { RuntimeError, RuntimeErrorDetail } from "../../error/BrsError";
 import { Int32 } from "../Int32";
 import { RoBitmap } from "./RoBitmap";
+import { TintCache } from "./TintCache";
 import { RoScreen } from "./RoScreen";
 import {
     BrsCanvas,
@@ -219,10 +220,10 @@ export class RoRegion extends BrsComponent implements BrsValue, BrsDraw2D {
     }
 
     /**
-     * The region's tinted area of its bitmap and that area's origin, or `undefined` to tint the whole bitmap.
-     * `smoothScale` is the draw's smallest scale when it is smoothed.
+     * The tints of the region's area of its bitmap, or `undefined` to tint the whole bitmap.
+     * `smoothScale` gives the draw's smallest scale when it is smoothed.
      */
-    getAreaTint(rgba: number, smoothScale?: number): { canvas: BrsCanvas; x: number; y: number } | undefined {
+    getAreaTint(rgba: number, smoothScale?: () => number): TintCache | undefined {
         if (this.wrap || !(this.bitmap instanceof RoBitmap)) {
             return undefined;
         }

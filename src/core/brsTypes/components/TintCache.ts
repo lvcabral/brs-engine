@@ -92,13 +92,10 @@ export function sweepIdleTints(now = performance.now()) {
     }
 }
 
-/**
- * One area of a bitmap that a `TintCache` tints instead of the whole bitmap. `owner.pixelVersion` changes on
- * every pixel write, so the area's copies go stale without the bitmap marking each of its area caches.
- */
-export interface TintArea {
-    rect: Rect;
-    owner: { readonly pixelVersion: number };
+/** A counter its owner bumps whenever the surface's pixels or size change. Kept apart from the owner, so a cache
+ *  the sweep still tracks doesn't keep the owner alive. */
+export interface SurfaceVersion {
+    readonly version: number;
 }
 
 interface TintEntry {
@@ -133,8 +130,6 @@ export class TintCache {
     /** The surface's pixels, kept for a surface tinted several ways so each tint skips the read-back. */
     private source?: BrsImageData;
     private epoch = 0;
-    /** Set by `markStale` when the surface changed; the next `get` moves to a new epoch. */
-    private stale = false;
     /** Tints painted from the surface's pixels since it last changed. */
     private paints = 0;
     /** Whether the surface was painted with two tints before it last changed; keeps `source` if so. */
@@ -143,25 +138,22 @@ export class TintCache {
     /** This cache's share of `heldPixels`. */
     private held = 0;
 
-    /** The owner's `pixelVersion` the copies of an area cache were painted from. */
+    /** The surface's `version` the current epoch's copies are painted from. */
     private seenVersion: number;
 
     /** `area` limits the copies to that part of the surface; they are then the area's size, at its origin. */
     constructor(
         private readonly surface: BrsCanvas,
         private readonly context: BrsCanvasContext2D,
-        private readonly area?: TintArea
+        private readonly surfaceVersion: SurfaceVersion,
+        private readonly area?: Rect
     ) {
-        this.seenVersion = area?.owner.pixelVersion ?? 0;
+        this.seenVersion = surfaceVersion.version;
     }
 
     /** Returns the surface multiplied by `rgba`'s RGB. */
     get(rgba: number): BrsCanvas {
-        if (this.area && this.area.owner.pixelVersion !== this.seenVersion) {
-            this.seenVersion = this.area.owner.pixelVersion;
-            this.stale = true;
-        }
-        if (this.stale) {
+        if (this.surfaceVersion.version !== this.seenVersion) {
             this.refresh();
         }
         const now = clock;
@@ -185,17 +177,12 @@ export class TintCache {
     /** Whether `rgba`'s copy is painted from the surface's current pixels, so `get` returns it without painting. */
     has(rgba: number): boolean {
         const entry = this.entries.get(rgba >>> 8);
-        return !this.stale && entry?.epoch === this.epoch;
+        return this.surfaceVersion.version === this.seenVersion && entry?.epoch === this.epoch;
     }
 
     /** Whether the cache went unused for `IDLE_MS`, so the sweep has released or will release its copies. */
     isIdle(): boolean {
         return this.lastUsed < clock - IDLE_MS;
-    }
-
-    /** Marks every copy stale: the surface's pixels or size changed. */
-    markStale() {
-        this.stale = true;
     }
 
     /** Releases every canvas the cache holds. */
@@ -244,12 +231,21 @@ export class TintCache {
         this.account();
     }
 
+    /** The origin of the copies in the surface: the area's, or 0,0 for the whole surface. */
+    get x(): number {
+        return this.area?.x ?? 0;
+    }
+
+    get y(): number {
+        return this.area?.y ?? 0;
+    }
+
     private get width(): number {
-        return this.area?.rect.width ?? this.surface.width;
+        return this.area?.width ?? this.surface.width;
     }
 
     private get height(): number {
-        return this.area?.rect.height ?? this.surface.height;
+        return this.area?.height ?? this.surface.height;
     }
 
     get pixels(): number {
@@ -275,7 +271,7 @@ export class TintCache {
 
     /** Moves to a new epoch, so every copy repaints before it is used again. */
     private refresh() {
-        this.stale = false;
+        this.seenVersion = this.surfaceVersion.version;
         this.epoch++;
         this.multiTint = this.paints > 1;
         this.paints = 0;
@@ -394,18 +390,7 @@ export class TintCache {
             // Multiplying by white is an identity: copy, so the result stays byte-identical. The canvas may
             // hold an older tint, and a copy blends over what is there.
             ctx.clearRect(0, 0, width, height);
-            drawCanvasRegion(
-                ctx,
-                this.surface,
-                this.area?.rect.x ?? 0,
-                this.area?.rect.y ?? 0,
-                width,
-                height,
-                0,
-                0,
-                width,
-                height
-            );
+            drawCanvasRegion(ctx, this.surface, this.x, this.y, width, height, 0, 0, width, height);
             return;
         }
         // A per-channel multiply over the un-premultiplied pixels; canvas's `multiply` is a blend, not a
@@ -429,7 +414,7 @@ export class TintCache {
         this.paints++;
         this.multiTint ||= this.paints > 1;
         if (!this.source) {
-            const image = this.context.getImageData(this.area?.rect.x ?? 0, this.area?.rect.y ?? 0, width, height);
+            const image = this.context.getImageData(this.x, this.y, width, height);
             if (!this.multiTint || heldPixels + width * height > GLOBAL_MAX_PIXELS) {
                 return [image, image];
             }

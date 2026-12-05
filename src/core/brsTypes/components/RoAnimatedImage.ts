@@ -41,8 +41,6 @@ export class RoAnimatedImage extends BrsComponent implements BrsValue, BrsDraw2D
     private frameCanvas?: BrsCanvas;
     /** Tinted copies of the frame, made on the first tinted draw. */
     private tints?: TintCache;
-    /** The frame source's `version` the tinted copies were made from. */
-    private tintedVersion = -1;
     /** True once `setFrameSource`/`renderAtElapsed` (the SceneGraph `AnimatedImage` node's entry
      *  points) has been called — see `refreshFrame`'s doc comment. */
     private sgDriven = false;
@@ -117,11 +115,13 @@ export class RoAnimatedImage extends BrsComponent implements BrsValue, BrsDraw2D
 
     getRgbaCanvas(rgba: number): BrsCanvas {
         const canvas = this.getCanvas();
-        if (canvas === noFrame) {
+        const source = this.frameSource;
+        if (canvas === noFrame || !source) {
             return canvas;
         }
-        // A frame source renders every frame onto the same canvas, so the cache lives until the source changes.
-        this.tints ??= new TintCache(canvas, canvas.getContext("2d") as BrsCanvasContext2D);
+        // A frame source renders every frame onto the same canvas, bumping its `version`, so the cache lives
+        // until the source changes.
+        this.tints ??= new TintCache(canvas, canvas.getContext("2d") as BrsCanvasContext2D, source);
         return this.tints.get(rgba);
     }
 
@@ -182,7 +182,6 @@ export class RoAnimatedImage extends BrsComponent implements BrsValue, BrsDraw2D
         this.frameCanvas = undefined;
         this.tints?.release();
         this.tints = undefined;
-        this.tintedVersion = -1;
     }
 
     /** Renders the current playback frame, if content is loaded and playing.
@@ -223,16 +222,9 @@ export class RoAnimatedImage extends BrsComponent implements BrsValue, BrsDraw2D
         }
     }
 
-    /**
-     * Renders the frame visible at `elapsedMs`. `renderAt` returns the same canvas for every frame, so its
-     * `version` tells when the tinted copies are stale.
-     */
+    /** Renders the frame visible at `elapsedMs`; the tint cache sees the change through the source's `version`. */
     private renderFrame(source: AnimatedFrameSource, elapsedMs: number) {
         this.frameCanvas = source.renderAt(elapsedMs);
-        if (source.version !== this.tintedVersion) {
-            this.tints?.markStale();
-            this.tintedVersion = source.version;
-        }
     }
 
     /**

@@ -1146,7 +1146,12 @@ const USE_IMAGE_DATA_WHEN_ALPHA_DISABLED = true;
  * and "alpha 0" to the alpha path, which made a NaN blend color an invisible draw.
  */
 function blitAlphaOf(rgba?: number): number {
-    return rgba === undefined || Number.isNaN(rgba) ? 1 : (rgba & 0xff) / 255;
+    return hasTint(rgba) ? (rgba & 0xff) / 255 : 1;
+}
+
+/** Whether `rgba` is a blend color: `undefined` and `NaN` both mean "no color". */
+function hasTint(rgba?: number): rgba is number {
+    return rgba !== undefined && !Number.isNaN(rgba);
 }
 
 /** Writes `globalAlpha` when the blit is not fully opaque, and reports whether it wrote. */
@@ -1178,10 +1183,6 @@ function applyScaleModeSmoothing(ctx: BrsCanvasContext2D, scaleMode: number) {
     if (smoothing && "imageSmoothingQuality" in ctx) {
         ctx.imageSmoothingQuality = "high";
     }
-}
-
-function hasTint(rgba?: number): rgba is number {
-    return rgba !== undefined && !Number.isNaN(rgba);
 }
 
 /** The smallest scale a draw with `scaleX`/`scaleY` lands at, through the context's transform (e.g. a rotation). */
@@ -1407,9 +1408,9 @@ export function drawObjectToComponent(
     // A region is tinted with just the area around it, so its chunks are shifted from the bitmap to that area.
     const areaTint =
         hasTint(rgba) && object instanceof RoRegion
-            ? object.getAreaTint(rgba, smoothing === 1 ? drawnScale(ctx, scaleX, scaleY) : undefined)
+            ? object.getAreaTint(rgba, smoothing === 1 ? () => drawnScale(ctx, scaleX, scaleY) : undefined)
             : undefined;
-    const image = areaTint?.canvas ?? getCanvasFromDraw2d(object, rgba);
+    const image = areaTint?.get(rgba!) ?? getCanvasFromDraw2d(object, rgba);
     if (!isCanvasValid(image)) {
         return loadedWithoutFrame(object);
     }
@@ -1780,7 +1781,6 @@ type BlitStyle = {
  * `.claude/docs/scenegraph-invariants.md` records as an unmeasured divergence and leaves alone.
  */
 function resolveBlitStyle(rgba?: number, opacity?: number): BlitStyle {
-    const hasColor = rgba !== undefined && !Number.isNaN(rgba);
     const factor = opacity === undefined || opacity < 0 || opacity >= 1 ? 1 : opacity;
-    return { rgba: hasColor ? rgba : undefined, alpha: Math.max(0, blitAlphaOf(rgba) * factor) };
+    return { rgba: hasTint(rgba) ? rgba : undefined, alpha: Math.max(0, blitAlphaOf(rgba) * factor) };
 }

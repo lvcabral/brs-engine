@@ -720,20 +720,6 @@ describe("RoBitmap area tints for regions", () => {
         source.dispose();
     });
 
-    it("re-tints an area after any pixel write, without visiting each area on the write", () => {
-        const source = atlas();
-        const rgn = region(source, 100, 60, 40, 30);
-        const dst = target();
-        dst.drawImage(rgn, 0, 0, 1, 1, TINT);
-        const cache = [...source.areaTints.values()][0];
-        const markStale = vi.spyOn(cache, "markStale");
-        source.drawImage(region(atlas(), 0, 0, 8, 8), 0, 0, 1, 1);
-        expect(markStale).not.toHaveBeenCalled();
-        const counter = countReads(source);
-        dst.drawImage(rgn, 0, 0, 1, 1, TINT);
-        expect(counter.reads).toBe(1);
-    });
-
     it("tints a region covering most of its bitmap with the whole bitmap", () => {
         const source = atlas(128, 128);
         target().drawImage(region(source, 8, 8, 100, 100), 0, 0, 1, 1, TINT);
