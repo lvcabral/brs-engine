@@ -28,7 +28,7 @@ const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
  * Text in which every UTF-16 unit is a user-perceived character of its own: below U+0300 (where the
  * combining marks start) and without CR, which joins a following LF into one character.
  */
-const SingleUnitCharacters = /^[^\r\u0300-\uffff]*$/;
+const SingleUnitCharacters = /^[\0-\f\u000e-\u02ff]*$/;
 
 /**
  * The offsets in a text where it can be cut without splitting a user-perceived character (a
