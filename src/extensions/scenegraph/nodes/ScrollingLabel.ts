@@ -34,7 +34,6 @@ export class ScrollingLabel extends Label {
     private needsScrolling: boolean = false;
     private fullTextWidth: number = 0;
     private truncatedText: string = "";
-    private ellipsisWidth: number = 0;
     private lastUpdateTime: number = 0; // Timestamp of the last update
 
     constructor(initializedFields: AAMember[] = [], readonly name: string = SGNodeType.ScrollingLabel) {
@@ -75,25 +74,12 @@ export class ScrollingLabel extends Label {
             return;
         }
 
-        // Measure full text and ellipsis
         this.fullTextWidth = drawFont.measureTextWidth(text).width;
-        this.ellipsisWidth = drawFont.measureTextWidth(ellipsis).width;
+        const atRest = drawFont.measureTextWidth(text, maxWidth, ellipsis);
 
-        if (this.fullTextWidth > maxWidth) {
+        if (atRest.ellipsized) {
             this.needsScrolling = true;
-            let currentWidth = 0;
-            let truncatedIndex = 0;
-            const availableWidth = maxWidth - this.ellipsisWidth;
-            for (let i = 0; i < text.length; i++) {
-                const charWidth = drawFont.measureTextWidth(text[i]).width;
-                if (currentWidth + charWidth <= availableWidth) {
-                    currentWidth += charWidth;
-                    truncatedIndex = i + 1;
-                } else {
-                    break;
-                }
-            }
-            this.truncatedText = text.substring(0, truncatedIndex) + ellipsis;
+            this.truncatedText = atRest.text;
 
             if (this.scrollState === ScrollState.STATIC) {
                 this.resetScrollingState();
@@ -151,7 +137,13 @@ export class ScrollingLabel extends Label {
 
     // Reset scrolling state variables
     private resetScrollingState() {
-        this.scrollState = this.needsScrolling ? ScrollState.INITIAL_PAUSE : ScrollState.STATIC;
+        if (!this.needsScrolling) {
+            this.scrollState = ScrollState.STATIC;
+        } else if (this.getValueJS("repeatCount") === 0) {
+            this.scrollState = ScrollState.FINISHED; // stays ellipsized at rest and never scrolls
+        } else {
+            this.scrollState = ScrollState.INITIAL_PAUSE;
+        }
         this.scrollOffset = 0;
         this.elapsedTime = 0;
         this.currentRepeat = 0;

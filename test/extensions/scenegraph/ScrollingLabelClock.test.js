@@ -17,19 +17,21 @@ describe("ScrollingLabel marquee across pass kinds", () => {
     let interpreter;
     let fakeNow;
 
-    /** Captures the x offset the marquee text is drawn at. */
-    function paintAndCaptureX(label) {
-        let capturedX;
+    /** Captures the text the marquee draws and the x offset it is drawn at. */
+    function paintAndCapture(label) {
+        let captured;
         const draw2D = {
             pushClip() {},
             popClip() {},
             doDrawRotatedText(text, x) {
-                capturedX = x;
+                captured = { text, x };
             },
         };
         label.paintNode(interpreter, [0, 0], 0, 1, draw2D);
-        return capturedX;
+        return captured;
     }
+
+    const paintAndCaptureX = (label) => paintAndCapture(label).x;
 
     beforeAll(() => {
         const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
@@ -99,6 +101,17 @@ describe("ScrollingLabel marquee across pass kinds", () => {
         fakeNow += 700;
         label.layoutNode(interpreter, [0, 0], 0, 1);
         expect(label.rectToParent).toEqual(rectBefore);
+    });
+
+    test("repeatCount 0 keeps the text ellipsized at rest", () => {
+        const label = buildMarquee();
+        label.setValue("repeatCount", new Int32(0));
+        const atRest = paintAndCapture(label);
+        expect(atRest.text.endsWith("...")).toBe(true);
+        for (const step of [3000, 5000, 20000]) {
+            fakeNow += step;
+            expect(paintAndCapture(label)).toEqual(atRest);
+        }
     });
 
     test("layout passes do not re-dirty the scene while the marquee is active", () => {

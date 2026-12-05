@@ -1,0 +1,5 @@
+PROBE|page| 1
+PROBE|widths|Caf...= 101|Cafe...= 125|Cafe+acute...= 125|Caf+e-acute...= 125
+PROBE|page| 2
+PROBE|widths|eeee...= 133|eeeee= 128|eee...= 107
+PROBE|page| 3

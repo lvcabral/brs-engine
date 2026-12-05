@@ -640,7 +640,7 @@ export class Group extends Node {
             const renderedLines = lines.slice(0, maxLines);
             if (renderedLines.length > 0) {
                 const line = renderedLines.at(-1)!;
-                line.text = this.ellipsizeLine(line.text, drawFont, width, ellipsis);
+                line.text = drawFont.fitPrefix(line.text, width, ellipsis) + ellipsis;
                 line.ellipsized = true;
             }
             return renderedLines;
@@ -673,7 +673,7 @@ export class Group extends Node {
                     currentMeasure = measure;
                 } else if (font.measureText(word).width > width) {
                     // Word is too long, break it
-                    const brokenWords = this.breakLongWord(word, font, width);
+                    const brokenWords = font.breakText(word, width);
                     for (const brokenWord of brokenWords) {
                         const brokenMeasure = font.measureText(currentMeasure.text + brokenWord);
                         if (brokenMeasure.width <= width) {
@@ -691,36 +691,6 @@ export class Group extends Node {
         }
         lines.push(currentMeasure);
         return lines;
-    }
-
-    protected breakLongWord(word: string, font: RoFont, width: number): string[] {
-        const brokenWords: string[] = [];
-        let currentWord = "";
-        for (const char of word) {
-            if (font.measureTextWidth(currentWord + char).width <= width) {
-                currentWord += char;
-            } else {
-                brokenWords.push(currentWord);
-                currentWord = char;
-            }
-        }
-        brokenWords.push(currentWord);
-        return brokenWords;
-    }
-
-    protected ellipsizeLine(line: string, font: RoFont, width: number, ellipsis: string): string {
-        if (font.measureTextWidth(line + ellipsis).width <= width) {
-            return line + ellipsis;
-        }
-        let ellipsizedLine = "";
-        for (const char of line) {
-            if (font.measureTextWidth(ellipsizedLine + char + ellipsis).width <= width) {
-                ellipsizedLine += char;
-            } else {
-                return ellipsizedLine + ellipsis;
-            }
-        }
-        return ellipsizedLine + ellipsis;
     }
 
     /**
