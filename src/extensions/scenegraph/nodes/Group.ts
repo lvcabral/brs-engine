@@ -639,9 +639,9 @@ export class Group extends Node {
         if (lines.length > maxLines) {
             const renderedLines = lines.slice(0, maxLines);
             if (renderedLines.length > 0) {
-                const line = renderedLines.at(-1)!;
-                line.text = drawFont.fitPrefix(line.text, width, ellipsis) + ellipsis;
-                line.ellipsized = true;
+                const last = renderedLines.length - 1;
+                const text = drawFont.fitPrefix(renderedLines[last].text, width, ellipsis) + ellipsis;
+                renderedLines[last] = { ...drawFont.measureText(text), ellipsized: true };
             }
             return renderedLines;
         }

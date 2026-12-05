@@ -186,7 +186,14 @@ export class ScrollingLabel extends Label {
         // be pure and clock-free — it renders the stored scroll position. Consuming the time delta
         // here used to make measurement frequency change the scroll speed, and the makeDirty from
         // inside a refresh re-dirtied the scene from a boundingRect() query.
-        if (this.needsScrolling && this.scrollState !== ScrollState.FINISHED && this.isPaintPass(draw2D)) {
+        // Text ellipsized while less than a rounded pixel wider than maxWidth has nothing to
+        // scroll, so it stays at rest.
+        if (
+            this.needsScrolling &&
+            scrollDistance > 0 &&
+            this.scrollState !== ScrollState.FINISHED &&
+            this.isPaintPass(draw2D)
+        ) {
             sgRoot.makeDirty(); // Ensure continuous updates during scrolling
             this.advanceScroll(scrollDistance, scrollDuration, repeatCount);
         }

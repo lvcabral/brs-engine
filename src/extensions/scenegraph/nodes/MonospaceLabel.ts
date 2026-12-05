@@ -15,7 +15,8 @@ const utf8Decoder = new TextDecoder();
  * first-character exception). Available since Roku OS 14.0.
  *
  * A device lays the text out per UTF-8 byte: every byte takes a cell, only ASCII bytes draw a
- * glyph, and the ellipsis cut counts bytes (test/simulator/probes/monospace-grapheme-probe).
+ * glyph, and the ellipsis cut counts bytes. It always ellipsizes with "...", ignoring the
+ * inherited `ellipsisText` (test/simulator/probes/monospace-grapheme-probe).
  */
 export class MonospaceLabel extends Label {
     readonly defaultFields: FieldModel[] = [
@@ -34,7 +35,7 @@ export class MonospaceLabel extends Label {
     setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind) {
         super.setValue(index, value, alwaysNotify, kind);
         const fieldName = index.toLowerCase();
-        if (fieldName === "characterwidth" || fieldName === "firstchartruealign") {
+        if (fieldName === "characterwidth" || fieldName === "firstchartrueleftalign") {
             // Cell layout changed: drop the cached measurement and re-measure.
             this.measured = undefined;
             this.getMeasured();
@@ -57,7 +58,6 @@ export class MonospaceLabel extends Label {
         const color = this.getValueJS("color") as number;
         const horizAlign = (this.getValueJS("horizAlign") as string) || "left";
         const vertAlign = (this.getValueJS("vertAlign") as string) || "top";
-        const ellipsis = (this.getValueJS("ellipsisText") as string) || "...";
         const characterWidth = (this.getValueJS("characterWidth") as number) ?? 0;
         const firstCharTrueLeftAlign = (this.getValueJS("firstCharTrueLeftAlign") as boolean) ?? false;
         const ellipsizeOnBoundary = (this.getValueJS("ellipsizeOnBoundary") as boolean) ?? false;
@@ -73,11 +73,12 @@ export class MonospaceLabel extends Label {
         let cells = utf8.encode(text);
         let ellipsized = false;
         if (rect.width > 0 && cellWidth > 0 && cells.length * cellWidth > rect.width) {
-            const ellipsisCells = utf8.encode(ellipsis);
+            const ellipsisCells = utf8.encode("...");
             const maxCells = Math.floor(rect.width / cellWidth);
             let kept = withoutPartialSequence(cells.subarray(0, Math.max(0, maxCells - ellipsisCells.length)));
             if (ellipsizeOnBoundary) {
-                kept = this.trimToBoundary(kept, wordBreakChars);
+                // a break byte can match inside another character's sequence
+                kept = withoutPartialSequence(this.trimToBoundary(kept, wordBreakChars));
             }
             cells = new Uint8Array([...kept, ...ellipsisCells]);
             text = utf8Decoder.decode(cells);

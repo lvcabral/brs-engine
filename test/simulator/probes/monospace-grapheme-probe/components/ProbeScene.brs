@@ -17,6 +17,8 @@ sub init()
         ["cut-emoji", String(12, "A" + smile), 280],
         ["cut-flag", String(12, flag), 280],
         ["cut-ascii", "abcdefghijkl", 280],
+        ["cut-ellipsis-char", "abcdefghijkl", 280, Chr(8230)], ' ellipsisText = U+2026
+        ["cut-ellipsis-ascii", "abcdefghijkl", 280, "~~"],
     ]
     m.labels = []
     y = 40
@@ -38,11 +40,12 @@ sub init()
         label.color = "0xFFFFFFFF"
         label.characterWidth = 40
         label.width = c[2]
+        if c.Count() > 3 then label.ellipsisText = c[3]
         label.text = c[1]
         label.translation = [360, y]
         print "PROBE|"; c[0]; "|width="; label.localBoundingRect().width; "|ellipsized="; label.isTextEllipsized
         m.labels.push([c[0], label])
-        y = y + 100
+        y = y + 86
     end for
     ' A plain Label as a control for when isTextEllipsized is set.
     plain = m.top.createChild("Label")

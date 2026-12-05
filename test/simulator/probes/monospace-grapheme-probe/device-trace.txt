@@ -8,6 +8,8 @@ PROBE|cut-precomposed|width= 280 |ellipsized=false
 PROBE|cut-emoji|width= 280 |ellipsized=false
 PROBE|cut-flag|width= 280 |ellipsized=false
 PROBE|cut-ascii|width= 280 |ellipsized=false
+PROBE|cut-ellipsis-char|width= 280 |ellipsized=false
+PROBE|cut-ellipsis-ascii|width= 280 |ellipsized=false
 PROBE|label|ellipsized=false
 PROBE|rendered|plain|ellipsized=false
 PROBE|rendered|decomposed|ellipsized=false
@@ -19,5 +21,7 @@ PROBE|rendered|cut-precomposed|ellipsized=true
 PROBE|rendered|cut-emoji|ellipsized=true
 PROBE|rendered|cut-flag|ellipsized=true
 PROBE|rendered|cut-ascii|ellipsized=true
+PROBE|rendered|cut-ellipsis-char|ellipsized=true
+PROBE|rendered|cut-ellipsis-ascii|ellipsized=true
 PROBE|rendered|label|ellipsized=true
 PROBE|done

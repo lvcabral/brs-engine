@@ -84,6 +84,27 @@ describe("text fitting cuts between whole characters", () => {
         }
     });
 
+    it("aligns an ellipsized last line by its width with the ellipsis", () => {
+        const label = createNode("Label", {
+            font: new BrsString(FONT),
+            wrap: BrsBoolean.True,
+            width: new Int32(200),
+            numLines: new Int32(2),
+            horizAlign: new BrsString("right"),
+            text: new BrsString("Wrapped text that runs well past two lines of this narrow box"),
+        });
+        const lines = [];
+        const draw2D = {
+            doDrawRotatedText(text, x) {
+                lines.push({ text, x });
+            },
+        };
+        label.renderNode(fakeInterpreter, [0, 0], 0, 1, draw2D);
+        const last = lines.at(-1);
+        expect(last.text.endsWith("...")).toBe(true);
+        expect(last.x + widthOf(last.text)).toBeCloseTo(200, 0);
+    });
+
     it("truncates a ScrollingLabel at rest the same way a Label ellipsizes", () => {
         for (const width of WIDTHS) {
             const scrolling = createNode("ScrollingLabel", {

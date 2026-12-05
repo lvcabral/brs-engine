@@ -148,6 +148,32 @@ describe("MonospaceLabel node", () => {
         ).toBe("ab...");
     });
 
+    test("ellipsizes with ... whatever ellipsisText is, as a device does", () => {
+        const label = SGNodeFactory.createNode("MonospaceLabel");
+        label.setValue("characterWidth", new Float(40));
+        label.setValue("width", new Float(280));
+        label.setValue("ellipsisText", new BrsString("~~"));
+        label.setValue("text", new BrsString("abcdefghijkl"));
+        expect(
+            captureGlyphs(label)
+                .map((g) => g.text)
+                .join("")
+        ).toBe("abcd...");
+    });
+
+    test("ellipsizeOnBoundary with a non-ASCII break character never cuts inside another character", () => {
+        const label = SGNodeFactory.createNode("MonospaceLabel");
+        label.setValue("characterWidth", new Float(40));
+        label.setValue("width", new Float(400)); // 10 cells: 7 bytes + "..."
+        label.setValue("ellipsizeOnBoundary", BrsBoolean.True);
+        label.setValue("wordBreakChars", new BrsString("\u2013")); // en dash, E2 80 93
+        // "ab’cdefgh": the 0x80 byte inside ’ (E2 80 99) matches a byte of the en dash
+        label.setValue("text", new BrsString("ab\u2019cdefgh"));
+        const measured = label.getMeasured();
+        expect(measured.text).toBe("ab...");
+        expect(measured.text).not.toContain("\ufffd");
+    });
+
     describe("non-ASCII text, laid out per UTF-8 byte as a device does (monospace-grapheme-probe)", () => {
         const ACUTE = "\u0301";
         const SMILE = "\u{1F600}";
