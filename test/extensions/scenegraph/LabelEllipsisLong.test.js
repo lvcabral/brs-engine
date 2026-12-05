@@ -27,6 +27,16 @@ function widthOf(text) {
     return wide.getMeasured().width;
 }
 
+/** The offsets of `text` that fall between user-perceived characters. */
+function graphemeBoundaries(text) {
+    const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+    const boundaries = new Set([text.length]);
+    for (const { index } of segmenter.segment(text)) {
+        boundaries.add(index);
+    }
+    return boundaries;
+}
+
 describe("Label ellipsis", () => {
     beforeAll(mountCommonVolume);
 
@@ -37,12 +47,12 @@ describe("Label ellipsis", () => {
         expect(cut.text.endsWith("...")).toBe(true);
         const prefix = cut.text.slice(0, -3);
         expect(text.startsWith(prefix)).toBe(true);
+        // widthOf rounds the joined width the cut is chosen on: <= 100 stays <= 100, > 100 rounds to >= 100
         expect(widthOf(prefix + "...")).toBeLessThanOrEqual(100);
-        expect(widthOf(text.slice(0, prefix.length + 1) + "...")).toBeGreaterThan(100);
+        expect(widthOf(text.slice(0, prefix.length + 1) + "...")).toBeGreaterThanOrEqual(100);
     });
 
-    // Regression pin: passes both with the old one-character loop and with the binary search.
-    it("keeps the cut the one-character-at-a-time scan gave for ordinary text", () => {
+    it("cuts ordinary text at the same places for several widths", () => {
         const text = "Ellipsis keeps the start of a sentence that is far too long for this box";
         const cuts = [40, 100, 150, 233].map((width) => narrowLabel(text, width).getMeasured().text);
         expect(cuts).toEqual(["El...", "Ellipsis ...", "Ellipsis keep...", "Ellipsis keeps the st..."]);
@@ -54,12 +64,37 @@ describe("Label ellipsis", () => {
         expect(measured.text).toBe("Hi");
     });
 
-    // Passes with the old loop too: it only checks that the kept prefix plus the ellipsis fits.
-    it("keeps a prefix that fits next to the ellipsis for emoji sequences", () => {
-        const text = "Flags \u{1F1E7}\u{1F1F7} \u{1F468}‍\u{1F469}‍\u{1F467} family and more words ".repeat(4);
-        const cut = narrowLabel(text).getMeasured();
-        expect(cut.ellipsized).toBe(true);
-        expect(widthOf(cut.text)).toBeLessThanOrEqual(100);
+    it("cuts emoji sequences between whole characters at the longest prefix that fits", () => {
+        const text = "Flags \u{1F1E7}\u{1F1F7} \u{1F468}\u200D\u{1F469}\u200D\u{1F467} family and more words ".repeat(
+            4
+        );
+        const boundaries = graphemeBoundaries(text);
+        for (const width of [60, 80, 100, 140, 200]) {
+            const cut = narrowLabel(text, width).getMeasured();
+            expect(cut.ellipsized).toBe(true);
+            const prefix = cut.text.slice(0, -3);
+            expect(text.startsWith(prefix)).toBe(true);
+            expect(boundaries.has(prefix.length)).toBe(true);
+            expect(widthOf(cut.text)).toBeLessThanOrEqual(width);
+            const next = [...boundaries].filter((b) => b > prefix.length).sort((a, b) => a - b)[0];
+            expect(widthOf(text.slice(0, next) + "...")).toBeGreaterThanOrEqual(width);
+        }
+    });
+
+    it("never cuts inside a surrogate pair", () => {
+        const text = "abc\u{1F600}def".repeat(20);
+        for (let width = 20; width <= 120; width += 3) {
+            const prefix = narrowLabel(text, width).getMeasured().text.slice(0, -3);
+            const last = prefix.charCodeAt(prefix.length - 1);
+            expect(last >= 0xd800 && last <= 0xdbff).toBe(false);
+        }
+    });
+
+    it("reports no more than the box width when the ellipsis alone does not fit", () => {
+        const measured = narrowLabel("A text far too long for a tiny box", 5).getMeasured();
+        expect(measured.ellipsized).toBe(true);
+        expect(measured.text).toBe("...");
+        expect(measured.width).toBeLessThanOrEqual(5);
     });
 
     it("ellipsizes a 32,000 character text in a bounded time", () => {
@@ -68,7 +103,7 @@ describe("Label ellipsis", () => {
         const elapsed = Date.now() - start;
         expect(measured.ellipsized).toBe(true);
         expect(measured.width).toBeLessThanOrEqual(100);
-        // only this test fails without the fix: the one-character-at-a-time scan needs about 25 s here; the bound is generous for slow machines
+        // the bound is generous for slow machines
         expect(elapsed).toBeLessThan(5000);
     });
 });

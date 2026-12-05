@@ -15,6 +15,42 @@ import { BrsCanvas, BrsCanvasContext2D, MeasuredText } from "../interfaces/IfDra
  */
 const MeasureCacheLimit = 4096;
 
+/**
+ * Cap on the characters held by the memoized measurements of one font. Each entry keys on its full
+ * text, so a few thousand long texts (descriptions, scrolling paragraphs) would hold that much text
+ * in memory on top of the entry count limit.
+ */
+const MeasureCacheCharLimit = 1 << 20;
+
+const graphemeSegmenter =
+    typeof Intl !== "undefined" && "Segmenter" in Intl
+        ? new Intl.Segmenter(undefined, { granularity: "grapheme" })
+        : undefined;
+
+/**
+ * The UTF-16 offsets, in increasing order and ending at `text.length`, where `text` can be cut
+ * without splitting a user-perceived character (a surrogate pair, a flag, a joined emoji sequence
+ * or a base with its combining marks). Without `Intl.Segmenter` it falls back to code points.
+ */
+function cutPoints(text: string): number[] {
+    const points: number[] = [];
+    if (graphemeSegmenter) {
+        for (const { index } of graphemeSegmenter.segment(text)) {
+            if (index > 0) {
+                points.push(index);
+            }
+        }
+        points.push(text.length);
+        return points;
+    }
+    for (let i = 0; i < text.length; ) {
+        const code = text.codePointAt(i) ?? 0;
+        i += code > 0xffff ? 2 : 1;
+        points.push(i);
+    }
+    return points;
+}
+
 export class RoFont extends BrsComponent implements BrsValue {
     readonly kind = ValueKind.Object;
     private readonly family: string;
@@ -28,7 +64,7 @@ export class RoFont extends BrsComponent implements BrsValue {
      * family/size/bold/italic are immutable, so they need no part in the key).
      *
      * Measuring is the single most expensive thing the text path does — a canvas `font` assignment
-     * plus `measureText`, and for an ellipsized string one `measureText` per character removed — and
+     * plus `measureText`, and for an ellipsized string a binary search of `measureText` calls — and
      * it is asked the same question over and over: a `LayoutGroup` lays out by running its children
      * as *measurement* passes (`renderNode` with no draw target), and `Group.isDirty` is only cleared
      * on a real frame draw, so every such pass re-measured every label underneath it. Appending one
@@ -39,6 +75,8 @@ export class RoFont extends BrsComponent implements BrsValue {
      * Entries are returned as-is rather than copied, so callers must treat them as read-only.
      */
     private readonly measureCache = new Map<string, { width: number; text: string; ellipsized: boolean }>();
+    /** Characters of text held by `measureCache` entries, bounded by `MeasureCacheCharLimit`. */
+    private measureCacheChars = 0;
 
     // Constructor can only be used by RoFontRegistry()
     constructor(family: BrsString, size: Int32, bold: BrsBoolean, italic: BrsBoolean, metrics: FontMetrics) {
@@ -80,37 +118,37 @@ export class RoFont extends BrsComponent implements BrsValue {
         let ellipsized = false;
 
         if (ellipsis && maxWidth && measuredWidth > maxWidth) {
-            // Ellipsize the text
-            let ellipsisWidth = ctx.measureText(ellipsis).width;
-
-            // Binary search for the longest prefix that fits next to the ellipsis. Dropping one
-            // character at a time and measuring the remainder again is quadratic in the text length.
-            // The cut is the same whenever a longer prefix never measures narrower than a shorter one
-            // (Latin text, kerning included). Where it can (emoji built from several code points, some
-            // joined scripts) the cut may be shorter than the linear scan's; the kept prefix still
-            // fits next to the ellipsis.
-            let fit = 0;
-            let over = text.length; // the full text is known not to fit
+            // Keep the longest prefix, cut between user-perceived characters, whose text joined with
+            // the ellipsis fits. A binary search over the cut points assumes a longer prefix never
+            // measures narrower than a shorter one, which holds when no cut splits a character.
+            const points = cutPoints(text);
+            let fit = -1; // index into points of the longest prefix known to fit; -1 keeps none
+            let over = points.length - 1; // the full text is known not to fit
             while (fit + 1 < over) {
                 const mid = (fit + over) >> 1;
-                if (ctx.measureText(text.slice(0, mid)).width + ellipsisWidth > maxWidth) {
+                if (ctx.measureText(text.slice(0, points[mid]) + ellipsis).width > maxWidth) {
                     over = mid;
                 } else {
                     fit = mid;
                 }
             }
-            const truncatedText = text.slice(0, fit);
-
-            ellipsizedText = truncatedText + ellipsis;
-            length = ctx.measureText(ellipsizedText).width;
+            ellipsizedText = text.slice(0, fit < 0 ? 0 : points[fit]) + ellipsis;
+            // An ellipsis wider than maxWidth on its own is kept, as the text is, but its width is
+            // reported clamped to the box like any text that overflows it.
+            length = Math.min(ctx.measureText(ellipsizedText).width, maxWidth);
             ellipsized = true;
         }
 
         const measured = { width: Math.round(length), text: ellipsizedText, ellipsized };
-        if (this.measureCache.size >= MeasureCacheLimit) {
+        if (
+            this.measureCache.size >= MeasureCacheLimit ||
+            this.measureCacheChars + text.length > MeasureCacheCharLimit
+        ) {
             this.measureCache.clear();
+            this.measureCacheChars = 0;
         }
         this.measureCache.set(cacheKey, measured);
+        this.measureCacheChars += text.length;
         return measured;
     }
 
