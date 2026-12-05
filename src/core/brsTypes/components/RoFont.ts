@@ -25,57 +25,87 @@ const MeasureCacheCharLimit = 1 << 20;
 const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 
 /**
- * Finds the longest prefix of `text`, cut between user-perceived characters (never inside a
- * surrogate pair, a flag, a joined emoji sequence or a base with its combining marks), whose
- * `measure` is at most `maxWidth`. The whole text is assumed not to fit, and a prefix that does not
- * fit is assumed to have no longer prefix that does. The search widens from the start, then halves,
- * so it segments and measures text in proportion to the kept prefix, not to the whole text.
- * Returns the prefix length in UTF-16 units and its measured width (the empty prefix's when none fits).
+ * Text in which every UTF-16 unit is a user-perceived character of its own: below U+0300 (where the
+ * combining marks start) and without CR, which joins a following LF into one character.
  */
-function fitPrefix(text: string, maxWidth: number, measure: (prefix: string) => number) {
-    let width = measure("");
-    const segments = graphemes.segment(text)[Symbol.iterator]();
-    const cuts: number[] = []; // grapheme start offsets read so far; cuts[0] is the empty prefix
-    const cutAt = (i: number) => {
-        while (cuts.length <= i) {
-            const next = segments.next();
-            if (next.done) {
-                return text.length;
-            }
-            cuts.push(next.value.index);
-        }
-        return cuts[i];
-    };
-    // fit only grows on success, so `width` ends as the width of the final fit
-    const fitsAt = (i: number) => {
-        const cut = cutAt(i);
-        if (cut >= text.length) {
-            return false;
-        }
-        const prefixWidth = measure(text.slice(0, cut));
-        if (prefixWidth > maxWidth) {
-            return false;
-        }
-        width = prefixWidth;
-        return true;
-    };
-    let fit = 0;
-    let over = 1;
-    if (width <= maxWidth) {
-        while (fitsAt(over)) {
-            fit = over;
-            over *= 2;
-        }
-        while (fit + 1 < over) {
-            const mid = (fit + over) >> 1;
-            if (fitsAt(mid)) {
-                fit = mid;
-            } else {
-                over = mid;
-            }
+const SingleUnitCharacters = /^[\0-\f\u000e-\u02ff]*$/;
+
+/**
+ * The offsets in a text where it can be cut without splitting a user-perceived character (a
+ * surrogate pair, a flag, a joined emoji sequence or a base with its combining marks), segmented
+ * lazily: `at(i)` is the i-th offset, `at(0)` is 0, and any index past the last one is `text.length`.
+ */
+class GraphemeCuts {
+    private readonly offsets: number[] = [];
+    private readonly segments?: Iterator<Intl.SegmentData>;
+
+    constructor(private readonly text: string) {
+        if (!SingleUnitCharacters.test(text)) {
+            this.segments = graphemes.segment(text)[Symbol.iterator]();
         }
     }
-    return { length: cutAt(fit), width };
+
+    at(i: number): number {
+        if (!this.segments) {
+            return Math.min(i, this.text.length);
+        }
+        while (this.offsets.length <= i) {
+            const next = this.segments.next();
+            if (next.done) {
+                return this.text.length;
+            }
+            this.offsets.push(next.value.index);
+        }
+        return this.offsets[i];
+    }
+
+    /**
+     * Starting at cut `first`, finds the furthest cut whose slice from `first` has a `measure` of at
+     * most `maxWidth`, assuming a slice that does not fit has no longer slice that does. The search
+     * widens from `first`, then halves, so it segments and measures text in proportion to the kept
+     * slice, not to the whole text. Returns the cut index and the slice's measured width (the
+     * empty slice's when none fits).
+     */
+    fit(first: number, maxWidth: number, measure: (slice: string) => number) {
+        const start = this.at(first);
+        let width = measure("");
+        // fit only grows on success, so `width` ends as the width of the final fit
+        const fitsAt = (i: number) => {
+            if (this.at(i - 1) >= this.text.length) {
+                return false; // past the end of the text
+            }
+            const sliceWidth = measure(this.text.slice(start, this.at(i)));
+            if (sliceWidth > maxWidth) {
+                return false;
+            }
+            width = sliceWidth;
+            return true;
+        };
+        let fit = first;
+        let over = first + 1;
+        if (width <= maxWidth) {
+            while (fitsAt(over)) {
+                fit = over;
+                over = first + 2 * (over - first);
+            }
+            while (fit + 1 < over) {
+                const mid = (fit + over) >> 1;
+                if (fitsAt(mid)) {
+                    fit = mid;
+                } else {
+                    over = mid;
+                }
+            }
+        }
+        return { fit, width };
+    }
+}
+
+/** The longest prefix of `text`, cut between user-perceived characters, whose `measure` fits `maxWidth`. */
+function longestPrefix(text: string, maxWidth: number, measure: (prefix: string) => number) {
+    const cuts = new GraphemeCuts(text);
+    const { fit, width } = cuts.fit(0, maxWidth, measure);
+    return { prefix: text.slice(0, cuts.at(fit)), width };
 }
 
 export class RoFont extends BrsComponent implements BrsValue {
@@ -144,8 +174,8 @@ export class RoFont extends BrsComponent implements BrsValue {
         let ellipsized = false;
 
         if (ellipsis && maxWidth && width > maxWidth) {
-            const fit = fitPrefix(text, maxWidth, (prefix) => ctx.measureText(prefix + ellipsis).width);
-            ellipsizedText = text.slice(0, fit.length) + ellipsis;
+            const fit = longestPrefix(text, maxWidth, (prefix) => ctx.measureText(prefix + ellipsis).width);
+            ellipsizedText = fit.prefix + ellipsis;
             width = fit.width;
             ellipsized = true;
         }
@@ -163,6 +193,35 @@ export class RoFont extends BrsComponent implements BrsValue {
         this.measureCache.set(cacheKey, measured);
         this.measureCacheChars += text.length;
         return measured;
+    }
+
+    /**
+     * The longest prefix of `text`, cut between user-perceived characters, that fits `maxWidth` with
+     * `suffix` appended. Each candidate is measured with `measureTextWidth`, so widths are rounded
+     * and memoized as it reports them.
+     */
+    fitPrefix(text: string, maxWidth: number, suffix = ""): string {
+        return longestPrefix(text, maxWidth, (prefix) => this.measureTextWidth(prefix + suffix).width).prefix;
+    }
+
+    /**
+     * Splits `text` into consecutive pieces that each fit `maxWidth`, cut between user-perceived
+     * characters and measured with `measureTextWidth`. A character wider than `maxWidth` on its own
+     * is a piece by itself.
+     */
+    breakText(text: string, maxWidth: number): string[] {
+        const measure = (slice: string) => this.measureTextWidth(slice).width;
+        const cuts = new GraphemeCuts(text);
+        const pieces: string[] = [];
+        for (let first = 0; cuts.at(first) < text.length; ) {
+            let { fit } = cuts.fit(first, maxWidth, measure);
+            if (fit === first) {
+                fit++;
+            }
+            pieces.push(text.slice(cuts.at(first), cuts.at(fit)));
+            first = fit;
+        }
+        return pieces;
     }
 
     measureText(text: string, maxWidth?: number, ellipsis?: string): MeasuredText {

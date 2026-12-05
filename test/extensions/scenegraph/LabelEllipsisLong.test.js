@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const scenegraph = require("../../../packages/scenegraph/lib/brs-sg.node.js");
 const core = require("../../../packages/node/bin/brs.node.js");
+const { expectLongestEllipsis } = require("../../testUtils/textFitting");
 
 const { SGNodeFactory } = scenegraph;
 const { BrsDevice, BrsString, Int32 } = core;
@@ -27,28 +28,11 @@ function widthOf(text) {
     return wide.getMeasured().width;
 }
 
-/** The offsets of `text` that fall between user-perceived characters, in increasing order. */
-function graphemeBoundaries(text) {
-    const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
-    return [...segmenter.segment(text)].map((s) => s.index).concat(text.length);
-}
-
-/**
- * Expects a Label of `width` to keep the longest prefix of `text`, cut between whole characters,
- * that fits next to the ellipsis. widthOf rounds the joined width the cut is chosen on, so a width
- * that fits stays <= width and one that does not rounds to >= width.
- */
+/** Expects a Label of `width` to keep the longest prefix of `text` that fits next to the ellipsis. */
 function expectLongestFit(text, width) {
-    const boundaries = graphemeBoundaries(text);
     const cut = narrowLabel(text, width).getMeasured();
     expect(cut.ellipsized).toBe(true);
-    expect(cut.text.endsWith("...")).toBe(true);
-    const prefix = cut.text.slice(0, -3);
-    expect(text.startsWith(prefix)).toBe(true);
-    expect(boundaries).toContain(prefix.length);
-    expect(widthOf(cut.text)).toBeLessThanOrEqual(width);
-    const next = boundaries.find((b) => b > prefix.length);
-    expect(widthOf(text.slice(0, next) + "...")).toBeGreaterThanOrEqual(width);
+    expectLongestEllipsis(text, cut.text, width, widthOf);
 }
 
 describe("Label ellipsis", () => {

@@ -26,6 +26,23 @@ function captureGlyphs(label, origin = [0, 0]) {
     return glyphs;
 }
 
+/** A MonospaceLabel with 40 px cells. */
+function monospace(text, width = 0, fields = {}) {
+    const label = SGNodeFactory.createNode("MonospaceLabel");
+    label.setValue("characterWidth", new Float(40));
+    label.setValue("width", new Float(width));
+    for (const [name, value] of Object.entries(fields)) {
+        label.setValue(name, value);
+    }
+    label.setValue("text", new BrsString(text));
+    return label;
+}
+
+/** The drawn glyphs as "text@cell" for 40 px cells. */
+function cells(label) {
+    return captureGlyphs(label).map((g) => `${g.text}@${Math.floor(g.x / 40)}`);
+}
+
 describe("MonospaceLabel node", () => {
     beforeAll(() => {
         // Fonts are resolved from the common: volume; mount it once.
@@ -117,35 +134,66 @@ describe("MonospaceLabel node", () => {
     });
 
     test("ellipsizes by character when the text exceeds the width", () => {
-        const label = SGNodeFactory.createNode("MonospaceLabel");
-        label.setValue("characterWidth", new Float(40));
-        label.setValue("width", new Float(240)); // 6 cells: keep 3 chars + "..."
-        label.setValue("text", new BrsString("abcdefghij"));
+        const label = monospace("abcdefghij", 240); // 6 cells: keep 3 chars + "..."
         const glyphs = captureGlyphs(label);
 
         expect(label.getValueJS("isTextEllipsized")).toBe(true);
         expect(glyphs.map((g) => g.text).join("")).toBe("abc...");
     });
 
-    test("ellipsizeOnBoundary trims back to a whole word", () => {
-        const label = SGNodeFactory.createNode("MonospaceLabel");
-        label.setValue("characterWidth", new Float(40));
-        label.setValue("width", new Float(320)); // 8 cells: keep 5 chars + "..."
-
-        label.setValue("ellipsizeOnBoundary", BrsBoolean.False);
-        label.setValue("text", new BrsString("ab cdefghij"));
+    test("ellipsizes with ... whatever ellipsisText is, as a device does", () => {
+        const label = monospace("abcdefghijkl", 280, { ellipsisText: new BrsString("~~") });
         expect(
             captureGlyphs(label)
                 .map((g) => g.text)
                 .join("")
-        ).toBe("ab cd...");
+        ).toBe("abcd...");
+    });
 
-        label.setValue("ellipsizeOnBoundary", BrsBoolean.True);
-        expect(
-            captureGlyphs(label)
-                .map((g) => g.text)
-                .join("")
-        ).toBe("ab...");
+    test.each([
+        ["a space, dropping it", "ab cdefghijkl", 280, "", ["a@0", "b@1", " @2", ".@3", ".@4", ".@5"]],
+        ["a hyphen, keeping it", "ab-cdefghijkl", 280, "", ["a@0", "b@1", "-@2", " @3", ".@4", ".@5", ".@6"]],
+        ['the last break before " ..."', "abc-efghij", 280, "", [" @0", ".@1", ".@2", ".@3"]],
+        ["no break, keeping nothing", "abcdefghijkl", 280, "", [" @0", ".@1", ".@2", ".@3"]],
+        // the en dash's 0x80 byte matches inside the right quote (E2 80 99)
+        ["a byte of a break character", "ab\u2019cdefgh", 400, "\u2013", ["a@0", "b@1", " @4", ".@5", ".@6", ".@7"]],
+        // U+07DF (DF 9F) matches the emoji's second byte (F0 9F 98 80)
+        ["a byte inside an emoji", "ab\u{1F600}cdefghij", 400, "\u07DF", ["a@0", "b@1", " @4", ".@5", ".@6", ".@7"]],
+    ])('ellipsizeOnBoundary cuts at %s, then adds " ..." as a device does', (_name, text, width, breaks, glyphs) => {
+        const label = monospace(text, width, {
+            ellipsizeOnBoundary: BrsBoolean.True,
+            wordBreakChars: new BrsString(breaks),
+        });
+        expect(cells(label)).toEqual(glyphs);
+        expect(label.getValueJS("isTextEllipsized")).toBe(true);
+    });
+
+    describe("non-ASCII text, laid out per UTF-8 byte as a device does (monospace-grapheme-probe)", () => {
+        const ACUTE = "\u0301";
+        const SMILE = "\u{1F600}";
+        const FLAG = "\u{1F1E7}\u{1F1F7}";
+
+        test.each([
+            ["precomposed é", "Caf\u00e9X", ["C@0", "a@1", "f@2", "X@5"], 240],
+            ["decomposed é", `Cafe${ACUTE}X`, ["C@0", "a@1", "f@2", "e@3", "X@6"], 280],
+            ["an emoji", `A${SMILE}B`, ["A@0", "B@5"], 240],
+            ["a flag", `A${FLAG}B`, ["A@0", "B@9"], 400],
+        ])("gives every byte of %s a cell and draws only ASCII", (_name, text, glyphs, width) => {
+            const label = monospace(text);
+            expect(cells(label)).toEqual(glyphs);
+            expect(label.getMeasured().width).toBe(width);
+        });
+
+        test.each([
+            ["decomposed é", `e${ACUTE}`.repeat(12), ["e@0", "e@3", ".@4", ".@5", ".@6"]],
+            ["precomposed é", "\u00e9".repeat(12), [".@4", ".@5", ".@6"]],
+            ["an emoji cut mid-sequence", `A${SMILE}`.repeat(12), ["A@0", ".@1", ".@2", ".@3"]],
+            ["a flag", FLAG.repeat(12), [".@4", ".@5", ".@6"]],
+        ])("ellipsizes %s by bytes", (_name, text, glyphs) => {
+            const label = monospace(text, 280); // 7 cells: 4 bytes + "..."
+            expect(cells(label)).toEqual(glyphs);
+            expect(label.getValueJS("isTextEllipsized")).toBe(true);
+        });
     });
 
     test("horizAlign offsets the whole run within an oversized width", () => {
