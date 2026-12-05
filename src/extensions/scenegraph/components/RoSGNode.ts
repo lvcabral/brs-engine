@@ -7,6 +7,7 @@ import {
     BrsValue,
     Int32,
     isBrsString,
+    isInvalid,
     ISGNode,
     RoArray,
     RoAssociativeArray,
@@ -197,8 +198,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
         if (!isBrsString(index)) {
             throw new Error("RoSGNode indexes must be strings");
         }
-        // delegates to setValue
-        this.setValue(index.getValue(), value);
+        this.assignValue(index.getValue(), value);
         return BrsInvalid.Instance;
     }
 
@@ -207,6 +207,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
     abstract getValue(fieldName: string): BrsType;
     abstract getValues(): BrsType[];
     abstract setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind, sync?: boolean): void;
+    abstract assignValue(fieldName: string, value: BrsType, alwaysNotify?: boolean): void;
     abstract setValueSilent(fieldName: string, value: BrsType, alwaysNotify?: boolean): void;
     abstract addNodeField(
         fieldName: string,
@@ -365,7 +366,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                     return remote;
                 }
                 this.location = interpreter.formatLocation();
-                this.setValue(key.getValue(), value);
+                this.assignValue(key.getValue(), value);
                 return Uninitialized.Instance;
             },
         });
@@ -1034,10 +1035,11 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                     BrsDevice.stderr.write(
                         `warning,BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: ${this.location}`
                     );
-                    // Roku always returns true if the field exists
-                    return BrsBoolean.True;
+                    // A rejected `invalid` returns false, as on a device (invalid-field-probe). Other mismatches
+                    // still return true, since strings a device converts are also rejected here.
+                    return BrsBoolean.from(!isInvalid(value));
                 }
-                this.setValue(name, value);
+                this.assignValue(name, value);
                 return BrsBoolean.True;
             },
         });

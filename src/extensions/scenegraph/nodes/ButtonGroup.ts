@@ -32,7 +32,7 @@ export class ButtonGroup extends LayoutGroup {
         { name: "textFont", type: "font" },
         { name: "focusedTextFont", type: "font", value: "font:MediumBoldSystemFont" },
         { name: "focusBitmapUri", type: "uri", value: "" },
-        { name: "focusFootprintBitmapUri", type: "string", value: "" },
+        { name: "focusFootprintBitmapUri", type: "uri", value: "" },
         { name: "focusBitmapBlendColor", type: "color", value: "0xFFFFFFFF" },
         { name: "focusFootprintBlendColor", type: "color", value: "0xFFFFFFFF" },
         { name: "iconUri", type: "uri", value: "" },

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Writes fields added with addField(): to a node render owns (`label`, the task adds them), to one render added them
+    to (`shared`), and to the task's own node. The type of each field must be the declared one on both threads.
+-->
+<component name="WriterTask" extends="Task">
+    <interface>
+        <field id="label" type="node" />
+        <field id="shared" type="node" />
+        <field id="own" type="node" />
+        <field id="finished" type="boolean" value="false" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/fields.brs" />
+    <script type="text/brightscript"><![CDATA[
+    sub init()
+        m.top.functionName = "work"
+    end sub
+
+    sub work()
+        own = createObject("roSGNode", "Node")
+        addTyped(m.top.label)
+        addTyped(own)
+        for each node in [m.top.label, m.top.shared, own]
+            clear(node)
+            node.number = 0.5
+        end for
+        m.top.own = own
+        m.top.finished = true
+    end sub
+    ]]></script>
+</component>

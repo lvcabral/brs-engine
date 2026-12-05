@@ -42,7 +42,7 @@ describe("SimpleLabel node", () => {
         const expected = [
             ["text", "string", ""],
             ["color", "color", 0xddddddff | 0], // stored as a signed 32-bit int
-            ["fontUri", "string", ""],
+            ["fontUri", "uri", ""],
             ["fontSize", "integer", 0],
             ["horizOrigin", "string", "left"],
             ["vertOrigin", "string", "top"],

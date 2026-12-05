@@ -506,6 +506,22 @@ When `addFields` builds a custom component's fields, a `<field>` whose name alre
 the XML default is applied by the subsequent `setValueSilent`. Regression:
 `duplicate-system-field-app` in `test/cli/cli-scenegraph.test.js`.
 
+## Assigning `invalid` to a field — resolved BEFORE the node's `setValue`
+
+DEVICE-MEASURED (`test/simulator/probes/invalid-field-probe`, full table in its README): `invalid` either stands for the
+**type's** default (0, false, "", `[]`, color -1; not the declared default), or the field rejects it, keeps its value and
+logs a type mismatch (`uri`, `vector2d`, `vector2darray`, `rect2d`, strings that only take some values, unsigned integers).
+
+- `Field.valueForInvalid()` is the only place that decides. `KeptOnInvalid` lists the built-in exceptions by name. Declare
+  a uri field with `type: "uri"`, not `"string"`: `FieldKind.Uri` is what makes the field reject `invalid`. Everywhere else
+  the two behave the same, so test a kind with `FieldKind.holdsString()` and not `=== FieldKind.String`.
+- Every app write (`node.f = x`, `addReplace`, `setField`, `setFields`, `addFields`, `update`) goes through
+  `Node.assignValue`, which resolves `invalid` and only then calls the virtual `setValue`. **Don't call `setValue` directly
+  from a new app-facing method.** The `setValue` overrides test the raw value (`isNumberComp`, `isBrsBoolean`), so a raw
+  `invalid` changes the field without its side effect: `Video.mute` reads false and the player stays muted.
+
+Regression: `test/extensions/scenegraph/InvalidScalarField.test.js`.
+
 ## A channel component named after a built-in shadows it everywhere
 
 A channel's `components/ButtonGroup.xml` replaces the built-in `ButtonGroup` (device trace:

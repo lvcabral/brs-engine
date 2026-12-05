@@ -813,6 +813,7 @@ function restoreNodeFields(source: any, node: Node, nodeMap?: Map<string, Node>)
     // Register under the address it was serialized with (which `setAddress` has just applied), so
     // back-references to this node later in the payload resolve to it.
     nodeMap?.set(node.getAddress(), node);
+    const fieldTypes = source["_fieldtypes_"] ?? {};
     for (let [key, value] of Object.entries(source)) {
         if (key.startsWith("_") && key.endsWith("_") && key.length > 2) {
             // Ignore serialization metadata fields
@@ -824,7 +825,7 @@ function restoreNodeFields(source: any, node: Node, nodeMap?: Map<string, Node>)
                 `debug,[thread:${sgRoot.threadId}] Restoring Node ${node.nodeSubtype} field "${key}"`
             );
         }
-        node.setValueSilent(key, brsValue);
+        node.setValueSilent(key, brsValue, undefined, FieldKind.fromString(fieldTypes[key] ?? ""));
     }
 }
 
@@ -945,7 +946,10 @@ function addAliases(fieldName: string, fieldAlias: string, node: Node, typeDef: 
                     // Get first child field and type
                     sharedField = field;
                     fieldType = field.getType();
-                } else if (field.getType() === fieldType) {
+                } else if (
+                    field.getType() === fieldType ||
+                    (FieldKind.holdsString(field.getType()) && FieldKind.holdsString(fieldType))
+                ) {
                     // Set siblings with the shared field
                     childNode.getNodeFields().set(childField.toLowerCase(), sharedField);
                 } else {

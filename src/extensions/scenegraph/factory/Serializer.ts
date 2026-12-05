@@ -913,6 +913,20 @@ export function serializeTaskM(m: RoAssociativeArray, host: Node): FlexObject {
     return result;
 }
 
+/** Field types the receiving thread gets right from the transferred value alone. */
+const KindsSeenInValue: ReadonlySet<FieldKind> = new Set([
+    FieldKind.String,
+    FieldKind.Boolean,
+    FieldKind.Int32,
+    FieldKind.Array,
+    FieldKind.AssocArray,
+    FieldKind.Node,
+    FieldKind.Font,
+    FieldKind.Function,
+    FieldKind.Interface,
+    FieldKind.Object,
+]);
+
 /**
  * Converts a RoSGNode to a JavaScript object, converting each field to the corresponding JavaScript type.
  * @param node The RoSGNode to convert.
@@ -973,10 +987,11 @@ export function fromSGNode(
             }
             const serialized = jsValueOf(fieldValue, deep, host, visited);
             result[name] = serialized;
-            // A field holding `invalid` (or uninitialized) serializes to null/undefined, which loses
-            // its declared type on the receiver. Capture the type so the field can be recreated.
-            if (serialized === null || serialized === undefined) {
-                fieldTypes[name] = field.getType();
+            // The receiver creates an added field from its value, which doesn't always tell the type: null has
+            // none, and a float holding 3 arrives as an integer. Send the type along in those cases.
+            const type = field.getType();
+            if (serialized === null || serialized === undefined || (!field.isSystem() && !KindsSeenInValue.has(type))) {
+                fieldTypes[name] = type;
             }
         }
     }

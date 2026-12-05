@@ -15,7 +15,7 @@ export class SimpleLabel extends Group {
     readonly defaultFields: FieldModel[] = [
         { name: "text", type: "string", value: "" },
         { name: "color", type: "color", value: "0xddddddff" },
-        { name: "fontUri", type: "string", value: "" },
+        { name: "fontUri", type: "uri", value: "" },
         { name: "fontSize", type: "integer", value: "0" },
         { name: "horizOrigin", type: "string", value: "left" },
         { name: "vertOrigin", type: "string", value: "top" },

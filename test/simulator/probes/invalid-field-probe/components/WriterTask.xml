@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="WriterTask" extends="Task">
+    <interface>
+        <field id="target" type="node" />
+        <field id="content" type="node" />
+        <field id="finished" type="boolean" value="false" />
+    </interface>
+    <script type="text/brightscript">
+        <![CDATA[
+        sub init()
+            m.top.functionName = "work"
+        end sub
+        sub work()
+            m.top.target.text = invalid
+            m.top.target.horizAlign = invalid
+            m.top.target.numLines = invalid
+            m.top.target.translation = invalid
+            m.top.content.title = invalid
+            m.top.finished = true
+        end sub
+        ]]>
+    </script>
+</component>

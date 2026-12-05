@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="AdderTask" extends="Task">
+    <interface>
+        <field id="node" type="node" />
+        <field id="label" type="node" />
+        <field id="layout" type="node" />
+        <field id="shared" type="node" />
+        <field id="own" type="node" />
+        <field id="finished" type="boolean" value="false" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/values.brs" />
+    <script type="text/brightscript">
+        <![CDATA[
+        sub init()
+            m.top.functionName = "work"
+        end sub
+        sub work()
+            m.enums = {}
+            for each where in ["node", "label", "layout"]
+                writeAll(where, m.top[where], true)
+            end for
+            writeAll("shared", m.top.shared, false)
+            writeAll("global", m.global.probeNode, false)
+            own = CreateObject("roSGNode", "Node")
+            writeAll("own", own, true)
+            m.top.own = own
+            m.top.finished = true
+        end sub
+        sub writeAll(where as string, node as object, addFirst as boolean)
+            for each kind in addedKinds()
+                key = "f_" + kind
+                if addFirst
+                    node.addField(key, kind, false)
+                    node[key] = sampleFor(key, kind)
+                end if
+                before = show(node[key])
+                node[key] = invalid
+                print "PROBE|bh|added|"; where; "."; kind; "|task reads "; before; " then "; show(node[key])
+            end for
+            if addFirst
+                node.addField("wholeFloat", "float", false)
+                node.addField("wholeDouble", "double", false)
+                node.wholeFloat = 3
+                node.wholeDouble = 3
+            end if
+            node.wholeFloat = 0.5
+            node.wholeDouble = 0.5
+            print "PROBE|bh|added|"; where; ".whole|task reads "; show(node.wholeFloat); " "; show(node.wholeDouble)
+        end sub
+        ]]>
+    </script>
+</component>

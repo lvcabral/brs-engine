@@ -83,8 +83,8 @@ export class LayoutGroup extends Group {
         }
     }
 
-    setValueSilent(fieldName: string, value: BrsType) {
-        super.setValueSilent(fieldName, this.canonicalizeEnumField(fieldName.toLowerCase(), value));
+    setValueSilent(fieldName: string, value: BrsType, hidden?: boolean, kind?: FieldKind) {
+        super.setValueSilent(fieldName, this.canonicalizeEnumField(fieldName.toLowerCase(), value), hidden, kind);
         if (this.isLayoutField(fieldName)) {
             this.layoutDirty = true;
         }

@@ -30,7 +30,7 @@ export class TextEditBox extends Group {
         { name: "textColor", type: "color", value: "0xFFFFFFFF" },
         { name: "hintTextColor", type: "color", value: "0xAAAAAAFF" },
         { name: "width", type: "float", value: "-1.0" },
-        { name: "backgroundUri", type: "string", value: "" },
+        { name: "backgroundUri", type: "uri", value: "" },
         { name: "leadingEllipsis", type: "boolean", value: "false" },
     ];
 

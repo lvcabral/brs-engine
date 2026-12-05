@@ -19,7 +19,6 @@ import {
     RoArray,
     RoAssociativeArray,
     RoMessagePort,
-    ValueKind,
     Callable,
     Interpreter,
     Scope,
@@ -32,7 +31,7 @@ import {
 } from "brs-engine";
 import { Node } from "./Node";
 import { RoSGNodeEvent } from "../events/RoSGNodeEvent";
-import { getValueKindFromFieldType } from "../factory/NodeFactory";
+import { getBrsValueFromFieldType, getValueKindFromFieldType } from "../factory/NodeFactory";
 import { fromAssociativeArray, toAssociativeArray, jsValueOf } from "../factory/Serializer";
 import { BrsCallback, FieldKind, isContentNode, isFont } from "../SGTypes";
 import { convertHexColor } from "../SGUtil";
@@ -68,6 +67,64 @@ function isLivePortObserverOf(callback: BrsCallback, scope: Node) {
         isLivePortFor(callback.observer, scope)
     );
 }
+
+/**
+ * Built-in fields that reject `invalid` although their type has a default: the strings that only take some
+ * values, the unsigned integers, and a few structured ones. DEVICE-MEASURED, `invalid-field-probe`.
+ */
+const KeptOnInvalid: ReadonlySet<string> = new Set([
+    "audioselectionpreferences",
+    "availableaudiotracks",
+    "availablesubtitletracks",
+    "bitmapmargins",
+    "bullettype",
+    "captionhorizalignment",
+    "captionvertalignment",
+    "cgms",
+    "childrenderorder",
+    "clipid",
+    "control",
+    "cursorposition",
+    "domain",
+    "drawingstyles",
+    "easefunction",
+    "fadeoutabovefocus",
+    "graphicalign",
+    "horizalign",
+    "horizalignment",
+    "horizfocusanimationstyle",
+    "horizfocusdirection",
+    "horizorigin",
+    "icontype",
+    "keyboarddomain",
+    "keylayouttype",
+    "layoutdirection",
+    "loaddisplaymode",
+    "loadstatus",
+    "maxtextlength",
+    "namedtextstyle",
+    "pinlength",
+    "playbackactionbuttonfocused",
+    "playbackactionbuttonselected",
+    "posterdisplaymode",
+    "remainzoomedabovefocus",
+    "rendertracking",
+    "rowfocusanimationstyle",
+    "seekmode",
+    "state",
+    "subtitleselectionpreferences",
+    "targetrects",
+    "texthorizalign",
+    "textvertalign",
+    "vertalign",
+    "vertalignment",
+    "vertfocusanimationstyle",
+    "vertfocusdirection",
+    "vertorigin",
+    "voiceentrytype",
+]);
+
+const GridCounts: ReadonlySet<string> = new Set(["numrows", "numcolumns"]);
 
 export class Field {
     // Observer collections are allocated lazily. A node like ContentNode registers ~100 default
@@ -467,10 +524,10 @@ export class Field {
     }
 
     canAcceptValue(value: BrsType) {
-        // Objects are allowed to be set to invalid.
-        const fieldIsObject = getValueKindFromFieldType(this.type) === ValueKind.Object;
+        if (isInvalid(value)) {
+            return this.valueForInvalid() !== undefined;
+        }
         if (
-            (fieldIsObject && isInvalid(value)) ||
             (isAnyNumber(this.value) && isAnyNumber(value)) ||
             (isBrsString(this.value) && isBrsString(value)) ||
             (isBrsString(this.value) && isAnyNumber(value)) ||
@@ -478,7 +535,7 @@ export class Field {
             (isBrsBoolean(this.value) && isBrsString(value))
         ) {
             return true;
-        } else if (this.type === FieldKind.String && isStringComp(value)) {
+        } else if (FieldKind.holdsString(this.type) && isStringComp(value)) {
             return true;
         } else if (this.type === FieldKind.StringArray && value instanceof RoArray) {
             return value.elements.every((element) => isBrsString(element));
@@ -675,15 +732,20 @@ export class Field {
     }
 
     private convertValue(value: BrsType) {
+        if (isInvalid(value)) {
+            // Keeps the caller's `invalid` when that is what the field holds: every new node has such fields.
+            const stored = this.valueForInvalid();
+            if (stored && !isInvalid(stored)) {
+                value = stored;
+            }
+        }
         if (isAnyNumber(value) && value.kind !== getValueKindFromFieldType(this.type)) {
             if (isBoxedNumber(value)) {
                 value = value.unbox();
             }
             value = this.convertNumber(value);
-        } else if (isBrsBoolean(value) && this.type === FieldKind.String) {
+        } else if (isBrsBoolean(value) && FieldKind.holdsString(this.type)) {
             value = new BrsString(value.toBoolean() ? "1" : "0");
-        } else if (isInvalid(value) && this.type === FieldKind.StringArray) {
-            value = new RoArray([]);
         } else if (isBrsString(value) && this.type === FieldKind.Boolean) {
             value = BrsBoolean.from(value.getValue().toLowerCase() === "true");
         } else if (isBrsBoolean(value) && this.type === FieldKind.BoolArray) {
@@ -696,7 +758,7 @@ export class Field {
             value = this.convertVector2DArray(value);
         } else if (this.type === FieldKind.ColorArray && value instanceof RoArray) {
             value = this.convertColorArray(value);
-        } else if (this.type === FieldKind.String && isStringComp(value)) {
+        } else if (FieldKind.holdsString(this.type) && isStringComp(value)) {
             value = new BrsString(value.getValue());
         } else if (this.type === FieldKind.Font && value instanceof Node && !isFont(value)) {
             // A device stores invalid for a node that is not a Font, without a type mismatch warning.
@@ -706,6 +768,40 @@ export class Field {
             value = value.box();
         }
         return value;
+    }
+
+    /**
+     * The value an assignment of `invalid` stores: the type's default (not the declared one), or undefined when
+     * the field doesn't take `invalid` and keeps its value. DEVICE-MEASURED, `invalid-field-probe`.
+     */
+    valueForInvalid(): BrsType | undefined {
+        if (this.system && KeptOnInvalid.has(this.name.toLowerCase())) {
+            return undefined;
+        }
+        switch (this.type) {
+            case FieldKind.Uri:
+            case FieldKind.Vector2D:
+            case FieldKind.Vector2DArray:
+            case FieldKind.Rect2D:
+            case FieldKind.Function:
+            case FieldKind.Interface:
+            case FieldKind.Object:
+                return undefined;
+            case FieldKind.Node:
+            case FieldKind.Font:
+            case FieldKind.Array:
+            case FieldKind.AssocArray:
+                return BrsInvalid.Instance;
+            case FieldKind.ColorArray:
+                return new RoArray([new Int32(-1).box()]);
+            case FieldKind.TimeArray:
+                return new RoArray([new Double(0).box()]);
+            default:
+                // A grid has at least one row and one column.
+                return this.system && GridCounts.has(this.name.toLowerCase())
+                    ? new Int32(1)
+                    : getBrsValueFromFieldType(this.type);
+        }
     }
 
     private convertNumber(value: BrsNumber): BrsType {
@@ -718,7 +814,7 @@ export class Field {
             newValue = new Int64(value.getValue());
         } else if (this.type === FieldKind.Double) {
             newValue = new Double(value.getValue());
-        } else if (this.type === FieldKind.String) {
+        } else if (FieldKind.holdsString(this.type)) {
             newValue = new BrsString(value.toString());
         } else if (this.type === FieldKind.IntArray || this.type === FieldKind.ColorArray) {
             newValue = new RoArray([new Int32(value.getValue()).box()]);
