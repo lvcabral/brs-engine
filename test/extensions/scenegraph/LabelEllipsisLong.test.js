@@ -27,29 +27,35 @@ function widthOf(text) {
     return wide.getMeasured().width;
 }
 
-/** The offsets of `text` that fall between user-perceived characters. */
+/** The offsets of `text` that fall between user-perceived characters, in increasing order. */
 function graphemeBoundaries(text) {
     const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
-    const boundaries = new Set([text.length]);
-    for (const { index } of segmenter.segment(text)) {
-        boundaries.add(index);
-    }
-    return boundaries;
+    return [...segmenter.segment(text)].map((s) => s.index).concat(text.length);
+}
+
+/**
+ * Expects a Label of `width` to keep the longest prefix of `text`, cut between whole characters,
+ * that fits next to the ellipsis. widthOf rounds the joined width the cut is chosen on, so a width
+ * that fits stays <= width and one that does not rounds to >= width.
+ */
+function expectLongestFit(text, width) {
+    const boundaries = graphemeBoundaries(text);
+    const cut = narrowLabel(text, width).getMeasured();
+    expect(cut.ellipsized).toBe(true);
+    expect(cut.text.endsWith("...")).toBe(true);
+    const prefix = cut.text.slice(0, -3);
+    expect(text.startsWith(prefix)).toBe(true);
+    expect(boundaries).toContain(prefix.length);
+    expect(widthOf(cut.text)).toBeLessThanOrEqual(width);
+    const next = boundaries.find((b) => b > prefix.length);
+    expect(widthOf(text.slice(0, next) + "...")).toBeGreaterThanOrEqual(width);
 }
 
 describe("Label ellipsis", () => {
     beforeAll(mountCommonVolume);
 
     it("cuts an ordinary text at the longest prefix that fits next to the ellipsis", () => {
-        const text = "The quick brown fox jumps over the lazy dog ".repeat(40);
-        const cut = narrowLabel(text).getMeasured();
-        expect(cut.ellipsized).toBe(true);
-        expect(cut.text.endsWith("...")).toBe(true);
-        const prefix = cut.text.slice(0, -3);
-        expect(text.startsWith(prefix)).toBe(true);
-        // widthOf rounds the joined width the cut is chosen on: <= 100 stays <= 100, > 100 rounds to >= 100
-        expect(widthOf(prefix + "...")).toBeLessThanOrEqual(100);
-        expect(widthOf(text.slice(0, prefix.length + 1) + "...")).toBeGreaterThanOrEqual(100);
+        expectLongestFit("The quick brown fox jumps over the lazy dog ".repeat(40), 100);
     });
 
     it("cuts ordinary text at the same places for several widths", () => {
@@ -65,28 +71,9 @@ describe("Label ellipsis", () => {
     });
 
     it("cuts emoji sequences between whole characters at the longest prefix that fits", () => {
-        const text = "Flags \u{1F1E7}\u{1F1F7} \u{1F468}\u200D\u{1F469}\u200D\u{1F467} family and more words ".repeat(
-            4
-        );
-        const boundaries = graphemeBoundaries(text);
-        for (const width of [60, 80, 100, 140, 200]) {
-            const cut = narrowLabel(text, width).getMeasured();
-            expect(cut.ellipsized).toBe(true);
-            const prefix = cut.text.slice(0, -3);
-            expect(text.startsWith(prefix)).toBe(true);
-            expect(boundaries.has(prefix.length)).toBe(true);
-            expect(widthOf(cut.text)).toBeLessThanOrEqual(width);
-            const next = [...boundaries].filter((b) => b > prefix.length).sort((a, b) => a - b)[0];
-            expect(widthOf(text.slice(0, next) + "...")).toBeGreaterThanOrEqual(width);
-        }
-    });
-
-    it("never cuts inside a surrogate pair", () => {
-        const text = "abc\u{1F600}def".repeat(20);
-        for (let width = 20; width <= 120; width += 3) {
-            const prefix = narrowLabel(text, width).getMeasured().text.slice(0, -3);
-            const last = prefix.charCodeAt(prefix.length - 1);
-            expect(last >= 0xd800 && last <= 0xdbff).toBe(false);
+        const text = "Flags \u{1F1E7}\u{1F1F7} \u{1F600} \u{1F468}\u200D\u{1F469}\u200D\u{1F467} family ".repeat(4);
+        for (let width = 20; width <= 200; width += 6) {
+            expectLongestFit(text, width);
         }
     });
 

@@ -22,33 +22,60 @@ const MeasureCacheLimit = 4096;
  */
 const MeasureCacheCharLimit = 1 << 20;
 
-const graphemeSegmenter =
-    typeof Intl !== "undefined" && "Segmenter" in Intl
-        ? new Intl.Segmenter(undefined, { granularity: "grapheme" })
-        : undefined;
+const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 
 /**
- * The UTF-16 offsets, in increasing order and ending at `text.length`, where `text` can be cut
- * without splitting a user-perceived character (a surrogate pair, a flag, a joined emoji sequence
- * or a base with its combining marks). Without `Intl.Segmenter` it falls back to code points.
+ * Finds the longest prefix of `text`, cut between user-perceived characters (never inside a
+ * surrogate pair, a flag, a joined emoji sequence or a base with its combining marks), whose
+ * `measure` is at most `maxWidth`. The whole text is assumed not to fit, and a prefix that does not
+ * fit is assumed to have no longer prefix that does. The search widens from the start, then halves,
+ * so it segments and measures text in proportion to the kept prefix, not to the whole text.
+ * Returns the prefix length in UTF-16 units and its measured width (the empty prefix's when none fits).
  */
-function cutPoints(text: string): number[] {
-    const points: number[] = [];
-    if (graphemeSegmenter) {
-        for (const { index } of graphemeSegmenter.segment(text)) {
-            if (index > 0) {
-                points.push(index);
+function fitPrefix(text: string, maxWidth: number, measure: (prefix: string) => number) {
+    let width = measure("");
+    const segments = graphemes.segment(text)[Symbol.iterator]();
+    const cuts: number[] = []; // grapheme start offsets read so far; cuts[0] is the empty prefix
+    const cutAt = (i: number) => {
+        while (cuts.length <= i) {
+            const next = segments.next();
+            if (next.done) {
+                return text.length;
+            }
+            cuts.push(next.value.index);
+        }
+        return cuts[i];
+    };
+    // fit only grows on success, so `width` ends as the width of the final fit
+    const fitsAt = (i: number) => {
+        const cut = cutAt(i);
+        if (cut >= text.length) {
+            return false;
+        }
+        const prefixWidth = measure(text.slice(0, cut));
+        if (prefixWidth > maxWidth) {
+            return false;
+        }
+        width = prefixWidth;
+        return true;
+    };
+    let fit = 0;
+    let over = 1;
+    if (width <= maxWidth) {
+        while (fitsAt(over)) {
+            fit = over;
+            over *= 2;
+        }
+        while (fit + 1 < over) {
+            const mid = (fit + over) >> 1;
+            if (fitsAt(mid)) {
+                fit = mid;
+            } else {
+                over = mid;
             }
         }
-        points.push(text.length);
-        return points;
     }
-    for (let i = 0; i < text.length; ) {
-        const code = text.codePointAt(i) ?? 0;
-        i += code > 0xffff ? 2 : 1;
-        points.push(i);
-    }
-    return points;
+    return { length: cutAt(fit), width };
 }
 
 export class RoFont extends BrsComponent implements BrsValue {
@@ -112,32 +139,18 @@ export class RoFont extends BrsComponent implements BrsValue {
         const ctx = this.canvas.getContext("2d", { alpha: false }) as BrsCanvasContext2D;
         ctx.font = this.toFontString();
         ctx.textBaseline = "top";
-        let measuredWidth = ctx.measureText(text).width;
-        let length = maxWidth ? Math.min(measuredWidth, maxWidth) : measuredWidth;
+        let width = ctx.measureText(text).width;
         let ellipsizedText = text;
         let ellipsized = false;
 
-        if (ellipsis && maxWidth && measuredWidth > maxWidth) {
-            // Keep the longest prefix, cut between user-perceived characters, whose text joined with
-            // the ellipsis fits. A binary search over the cut points assumes a longer prefix never
-            // measures narrower than a shorter one, which holds when no cut splits a character.
-            const points = cutPoints(text);
-            let fit = -1; // index into points of the longest prefix known to fit; -1 keeps none
-            let over = points.length - 1; // the full text is known not to fit
-            while (fit + 1 < over) {
-                const mid = (fit + over) >> 1;
-                if (ctx.measureText(text.slice(0, points[mid]) + ellipsis).width > maxWidth) {
-                    over = mid;
-                } else {
-                    fit = mid;
-                }
-            }
-            ellipsizedText = text.slice(0, fit < 0 ? 0 : points[fit]) + ellipsis;
-            // An ellipsis wider than maxWidth on its own is kept, as the text is, but its width is
-            // reported clamped to the box like any text that overflows it.
-            length = Math.min(ctx.measureText(ellipsizedText).width, maxWidth);
+        if (ellipsis && maxWidth && width > maxWidth) {
+            const fit = fitPrefix(text, maxWidth, (prefix) => ctx.measureText(prefix + ellipsis).width);
+            ellipsizedText = text.slice(0, fit.length) + ellipsis;
+            width = fit.width;
             ellipsized = true;
         }
+        // Text wider than the box, an ellipsis that does not fit on its own included, reports the box width.
+        const length = maxWidth ? Math.min(width, maxWidth) : width;
 
         const measured = { width: Math.round(length), text: ellipsizedText, ellipsized };
         if (
