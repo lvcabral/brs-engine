@@ -2,7 +2,18 @@ const scenegraph = require("../../../packages/scenegraph/lib/brs-sg.node.js");
 const core = require("../../../packages/node/bin/brs.node.js");
 
 const { sgRoot, SGNodeFactory, ComponentDefinition } = scenegraph;
-const { Interpreter, Lexer, Parser, BrsString, BrsBoolean } = core;
+const {
+    Interpreter,
+    Lexer,
+    Parser,
+    BrsString,
+    BrsBoolean,
+    BrsInvalid,
+    Callable,
+    Scope,
+    ValueKind,
+    toAssociativeArray,
+} = core;
 
 const source = `
 function onKeyEvent(key as string, press as boolean) as boolean
@@ -10,6 +21,15 @@ function onKeyEvent(key as string, press as boolean) as boolean
         return true
     end if
     if key = "up" then return press
+    if key = "nested"
+        runSibling()
+        return m.name = "self"
+    end if
+    if key = "leftover"
+        fresh = type(leftover) = "<uninitialized>"
+        leftover = "set"
+        return fresh
+    end if
     return key = "right"
 end function
 `;
@@ -55,5 +75,27 @@ describe("Scene onKeyEvent return value", () => {
     test("top-level return", () => {
         expect(press("right")).toBe(true);
         expect(press("left")).toBe(false);
+    });
+
+    // Device-confirmed by test/simulator/probes/component-m-probe.
+    test("keeps its m when the same component runs for another node in between", () => {
+        const named = (name) => toAssociativeArray({ name });
+        const { environment } = sgRoot.nodeDefMap.get(scene.nodeSubtype.toLowerCase());
+        const runSibling = new Callable("runSibling", {
+            signature: { args: [], returns: ValueKind.Void },
+            impl: (inner) =>
+                inner.inSubEnv((sub) => {
+                    sub.environment.setM(named("sibling"));
+                    return BrsInvalid.Instance;
+                }, environment),
+        });
+        interpreter.environment.define(Scope.Global, "runSibling", runSibling);
+        scene.m = named("self");
+        expect(press("nested")).toBe(true);
+    });
+
+    test("starts with no variables from the key before", () => {
+        expect(press("leftover")).toBe(true);
+        expect(press("leftover")).toBe(true);
     });
 });

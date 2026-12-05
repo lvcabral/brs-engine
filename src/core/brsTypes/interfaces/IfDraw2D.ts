@@ -17,6 +17,7 @@ import { numberToHex } from "../../common";
 import { Interpreter } from "../../interpreter";
 import { BrsComponent } from "../components/BrsComponent";
 import { RoCompositor } from "../components/RoCompositor";
+import type { TintCache } from "../components/TintCache";
 import { Int32 } from "../Int32";
 import { Canvas, CanvasRenderingContext2D, createCanvas, ImageData as NodeImageData } from "canvas";
 import UPNG from "@lvcabral/upng";
@@ -1406,11 +1407,14 @@ export function drawObjectToComponent(
     }
     const smoothing = scaleMode ?? object.scaleMode;
     // A region is tinted with just the area around it, so its chunks are shifted from the bitmap to that area.
-    const areaTint =
-        hasTint(rgba) && object instanceof RoRegion
-            ? object.getAreaTint(rgba, smoothing === 1 ? () => drawnScale(ctx, scaleX, scaleY) : undefined)
-            : undefined;
-    const image = areaTint?.get(rgba!) ?? getCanvasFromDraw2d(object, rgba);
+    let areaTint: TintCache | undefined;
+    let image: BrsCanvas | undefined;
+    if (hasTint(rgba) && object instanceof RoRegion) {
+        const smoothScale = smoothing === 1 ? () => drawnScale(ctx, scaleX, scaleY) : undefined;
+        areaTint = object.getAreaTint(rgba, smoothScale);
+        image = areaTint?.get(rgba);
+    }
+    image ??= getCanvasFromDraw2d(object, rgba);
     if (!isCanvasValid(image)) {
         return loadedWithoutFrame(object);
     }

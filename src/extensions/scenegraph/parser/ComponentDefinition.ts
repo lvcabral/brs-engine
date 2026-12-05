@@ -270,11 +270,11 @@ export function setupInterpreterWithSubEnvs(
             component.environment = interpreter.environment.createSubEnvironment(/* includeModuleScope */ false);
             const statements = componentScopeResolver.resolve(component);
             component.scopeStatements = statements;
+            const componentMPointer = new RoAssociativeArray([]);
+            component.environment.setM(componentMPointer);
+            component.environment.setRootM(componentMPointer);
             interpreter.inSubEnv((subInterpreter) => {
-                const componentMPointer = new RoAssociativeArray([]);
                 subInterpreter.options.entryPoint = false;
-                subInterpreter.environment.setM(componentMPointer);
-                subInterpreter.environment.setRootM(componentMPointer);
                 subInterpreter.exec(statements);
                 return BrsInvalid.Instance;
             }, component.environment);

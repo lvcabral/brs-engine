@@ -21,7 +21,7 @@ import {
 import { TintCache } from "./TintCache";
 import { BrsDevice } from "../../device/BrsDevice";
 import { DecodedImage, decodeImage, imageMimeType } from "../../device/ImageDecoder";
-import { nextAddress, registerTexture, unregisterTexture } from "../../device/Graphics";
+import { GraphicsTexture, nextAddress, registerTexture, unregisterTexture } from "../../device/Graphics";
 
 /** Pixels each side of a region that an area tint includes, and the grid its edges are aligned to. */
 const AREA_MARGIN = 32;
@@ -77,6 +77,8 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
     private readonly pixelVersion = { version: 0 };
     scaleMode: number;
     readonly address: string = nextAddress();
+    /** This bitmap's entry in the texture-memory registry (developer mode only). */
+    private readonly texture?: GraphicsTexture;
     /** Whether Clear()/the draw functions may modify this bitmap (see `roTextureRequest.SetDrawable`). */
     drawable: boolean = true;
 
@@ -104,7 +106,9 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
         }
         if (this.valid && BrsDevice.tracking) {
             // Track this bitmap in the global texture-memory registry (r2d2-bitmaps).
-            registerTexture(this);
+            const { address, width, height } = this;
+            this.texture = { address, name: this.name, width, height, alpha: this.alphaEnable };
+            registerTexture(this, this.texture);
         }
     }
 
@@ -139,11 +143,6 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
             ],
             ifBitmap: [this.getName],
         });
-    }
-
-    /** Returns whether this bitmap is stored with an alpha channel. */
-    hasAlpha(): boolean {
-        return this.alphaEnable;
     }
 
     clearCanvas(rgba: number) {
@@ -272,6 +271,9 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
 
     setCanvasAlpha(enable: boolean) {
         this.alphaEnable = enable;
+        if (this.texture) {
+            this.texture.alpha = enable;
+        }
     }
 
     getCanvasAlpha(): boolean {
@@ -304,8 +306,8 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
     }
 
     dispose() {
-        if (BrsDevice.tracking) {
-            unregisterTexture(this);
+        if (this.texture) {
+            unregisterTexture(this.texture);
         }
         releaseCanvas(this.canvas);
         this.tints?.release();

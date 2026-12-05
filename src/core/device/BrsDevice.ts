@@ -540,10 +540,10 @@ export class BrsDevice {
 
     /**
      * Publishes the render thread's liveness for threads blocked on a rendezvous. Called from the
-     * per-statement poll, so the counter advances whenever the render thread is executing
-     * BrightScript — including a long stretch of app code that never returns to the message loop,
-     * which is the only place incoming rendezvous requests are served. Task threads never write it:
-     * a waiter must not keep its own execution from timing out.
+     * statement poll (see `Interpreter.checkDebugger`), so the counter advances whenever the render
+     * thread is executing BrightScript — including a long stretch of app code that never returns to
+     * the message loop, which is the only place incoming rendezvous requests are served. Task threads
+     * never write it: a waiter must not keep its own execution from timing out.
      */
     private static bumpRenderHeartbeat() {
         if (this.threadId === 0 && this.sharedArray.length > DataType.RHB) {
@@ -565,7 +565,7 @@ export class BrsDevice {
     /**
      * Blocks the current thread while another thread owns the debug session, mirroring a real
      * device where every thread freezes while the Micro Debugger is active. Used both by the
-     * per-statement/message-port poll (`checkBreakCommand`) and by the blocking cross-thread
+     * statement/message-port poll (`checkBreakCommand`) and by the blocking cross-thread
      * rendezvous waits, which would otherwise keep running (or time out) during a debug session.
      * @returns True if this thread paused waiting for the debug session to end.
      */

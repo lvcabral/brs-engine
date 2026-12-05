@@ -85,6 +85,7 @@ export class Scene extends Group {
                     value.setNodeParent(this);
                 }
                 this.dialog = value;
+                value.queueFocusClaims();
             } else if (isInvalid(value)) {
                 this.dialog?.removeParent();
                 this.dialog?.setValue("close", BrsBoolean.True);

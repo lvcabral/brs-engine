@@ -516,24 +516,12 @@ export class MultiStyleLabel extends Group {
         return lines;
     }
 
-    /** Splits a token wider than `width` into character-level pieces. */
+    /** Splits a token wider than `width` into pieces cut between characters. */
     private breakToken(token: Token, width: number): Token[] {
-        const pieces: Token[] = [];
-        let current = "";
-        for (const char of token.text) {
-            if (current !== "" && token.font.measureTextWidth(current + char).width > width) {
-                const measured = token.font.measureText(current);
-                pieces.push({ ...token, text: current, width: measured.width, height: measured.height });
-                current = char;
-            } else {
-                current += char;
-            }
-        }
-        if (current !== "") {
-            const measured = token.font.measureText(current);
-            pieces.push({ ...token, text: current, width: measured.width, height: measured.height });
-        }
-        return pieces;
+        return token.font.breakText(token.text, width).map((piece) => {
+            const measured = token.font.measureText(piece);
+            return { ...token, text: piece, width: measured.width, height: measured.height };
+        });
     }
 
     /**
@@ -562,14 +550,7 @@ export class MultiStyleLabel extends Group {
                 }
             } else {
                 // Character-level truncation within the overflowing token.
-                let truncated = "";
-                for (const char of token.text) {
-                    if (used + token.font.measureTextWidth(truncated + char).width <= budget) {
-                        truncated += char;
-                    } else {
-                        break;
-                    }
-                }
+                const truncated = token.font.fitPrefix(token.text, budget - used);
                 if (truncated.length > 0) {
                     const measured = token.font.measureText(truncated);
                     result.push({ ...token, text: truncated, width: measured.width, height: measured.height });

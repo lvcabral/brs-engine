@@ -55,6 +55,22 @@ describe("SceneGraph node serialization", () => {
         expect(serialized._fieldtypes_?.title).toBeUndefined();
     });
 
+    test.each(["Node", "Group", "LayoutGroup"])("keeps the declared type of fields added to a %s", (type) => {
+        const types = ["float", "double", "longinteger", "time", "color", "uri", "rect2d", "vector2d", "intarray"];
+        const source = SGNodeFactory.createNode(type);
+        for (const name of types) {
+            source.addNodeField(`f_${name}`, name, false);
+        }
+        const target = toSGNode(transfer(fromSGNode(source, true)), type, type);
+        // What a thread creates locally after another one added the field.
+        const mirror = SGNodeFactory.createNode(type);
+        for (const name of types) {
+            mirror.addNodeField(`f_${name}`, name, false, true, true);
+            expect(target.getNodeFields().get(`f_${name}`).getType()).toBe(name);
+            expect(mirror.getNodeFields().get(`f_${name}`).getType()).toBe(name);
+        }
+    });
+
     describe("circular container references (task `m` serialization)", () => {
         // Mirrors the Youbora-style pattern that overflowed the stack: sub-objects built by
         // constructor functions store a back-reference to the owning `m` (this._plugin = m),

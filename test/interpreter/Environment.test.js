@@ -42,6 +42,21 @@ describe("Environment", () => {
         expect(env.get(identifier("m"))).toBe(newM);
     });
 
+    it("moves the m variable's reference to the new m pointer", () => {
+        const oldM = new RoAssociativeArray([]);
+        const newM = new RoAssociativeArray([]);
+        env = new Environment(oldM);
+        env.setM(newM);
+        expect([oldM.getReferenceCount(), newM.getReferenceCount()]).toEqual([0, 1]);
+
+        // the variable keeps the old one, and so does the reference
+        env.setM(oldM, false);
+        expect([oldM.getReferenceCount(), newM.getReferenceCount()]).toEqual([0, 1]);
+
+        env.removeReferences();
+        expect(newM.getReferenceCount()).toBe(0);
+    });
+
     it("gets and sets root m pointer", () => {
         let newM = new RoAssociativeArray([{ name: new BrsString("id"), value: new Int32(1738) }]);
         env.setRootM(newM);
@@ -139,5 +154,45 @@ describe("Environment", () => {
         env = new Environment(new RoAssociativeArray([]), rootM);
 
         expect(env.getRootM()).toBe(env.createSubEnvironment().getRootM());
+    });
+
+    it("looks a variable up without throwing when it isn't defined", () => {
+        const val = new BrsString("functionScope");
+        env.define(Scope.Function, "Foo", val);
+        expect(env.lookup(identifier("foo"))).toBe(val);
+        expect(env.lookup(identifier("missing"))).toBeUndefined();
+        expect(() => env.get(identifier("missing"))).toThrow("Undefined variable 'missing'");
+    });
+
+    it("looks up the function scope first, then the module scope, then the global scope", () => {
+        const [fn, mod, glob] = [new BrsString("function"), new BrsString("module"), new BrsString("global")];
+        env.define(Scope.Global, "x", glob);
+        expect(env.lookup(identifier("x"))).toBe(glob);
+        env.define(Scope.Module, "x", mod);
+        expect(env.lookup(identifier("x"))).toBe(mod);
+        env.define(Scope.Function, "x", fn);
+        expect(env.lookup(identifier("x"))).toBe(fn);
+    });
+
+    it("shares the module and global scopes with sub-environments, unless asked for a new module scope", () => {
+        const subEnv = env.createSubEnvironment();
+        const location = { file: "later.brs", start: { line: 1, column: 0 }, end: { line: 1, column: 5 } };
+        subEnv.define(Scope.Module, "later", new BrsString("later"), location);
+        subEnv.define(Scope.Global, "everywhere", new BrsString("everywhere"));
+        expect(env.has(identifier("later"))).toBe(true);
+        expect(env.getDefinedLocation("later")).toBe(location);
+
+        const isolated = env.createSubEnvironment(false);
+        expect(isolated.has(identifier("later"))).toBe(false);
+        expect(isolated.has(identifier("everywhere"))).toBe(true);
+        isolated.define(Scope.Module, "own", new BrsString("own"));
+        expect(env.has(identifier("own"))).toBe(false);
+    });
+
+    it("checks only the scopes it's given", () => {
+        env.define(Scope.Module, "mod", new BrsString("module"));
+        expect(env.has(identifier("mod"), [Scope.Module])).toBe(true);
+        expect(env.has(identifier("mod"), [Scope.Function, Scope.Global])).toBe(false);
+        expect(env.has(identifier("M"), [Scope.Global])).toBe(true);
     });
 });

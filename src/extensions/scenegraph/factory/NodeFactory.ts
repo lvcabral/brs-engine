@@ -539,7 +539,7 @@ export function initializeNode(
     if (typeDef) {
         //use typeDef object to tack on all the bells & whistles of a custom node
         const typeDefStack = updateTypeDefHierarchy(typeDef);
-        const currentEnv = typeDef.environment?.createSubEnvironment();
+        const componentEnv = typeDef.environment;
 
         // Start from the "basemost" component of the tree.
         typeDef = typeDefStack.pop();
@@ -555,10 +555,6 @@ export function initializeNode(
             node.setNodeParent(parent);
         }
         const mPointer = new RoAssociativeArray([]);
-        if (currentEnv) {
-            currentEnv.setM(new RoAssociativeArray([]));
-            currentEnv.hostNode = node;
-        }
         // Add children, fields and call each init method starting from the
         // "basemost" component of the tree.
         //
@@ -573,13 +569,14 @@ export function initializeNode(
         try {
             while (typeDef) {
                 interpreter.inSubEnv((subInterpreter) => {
+                    subInterpreter.environment.hostNode = node;
                     if (node instanceof Scene) {
                         node.setInitState("initializing");
                     }
                     addChildren(subInterpreter, node!, typeDef!);
                     addFields(subInterpreter, node!, typeDef!);
                     return BrsInvalid.Instance;
-                }, currentEnv);
+                }, componentEnv);
 
                 // Pre-render default state of the tree (layout only — nothing to draw yet).
                 if (node instanceof Scene) {
@@ -624,7 +621,7 @@ export function initializeNode(
                         }
                     }
                     return BrsInvalid.Instance;
-                }, currentEnv);
+                }, componentEnv);
 
                 typeDef = typeDefStack.pop();
             }
@@ -663,7 +660,7 @@ export function initializeTask(interpreter: Interpreter, taskData: TaskData) {
     if (typeDef) {
         //use typeDef object to tack on all the bells & whistles of a custom node
         const typeDefStack = updateTypeDefHierarchy(typeDef);
-        const currentEnv = typeDef.environment?.createSubEnvironment();
+        const componentEnv = typeDef.environment;
 
         // Start from the "basemost" component of the tree.
         typeDef = typeDefStack.pop();
@@ -678,10 +675,6 @@ export function initializeTask(interpreter: Interpreter, taskData: TaskData) {
         // Create the Task node.
         const node = new Task([], type);
         const mPointer = new RoAssociativeArray([]);
-        if (currentEnv) {
-            currentEnv.setM(new RoAssociativeArray([]));
-            currentEnv.hostNode = node;
-        }
 
         // Configure Threads
         sgRoot.setThread(0, taskData.render);
@@ -693,21 +686,15 @@ export function initializeTask(interpreter: Interpreter, taskData: TaskData) {
         // Add children and fields starting from the "basemost" component of the tree.
         while (typeDef) {
             interpreter.inSubEnv((subInterpreter: Interpreter) => {
+                subInterpreter.environment.hostNode = node;
                 addChildren(subInterpreter, node, typeDef!);
                 addFields(subInterpreter, node, typeDef!);
                 return BrsInvalid.Instance;
-            }, currentEnv);
+            }, componentEnv);
 
-            interpreter.inSubEnv((subInterpreter: Interpreter) => {
-                subInterpreter.environment.hostNode = node;
-
-                mPointer.set(new BrsString("top"), node);
-                mPointer.set(new BrsString("global"), sgRoot.mGlobal);
-                subInterpreter.environment.setM(mPointer);
-                subInterpreter.environment.setRootM(mPointer);
-                node.m = mPointer;
-                return BrsInvalid.Instance;
-            }, currentEnv);
+            mPointer.set(new BrsString("top"), node);
+            mPointer.set(new BrsString("global"), sgRoot.mGlobal);
+            node.m = mPointer;
 
             typeDef = typeDefStack.pop();
         }
@@ -826,6 +813,7 @@ function restoreNodeFields(source: any, node: Node, nodeMap?: Map<string, Node>)
     // Register under the address it was serialized with (which `setAddress` has just applied), so
     // back-references to this node later in the payload resolve to it.
     nodeMap?.set(node.getAddress(), node);
+    const fieldTypes = source["_fieldtypes_"] ?? {};
     for (let [key, value] of Object.entries(source)) {
         if (key.startsWith("_") && key.endsWith("_") && key.length > 2) {
             // Ignore serialization metadata fields
@@ -837,7 +825,7 @@ function restoreNodeFields(source: any, node: Node, nodeMap?: Map<string, Node>)
                 `debug,[thread:${sgRoot.threadId}] Restoring Node ${node.nodeSubtype} field "${key}"`
             );
         }
-        node.setValueSilent(key, brsValue);
+        node.setValueSilent(key, brsValue, undefined, FieldKind.fromString(fieldTypes[key] ?? ""));
     }
 }
 
@@ -958,7 +946,10 @@ function addAliases(fieldName: string, fieldAlias: string, node: Node, typeDef: 
                     // Get first child field and type
                     sharedField = field;
                     fieldType = field.getType();
-                } else if (field.getType() === fieldType) {
+                } else if (
+                    field.getType() === fieldType ||
+                    (FieldKind.holdsString(field.getType()) && FieldKind.holdsString(fieldType))
+                ) {
                     // Set siblings with the shared field
                     childNode.getNodeFields().set(childField.toLowerCase(), sharedField);
                 } else {

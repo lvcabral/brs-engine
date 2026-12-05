@@ -15,6 +15,99 @@ import { BrsCanvas, BrsCanvasContext2D, MeasuredText } from "../interfaces/IfDra
  */
 const MeasureCacheLimit = 4096;
 
+/**
+ * Cap on the characters held by the memoized measurements of one font. Each entry keys on its full
+ * text, so a few thousand long texts (descriptions, scrolling paragraphs) would hold that much text
+ * in memory on top of the entry count limit.
+ */
+const MeasureCacheCharLimit = 1 << 20;
+
+const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+
+/**
+ * Text in which every UTF-16 unit is a user-perceived character of its own: below U+0300 (where the
+ * combining marks start) and without CR, which joins a following LF into one character.
+ */
+const SingleUnitCharacters = /^[\0-\f\u000e-\u02ff]*$/;
+
+/**
+ * The offsets in a text where it can be cut without splitting a user-perceived character (a
+ * surrogate pair, a flag, a joined emoji sequence or a base with its combining marks), segmented
+ * lazily: `at(i)` is the i-th offset, `at(0)` is 0, and any index past the last one is `text.length`.
+ */
+class GraphemeCuts {
+    private readonly offsets: number[] = [];
+    private readonly segments?: Iterator<Intl.SegmentData>;
+
+    constructor(private readonly text: string) {
+        if (!SingleUnitCharacters.test(text)) {
+            this.segments = graphemes.segment(text)[Symbol.iterator]();
+        }
+    }
+
+    at(i: number): number {
+        if (!this.segments) {
+            return Math.min(i, this.text.length);
+        }
+        while (this.offsets.length <= i) {
+            const next = this.segments.next();
+            if (next.done) {
+                return this.text.length;
+            }
+            this.offsets.push(next.value.index);
+        }
+        return this.offsets[i];
+    }
+
+    /**
+     * Starting at cut `first`, finds the furthest cut whose slice from `first` has a `measure` of at
+     * most `maxWidth`, assuming a slice that does not fit has no longer slice that does. The search
+     * widens from `first`, then halves, so it segments and measures text in proportion to the kept
+     * slice, not to the whole text. Returns the cut index and the slice's measured width (the
+     * empty slice's when none fits).
+     */
+    fit(first: number, maxWidth: number, measure: (slice: string) => number) {
+        const start = this.at(first);
+        let width = measure("");
+        // fit only grows on success, so `width` ends as the width of the final fit
+        const fitsAt = (i: number) => {
+            if (this.at(i - 1) >= this.text.length) {
+                return false; // past the end of the text
+            }
+            const sliceWidth = measure(this.text.slice(start, this.at(i)));
+            if (sliceWidth > maxWidth) {
+                return false;
+            }
+            width = sliceWidth;
+            return true;
+        };
+        let fit = first;
+        let over = first + 1;
+        if (width <= maxWidth) {
+            while (fitsAt(over)) {
+                fit = over;
+                over = first + 2 * (over - first);
+            }
+            while (fit + 1 < over) {
+                const mid = (fit + over) >> 1;
+                if (fitsAt(mid)) {
+                    fit = mid;
+                } else {
+                    over = mid;
+                }
+            }
+        }
+        return { fit, width };
+    }
+}
+
+/** The longest prefix of `text`, cut between user-perceived characters, whose `measure` fits `maxWidth`. */
+function longestPrefix(text: string, maxWidth: number, measure: (prefix: string) => number) {
+    const cuts = new GraphemeCuts(text);
+    const { fit, width } = cuts.fit(0, maxWidth, measure);
+    return { prefix: text.slice(0, cuts.at(fit)), width };
+}
+
 export class RoFont extends BrsComponent implements BrsValue {
     readonly kind = ValueKind.Object;
     private readonly family: string;
@@ -28,7 +121,7 @@ export class RoFont extends BrsComponent implements BrsValue {
      * family/size/bold/italic are immutable, so they need no part in the key).
      *
      * Measuring is the single most expensive thing the text path does — a canvas `font` assignment
-     * plus `measureText`, and for an ellipsized string one `measureText` per character removed — and
+     * plus `measureText`, and for an ellipsized string a binary search of `measureText` calls — and
      * it is asked the same question over and over: a `LayoutGroup` lays out by running its children
      * as *measurement* passes (`renderNode` with no draw target), and `Group.isDirty` is only cleared
      * on a real frame draw, so every such pass re-measured every label underneath it. Appending one
@@ -39,6 +132,8 @@ export class RoFont extends BrsComponent implements BrsValue {
      * Entries are returned as-is rather than copied, so callers must treat them as read-only.
      */
     private readonly measureCache = new Map<string, { width: number; text: string; ellipsized: boolean }>();
+    /** Characters of text held by `measureCache` entries, bounded by `MeasureCacheCharLimit`. */
+    private measureCacheChars = 0;
 
     // Constructor can only be used by RoFontRegistry()
     constructor(family: BrsString, size: Int32, bold: BrsBoolean, italic: BrsBoolean, metrics: FontMetrics) {
@@ -74,31 +169,59 @@ export class RoFont extends BrsComponent implements BrsValue {
         const ctx = this.canvas.getContext("2d", { alpha: false }) as BrsCanvasContext2D;
         ctx.font = this.toFontString();
         ctx.textBaseline = "top";
-        let measuredWidth = ctx.measureText(text).width;
-        let length = maxWidth ? Math.min(measuredWidth, maxWidth) : measuredWidth;
+        let width = ctx.measureText(text).width;
         let ellipsizedText = text;
         let ellipsized = false;
 
-        if (ellipsis && maxWidth && measuredWidth > maxWidth) {
-            // Ellipsize the text
-            let ellipsisWidth = ctx.measureText(ellipsis).width;
-            let truncatedText = text;
-
-            while (truncatedText.length > 0 && ctx.measureText(truncatedText).width + ellipsisWidth > maxWidth) {
-                truncatedText = truncatedText.slice(0, -1);
-            }
-
-            ellipsizedText = truncatedText + ellipsis;
-            length = ctx.measureText(ellipsizedText).width;
+        if (ellipsis && maxWidth && width > maxWidth) {
+            const fit = longestPrefix(text, maxWidth, (prefix) => ctx.measureText(prefix + ellipsis).width);
+            ellipsizedText = fit.prefix + ellipsis;
+            width = fit.width;
             ellipsized = true;
         }
+        // Text wider than the box, an ellipsis that does not fit on its own included, reports the box width.
+        const length = maxWidth ? Math.min(width, maxWidth) : width;
 
         const measured = { width: Math.round(length), text: ellipsizedText, ellipsized };
-        if (this.measureCache.size >= MeasureCacheLimit) {
+        if (
+            this.measureCache.size >= MeasureCacheLimit ||
+            this.measureCacheChars + text.length > MeasureCacheCharLimit
+        ) {
             this.measureCache.clear();
+            this.measureCacheChars = 0;
         }
         this.measureCache.set(cacheKey, measured);
+        this.measureCacheChars += text.length;
         return measured;
+    }
+
+    /**
+     * The longest prefix of `text`, cut between user-perceived characters, that fits `maxWidth` with
+     * `suffix` appended. Each candidate is measured with `measureTextWidth`, so widths are rounded
+     * and memoized as it reports them.
+     */
+    fitPrefix(text: string, maxWidth: number, suffix = ""): string {
+        return longestPrefix(text, maxWidth, (prefix) => this.measureTextWidth(prefix + suffix).width).prefix;
+    }
+
+    /**
+     * Splits `text` into consecutive pieces that each fit `maxWidth`, cut between user-perceived
+     * characters and measured with `measureTextWidth`. A character wider than `maxWidth` on its own
+     * is a piece by itself.
+     */
+    breakText(text: string, maxWidth: number): string[] {
+        const measure = (slice: string) => this.measureTextWidth(slice).width;
+        const cuts = new GraphemeCuts(text);
+        const pieces: string[] = [];
+        for (let first = 0; cuts.at(first) < text.length; ) {
+            let { fit } = cuts.fit(first, maxWidth, measure);
+            if (fit === first) {
+                fit++;
+            }
+            pieces.push(text.slice(cuts.at(first), cuts.at(fit)));
+            first = fit;
+        }
+        return pieces;
     }
 
     measureText(text: string, maxWidth?: number, ellipsis?: string): MeasuredText {

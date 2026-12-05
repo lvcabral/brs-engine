@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="IdleTask" extends="Task">
+    <script type="text/brightscript">
+        <![CDATA[
+        sub init()
+            m.top.functionName = "work"
+        end sub
+        sub work()
+            while true
+                sleep(200)
+            end while
+        end sub
+        ]]>
+    </script>
+</component>

@@ -1,0 +1,18 @@
+PROBE|bitmap|init|base init=true|init=true|in array=true|child=true
+PROBE|bitmap|field change|base init=true|init=true|in array=true|child=true
+PROBE|bitmap|later field change|base init=true|init=true|in array=true|child=true
+PROBE|bitmap|after callFunc|base init=true|init=true|in array=true|child=true
+PROBE|callFunc|before=first|sibling=second|after=first
+PROBE|queue|1|leftover=<uninitialized>|keys=roInteger
+PROBE|queue|2|leftover=<uninitialized>|keys=roInteger
+PROBE|queue|3|leftover=<uninitialized>|keys=roInteger
+PROBE|bitmap|after queue|base init=true|init=true|in array=true|child=true
+PROBE|key|item|right|before=first|sibling=second|after=first|leftover=<uninitialized>
+PROBE|key|scene|right|leftover=<uninitialized>
+PROBE|key|item|right|before=first|sibling=second|after=first|leftover=<uninitialized>
+PROBE|key|scene|right|leftover=<uninitialized>
+PROBE|key|item|right|before=first|sibling=second|after=first|leftover=<uninitialized>
+PROBE|key|scene|right|leftover=<uninitialized>
+PROBE|key|item|right|before=first|sibling=second|after=first|leftover=<uninitialized>
+PROBE|key|scene|right|leftover=<uninitialized>
+PROBE|bitmap|after keys|base init=true|init=true|in array=true|child=true

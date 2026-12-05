@@ -1175,6 +1175,22 @@ describe.concurrent("cli scenegraph", () => {
         expect(lines).toContain("=== Task Global Observe Repro Complete ===");
     }, 30000);
 
+    it("Keeps the declared type of added fields on both sides of a Task", async () => {
+        let command = ["node", brsCliPath, "-r task-added-field-types-app", "source/main.brs", "-c 0"].join(" ");
+
+        let { stdout } = await exec(command, {
+            cwd: path.join(__dirname, "resources"),
+        });
+        // As on a device (invalid-field-probe). A copy typed after its value would reset the color to 0, lose the
+        // uri and the rect2d, and cut 0.5 to 0 in the float that held 3.
+        const lines = stdout.split("\n").map((line) => line.trimEnd());
+        for (const where of ["label", "shared", "own"]) {
+            expect(lines).toContain(`${where} after the task: [-1,"pkg:/a.png",3,[],0.5]`);
+            expect(lines).toContain(`${where} after render: [-1,"pkg:/a.png",3,[],3]`);
+        }
+        expect(lines).toContain("=== Complete ===");
+    }, 30000);
+
     it("Rendezvouses a m.global field another task added after this task's own launch (#1219)", async () => {
         let command = ["node", brsCliPath, "-r task-global-late-field-app", "source/main.brs", "-c 0"].join(" ");
 
@@ -1467,6 +1483,59 @@ describe.concurrent("cli scenegraph", () => {
             "PROBE|c6-unscoped-remove-sibling|second-set|a=1 b=0",
             "PROBE|c7-scoped-reobserve-then-write|first-set|calls=1 trace=[1]",
             "PROBE|done",
+            "------ Finished 'main.brs' execution [EXIT_USER_NAV] ------",
+            "",
+            "",
+        ]);
+    }, 30000);
+
+    it("Runs each observer callback in its own scope, with the component's m", async () => {
+        let command = ["node", brsCliPath, "-r native-call-scope-app", "source/main.brs", "-c 0"].join(" ");
+
+        let { stdout } = await exec(command, {
+            cwd: path.join(__dirname, "resources"),
+        });
+        // Device-confirmed by test/simulator/probes/native-call-scope-probe: `m` is the component's even when an
+        // object's method called observeField, a callback's variables don't outlive its run, and the objects
+        // they point to aren't released by it.
+        const locals = "PROBE|locals|leftover=<uninitialized>|fieldName=<uninitialized>|functionName=<uninitialized>";
+        const componentM = "name=component|global=roSGNode|GetGlobalAA=component";
+        expect(stdout.split("\n").map((line) => line.trimEnd())).toEqual([
+            `PROBE|m|direct|${componentM}`,
+            `PROBE|m|helper|${componentM}`,
+            `PROBE|m|scoped|${componentM}`,
+            `PROBE|m|nested|${componentM}`,
+            `PROBE|m|helper|${componentM}`,
+            locals,
+            locals,
+            locals,
+            "PROBE|held|local|intact=true",
+            "PROBE|held|helper|intact=true",
+            "PROBE|held|root|intact=true",
+            "------ Finished 'main.brs' execution [EXIT_USER_NAV] ------",
+            "",
+            "",
+        ]);
+    }, 30000);
+
+    it("Keeps what a component's m holds after the call that stored it", async () => {
+        let command = ["node", brsCliPath, "-r component-m-app", "source/main.brs", "-c 0"].join(" ");
+
+        let { stdout } = await exec(command, {
+            cwd: path.join(__dirname, "resources"),
+        });
+        // Device trace: test/simulator/probes/component-m-probe
+        const intact = "base init=true|init=true|in array=true|child=true";
+        const queue = "leftover=<uninitialized>|keys=roInteger";
+        expect(stdout.split("\n").map((line) => line.trimEnd())).toEqual([
+            `PROBE|bitmap|init|${intact}`,
+            `PROBE|bitmap|field change|${intact}`,
+            `PROBE|bitmap|after callFunc|${intact}`,
+            "PROBE|callFunc|before=first|sibling=second|after=first",
+            `PROBE|queue|1|${queue}`,
+            `PROBE|queue|2|${queue}`,
+            `PROBE|queue|3|${queue}`,
+            `PROBE|bitmap|after queue|${intact}`,
             "------ Finished 'main.brs' execution [EXIT_USER_NAV] ------",
             "",
             "",

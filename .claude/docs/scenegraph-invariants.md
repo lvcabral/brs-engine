@@ -517,6 +517,22 @@ When `addFields` builds a custom component's fields, a `<field>` whose name alre
 the XML default is applied by the subsequent `setValueSilent`. Regression:
 `duplicate-system-field-app` in `test/cli/cli-scenegraph.test.js`.
 
+## Assigning `invalid` to a field — resolved BEFORE the node's `setValue`
+
+DEVICE-MEASURED (`test/simulator/probes/invalid-field-probe`, full table in its README): `invalid` either stands for the
+**type's** default (0, false, "", `[]`, color -1; not the declared default), or the field rejects it, keeps its value and
+logs a type mismatch (`uri`, `vector2d`, `vector2darray`, `rect2d`, strings that only take some values, unsigned integers).
+
+- `Field.valueForInvalid()` is the only place that decides. `KeptOnInvalid` lists the built-in exceptions by name. Declare
+  a uri field with `type: "uri"`, not `"string"`: `FieldKind.Uri` is what makes the field reject `invalid`. Everywhere else
+  the two behave the same, so test a kind with `FieldKind.holdsString()` and not `=== FieldKind.String`.
+- Every app write (`node.f = x`, `addReplace`, `setField`, `setFields`, `addFields`, `update`) goes through
+  `Node.assignValue`, which resolves `invalid` and only then calls the virtual `setValue`. **Don't call `setValue` directly
+  from a new app-facing method.** The `setValue` overrides test the raw value (`isNumberComp`, `isBrsBoolean`), so a raw
+  `invalid` changes the field without its side effect: `Video.mute` reads false and the player stays muted.
+
+Regression: `test/extensions/scenegraph/InvalidScalarField.test.js`.
+
 ## A channel component named after a built-in shadows it everywhere
 
 A channel's `components/ButtonGroup.xml` replaces the built-in `ButtonGroup` (device trace:
@@ -973,6 +989,33 @@ capture the **native JS stack** mid-recursion (a temporary depth tripwire dumpin
     > re-inserts it at the end, which a live `Map` iteration visits again, so a callback that re-observes
     > its own field loops until memory runs out. Regression:
     > `observer-dispatch-mutation-app` in `test/cli/`.
+
+    > **Every script call gets its own environment, and a node holds a reference on its `m`.**
+    > `inSubEnv(func, environment)` runs in a new sub-environment _of_ the one given, never in it: the given
+    > one is shared (a component type's `ComponentDefinition.environment`, or the one `addObserver` captured).
+    > Running in it would keep the call's variables for the next call, release their references each time (a
+    > bitmap still held would lose its pixels), and let a nested `callFunc` to a sibling of the same type change
+    > the caller's `m`. So code that needs a value to stay on a shared environment must set it there, not on
+    > `subInterpreter.environment`. A captured environment's `m` may not be the component's (an XML `onChange`
+    > has its component type's, an object's method its own), so `invokeCallable` sets it from `hostNode.m`.
+    >
+    > References must stay balanced, because a component's `m` that reaches 0 is disposed with everything it
+    > holds: `setM` moves the `m` variable's reference, and assigning `node.m` takes one. A node without a
+    > component gets its `m` on the first access, with a reference too. The node gives the reference back only
+    > when its `m` is replaced, since the engine can't tell when a node is gone, so garbage collection reclaims
+    > `m`. In Node, `node-canvas` frees a collected canvas only from the event loop, which the app's thread
+    > doesn't reach while it runs: components that each hold a large `roBitmap` and are created and removed many
+    > times keep that memory until the app ends, as any bitmap in a reference cycle does. Setting the member to
+    > `invalid` releases it at once.
+    >
+    > In developer mode, `bscs` and `query/r2d2-bitmaps` go on counting what the `m` of a removed component held:
+    > nothing disposes it, and a finalizer runs only when the thread yields. The texture registry (`Graphics.ts`)
+    > keeps descriptors, never the bitmaps, so that it doesn't stop them from being collected. A `WeakRef` to the
+    > bitmap would: its target lives until the current job ends, and an app runs as a single job.
+    >
+    > Device-measured, OS 16.1, `test/simulator/probes/native-call-scope-probe` and `.../component-m-probe`.
+    > Regression: `native-call-scope-app` and `component-m-app` in `test/cli/`, `SceneOnKeyEventReturn.test.js`,
+    > `ComponentM.test.js`, `Graphics.test.js`.
 
     > **A list gives an item its `itemContent` again only for a change the item hasn't seen.**
     > Device-measured, OS 16.1, `test/simulator/probes/rowlist-content-rewrite-probe`:
@@ -2167,12 +2210,24 @@ by a router while another node holds the focus, and receives its items. On the d
 focus at the next pass and the keys follow. A plain `Group` never does this. The row takes it from
 whatever holds the focus, even a node the app focused after the mount, and visible or not. That is why
 `view.setFocus(true)` in the same synchronous call still focuses the view: the claim comes at the next
-pass. `linkDetachedPath` queues any node whose `detachedFocusClaim()` isn't `"never"` (`ArrayGrid`:
-`"now"` once its content has children). `sgRoot.processFocusClaims` runs each scene pass and calls
-`Node.claimDetachedFocus`, which runs the node's own `setNodeFocus(true)` once it is under the scene. A
-claim lapses when the detached-focus record does: the list's next `focusedChild` write. The queue holds
-`WeakRef`s, so a list that is never mounted isn't kept alive.
+pass. `linkDetachedPath` records the focus in `Node.detachedFocus`, and `Node.queueFocusClaims` queues the
+recorded nodes whose `detachedFocusClaim()` isn't `"never"` (`ArrayGrid`: `"now"` once its content has
+children) when their tree comes on display. `sgRoot.processFocusClaims` runs each scene pass and calls
+`Node.claimDetachedFocus`, which runs the node's own `setNodeFocus(true)`. A claim lapses when the
+detached-focus record does: the list's next `focusedChild` write.
 
+-   **Queue only displayed nodes, never a detached tree, not even through a `WeakRef`.** Creating a `WeakRef`
+    or calling `deref()` keeps the target alive until the thread yields, and the app thread runs the whole
+    app without yielding (1,000 dropped lists held that way: about 540MB). The `detachedFocus` `WeakMap` doesn't
+    hold its keys that way.
+-   So `queueFocusClaims` must run wherever a tree can come on display: `setNodeParent`, `scene.dialog`,
+    `sgRoot.setScene`, and `linkDetachedPath` itself (a `Dialog` on display has no parent). It looks through
+    the attached subtree only once some list or grid has taken a detached focus. A node found unmounted at a
+    pass leaves the queue, and mounting it again queues it again.
+-   **A claim is made once per detached focus** (`DetachedFocus.claimOrder` is cleared). The detached-focus record
+    itself can outlive it (a claim under an open dialog only sets the dialog's return focus), so it doesn't mean
+    the list may still claim.
+-   Claims run in the order the nodes took their focus, not tree order, so the last one ends up focused.
 -   "Under the scene" means `Node.isMounted`: each parent holds the node as a child. A list in a closed dialog,
     which keeps the scene as its parent, doesn't claim.
 -   While the scene's dialog holds the focus, the claim makes the list the dialog's return focus
@@ -2180,7 +2235,16 @@ claim lapses when the detached-focus record does: the list's next `focusedChild`
     (probe case N).
 
 Regression: `FocusOnRemoval.test.js`, "a list that focused itself while detached takes the focus once mounted
-with content" and "an open dialog keeps the keys when a list claims".
+with content", "... isn't held until it is mounted, nor after it is removed", "an open dialog keeps the
+keys when a list claims", and "a list that claimed under a dialog doesn't claim again when its view is moved".
+
+**A node can't be attached to itself or to a node below it** (DEVICE-MEASURED, OS 16.1,
+`test/simulator/probes/append-ancestor-probe`). `appendChild`, `insertChild`, `replaceChild` and `reparent` return
+`false` and change nothing. `appendChildren`, `insertChildren` and `replaceChildren` return `true`, and on the
+device they do build the loop. The engine skips that node instead, because parent and child walks assume a tree
+and would never end. A grid's `focusFeedbackPoster` is attached without joining its children, so it ignores a
+Poster that holds the grid (not measured). Any new way of attaching a node needs the same check
+(`isSelfOrAncestorOf`). Regression: `AppendAncestor.test.js`.
 
 **`isInFocusChain()` follows the node's own links** (DEVICE-MEASURED, same probe, and every
 `outletInChain`/`outletFC` line of `focus-probe`): it is true while the node's `focusedChild` is a node, as

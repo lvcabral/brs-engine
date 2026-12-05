@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- One XML-declared field per type, with a non-default value where the type takes one, plus aliases. -->
+<component name="Fields" extends="Group">
+    <interface>
+        <field id="fInteger" type="integer" value="7" />
+        <field id="fLong" type="longinteger" value="7" />
+        <field id="fFloat" type="float" value="7.5" />
+        <field id="fDouble" type="double" value="7.5" />
+        <field id="fBoolean" type="boolean" value="true" />
+        <field id="fString" type="string" value="declared" />
+        <field id="fUri" type="uri" value="pkg:/images/poster.png" />
+        <field id="fTime" type="time" value="7" />
+        <field id="fColor" type="color" value="0x55667788" />
+        <field id="fVector2d" type="vector2d" value="[7,8]" />
+        <field id="fRect2d" type="rect2d" />
+        <field id="fIntArray" type="intarray" />
+        <field id="fFloatArray" type="floatarray" />
+        <field id="fBoolArray" type="boolarray" />
+        <field id="fStringArray" type="stringarray" />
+        <field id="fColorArray" type="colorarray" />
+        <field id="fTimeArray" type="timearray" />
+        <field id="fVector2dArray" type="vector2darray" />
+        <field id="fArray" type="array" />
+        <field id="fAA" type="assocarray" />
+        <field id="aliasText" type="string" alias="lbl.text" />
+        <field id="aliasAlign" type="string" alias="lbl.horizAlign" />
+        <field id="aliasLines" type="integer" alias="lbl.numLines" />
+        <field id="aliasUri" type="uri" alias="pst.uri" />
+    </interface>
+    <children>
+        <Label id="lbl" />
+        <Poster id="pst" />
+    </children>
+</component>

@@ -1,0 +1,80 @@
+const fs = require("fs");
+const path = require("path");
+const scenegraph = require("../../../packages/scenegraph/lib/brs-sg.node.js");
+const core = require("../../../packages/node/bin/brs.node.js");
+const { expectLongestEllipsis } = require("../../testUtils/textFitting");
+
+const { SGNodeFactory } = scenegraph;
+const { BrsDevice, BrsString, Int32 } = core;
+
+/** Mounts the common: volume (fonts) that Label measures its text with. */
+function mountCommonVolume() {
+    const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
+    BrsDevice.fileSystem.setup(commonZip.buffer, new ArrayBuffer(1024 * 1024), new ArrayBuffer(1024 * 1024));
+}
+
+function narrowLabel(text, width = 100) {
+    const label = SGNodeFactory.createNode("Label");
+    label.setValue("width", new Int32(width));
+    label.setValue("height", new Int32(20));
+    label.setValue("text", new BrsString(text));
+    return label;
+}
+
+/** The width of a text on a Label with no width limit. */
+function widthOf(text) {
+    const wide = SGNodeFactory.createNode("Label");
+    wide.setValue("text", new BrsString(text));
+    return wide.getMeasured().width;
+}
+
+/** Expects a Label of `width` to keep the longest prefix of `text` that fits next to the ellipsis. */
+function expectLongestFit(text, width) {
+    const cut = narrowLabel(text, width).getMeasured();
+    expect(cut.ellipsized).toBe(true);
+    expectLongestEllipsis(text, cut.text, width, widthOf);
+}
+
+describe("Label ellipsis", () => {
+    beforeAll(mountCommonVolume);
+
+    it("cuts an ordinary text at the longest prefix that fits next to the ellipsis", () => {
+        expectLongestFit("The quick brown fox jumps over the lazy dog ".repeat(40), 100);
+    });
+
+    it("cuts ordinary text at the same places for several widths", () => {
+        const text = "Ellipsis keeps the start of a sentence that is far too long for this box";
+        const cuts = [40, 100, 150, 233].map((width) => narrowLabel(text, width).getMeasured().text);
+        expect(cuts).toEqual(["El...", "Ellipsis ...", "Ellipsis keep...", "Ellipsis keeps the st..."]);
+    });
+
+    it("does not ellipsize a text that fits", () => {
+        const measured = narrowLabel("Hi").getMeasured();
+        expect(measured.ellipsized).toBe(false);
+        expect(measured.text).toBe("Hi");
+    });
+
+    it("cuts emoji sequences between whole characters at the longest prefix that fits", () => {
+        const text = "Flags \u{1F1E7}\u{1F1F7} \u{1F600} \u{1F468}\u200D\u{1F469}\u200D\u{1F467} family ".repeat(4);
+        for (let width = 20; width <= 200; width += 6) {
+            expectLongestFit(text, width);
+        }
+    });
+
+    it("reports no more than the box width when the ellipsis alone does not fit", () => {
+        const measured = narrowLabel("A text far too long for a tiny box", 5).getMeasured();
+        expect(measured.ellipsized).toBe(true);
+        expect(measured.text).toBe("...");
+        expect(measured.width).toBeLessThanOrEqual(5);
+    });
+
+    it("ellipsizes a 32,000 character text in a bounded time", () => {
+        const start = Date.now();
+        const measured = narrowLabel("a".repeat(32000)).getMeasured();
+        const elapsed = Date.now() - start;
+        expect(measured.ellipsized).toBe(true);
+        expect(measured.width).toBeLessThanOrEqual(100);
+        // the bound is generous for slow machines
+        expect(elapsed).toBeLessThan(5000);
+    });
+});
