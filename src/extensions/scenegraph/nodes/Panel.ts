@@ -37,7 +37,7 @@ export class Panel extends Group {
         { name: "selectButtonMovesPanelForward", type: "boolean", value: "true" },
         { name: "isOffscreenLeft", type: "boolean", value: "false" },
         { name: "suppressLeftArrow", type: "boolean", value: "false" },
-        { name: "maskUri", type: "string", value: "" },
+        { name: "maskUri", type: "uri", value: "" },
         { name: "maskSize", type: "vector2d", value: "[0,0]" },
         { name: "maskOffset", type: "vector2d", value: "[0,0]" },
         { name: "maskBitmapWidth", type: "integer", value: "0" },

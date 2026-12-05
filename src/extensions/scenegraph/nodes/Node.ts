@@ -364,6 +364,31 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
+     * Writes a field on behalf of the app. `invalid` is replaced here with the value it stands for, so each
+     * node's `setValue` reacts to what the field ends up holding, or rejected if the field doesn't take it.
+     * @param fieldName Field to write.
+     * @param value Value the app assigned.
+     * @param alwaysNotify When defined, a missing field is created (see `setValue`).
+     */
+    assignValue(fieldName: string, value: BrsType, alwaysNotify?: boolean) {
+        if (isInvalid(value)) {
+            const field = this.resolveField(fieldName.toLowerCase());
+            const stored = field ? field.valueForInvalid() : value;
+            if (!stored) {
+                const location = this.location || "(internal)";
+                BrsDevice.stderr.write(`warning,${this.typeMismatchMessage(fieldName)} ${location}`);
+                return;
+            }
+            value = stored;
+        }
+        this.setValue(fieldName, value, alwaysNotify);
+    }
+
+    private typeMismatchMessage(fieldName: string): string {
+        return `BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "${this.nodeSubtype}.${fieldName}": Type mismatch!`;
+    }
+
+    /**
      * Returns the raw child collection used by SceneGraph for rendering.
      * @returns Array of child BrightScript values.
      */
@@ -528,8 +553,8 @@ export class Node extends RoSGNode implements BrsValue {
                 if (changed || this.shouldRendezvous()) {
                     this.makeDirty();
                 }
-            } else if (!isInvalid(value)) {
-                errorMsg = `BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "${this.nodeSubtype}.${index}": Type mismatch!`;
+            } else {
+                errorMsg = this.typeMismatchMessage(index);
             }
         } catch (err: any) {
             if (err instanceof BrsError) {
@@ -728,6 +753,9 @@ export class Node extends RoSGNode implements BrsValue {
             } else {
                 this.setValue(fieldName, defaultValue, alwaysNotify, fieldKind, sync);
             }
+            if (type.toLowerCase() === "uri") {
+                this.fields.get(fieldName.toLowerCase())?.markUri();
+            }
             this.makeDirty();
         }
     }
@@ -776,7 +804,7 @@ export class Node extends RoSGNode implements BrsValue {
                 if (silent) {
                     this.setValueSilent(key, value);
                 } else {
-                    this.setValue(key, value, false);
+                    this.assignValue(key, value, false);
                 }
             }
         }
@@ -2185,7 +2213,7 @@ export class Node extends RoSGNode implements BrsValue {
             }
             // Set all other fields, respecting the createFields parameter
             else if (node.hasNodeField(fieldName) || (createFields && !isInvalid(value))) {
-                node.setValue(key, value, false);
+                node.assignValue(key, value, false);
             }
         }
     }
@@ -2600,7 +2628,11 @@ export class Node extends RoSGNode implements BrsValue {
                 }
             } else {
                 const value = getBrsValueFromFieldType(field.type, field.value);
-                this.fields.set(mapKey, new Field(field.name, value, fieldType, !!field.alwaysNotify, true, false));
+                const isUri = field.type === "uri";
+                this.fields.set(
+                    mapKey,
+                    new Field(field.name, value, fieldType, !!field.alwaysNotify, true, false, false, isUri)
+                );
             }
         }
         this.hiddenFieldSpec = spec;
@@ -2631,7 +2663,8 @@ export class Node extends RoSGNode implements BrsValue {
         // `Field` the constructor used to create. The field's own getValue/setValue/addObserver clear
         // `hidden` on first real access, just as before — so a type-check-only resolve (canAcceptValue)
         // leaves it hidden and it stays out of getFields until genuinely read or written.
-        const field = new Field(model.name, value, fieldType, !!model.alwaysNotify, true, !!model.hidden);
+        const isUri = model.type === "uri";
+        const field = new Field(model.name, value, fieldType, !!model.alwaysNotify, true, !!model.hidden, false, isUri);
         this.fields.set(mapKey, field);
         return field;
     }

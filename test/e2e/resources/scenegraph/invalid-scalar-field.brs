@@ -27,4 +27,15 @@ sub main()
     node.aa = { a: 1 }
     node.aa = invalid
     print (node.aa = invalid)
+
+    ' a type without a default keeps its value, whichever way it is written
+    group = createObject("roSGNode", "Group")
+    group.translation = [3, 4]
+    group.translation = invalid
+    print group.setField("translation", invalid)
+    print group.setFields({ translation: invalid, visible: invalid })
+    group.update({ translation: invalid, opacity: invalid })
+    print group.translation[0]; group.translation[1]; group.opacity
+    print group.visible
+    print group.setField("opacity", invalid)
 end sub

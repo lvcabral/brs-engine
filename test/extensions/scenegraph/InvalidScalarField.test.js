@@ -4,138 +4,199 @@ const scenegraph = require("../../../packages/scenegraph/lib/brs-sg.node.js");
 const core = require("../../../packages/node/bin/brs.node.js");
 
 const { SGNodeFactory } = scenegraph;
-const { BrsDevice, BrsString, BrsInvalid, BrsBoolean, Int32, Int64, Float, Double, RoArray, isInvalid } = core;
+const {
+    BrsDevice,
+    BrsString,
+    BrsInvalid,
+    BrsBoolean,
+    Int32,
+    Int64,
+    Float,
+    Double,
+    RoArray,
+    RoAssociativeArray,
+    isInvalid,
+} = core;
 
 /**
- * On a device, assigning `invalid` to a number, boolean, time or app-declared string field resets
- * the field to the type's default instead of leaving the previous value in place. Built-in string
- * fields (enums, uris), vector2d, color and node/assocarray/array fields keep their value.
+ * Assigning `invalid` writes the type's default, or is rejected with a type mismatch when the field does not take it.
+ * The expected values are the device's (test/simulator/probes/invalid-field-probe, Roku Express 4K+, OS 16.1.4).
  */
-describe("invalid assigned to a scalar field resets it to the type default", () => {
-    function nodeWith(name, type, initial) {
-        const node = SGNodeFactory.createNode("Node");
-        node.addNodeField(name, type, false);
-        node.setValue(name, initial);
-        return node;
+describe("invalid assigned to a SceneGraph field", () => {
+    const floats = (...v) => new RoArray(v.map((n) => new Float(n).box()));
+    const ints = (...v) => new RoArray(v.map((n) => new Int32(n).box()));
+    /** `node.field = value`, as an app writes it. */
+    const assign = (node, name, value) => node.set(new BrsString(name), value);
+    let errors;
+    let posted;
+    let previousPost;
+
+    beforeAll(() => {
+        const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
+        BrsDevice.fileSystem.setup(commonZip.buffer, new ArrayBuffer(1024 * 1024), new ArrayBuffer(1024 * 1024));
+    });
+
+    beforeEach(() => {
+        errors = [];
+        posted = [];
+        previousPost = global.postMessage;
+        global.postMessage = (msg) => posted.push(msg);
+        vi.spyOn(BrsDevice.stderr, "write").mockImplementation((msg) => errors.push(msg));
+    });
+
+    afterEach(() => {
+        global.postMessage = previousPost;
+        vi.restoreAllMocks();
+    });
+
+    function setThenInvalid(type, name, value) {
+        const node = SGNodeFactory.createNode(type);
+        assign(node, name, value);
+        assign(node, name, BrsInvalid.Instance);
+        return node.getValueJS(name);
     }
 
-    test("string -> empty string", () => {
-        const node = nodeWith("s", "string", new BrsString("abc"));
-        node.setValue("s", BrsInvalid.Instance);
-        expect(node.getValueJS("s")).toBe("");
-    });
+    describe("fields added by an app", () => {
+        function addedThenInvalid(type, value) {
+            const node = SGNodeFactory.createNode("Node");
+            node.addNodeField("f", type, false);
+            assign(node, "f", value);
+            assign(node, "f", BrsInvalid.Instance);
+            return node.getValueJS("f");
+        }
 
-    test("integer -> 0", () => {
-        const node = nodeWith("i", "integer", new Int32(5));
-        node.setValue("i", BrsInvalid.Instance);
-        expect(node.getValueJS("i")).toBe(0);
-    });
+        test.each([
+            ["string", new BrsString("abc"), ""],
+            ["integer", new Int32(5), 0],
+            ["longinteger", new Int64(5000000000), 0],
+            ["float", new Float(2.5), 0],
+            ["double", new Double(2.5), 0],
+            ["time", new Double(12345), 0],
+            ["boolean", BrsBoolean.True, false],
+            ["color", new Int32(0x11223344), -1],
+            ["floatarray", floats(1.5, 2.5), []],
+            ["intarray", ints(5, 6), []],
+            ["boolarray", new RoArray([BrsBoolean.True]), []],
+            ["stringarray", new RoArray([new BrsString("a")]), []],
+            ["colorarray", ints(5, 6), [-1]],
+            ["timearray", ints(5, 6), [0]],
+        ])("%s resets to the type default", (type, value, expected) => {
+            expect(addedThenInvalid(type, value)).toEqual(expected);
+            expect(errors).toEqual([]);
+        });
 
-    test("float -> 0", () => {
-        const node = nodeWith("f", "float", new Float(2.5));
-        node.setValue("f", BrsInvalid.Instance);
-        expect(node.getValueJS("f")).toBe(0);
-    });
+        test.each([
+            ["uri", new BrsString("pkg:/images/a.png"), "pkg:/images/a.png"],
+            ["vector2d", floats(1, 2), [1, 2]],
+            [
+                "vector2darray",
+                new RoArray([floats(1, 2), floats(3, 4)]),
+                [
+                    [1, 2],
+                    [3, 4],
+                ],
+            ],
+            ["rect2d", floats(1, 2, 3, 4), { x: 1, y: 2, width: 3, height: 4 }],
+        ])("%s keeps its value and logs a type mismatch", (type, value, expected) => {
+            expect(addedThenInvalid(type, value)).toEqual(expected);
+            expect(errors).toHaveLength(1);
+            expect(errors[0]).toContain("Type mismatch");
+        });
 
-    test("double -> 0", () => {
-        const node = nodeWith("d", "double", new Double(2.5));
-        node.setValue("d", BrsInvalid.Instance);
-        expect(node.getValueJS("d")).toBe(0);
-    });
+        test.each([
+            ["node", () => SGNodeFactory.createNode("Group")],
+            ["assocarray", () => new RoAssociativeArray([])],
+            ["array", () => ints(1, 2)],
+        ])("%s holds invalid", (type, value) => {
+            const node = SGNodeFactory.createNode("Node");
+            node.addNodeField("f", type, false);
+            assign(node, "f", value());
+            assign(node, "f", BrsInvalid.Instance);
+            expect(isInvalid(node.getValue("f"))).toBe(true);
+        });
 
-    test("boolean -> false", () => {
-        const node = nodeWith("b", "boolean", BrsBoolean.True);
-        node.setValue("b", BrsInvalid.Instance);
-        expect(node.getValueJS("b")).toBe(false);
-    });
-
-    test("fields that hold objects still accept invalid", () => {
-        const node = SGNodeFactory.createNode("Node");
-        node.addNodeField("n", "node", false);
-        node.setValue("n", SGNodeFactory.createNode("Group"));
-        node.setValue("n", BrsInvalid.Instance);
-        expect(isInvalid(node.getValue("n"))).toBe(true);
-    });
-
-    test("assigning a value of another scalar type is still coerced as before", () => {
-        const node = nodeWith("s", "string", new BrsString("abc"));
-        node.setValue("s", new Int32(7));
-        expect(node.getValueJS("s")).toBe("7");
-    });
-
-    test("longinteger -> 0 and time -> 0", () => {
-        const long = nodeWith("l", "longinteger", new Int64(5000000000));
-        long.setValue("l", BrsInvalid.Instance);
-        expect(long.getValueJS("l")).toBe(0);
-        const time = nodeWith("t", "time", new Double(12345));
-        time.setValue("t", BrsInvalid.Instance);
-        expect(time.getValueJS("t")).toBe(0);
-    });
-
-    test("floatarray -> empty array", () => {
-        const node = nodeWith("fa", "floatarray", new RoArray([new Float(1.5), new Float(2.5)]));
-        node.setValue("fa", BrsInvalid.Instance);
-        expect(node.getValueJS("fa")).toEqual([]);
+        test("a copied uri field still keeps its value", () => {
+            const node = SGNodeFactory.createNode("Node");
+            node.addNodeField("f", "uri", false);
+            const copy = node.getNodeFields().get("f").copy();
+            expect(copy.canAcceptValue(BrsInvalid.Instance)).toBe(false);
+        });
     });
 
     describe("built-in fields", () => {
-        beforeAll(() => {
-            // Label has font-typed defaults; mount the common: volume once.
-            const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
-            BrsDevice.fileSystem.setup(commonZip.buffer, new ArrayBuffer(1024 * 1024), new ArrayBuffer(1024 * 1024));
+        test.each([
+            ["Group", "visible", BrsBoolean.True, false],
+            ["Group", "opacity", new Float(0.5), 0],
+            ["Label", "numLines", new Int32(3), 0],
+            ["Label", "text", new BrsString("abc"), ""],
+            ["Label", "color", new Int32(0x11223344), -1],
+            ["Poster", "width", new Float(100), 0],
+            ["ContentNode", "title", new BrsString("abc"), ""],
+            ["ContentNode", "hdPosterUrl", new BrsString("pkg:/images/a.png"), ""],
+            ["LabelList", "rowHeights", floats(30, 40), []],
+            ["MarkupGrid", "numRows", new Int32(3), 1],
+            ["MarkupGrid", "numColumns", new Int32(3), 1],
+        ])("%s.%s resets", (type, name, value, expected) => {
+            expect(setThenInvalid(type, name, value)).toEqual(expected);
+            expect(errors).toEqual([]);
         });
 
-        function setThenInvalid(type, name, value) {
-            const node = SGNodeFactory.createNode(type);
-            node.setValue(name, value);
-            node.setValue(name, BrsInvalid.Instance);
-            return node.getValueJS(name);
-        }
+        test.each([
+            ["Label", "horizAlign", new BrsString("center"), "center"],
+            ["Poster", "loadDisplayMode", new BrsString("limitSize"), "limitSize"],
+            ["LabelList", "focusBitmapUri", new BrsString("pkg:/images/a.png"), "pkg:/images/a.png"],
+            ["Group", "translation", floats(10, 20), [10, 20]],
+            ["Group", "scale", floats(2, 3), [2, 3]],
+            ["PinPad", "pinLength", new Int32(6), 6],
+        ])("%s.%s keeps its value and logs a type mismatch", (type, name, value, expected) => {
+            expect(setThenInvalid(type, name, value)).toEqual(expected);
+            expect(errors.filter((msg) => msg.includes("Type mismatch"))).toHaveLength(1);
+        });
+    });
 
-        test("number and boolean fields reset to the type default", () => {
-            expect(setThenInvalid("Group", "visible", BrsBoolean.False)).toBe(false);
-            expect(setThenInvalid("Group", "opacity", new Float(0.5))).toBe(0);
-            expect(setThenInvalid("Group", "rotation", new Float(1.5))).toBe(0);
-            expect(setThenInvalid("Label", "numLines", new Int32(3))).toBe(0);
-            expect(setThenInvalid("Label", "wrap", BrsBoolean.True)).toBe(false);
-            expect(setThenInvalid("Poster", "width", new Float(100))).toBe(0);
+    describe("the node reacts to the value that is stored", () => {
+        test("Video sends the player the reset mute, loop and seek", () => {
+            const video = SGNodeFactory.createNode("Video");
+            assign(video, "mute", BrsBoolean.True);
+            assign(video, "loop", BrsBoolean.True);
+            posted.length = 0;
+            for (const name of ["mute", "loop", "seek"]) {
+                assign(video, name, BrsInvalid.Instance);
+            }
+            expect(posted).toEqual(["video,mute,false", "video,loop,false", "video,seek,0"]);
         });
 
-        test("a Group that was never assigned resets visible and opacity too", () => {
-            const group = SGNodeFactory.createNode("Group");
-            group.setValue("visible", BrsInvalid.Instance);
-            group.setValue("opacity", BrsInvalid.Instance);
-            expect(group.getValueJS("visible")).toBe(false);
-            expect(group.getValueJS("opacity")).toBe(0);
+        test("Video.enableUI and Overhang.height update the state the node draws from", () => {
+            const video = SGNodeFactory.createNode("Video");
+            assign(video, "enableUI", BrsInvalid.Instance);
+            expect(video.getValueJS("enableUI")).toBe(false);
+            expect(video.enableUI).toBe(false);
+            const overhang = SGNodeFactory.createNode("Overhang");
+            assign(overhang, "height", BrsInvalid.Instance);
+            expect(overhang.getValueJS("height")).toBe(0);
+            expect(overhang.height).toBe(0);
         });
 
-        test("built-in string fields keep their value (enums, uris, text)", () => {
-            expect(setThenInvalid("Label", "horizAlign", new BrsString("center"))).toBe("center");
-            expect(setThenInvalid("Poster", "loadDisplayMode", new BrsString("limitSize"))).toBe("limitSize");
-            expect(setThenInvalid("Poster", "uri", new BrsString("pkg:/images/a.png"))).toBe("pkg:/images/a.png");
-            expect(setThenInvalid("Label", "text", new BrsString("abc"))).toBe("abc");
+        test("a list jumps to its first item", () => {
+            const content = SGNodeFactory.createNode("ContentNode");
+            for (let i = 0; i < 8; i++) {
+                content.appendChildToParent(SGNodeFactory.createNode("ContentNode"));
+            }
+            const list = SGNodeFactory.createNode("LabelList");
+            assign(list, "content", content);
+            assign(list, "jumpToItem", new Int32(5));
+            expect(list.getValueJS("itemFocused")).toBe(5);
+            assign(list, "jumpToItem", BrsInvalid.Instance);
+            expect(list.getValueJS("itemFocused")).toBe(0);
         });
 
-        test("vector2d fields keep their value", () => {
-            const ints = (...v) => new RoArray(v.map((n) => new Float(n).box()));
-            expect(setThenInvalid("Group", "translation", ints(10, 20))).toEqual([10, 20]);
-            expect(setThenInvalid("Group", "scale", ints(2, 3))).toEqual([2, 3]);
-        });
-
-        test("a vector2darray field keeps its value", () => {
-            const pair = (...v) => new RoArray(v.map((n) => new Float(n).box()));
-            const node = SGNodeFactory.createNode("Node");
-            node.addNodeField("v2a", "vector2darray", false);
-            node.setValue("v2a", new RoArray([pair(1, 2), pair(3, 4)]));
-            node.setValue("v2a", BrsInvalid.Instance);
-            expect(node.getValueJS("v2a")).toEqual([
-                [1, 2],
-                [3, 4],
-            ]);
-        });
-
-        test("color fields are left as they were", () => {
-            expect(setThenInvalid("Label", "color", new Int32(-16776961))).toBe(-16776961);
+        test("a Poster keeps its image along with its uri", () => {
+            const poster = SGNodeFactory.createNode("Poster");
+            assign(poster, "uri", new BrsString("common:/images/HD/spinner.png"));
+            const before = ["uri", "loadStatus", "bitmapWidth"].map((name) => poster.getValueJS(name));
+            expect(before[1]).toBe("ready");
+            assign(poster, "uri", BrsInvalid.Instance);
+            expect(["uri", "loadStatus", "bitmapWidth"].map((name) => poster.getValueJS(name))).toEqual(before);
         });
     });
 });

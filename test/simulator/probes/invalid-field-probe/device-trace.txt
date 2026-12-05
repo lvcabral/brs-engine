@@ -1,0 +1,2374 @@
+PROBE|start
+PROBE|sw|Node|fields=4
+PROBE|sw|Node.focusable|boolean|false|true|false|n=1
+PROBE|sw|Node.id|string|""|"probe"|""|n=1
+PROBE|sw|ContentNode|fields=4
+PROBE|sw|Fields|fields=42
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "aliasAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Fields.aliasAlign|BaseField|"left"|"center"|"center"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "aliasLines": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Fields.aliasLines|BaseField|0|0|0|n=0
+PROBE|sw|Fields.aliasText|BaseField|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "aliasUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Fields.aliasUri|BaseField|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "childRenderOrder": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Fields.childRenderOrder|string|"last"|""|""|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "clippingRect": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Fields.clippingRect|rect2d|{height=0,width=0,x=2.14748e+09,y=2.14748e+09}|{height=4,width=3,x=1,y=2}|{height=4,width=3,x=1,y=2}|n=0
+PROBE|sw|Fields.enableRenderTracking|boolean|false|true|false|n=1
+PROBE|sw|Fields.fAA|associativearray|invalid|{a=1}|invalid|n=1
+PROBE|sw|Fields.fArray|array|invalid|[1,2]|invalid|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "fBoolArray": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Fields.fBoolArray|booleanarray|[]|[]|[]|n=0
+PROBE|sw|Fields.fBoolean|boolean|true|true|false|n=1
+PROBE|sw|Fields.fColor|color|1432778632|287454020|-1|n=1
+PROBE|sw|Fields.fColorArray|colorarray|[]|[5,6]|[-1]|n=1
+PROBE|sw|Fields.fDouble|double|7.5|0.5|0|n=1
+PROBE|sw|Fields.fFloat|float|7.5|0.5|0|n=1
+PROBE|sw|Fields.fFloatArray|floatarray|[]|[1.5,2.5]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "fIntArray": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Fields.fIntArray|integerarray|[]|[]|[]|n=0
+PROBE|sw|Fields.fInteger|integer|7|3|0|n=1
+PROBE|sw|Fields.fLong|longinteger|7|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "fRect2d": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Fields.fRect2d|rect2d|{height=0,width=0,x=2.14748e+09,y=2.14748e+09}|{height=4,width=3,x=1,y=2}|{height=4,width=3,x=1,y=2}|n=0
+PROBE|sw|Fields.fString|string|"declared"|"probe"|""|n=1
+PROBE|sw|Fields.fStringArray|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|Fields.fTime|time|7|12345|0|n=1
+PROBE|sw|Fields.fTimeArray|timearray|[]|[5,6]|[0]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "fUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Fields.fUri|uri|"pkg:/images/poster.png"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "fVector2d": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Fields.fVector2d|vector2d|[7,8]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "fVector2dArray": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Fields.fVector2dArray|vector2darray|[]|[[1,2],[3,4]]|[[1,2],[3,4]]|n=0
+PROBE|sw|Fields.inheritParentOpacity|boolean|true|true|false|n=1
+PROBE|sw|Fields.inheritParentTransform|boolean|true|true|false|n=1
+PROBE|sw|Fields.muteAudioGuide|boolean|false|true|false|n=1
+PROBE|sw|Fields.opacity|float|1|0.5|0|n=1
+PROBE|sw|Fields.renderPass|integer|0|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "renderTracking": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Fields.renderTracking|string|"disabled"|"full"|"full"|n=0
+PROBE|sw|Fields.rotation|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "scale": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Fields.scale|vector2d|[1,1]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "scaleRotateCenter": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Fields.scaleRotateCenter|vector2d|[0,0]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "translation": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Fields.translation|vector2d|[0,0]|[11,12]|[11,12]|n=0
+PROBE|sw|Fields.visible|boolean|true|true|false|n=1
+PROBE|sw|Group|fields=18
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "childRenderOrder": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Group.childRenderOrder|string|"last"|""|""|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "clippingRect": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Group.clippingRect|rect2d|{height=0,width=0,x=2.14748e+09,y=2.14748e+09}|{height=4,width=3,x=1,y=2}|{height=4,width=3,x=1,y=2}|n=0
+PROBE|sw|Group.enableRenderTracking|boolean|false|true|false|n=1
+PROBE|sw|Group.focusable|boolean|false|true|false|n=1
+PROBE|sw|Group.id|string|""|"probe"|""|n=1
+PROBE|sw|Group.inheritParentOpacity|boolean|true|true|false|n=1
+PROBE|sw|Group.inheritParentTransform|boolean|true|true|false|n=1
+PROBE|sw|Group.muteAudioGuide|boolean|false|true|false|n=1
+PROBE|sw|Group.opacity|float|1|0.5|0|n=1
+PROBE|sw|Group.renderPass|integer|0|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "renderTracking": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Group.renderTracking|string|"disabled"|"full"|"full"|n=0
+PROBE|sw|Group.rotation|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "scale": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Group.scale|vector2d|[1,1]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "scaleRotateCenter": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Group.scaleRotateCenter|vector2d|[0,0]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "translation": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Group.translation|vector2d|[0,0]|[11,12]|[11,12]|n=0
+PROBE|sw|Group.visible|boolean|true|true|false|n=1
+PROBE|sw|LayoutGroup|fields=23
+PROBE|sw|LayoutGroup.addItemSpacingAfterChild|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizAlignment": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|LayoutGroup.horizAlignment|string|"left"|"center"|"center"|n=0
+PROBE|sw|LayoutGroup.itemSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "layoutDirection": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|LayoutGroup.layoutDirection|string|"vert"|"horiz"|"horiz"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertAlignment": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|LayoutGroup.vertAlignment|string|"top"|"center"|"center"|n=0
+PROBE|sw|MaskGroup|fields=23
+PROBE|sw|MaskGroup.maskBitmapHeight|float|0|0.5|0|n=1
+PROBE|sw|MaskGroup.maskBitmapWidth|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "maskOffset": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MaskGroup.maskOffset|vector2d|[0,0]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "maskSize": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MaskGroup.maskSize|vector2d|[0,0]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "maskUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MaskGroup.maskUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TargetGroup|fields=36
+PROBE|sw|TargetGroup.advancing|boolean|false|true|false|n=1
+PROBE|sw|TargetGroup.animateToItem|integer|0|3|0|n=1
+PROBE|sw|TargetGroup.animateToTargetSet|std::shared_ptr<Roku::SceneGraph::TargetSet>|invalid|invalid|invalid|n=1
+PROBE|sw|TargetGroup.content|std::shared_ptr<Roku::SceneGraph::ContentNode>|invalid|invalid|invalid|n=1
+PROBE|sw|TargetGroup.currFocusItemIndex|float|0|0.5|0|n=1
+PROBE|sw|TargetGroup.currTargetSet|std::shared_ptr<Roku::SceneGraph::TargetSet>|invalid|invalid|invalid|n=0
+PROBE|sw|TargetGroup.defaultTargetSetFocusIndex|integer|0|3|0|n=1
+PROBE|sw|TargetGroup.duration|time|0.3|12345|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "easeFunction": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TargetGroup.easeFunction|string|"inoutcubic"|"linear"|"linear"|n=0
+PROBE|sw|TargetGroup.itemComponentName|string|""|"probe"|""|n=1
+PROBE|sw|TargetGroup.itemFocused|integer|0|3|0|n=1
+PROBE|sw|TargetGroup.itemSelected|integer|0|3|0|n=1
+PROBE|sw|TargetGroup.itemUnfocused|integer|0|3|0|n=1
+PROBE|sw|TargetGroup.jumpToItem|integer|0|3|0|n=1
+PROBE|sw|TargetGroup.reversing|boolean|false|true|false|n=1
+PROBE|sw|TargetGroup.showTargetRects|boolean|false|true|false|n=1
+PROBE|sw|TargetGroup.targetSet|std::shared_ptr<Roku::SceneGraph::TargetSet>|invalid|invalid|invalid|n=0
+PROBE|sw|TargetGroup.wrap|boolean|false|true|false|n=1
+PROBE|sw|TargetList|fields=40
+PROBE|sw|TargetList.advanceKey|string|"down"|"probe"|""|n=1
+PROBE|sw|TargetList.advancing|boolean|false|true|false|n=1
+PROBE|sw|TargetList.animateToItem|integer|0|3|0|n=1
+PROBE|sw|TargetList.animateToTargetSet|std::shared_ptr<Roku::SceneGraph::TargetSet>|invalid|invalid|invalid|n=1
+PROBE|sw|TargetList.content|std::shared_ptr<Roku::SceneGraph::ContentNode>|invalid|invalid|invalid|n=1
+PROBE|sw|TargetList.currFocusItemIndex|float|0|0.5|0|n=1
+PROBE|sw|TargetList.currTargetSet|std::shared_ptr<Roku::SceneGraph::TargetSet>|invalid|invalid|invalid|n=0
+PROBE|sw|TargetList.defaultTargetSetFocusIndex|integer|0|3|0|n=1
+PROBE|sw|TargetList.duration|time|0.3|12345|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "easeFunction": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TargetList.easeFunction|string|"inoutcubic"|"linear"|"linear"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusedTargetSet": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|TargetList.focusedTargetSet|std::vector<std::shared_ptr<Roku::SceneGraph::TargetSet>, std::allocator<std::shared_ptr<Roku::SceneGraph::TargetSet> > >|[]|[]|[invalid]|n=1
+PROBE|sw|TargetList.itemComponentName|string|""|"probe"|""|n=1
+PROBE|sw|TargetList.itemFocused|integer|0|3|0|n=1
+PROBE|sw|TargetList.itemSelected|integer|0|3|0|n=1
+PROBE|sw|TargetList.itemUnfocused|integer|0|3|0|n=1
+PROBE|sw|TargetList.jumpToItem|integer|0|3|0|n=1
+PROBE|sw|TargetList.reverseKey|string|"up"|"probe"|""|n=1
+PROBE|sw|TargetList.reversing|boolean|false|true|false|n=1
+PROBE|sw|TargetList.showTargetRects|boolean|false|true|false|n=1
+PROBE|sw|TargetList.targetSet|std::shared_ptr<Roku::SceneGraph::TargetSet>|invalid|invalid|invalid|n=0
+PROBE|sw|TargetList.unfocusedTargetSet|std::shared_ptr<Roku::SceneGraph::TargetSet>|invalid|invalid|invalid|n=0
+PROBE|sw|TargetList.wrap|boolean|false|true|false|n=1
+PROBE|sw|TargetSet|fields=7
+PROBE|sw|TargetSet.color|color|-128|287454020|-1|n=1
+PROBE|sw|TargetSet.focusIndex|integer|-1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "targetRects": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "targetRects": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TargetSet.targetRects|rect2darray|[]|[]|[]|n=0
+PROBE|sw|ButtonGroup|fields=40
+PROBE|sw|ButtonGroup.addItemSpacingAfterChild|boolean|true|true|false|n=1
+PROBE|sw|ButtonGroup.buttonFocused|integer|0|3|0|n=1
+PROBE|sw|ButtonGroup.buttonHeight|float|0|0.5|0|n=1
+PROBE|sw|ButtonGroup.buttons|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|ButtonGroup.buttonSelected|integer|0|3|0|n=1
+PROBE|sw|ButtonGroup.buttonsEx|array|skipped
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ButtonGroup.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ButtonGroup.focusButton|integer|0|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusedIconUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ButtonGroup.focusedIconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ButtonGroup.focusedTextColor|color|-1|287454020|-1|n=1
+PROBE|sw|ButtonGroup.focusedTextFont|std::shared_ptr<Roku::SceneGraph::Font>|invalid|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusFootprintBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ButtonGroup.focusFootprintBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizAlignment": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ButtonGroup.horizAlignment|string|"left"|"center"|"center"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "iconUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ButtonGroup.iconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ButtonGroup.itemSpacings|floatarray|[-14]|[1.5,2.5]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "layoutDirection": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ButtonGroup.layoutDirection|string|"vert"|"horiz"|"horiz"|n=0
+PROBE|sw|ButtonGroup.maxWidth|float|32767|0.5|0|n=1
+PROBE|sw|ButtonGroup.minWidth|float|0|0.5|0|n=1
+PROBE|sw|ButtonGroup.rightJustify|boolean|false|true|false|n=1
+PROBE|sw|ButtonGroup.textColor|color|-1|287454020|-1|n=1
+PROBE|sw|ButtonGroup.textFont|std::shared_ptr<Roku::SceneGraph::Font>|invalid|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertAlignment": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ButtonGroup.vertAlignment|string|"top"|"center"|"center"|n=0
+PROBE|sw|Button|fields=36
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "buttonSelected": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "buttonSelected": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Button.buttonSelected|string|invalid|invalid|invalid|n=0
+PROBE|sw|Button.centerIconOnly|boolean|false|true|false|n=1
+PROBE|sw|Button.centerNoIcon|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Button.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusedIconUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Button.focusedIconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Button.focusedTextColor|color|255|287454020|-1|n=1
+PROBE|sw|Button.focusedTextFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusFootprintBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Button.focusFootprintBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Button.height|float|64|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "iconUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Button.iconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Button.maxWidth|float|32767|0.5|0|n=1
+PROBE|sw|Button.minWidth|float|250|0.5|0|n=1
+PROBE|sw|Button.positionIconToRight|boolean|false|true|false|n=1
+PROBE|sw|Button.scrollable|boolean|false|true|false|n=1
+PROBE|sw|Button.showFocusFootprint|boolean|false|true|false|n=1
+PROBE|sw|Button.text|string|""|"probe"|""|n=1
+PROBE|sw|Button.textColor|color|-16843009|287454020|-1|n=1
+PROBE|sw|Button.textFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+PROBE|sw|Panel|fields=39
+PROBE|sw|Panel.clockText|string|""|"probe"|""|n=1
+PROBE|sw|Panel.goBackCount|integer|1|3|0|n=1
+PROBE|sw|Panel.hasNextPanel|boolean|false|true|false|n=1
+PROBE|sw|Panel.height|float|-1|0.5|0|n=1
+PROBE|sw|Panel.isFullScreen|boolean|false|true|false|n=1
+PROBE|sw|Panel.isOffscreenLeft|boolean|false|true|false|n=1
+PROBE|sw|Panel.leftOnly|boolean|false|true|false|n=1
+PROBE|sw|Panel.leftOrientation|boolean|false|true|false|n=1
+PROBE|sw|Panel.leftPosition|float|104|0.5|0|n=1
+PROBE|sw|Panel.maskBitmapHeight|float|0|0.5|0|n=1
+PROBE|sw|Panel.maskBitmapWidth|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "maskOffset": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Panel.maskOffset|vector2d|[0,0]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "maskSize": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Panel.maskSize|vector2d|[0,0]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "maskUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Panel.maskUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Panel.optionsAvailable|boolean|false|true|false|n=1
+PROBE|sw|Panel.overhangTitle|string|""|"probe"|""|n=1
+PROBE|sw|Panel.overhangVisible|boolean|true|true|false|n=1
+PROBE|sw|Panel.panelSize|string|"narrow"|"wide"|""|n=1
+PROBE|sw|Panel.selectButtonMovesPanelForward|boolean|true|true|false|n=1
+PROBE|sw|Panel.suppressLeftArrow|boolean|false|true|false|n=1
+PROBE|sw|Panel.width|float|645|0.5|0|n=1
+PROBE|sw|PanelSet|fields=30
+PROBE|sw|PanelSet.arrowHorizOffset|float|-99999|0.5|0|n=1
+PROBE|sw|PanelSet.arrowVertOffset|float|-99999|0.5|0|n=1
+PROBE|sw|PanelSet.height|float|605|0.5|0|n=1
+PROBE|sw|PanelSet.isGoingBack|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "leftArrowBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PanelSet.leftArrowBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PanelSet.leftPanelIndex|integer|0|3|0|n=1
+PROBE|sw|PanelSet.numPanels|integer|0|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rightArrowBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PanelSet.rightArrowBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PanelSet.slideDuration|time|0.5|12345|0|n=1
+PROBE|sw|PanelSet.slidingStatus|boolean|false|true|false|n=1
+PROBE|sw|PanelSet.width|float|1280|0.5|0|n=1
+PROBE|sw|ListPanel|fields=49
+PROBE|sw|ListPanel.arrayGrid|std::shared_ptr<Roku::SceneGraph::ArrayGrid>|invalid|invalid|invalid|n=0
+PROBE|sw|ListPanel.clockText|string|""|"probe"|""|n=1
+PROBE|sw|ListPanel.createNextPanelIndex|integer|0|3|0|n=1
+PROBE|sw|ListPanel.createNextPanelOnItemFocus|boolean|true|true|false|n=1
+PROBE|sw|ListPanel.goBackCount|integer|1|3|0|n=1
+PROBE|sw|ListPanel.grid|std::shared_ptr<Roku::SceneGraph::ArrayGrid>|invalid|invalid|invalid|n=0
+PROBE|sw|ListPanel.hasNextPanel|boolean|true|true|false|n=1
+PROBE|sw|ListPanel.height|float|-1|0.5|0|n=1
+PROBE|sw|ListPanel.isFullScreen|boolean|false|true|false|n=1
+PROBE|sw|ListPanel.isOffscreenLeft|boolean|false|true|false|n=1
+PROBE|sw|ListPanel.leftLabel|std::shared_ptr<Roku::SceneGraph::Label>|<Label>|invalid|invalid|n=0
+PROBE|sw|ListPanel.leftOnly|boolean|false|true|false|n=1
+PROBE|sw|ListPanel.leftOrientation|boolean|false|true|false|n=1
+PROBE|sw|ListPanel.leftPosition|float|104|0.5|0|n=1
+PROBE|sw|ListPanel.list|std::shared_ptr<Roku::SceneGraph::ArrayGrid>|invalid|invalid|invalid|n=0
+PROBE|sw|ListPanel.maskBitmapHeight|float|908|0.5|0|n=1
+PROBE|sw|ListPanel.maskBitmapWidth|float|6|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "maskOffset": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ListPanel.maskOffset|vector2d|[0,0]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "maskSize": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ListPanel.maskSize|vector2d|[0,0]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "maskUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ListPanel.maskUri|uri|"/RokuOS/Artwork/SceneGraph/GenevaTheme/Base/FHD/listgrid_mask.webp"|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ListPanel.nextPanel|std::shared_ptr<Roku::SceneGraph::Panel>|invalid|invalid|invalid|n=0
+PROBE|sw|ListPanel.optionsAvailable|boolean|false|true|false|n=1
+PROBE|sw|ListPanel.overhangTitle|string|""|"probe"|""|n=1
+PROBE|sw|ListPanel.overhangVisible|boolean|true|true|false|n=1
+PROBE|sw|ListPanel.panelSize|string|"narrow"|"wide"|""|n=1
+PROBE|sw|ListPanel.reuseRightPanel|boolean|false|true|false|n=1
+PROBE|sw|ListPanel.rightLabel|std::shared_ptr<Roku::SceneGraph::Label>|<Label>|invalid|invalid|n=0
+PROBE|sw|ListPanel.selectButtonMovesPanelForward|boolean|true|true|false|n=1
+PROBE|sw|ListPanel.showSectionLabels|boolean|false|true|false|n=1
+PROBE|sw|ListPanel.suppressLeftArrow|boolean|false|true|false|n=1
+PROBE|sw|ListPanel.width|float|645|0.5|0|n=1
+PROBE|sw|GridPanel|fields=49
+PROBE|sw|GridPanel.arrayGrid|std::shared_ptr<Roku::SceneGraph::ArrayGrid>|invalid|invalid|invalid|n=0
+PROBE|sw|GridPanel.clockText|string|""|"probe"|""|n=1
+PROBE|sw|GridPanel.createNextPanelIndex|integer|0|3|0|n=1
+PROBE|sw|GridPanel.createNextPanelOnItemFocus|boolean|true|true|false|n=1
+PROBE|sw|GridPanel.goBackCount|integer|1|3|0|n=1
+PROBE|sw|GridPanel.grid|std::shared_ptr<Roku::SceneGraph::ArrayGrid>|invalid|invalid|invalid|n=0
+PROBE|sw|GridPanel.hasNextPanel|boolean|true|true|false|n=1
+PROBE|sw|GridPanel.height|float|-1|0.5|0|n=1
+PROBE|sw|GridPanel.isFullScreen|boolean|false|true|false|n=1
+PROBE|sw|GridPanel.isOffscreenLeft|boolean|false|true|false|n=1
+PROBE|sw|GridPanel.leftLabel|std::shared_ptr<Roku::SceneGraph::Label>|<Label>|invalid|invalid|n=0
+PROBE|sw|GridPanel.leftOnly|boolean|false|true|false|n=1
+PROBE|sw|GridPanel.leftOrientation|boolean|false|true|false|n=1
+PROBE|sw|GridPanel.leftPosition|float|104|0.5|0|n=1
+PROBE|sw|GridPanel.list|std::shared_ptr<Roku::SceneGraph::ArrayGrid>|invalid|invalid|invalid|n=0
+PROBE|sw|GridPanel.maskBitmapHeight|float|0|0.5|0|n=1
+PROBE|sw|GridPanel.maskBitmapWidth|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "maskOffset": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|GridPanel.maskOffset|vector2d|[0,0]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "maskSize": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|GridPanel.maskSize|vector2d|[0,0]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "maskUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|GridPanel.maskUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|GridPanel.nextPanel|std::shared_ptr<Roku::SceneGraph::Panel>|invalid|invalid|invalid|n=0
+PROBE|sw|GridPanel.optionsAvailable|boolean|false|true|false|n=1
+PROBE|sw|GridPanel.overhangTitle|string|""|"probe"|""|n=1
+PROBE|sw|GridPanel.overhangVisible|boolean|true|true|false|n=1
+PROBE|sw|GridPanel.panelSize|string|"narrow"|"wide"|""|n=1
+PROBE|sw|GridPanel.reuseRightPanel|boolean|false|true|false|n=1
+PROBE|sw|GridPanel.rightLabel|std::shared_ptr<Roku::SceneGraph::Label>|<Label>|invalid|invalid|n=0
+PROBE|sw|GridPanel.selectButtonMovesPanelForward|boolean|true|true|false|n=1
+PROBE|sw|GridPanel.showSectionLabels|boolean|false|true|false|n=1
+PROBE|sw|GridPanel.suppressLeftArrow|boolean|false|true|false|n=1
+PROBE|sw|GridPanel.width|float|645|0.5|0|n=1
+PROBE|sw|Dialog|fields=49
+PROBE|sw|Dialog.backExitsDialog|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "backgroundUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Dialog.backgroundUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Dialog.boldBullets|boolean|false|true|false|n=1
+PROBE|sw|Dialog.bulletText|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|Dialog.bulletTextColor|color|-1|287454020|-1|n=1
+PROBE|sw|Dialog.bulletTextFont|std::shared_ptr<Roku::SceneGraph::Font>|invalid|invalid|invalid|n=0
+PROBE|sw|Dialog.buttonFocused|integer|0|3|0|n=1
+PROBE|sw|Dialog.buttonGroup|std::shared_ptr<Roku::SceneGraph::ButtonGroup>|<ButtonGroup>|invalid|invalid|n=0
+PROBE|sw|Dialog.buttons|stringarray|skipped
+PROBE|sw|Dialog.buttonSelected|integer|0|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "dividerUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Dialog.dividerUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Dialog.focusButton|integer|skipped
+PROBE|sw|Dialog.graphicHeight|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "graphicUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Dialog.graphicUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Dialog.graphicWidth|float|0|0.5|0|n=1
+PROBE|sw|Dialog.homeExitsDialog|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "iconUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Dialog.iconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Dialog.letteredBullets|boolean|false|true|false|n=1
+PROBE|sw|Dialog.maxHeight|float|-1|0.5|0|n=1
+PROBE|sw|Dialog.message|string|""|"probe"|""|n=1
+PROBE|sw|Dialog.messageColor|color|-1|287454020|-1|n=1
+PROBE|sw|Dialog.messageFont|std::shared_ptr<Roku::SceneGraph::Font>|invalid|invalid|invalid|n=0
+PROBE|sw|Dialog.numberedBullets|boolean|false|true|false|n=1
+PROBE|sw|Dialog.optionsDialog|boolean|false|true|false|n=1
+PROBE|sw|Dialog.palette|std::shared_ptr<Roku::SceneGraph::RSGPalette>|invalid|invalid|invalid|n=0
+PROBE|sw|Dialog.title|string|""|"probe"|""|n=1
+PROBE|sw|Dialog.titleColor|color|-1|287454020|-1|n=1
+PROBE|sw|Dialog.titleFont|std::shared_ptr<Roku::SceneGraph::Font>|invalid|invalid|invalid|n=0
+PROBE|sw|Dialog.width|float|700|0.5|0|n=1
+PROBE|sw|KeyboardDialog|fields=51
+PROBE|sw|KeyboardDialog.backExitsDialog|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "backgroundUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|KeyboardDialog.backgroundUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|KeyboardDialog.boldBullets|boolean|false|true|false|n=1
+PROBE|sw|KeyboardDialog.bulletText|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|KeyboardDialog.bulletTextColor|color|-1|287454020|-1|n=1
+PROBE|sw|KeyboardDialog.bulletTextFont|std::shared_ptr<Roku::SceneGraph::Font>|invalid|invalid|invalid|n=0
+PROBE|sw|KeyboardDialog.buttonFocused|integer|0|3|0|n=1
+PROBE|sw|KeyboardDialog.buttonGroup|std::shared_ptr<Roku::SceneGraph::ButtonGroup>|<ButtonGroup>|invalid|invalid|n=0
+PROBE|sw|KeyboardDialog.buttons|stringarray|skipped
+PROBE|sw|KeyboardDialog.buttonSelected|integer|0|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "dividerUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|KeyboardDialog.dividerUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|KeyboardDialog.focusButton|integer|skipped
+PROBE|sw|KeyboardDialog.graphicHeight|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "graphicUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|KeyboardDialog.graphicUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|KeyboardDialog.graphicWidth|float|0|0.5|0|n=1
+PROBE|sw|KeyboardDialog.homeExitsDialog|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "iconUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|KeyboardDialog.iconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|KeyboardDialog.keyboard|std::shared_ptr<Roku::SceneGraph::Keyboard>|<Keyboard>|invalid|invalid|n=0
+PROBE|sw|KeyboardDialog.letteredBullets|boolean|false|true|false|n=1
+PROBE|sw|KeyboardDialog.maxHeight|float|-1|0.5|0|n=1
+PROBE|sw|KeyboardDialog.message|string|skipped
+PROBE|sw|KeyboardDialog.messageColor|color|-1|287454020|-1|n=1
+PROBE|sw|KeyboardDialog.messageFont|std::shared_ptr<Roku::SceneGraph::Font>|invalid|invalid|invalid|n=0
+PROBE|sw|KeyboardDialog.numberedBullets|boolean|false|true|false|n=1
+PROBE|sw|KeyboardDialog.optionsDialog|boolean|false|true|false|n=1
+PROBE|sw|KeyboardDialog.palette|std::shared_ptr<Roku::SceneGraph::RSGPalette>|invalid|invalid|invalid|n=0
+PROBE|sw|KeyboardDialog.text|string|skipped
+PROBE|sw|KeyboardDialog.title|string|""|"probe"|""|n=1
+PROBE|sw|KeyboardDialog.titleColor|color|-1|287454020|-1|n=1
+PROBE|sw|KeyboardDialog.titleFont|std::shared_ptr<Roku::SceneGraph::Font>|invalid|invalid|invalid|n=0
+PROBE|sw|KeyboardDialog.width|float|700|0.5|0|n=1
+PROBE|sw|PinPad|fields=32
+PROBE|sw|PinPad.canToggleFocus|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PinPad.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PinPad.focusedKeyColor|color|-1|287454020|-1|n=1
+PROBE|sw|PinPad.focusVisible|boolean|true|true|false|n=1
+PROBE|sw|PinPad.itemFocused|integer|1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemSize": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PinPad.itemSize|vector2d|[0,0]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "keyboardBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PinPad.keyboardBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PinPad.keyColor|color|-1|287454020|-1|n=1
+PROBE|sw|PinPad.pin|string|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "pinDisplayBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PinPad.pinDisplayBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PinPad.pinDisplayTextColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "pinLength": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "pinLength": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PinPad.pinLength|unsigned int|4|4|4|n=0
+PROBE|sw|PinPad.secureMode|boolean|true|true|false|n=1
+PROBE|sw|PinPad.showPinDisplay|boolean|true|true|false|n=1
+PROBE|sw|PinDialog|fields=53
+PROBE|sw|PinDialog.backExitsDialog|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "backgroundUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PinDialog.backgroundUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PinDialog.boldBullets|boolean|false|true|false|n=1
+PROBE|sw|PinDialog.bulletText|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|PinDialog.bulletTextColor|color|-1|287454020|-1|n=1
+PROBE|sw|PinDialog.bulletTextFont|std::shared_ptr<Roku::SceneGraph::Font>|invalid|invalid|invalid|n=0
+PROBE|sw|PinDialog.buttonFocused|integer|0|3|0|n=1
+PROBE|sw|PinDialog.buttonGroup|std::shared_ptr<Roku::SceneGraph::ButtonGroup>|<ButtonGroup>|invalid|invalid|n=0
+PROBE|sw|PinDialog.buttons|stringarray|skipped
+PROBE|sw|PinDialog.buttonSelected|integer|0|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "dividerUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PinDialog.dividerUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PinDialog.focusButton|integer|skipped
+PROBE|sw|PinDialog.graphicHeight|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "graphicUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PinDialog.graphicUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PinDialog.graphicWidth|float|0|0.5|0|n=1
+PROBE|sw|PinDialog.homeExitsDialog|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "iconUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PinDialog.iconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PinDialog.letteredBullets|boolean|false|true|false|n=1
+PROBE|sw|PinDialog.maxHeight|float|-1|0.5|0|n=1
+PROBE|sw|PinDialog.message|string|""|"probe"|""|n=1
+PROBE|sw|PinDialog.messageColor|color|-1|287454020|-1|n=1
+PROBE|sw|PinDialog.messageFont|std::shared_ptr<Roku::SceneGraph::Font>|invalid|invalid|invalid|n=0
+PROBE|sw|PinDialog.numberedBullets|boolean|false|true|false|n=1
+PROBE|sw|PinDialog.optionsDialog|boolean|false|true|false|n=1
+PROBE|sw|PinDialog.palette|std::shared_ptr<Roku::SceneGraph::RSGPalette>|invalid|invalid|invalid|n=0
+PROBE|sw|PinDialog.pin|string|skipped
+PROBE|sw|PinDialog.pinPad|std::shared_ptr<Roku::SceneGraph::PinPad>|<PinPad>|invalid|invalid|n=0
+PROBE|sw|PinDialog.pinPadFocused|boolean|true|true|false|n=1
+PROBE|sw|PinDialog.privacyHintColor|color|-1|287454020|-1|n=1
+PROBE|sw|PinDialog.title|string|""|"probe"|""|n=1
+PROBE|sw|PinDialog.titleColor|color|-1|287454020|-1|n=1
+PROBE|sw|PinDialog.titleFont|std::shared_ptr<Roku::SceneGraph::Font>|invalid|invalid|invalid|n=0
+PROBE|sw|PinDialog.width|float|700|0.5|0|n=1
+PROBE|sw|ParentalControlPinPad|fields=27
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ParentalControlPinPad.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ParentalControlPinPad.focusedKeyColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemSize": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ParentalControlPinPad.itemSize|vector2d|[0,0]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "keyboardBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ParentalControlPinPad.keyboardBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ParentalControlPinPad.keyColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "pinDisplayBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ParentalControlPinPad.pinDisplayBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ParentalControlPinPad.pinDisplayTextColor|color|-1|287454020|-1|n=1
+PROBE|sw|ParentalControlPinPad.pinSuccess|string|"incomplete"|"probe"|""|n=1
+PROBE|sw|ParentalControlPinPad.showPinDisplay|boolean|true|true|false|n=1
+PROBE|sw|ProgressDialog|fields=50
+PROBE|sw|ProgressDialog.backExitsDialog|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "backgroundUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ProgressDialog.backgroundUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ProgressDialog.boldBullets|boolean|false|true|false|n=1
+PROBE|sw|ProgressDialog.bulletText|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|ProgressDialog.bulletTextColor|color|-1|287454020|-1|n=1
+PROBE|sw|ProgressDialog.bulletTextFont|std::shared_ptr<Roku::SceneGraph::Font>|invalid|invalid|invalid|n=0
+PROBE|sw|ProgressDialog.busySpinner|std::shared_ptr<Roku::SceneGraph::BusySpinner>|<BusySpinner>|invalid|invalid|n=0
+PROBE|sw|ProgressDialog.buttonFocused|integer|0|3|0|n=1
+PROBE|sw|ProgressDialog.buttonGroup|std::shared_ptr<Roku::SceneGraph::ButtonGroup>|<ButtonGroup>|invalid|invalid|n=0
+PROBE|sw|ProgressDialog.buttons|stringarray|skipped
+PROBE|sw|ProgressDialog.buttonSelected|integer|0|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "dividerUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ProgressDialog.dividerUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ProgressDialog.focusButton|integer|skipped
+PROBE|sw|ProgressDialog.graphicHeight|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "graphicUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ProgressDialog.graphicUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ProgressDialog.graphicWidth|float|0|0.5|0|n=1
+PROBE|sw|ProgressDialog.homeExitsDialog|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "iconUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ProgressDialog.iconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ProgressDialog.letteredBullets|boolean|false|true|false|n=1
+PROBE|sw|ProgressDialog.maxHeight|float|-1|0.5|0|n=1
+PROBE|sw|ProgressDialog.message|string|""|"probe"|""|n=1
+PROBE|sw|ProgressDialog.messageColor|color|-1|287454020|-1|n=1
+PROBE|sw|ProgressDialog.messageFont|std::shared_ptr<Roku::SceneGraph::Font>|invalid|invalid|invalid|n=0
+PROBE|sw|ProgressDialog.numberedBullets|boolean|false|true|false|n=1
+PROBE|sw|ProgressDialog.optionsDialog|boolean|false|true|false|n=1
+PROBE|sw|ProgressDialog.palette|std::shared_ptr<Roku::SceneGraph::RSGPalette>|invalid|invalid|invalid|n=0
+PROBE|sw|ProgressDialog.title|string|""|"probe"|""|n=1
+PROBE|sw|ProgressDialog.titleColor|color|-1|287454020|-1|n=1
+PROBE|sw|ProgressDialog.titleFont|std::shared_ptr<Roku::SceneGraph::Font>|invalid|invalid|invalid|n=0
+PROBE|sw|ProgressDialog.width|float|700|0.5|0|n=1
+PROBE|sw|StandardDialog|fields=30
+PROBE|sw|StandardDialog.backExitsDialog|boolean|true|true|false|n=1
+PROBE|sw|StandardDialog.buttonFocused|integer|0|3|0|n=1
+PROBE|sw|StandardDialog.buttonSelected|integer|0|3|0|n=1
+PROBE|sw|StandardDialog.height|float|0|0.5|0|n=1
+PROBE|sw|StandardDialog.homeExitsDialog|boolean|true|true|false|n=1
+PROBE|sw|StandardDialog.ignoreMaxHeight|boolean|false|true|false|n=1
+PROBE|sw|StandardDialog.optionsDialog|boolean|false|true|false|n=1
+PROBE|sw|StandardDialog.palette|std::shared_ptr<Roku::SceneGraph::RSGPalette>|invalid|invalid|invalid|n=0
+PROBE|sw|StandardDialog.title|string|""|"probe"|""|n=1
+PROBE|sw|StandardDialog.width|float|0|0.5|0|n=1
+PROBE|sw|StandardKeyboardDialog|fields=36
+PROBE|sw|StandardKeyboardDialog.backExitsDialog|boolean|true|true|false|n=1
+PROBE|sw|StandardKeyboardDialog.buttonFocused|integer|0|3|0|n=1
+PROBE|sw|StandardKeyboardDialog.buttons|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|StandardKeyboardDialog.buttonSelected|integer|0|3|0|n=1
+PROBE|sw|StandardKeyboardDialog.buttonsEx|array|skipped
+PROBE|sw|StandardKeyboardDialog.height|float|0|0.5|0|n=1
+PROBE|sw|StandardKeyboardDialog.homeExitsDialog|boolean|true|true|false|n=1
+PROBE|sw|StandardKeyboardDialog.ignoreMaxHeight|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "keyboardDomain": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|StandardKeyboardDialog.keyboardDomain|string|"generic"|"email"|"email"|n=0
+PROBE|sw|StandardKeyboardDialog.message|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|StandardKeyboardDialog.optionsDialog|boolean|false|true|false|n=1
+PROBE|sw|StandardKeyboardDialog.palette|std::shared_ptr<Roku::SceneGraph::RSGPalette>|invalid|invalid|invalid|n=0
+PROBE|sw|StandardKeyboardDialog.text|string|""|"probe"|""|n=1
+PROBE|sw|StandardKeyboardDialog.textEditBox|std::shared_ptr<Roku::SceneGraph::VoiceTextEditBox>|<VoiceTextEditBox>|invalid|invalid|n=0
+PROBE|sw|StandardKeyboardDialog.title|string|""|"probe"|""|n=1
+PROBE|sw|StandardKeyboardDialog.width|float|0|0.5|0|n=1
+PROBE|sw|StandardMessageDialog|fields=36
+PROBE|sw|StandardMessageDialog.backExitsDialog|boolean|true|true|false|n=1
+PROBE|sw|StandardMessageDialog.bottomMessage|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|StandardMessageDialog.bulletText|stringarray|[]|["a","b"]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "bulletType": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|StandardMessageDialog.bulletType|string|"bullet"|"numbered"|"numbered"|n=0
+PROBE|sw|StandardMessageDialog.buttonFocused|integer|0|3|0|n=1
+PROBE|sw|StandardMessageDialog.buttons|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|StandardMessageDialog.buttonSelected|integer|0|3|0|n=1
+PROBE|sw|StandardMessageDialog.buttonsEx|array|skipped
+PROBE|sw|StandardMessageDialog.height|float|0|0.5|0|n=1
+PROBE|sw|StandardMessageDialog.homeExitsDialog|boolean|true|true|false|n=1
+PROBE|sw|StandardMessageDialog.ignoreMaxHeight|boolean|false|true|false|n=1
+PROBE|sw|StandardMessageDialog.message|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|StandardMessageDialog.optionsDialog|boolean|false|true|false|n=1
+PROBE|sw|StandardMessageDialog.palette|std::shared_ptr<Roku::SceneGraph::RSGPalette>|invalid|invalid|invalid|n=0
+PROBE|sw|StandardMessageDialog.title|string|""|"probe"|""|n=1
+PROBE|sw|StandardMessageDialog.width|float|0|0.5|0|n=1
+PROBE|sw|StandardPinPadDialog|fields=37
+PROBE|sw|StandardPinPadDialog.backExitsDialog|boolean|true|true|false|n=1
+PROBE|sw|StandardPinPadDialog.buttonFocused|integer|0|3|0|n=1
+PROBE|sw|StandardPinPadDialog.buttons|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|StandardPinPadDialog.buttonSelected|integer|0|3|0|n=1
+PROBE|sw|StandardPinPadDialog.buttonsEx|array|skipped
+PROBE|sw|StandardPinPadDialog.canToggleFocus|boolean|true|true|false|n=1
+PROBE|sw|StandardPinPadDialog.height|float|0|0.5|0|n=1
+PROBE|sw|StandardPinPadDialog.homeExitsDialog|boolean|true|true|false|n=1
+PROBE|sw|StandardPinPadDialog.ignoreMaxHeight|boolean|false|true|false|n=1
+PROBE|sw|StandardPinPadDialog.keyGrid|std::shared_ptr<Roku::SceneGraph::DynamicKeyGrid>|<DynamicKeyGrid>|invalid|invalid|n=0
+PROBE|sw|StandardPinPadDialog.message|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|StandardPinPadDialog.optionsDialog|boolean|false|true|false|n=1
+PROBE|sw|StandardPinPadDialog.palette|std::shared_ptr<Roku::SceneGraph::RSGPalette>|invalid|invalid|invalid|n=0
+PROBE|sw|StandardPinPadDialog.pin|string|""|"probe"|""|n=1
+PROBE|sw|StandardPinPadDialog.textEditBox|std::shared_ptr<Roku::SceneGraph::VoiceTextEditBox>|<VoiceTextEditBox>|invalid|invalid|n=0
+PROBE|sw|StandardPinPadDialog.title|string|""|"probe"|""|n=1
+PROBE|sw|StandardPinPadDialog.width|float|504|0.5|0|n=1
+PROBE|sw|StandardProgressDialog|fields=31
+PROBE|sw|StandardProgressDialog.backExitsDialog|boolean|true|true|false|n=1
+PROBE|sw|StandardProgressDialog.buttonFocused|integer|0|3|0|n=1
+PROBE|sw|StandardProgressDialog.buttonSelected|integer|0|3|0|n=1
+PROBE|sw|StandardProgressDialog.height|float|0|0.5|0|n=1
+PROBE|sw|StandardProgressDialog.homeExitsDialog|boolean|true|true|false|n=1
+PROBE|sw|StandardProgressDialog.ignoreMaxHeight|boolean|false|true|false|n=1
+PROBE|sw|StandardProgressDialog.message|string|""|"probe"|""|n=1
+PROBE|sw|StandardProgressDialog.optionsDialog|boolean|false|true|false|n=1
+PROBE|sw|StandardProgressDialog.palette|std::shared_ptr<Roku::SceneGraph::RSGPalette>|invalid|invalid|invalid|n=0
+PROBE|sw|StandardProgressDialog.title|string|""|"probe"|""|n=1
+PROBE|sw|StandardProgressDialog.width|float|0|0.5|0|n=1
+PROBE|sw|StdDlgActionCardItem|fields=22
+PROBE|sw|StdDlgActionCardItem.iconStatus|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "iconType": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|StdDlgActionCardItem.iconType|string|"none"|""|""|n=0
+PROBE|sw|StdDlgActionCardItem.scrollable|boolean|false|true|false|n=1
+PROBE|sw|StdDlgActionCardItem.selected|boolean|false|true|false|n=1
+PROBE|sw|StdDlgBulletTextItem|fields=21
+PROBE|sw|StdDlgBulletTextItem.bulletText|stringarray|[]|["a","b"]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "bulletType": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|StdDlgBulletTextItem.bulletType|string|"bullet"|"numbered"|"numbered"|n=0
+PROBE|sw|StdDlgBulletTextItem.scrollable|boolean|false|true|false|n=1
+PROBE|sw|StdDlgButton|fields=20
+PROBE|sw|StdDlgButton.disabled|boolean|false|true|false|n=1
+PROBE|sw|StdDlgButton.text|string|""|"probe"|""|n=1
+PROBE|sw|StdDlgContentArea|fields=18
+PROBE|sw|StdDlgDeterminateProgressItem|fields=21
+PROBE|sw|StdDlgDeterminateProgressItem.percent|float|0|0.5|0|n=1
+PROBE|sw|StdDlgDeterminateProgressItem.scrollable|boolean|false|true|false|n=1
+PROBE|sw|StdDlgDeterminateProgressItem.text|string|""|"probe"|""|n=1
+PROBE|sw|StdDlgGraphicItem|fields=24
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "graphicAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|StdDlgGraphicItem.graphicAlign|string|"left"|""|""|n=0
+PROBE|sw|StdDlgGraphicItem.graphicHeight|integer|0|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "graphicUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|StdDlgGraphicItem.graphicUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|StdDlgGraphicItem.graphicWidth|integer|0|3|0|n=1
+PROBE|sw|StdDlgGraphicItem.scrollable|boolean|false|true|false|n=1
+PROBE|sw|StdDlgGraphicItem.text|string|""|"probe"|""|n=1
+PROBE|sw|StdDlgKeyboardItem|fields=22
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "keyLayoutType": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|StdDlgKeyboardItem.keyLayoutType|string|"unspecified"|""|""|n=0
+PROBE|sw|StdDlgKeyboardItem.scrollable|boolean|false|true|false|n=1
+PROBE|sw|StdDlgKeyboardItem.text|string|""|"probe"|""|n=1
+PROBE|sw|StdDlgKeyboardItem.textEditBox|std::shared_ptr<Roku::SceneGraph::VoiceTextEditBox>|invalid|invalid|invalid|n=0
+PROBE|sw|StdDlgMultiStyleTextItem|fields=23
+PROBE|sw|StdDlgMultiStyleTextItem.audioGuideText|string|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "drawingStyles": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "drawingStyles": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|StdDlgMultiStyleTextItem.drawingStyles|std::unordered_map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Roku::SceneGraph::TextStyleInfo, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Roku::SceneGraph::TextStyleInfo> > >|{}|{}|{}|n=0
+PROBE|sw|StdDlgMultiStyleTextItem.numLines|integer|0|3|0|n=1
+PROBE|sw|StdDlgMultiStyleTextItem.scrollable|boolean|false|true|false|n=1
+PROBE|sw|StdDlgMultiStyleTextItem.text|string|""|"probe"|""|n=1
+PROBE|sw|StdDlgProgressItem|fields=20
+PROBE|sw|StdDlgProgressItem.scrollable|boolean|false|true|false|n=1
+PROBE|sw|StdDlgProgressItem.text|string|""|"probe"|""|n=1
+PROBE|sw|StdDlgSideCardArea|fields=22
+PROBE|sw|StdDlgSideCardArea.extendToDialogEdge|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|StdDlgSideCardArea.horizAlign|string|"right"|""|""|n=0
+PROBE|sw|StdDlgSideCardArea.showDivider|boolean|false|true|false|n=1
+PROBE|sw|StdDlgSideCardArea.width|float|0|0.5|0|n=1
+PROBE|sw|StdDlgTextItem|fields=24
+PROBE|sw|StdDlgTextItem.audioGuideText|string|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "namedTextStyle": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|StdDlgTextItem.namedTextStyle|string|"normal"|"bold"|"bold"|n=0
+PROBE|sw|StdDlgTextItem.scrollable|boolean|false|true|false|n=1
+PROBE|sw|StdDlgTextItem.scrollbarFocusedThumbColor|color|-1|287454020|-1|n=1
+PROBE|sw|StdDlgTextItem.scrollbarThumbColor|color|-1|287454020|-1|n=1
+PROBE|sw|StdDlgTextItem.text|string|""|"probe"|""|n=1
+PROBE|sw|StdDlgTitleArea|fields=23
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "primaryIcon": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|StdDlgTitleArea.primaryIcon|uri|""|"probe"|"probe"|n=0
+PROBE|sw|StdDlgTitleArea.primaryIconVertOffset|float|0|0.5|0|n=1
+PROBE|sw|StdDlgTitleArea.primaryTitle|string|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "secondaryIcon": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|StdDlgTitleArea.secondaryIcon|uri|""|"probe"|"probe"|n=0
+PROBE|sw|StdDlgTitleArea.secondaryIconVertOffset|float|0|0.5|0|n=1
+PROBE|sw|Rectangle|fields=23
+PROBE|sw|Rectangle.blendingEnabled|boolean|true|true|false|n=1
+PROBE|sw|Rectangle.color|color|-1|287454020|-1|n=1
+PROBE|sw|Rectangle.effect|std::shared_ptr<Roku::SceneGraph::Effect>|invalid|invalid|invalid|n=0
+PROBE|sw|Rectangle.height|float|0|0.5|0|n=1
+PROBE|sw|Rectangle.width|float|0|0.5|0|n=1
+PROBE|sw|Poster|fields=41
+PROBE|sw|Poster.audioGuideText|string|""|"probe"|""|n=1
+PROBE|sw|Poster.bitmap|std::shared_ptr<Roku::SceneGraph::Bitmap>|invalid|invalid|invalid|n=0
+PROBE|sw|Poster.bitmapHeight|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "bitmapMargins": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "bitmapMargins": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Poster.bitmapMargins|string|{bottom=0,left=0,right=0,top=0}|{bottom=0,left=0,right=0,top=0}|{bottom=0,left=0,right=0,top=0}|n=0
+PROBE|sw|Poster.bitmapWidth|float|0|0.5|0|n=1
+PROBE|sw|Poster.blendColor|color|-1|287454020|-1|n=1
+PROBE|sw|Poster.effect|std::shared_ptr<Roku::SceneGraph::Effect>|invalid|invalid|invalid|n=0
+PROBE|sw|Poster.enableExtendedStatus|boolean|false|true|false|n=1
+PROBE|sw|Poster.failedBitmap|std::shared_ptr<Roku::SceneGraph::Bitmap>|invalid|invalid|invalid|n=0
+PROBE|sw|Poster.failedBitmapOpacity|float|1|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "failedBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Poster.failedBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Poster.height|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "loadDisplayMode": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Poster.loadDisplayMode|string|"noscale"|"limitsize"|"limitsize"|n=0
+PROBE|sw|Poster.loadHeight|float|0|0.5|0|n=1
+PROBE|sw|Poster.loadingBitmap|std::shared_ptr<Roku::SceneGraph::Bitmap>|invalid|invalid|invalid|n=1
+PROBE|sw|Poster.loadingBitmapOpacity|float|1|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "loadingBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Poster.loadingBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "loadStatus": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Poster.loadStatus|string|"none"|""|""|n=0
+PROBE|sw|Poster.loadSync|boolean|false|true|false|n=1
+PROBE|sw|Poster.loadWidth|float|0|0.5|0|n=1
+PROBE|sw|Poster.shaderCompatible|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Poster.uri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Poster.width|float|0|0.5|0|n=1
+PROBE|sw|AnimatedImage|fields=35
+PROBE|sw|AnimatedImage.audioGuideText|string|""|"probe"|""|n=1
+PROBE|sw|AnimatedImage.error|string|""|"probe"|""|n=1
+PROBE|sw|AnimatedImage.failedBitmapOpacity|float|1|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "failedBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|AnimatedImage.failedBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|AnimatedImage.height|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "loadDisplayMode": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|AnimatedImage.loadDisplayMode|string|"noscale"|"limitsize"|"limitsize"|n=0
+PROBE|sw|AnimatedImage.loadHeight|float|0|0.5|0|n=1
+PROBE|sw|AnimatedImage.loadingBitmapOpacity|float|1|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "loadingBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|AnimatedImage.loadingBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|AnimatedImage.loadWidth|float|0|0.5|0|n=1
+PROBE|sw|AnimatedImage.mediaHeight|integer|0|3|0|n=1
+PROBE|sw|AnimatedImage.mediaWidth|integer|0|3|0|n=1
+PROBE|sw|AnimatedImage.mimeType|string|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "state": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|AnimatedImage.state|Roku::SharedUI::AnimatedImage::State|"stop"|""|""|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|AnimatedImage.uri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|AnimatedImage.width|float|0|0.5|0|n=1
+PROBE|sw|Label|fields=38
+PROBE|sw|Label.color|color|-16843009|287454020|-1|n=1
+PROBE|sw|Label.displayPartialLines|boolean|false|true|false|n=1
+PROBE|sw|Label.ellipsisText|string|""|"probe"|""|n=1
+PROBE|sw|Label.ellipsizeOnBoundary|boolean|false|true|false|n=1
+PROBE|sw|Label.font|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+PROBE|sw|Label.height|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Label.horizAlign|string|"left"|"center"|"center"|n=0
+PROBE|sw|Label.isTextEllipsized|boolean|false|true|false|n=1
+PROBE|sw|Label.leadingEllipsis|boolean|false|true|false|n=1
+PROBE|sw|Label.lineSpacing|float|8|0.5|0|n=1
+PROBE|sw|Label.maxLines|integer|0|3|0|n=1
+PROBE|sw|Label.monospacedDigits|boolean|false|true|false|n=1
+PROBE|sw|Label.numLines|integer|0|3|0|n=1
+PROBE|sw|Label.numWrappedLines|integer|0|3|0|n=1
+PROBE|sw|Label.text|string|""|"probe"|""|n=1
+PROBE|sw|Label.truncateOnDelimiter|string|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Label.vertAlign|string|"top"|"center"|"center"|n=0
+PROBE|sw|Label.width|float|0|0.5|0|n=1
+PROBE|sw|Label.wordBreakChars|string|""|"probe"|""|n=1
+PROBE|sw|Label.wrap|boolean|false|true|false|n=1
+PROBE|sw|SimpleLabel|fields=25
+PROBE|sw|SimpleLabel.color|color|-1|287454020|-1|n=1
+PROBE|sw|SimpleLabel.fontSize|integer|24|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "fontUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|SimpleLabel.fontUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizOrigin": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|SimpleLabel.horizOrigin|string|"left"|"center"|"center"|n=0
+PROBE|sw|SimpleLabel.monospacedDigits|boolean|false|true|false|n=1
+PROBE|sw|SimpleLabel.text|string|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertOrigin": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|SimpleLabel.vertOrigin|string|"top"|"center"|"center"|n=0
+PROBE|sw|MultiStyleLabel|fields=38
+PROBE|sw|MultiStyleLabel.color|color|-1|287454020|-1|n=1
+PROBE|sw|MultiStyleLabel.displayPartialLines|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "drawingStyles": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "drawingStyles": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MultiStyleLabel.drawingStyles|std::unordered_map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Roku::SceneGraph::TextStyleInfo, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Roku::SceneGraph::TextStyleInfo> > >|{}|{}|{}|n=0
+PROBE|sw|MultiStyleLabel.ellipsisText|string|""|"probe"|""|n=1
+PROBE|sw|MultiStyleLabel.ellipsizeOnBoundary|boolean|false|true|false|n=1
+PROBE|sw|MultiStyleLabel.height|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MultiStyleLabel.horizAlign|string|"left"|"center"|"center"|n=0
+PROBE|sw|MultiStyleLabel.isTextEllipsized|boolean|false|true|false|n=1
+PROBE|sw|MultiStyleLabel.leadingEllipsis|boolean|false|true|false|n=1
+PROBE|sw|MultiStyleLabel.lineSpacing|float|8|0.5|0|n=1
+PROBE|sw|MultiStyleLabel.maxLines|integer|0|3|0|n=1
+PROBE|sw|MultiStyleLabel.monospacedDigits|boolean|false|true|false|n=1
+PROBE|sw|MultiStyleLabel.numLines|integer|0|3|0|n=1
+PROBE|sw|MultiStyleLabel.numWrappedLines|integer|0|3|0|n=1
+PROBE|sw|MultiStyleLabel.text|string|""|"probe"|""|n=1
+PROBE|sw|MultiStyleLabel.truncateOnDelimiter|string|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MultiStyleLabel.vertAlign|string|"top"|"center"|"center"|n=0
+PROBE|sw|MultiStyleLabel.width|float|0|0.5|0|n=1
+PROBE|sw|MultiStyleLabel.wordBreakChars|string|""|"probe"|""|n=1
+PROBE|sw|MultiStyleLabel.wrap|boolean|false|true|false|n=1
+PROBE|sw|MonospaceLabel|fields=30
+PROBE|sw|MonospaceLabel.characterWidth|float|20|0.5|0|n=1
+PROBE|sw|MonospaceLabel.color|color|-16843009|287454020|-1|n=1
+PROBE|sw|MonospaceLabel.ellipsizeOnBoundary|boolean|false|true|false|n=1
+PROBE|sw|MonospaceLabel.firstCharTrueLeftAlign|boolean|false|true|false|n=1
+PROBE|sw|MonospaceLabel.font|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+PROBE|sw|MonospaceLabel.height|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MonospaceLabel.horizAlign|string|"left"|"center"|"center"|n=0
+PROBE|sw|MonospaceLabel.isTextEllipsized|boolean|false|true|false|n=1
+PROBE|sw|MonospaceLabel.text|string|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MonospaceLabel.vertAlign|string|"top"|"center"|"center"|n=0
+PROBE|sw|MonospaceLabel.width|float|0|0.5|0|n=1
+PROBE|sw|MonospaceLabel.wordBreakChars|string|""|"probe"|""|n=1
+PROBE|sw|ScrollingLabel|fields=28
+PROBE|sw|ScrollingLabel.color|color|-16843009|287454020|-1|n=1
+PROBE|sw|ScrollingLabel.font|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+PROBE|sw|ScrollingLabel.height|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ScrollingLabel.horizAlign|string|"left"|"center"|"center"|n=0
+PROBE|sw|ScrollingLabel.maxWidth|float|500|0.5|0|n=1
+PROBE|sw|ScrollingLabel.monospacedDigits|boolean|false|true|false|n=1
+PROBE|sw|ScrollingLabel.repeatCount|integer|-1|3|0|n=1
+PROBE|sw|ScrollingLabel.scrollSpeed|float|100|0.5|0|n=1
+PROBE|sw|ScrollingLabel.text|string|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ScrollingLabel.vertAlign|string|"top"|"center"|"center"|n=0
+PROBE|sw|ScrollableText|fields=28
+PROBE|sw|ScrollableText.color|color|-16843009|287454020|-1|n=1
+PROBE|sw|ScrollableText.font|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+PROBE|sw|ScrollableText.height|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ScrollableText.horizAlign|string|"left"|"center"|"center"|n=0
+PROBE|sw|ScrollableText.lineSpacing|float|8|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "scrollbarThumbBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ScrollableText.scrollbarThumbBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "scrollbarTrackBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ScrollableText.scrollbarTrackBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ScrollableText.text|string|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ScrollableText.vertAlign|string|"top"|"center"|"center"|n=0
+PROBE|sw|ScrollableText.width|float|0|0.5|0|n=1
+PROBE|sw|InfoPane|fields=26
+PROBE|sw|InfoPane.bulletText|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|InfoPane.height|float|200|0.5|0|n=1
+PROBE|sw|InfoPane.infoText|string|""|"probe"|""|n=1
+PROBE|sw|InfoPane.infoText2|string|""|"probe"|""|n=1
+PROBE|sw|InfoPane.infoText2BottomAlign|boolean|false|true|false|n=1
+PROBE|sw|InfoPane.infoText2Color|color|-1|287454020|-1|n=1
+PROBE|sw|InfoPane.textColor|color|-1|287454020|-1|n=1
+PROBE|sw|InfoPane.width|float|520|0.5|0|n=1
+PROBE|sw|Font|fields=9
+PROBE|sw|Font.fallbackGlyph|string|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "loadStatus": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Font.loadStatus|string|"loading"|""|""|n=0
+PROBE|sw|Font.preUpdate|boolean|false|true|false|n=1
+PROBE|sw|Font.size|integer|1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Font.uri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PosterGrid|fields=91
+PROBE|sw|PosterGrid.animateToItem|integer|-1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "basePosterSize": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.basePosterSize|vector2d|[0,0]|[11,12]|[11,12]|n=0
+PROBE|sw|PosterGrid.caption1Color|color|-16843009|287454020|-1|n=1
+PROBE|sw|PosterGrid.caption1Font|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+PROBE|sw|PosterGrid.caption1NumLines|integer|0|3|0|n=1
+PROBE|sw|PosterGrid.caption2Color|color|-16843009|287454020|-1|n=1
+PROBE|sw|PosterGrid.caption2Font|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+PROBE|sw|PosterGrid.caption2NumLines|integer|0|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "captionBackgroundBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.captionBackgroundBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "captionHorizAlignment": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.captionHorizAlignment|string|"center"|"left"|"left"|n=0
+PROBE|sw|PosterGrid.captionLineSpacing|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "captionVertAlignment": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.captionVertAlignment|string|"below"|"center"|"center"|n=0
+PROBE|sw|PosterGrid.columnSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|PosterGrid.columnWidths|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|PosterGrid.content|std::shared_ptr<Roku::SceneGraph::ContentNode>|invalid|invalid|invalid|n=1
+PROBE|sw|PosterGrid.currFocusColumn|float|-1|0.5|0|n=1
+PROBE|sw|PosterGrid.currFocusFeedbackOpacity|float|1|0.5|0|n=1
+PROBE|sw|PosterGrid.currFocusRow|float|-1|0.5|0|n=1
+PROBE|sw|PosterGrid.currFocusSection|float|-1|0.5|0|n=1
+PROBE|sw|PosterGrid.drawFocusFeedback|boolean|true|true|false|n=1
+PROBE|sw|PosterGrid.drawFocusFeedbackOnTop|boolean|true|true|false|n=1
+PROBE|sw|PosterGrid.enableCaptionScrolling|boolean|true|true|false|n=1
+PROBE|sw|PosterGrid.fadeFocusFeedbackWhenAutoScrolling|boolean|false|true|false|n=1
+PROBE|sw|PosterGrid.failedBitmapOpacity|float|1|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "failedBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.failedBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PosterGrid.fixedLayout|boolean|false|true|false|n=1
+PROBE|sw|PosterGrid.focusBitmapBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusColumn": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|PosterGrid.focusColumn|integerarray|[0]|[0]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusFootprintBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.focusFootprintBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PosterGrid.focusFootprintBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusRow": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|PosterGrid.focusRow|integerarray|[0]|[0]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizFocusAnimationStyle": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.horizFocusAnimationStyle|string|"floatingfocus"|"floatingfocus"|"floatingfocus"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizFocusDirection": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.horizFocusDirection|string|"none"|"left"|"left"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "imageWellBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.imageWellBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemClippingRect": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.itemClippingRect|rect2d|{height=0,width=0,x=2.14748e+09,y=2.14748e+09}|{height=4,width=3,x=1,y=2}|{height=4,width=3,x=1,y=2}|n=0
+PROBE|sw|PosterGrid.itemFocused|integer|-1|3|0|n=1
+PROBE|sw|PosterGrid.itemSelected|integer|-1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemSize": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.itemSize|vector2d|[11,12]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemSpacing": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.itemSpacing|vector2d|[0,0]|[11,12]|[11,12]|n=0
+PROBE|sw|PosterGrid.itemUnfocused|integer|-1|3|0|n=1
+PROBE|sw|PosterGrid.jumpToItem|integer|-1|3|0|n=1
+PROBE|sw|PosterGrid.loadingBitmapOpacity|float|1|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "loadingBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.loadingBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PosterGrid.numColumns|integer|1|3|1|n=2
+PROBE|sw|PosterGrid.numRenderPasses|integer|1|3|0|n=1
+PROBE|sw|PosterGrid.numRows|integer|1|3|1|n=2
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "posterDisplayMode": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.posterDisplayMode|string|"noscale"|"scaletofit"|"scaletofit"|n=0
+PROBE|sw|PosterGrid.rowHeights|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|PosterGrid.rowSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|PosterGrid.scrollingStatus|boolean|false|true|false|n=1
+PROBE|sw|PosterGrid.scrollSpeed|float|3|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "sectionDividerBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.sectionDividerBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PosterGrid.sectionDividerFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+PROBE|sw|PosterGrid.sectionDividerHeight|float|46|0.5|0|n=1
+PROBE|sw|PosterGrid.sectionDividerLeftOffset|float|0|0.5|0|n=1
+PROBE|sw|PosterGrid.sectionDividerMinWidth|float|117|0.5|0|n=1
+PROBE|sw|PosterGrid.sectionDividerSpacing|float|10|0.5|0|n=1
+PROBE|sw|PosterGrid.sectionDividerTextColor|color|-16843009|287454020|-1|n=1
+PROBE|sw|PosterGrid.sectionDividerTopOffset|float|0|0.5|0|n=1
+PROBE|sw|PosterGrid.sectionDividerWidth|float|0|0.5|0|n=1
+PROBE|sw|PosterGrid.showBackgroundForEmptyCaptions|boolean|true|true|false|n=1
+PROBE|sw|PosterGrid.skipFocusAnimations|boolean|false|true|false|n=1
+PROBE|sw|PosterGrid.useAtlas|boolean|true|true|false|n=1
+PROBE|sw|PosterGrid.useLegacyFocusedItem|boolean|true|true|false|n=1
+PROBE|sw|PosterGrid.useLegacyFocusNotifications|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertFocusAnimationStyle": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.vertFocusAnimationStyle|string|"fixedfocuswrap"|"floatingfocus"|"floatingfocus"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertFocusDirection": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.vertFocusDirection|string|"none"|"up"|"up"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "wrapDividerBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|PosterGrid.wrapDividerBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|PosterGrid.wrapDividerHeight|float|36|0.5|0|n=1
+PROBE|sw|PosterGrid.wrapDividerLeftOffset|float|0|0.5|0|n=1
+PROBE|sw|PosterGrid.wrapDividerOpacity|float|1|0.5|0|n=1
+PROBE|sw|PosterGrid.wrapDividerWidth|float|0|0.5|0|n=1
+PROBE|sw|LabelList|fields=77
+PROBE|sw|LabelList.animateToItem|integer|-1|3|0|n=1
+PROBE|sw|LabelList.color|color|-16843009|287454020|-1|n=1
+PROBE|sw|LabelList.columnSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|LabelList.columnWidths|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|LabelList.content|std::shared_ptr<Roku::SceneGraph::ContentNode>|invalid|invalid|invalid|n=1
+PROBE|sw|LabelList.currFocusColumn|float|-1|0.5|0|n=1
+PROBE|sw|LabelList.currFocusFeedbackOpacity|float|1|0.5|0|n=1
+PROBE|sw|LabelList.currFocusRow|float|-1|0.5|0|n=1
+PROBE|sw|LabelList.currFocusSection|float|-1|0.5|0|n=1
+PROBE|sw|LabelList.drawFocusFeedback|boolean|true|true|false|n=1
+PROBE|sw|LabelList.drawFocusFeedbackOnTop|boolean|false|true|false|n=1
+PROBE|sw|LabelList.fadeFocusFeedbackWhenAutoScrolling|boolean|false|true|false|n=1
+PROBE|sw|LabelList.fixedLayout|boolean|false|true|false|n=1
+PROBE|sw|LabelList.focusBitmapBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|LabelList.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusColumn": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|LabelList.focusColumn|integerarray|[0]|[0]|[]|n=1
+PROBE|sw|LabelList.focusedColor|color|255|287454020|-1|n=1
+PROBE|sw|LabelList.focusedFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusFootprintBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|LabelList.focusFootprintBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|LabelList.focusFootprintBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusRow": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|LabelList.focusRow|integerarray|[0]|[0]|[]|n=1
+PROBE|sw|LabelList.font|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizFocusAnimationStyle": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|LabelList.horizFocusAnimationStyle|string|"floatingfocus"|"floatingfocus"|"floatingfocus"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizFocusDirection": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|LabelList.horizFocusDirection|string|"none"|"left"|"left"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemClippingRect": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|LabelList.itemClippingRect|rect2d|{height=0,width=0,x=2.14748e+09,y=2.14748e+09}|{height=4,width=3,x=1,y=2}|{height=4,width=3,x=1,y=2}|n=0
+PROBE|sw|LabelList.itemFocused|integer|-1|3|0|n=1
+PROBE|sw|LabelList.itemSelected|integer|-1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemSize": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|LabelList.itemSize|vector2d|[340,48]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemSpacing": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|LabelList.itemSpacing|vector2d|[0,0]|[11,12]|[11,12]|n=0
+PROBE|sw|LabelList.itemUnfocused|integer|-1|3|0|n=1
+PROBE|sw|LabelList.jumpToItem|integer|-1|3|0|n=1
+PROBE|sw|LabelList.numColumns|integer|1|3|1|n=2
+PROBE|sw|LabelList.numRenderPasses|integer|3|3|0|n=1
+PROBE|sw|LabelList.numRows|integer|12|3|1|n=2
+PROBE|sw|LabelList.rowHeights|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|LabelList.rowSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|LabelList.scrollingStatus|boolean|false|true|false|n=1
+PROBE|sw|LabelList.scrollSpeed|float|5|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "sectionDividerBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|LabelList.sectionDividerBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|LabelList.sectionDividerFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+PROBE|sw|LabelList.sectionDividerHeight|float|40|0.5|0|n=1
+PROBE|sw|LabelList.sectionDividerLeftOffset|float|0|0.5|0|n=1
+PROBE|sw|LabelList.sectionDividerMinWidth|float|84|0.5|0|n=1
+PROBE|sw|LabelList.sectionDividerSpacing|float|10|0.5|0|n=1
+PROBE|sw|LabelList.sectionDividerTextColor|color|-16843009|287454020|-1|n=1
+PROBE|sw|LabelList.sectionDividerTopOffset|float|0|0.5|0|n=1
+PROBE|sw|LabelList.sectionDividerWidth|float|0|0.5|0|n=1
+PROBE|sw|LabelList.skipFocusAnimations|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "textHorizAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|LabelList.textHorizAlign|string|"left"|"center"|"center"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "textVertAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|LabelList.textVertAlign|string|"top"|""|""|n=0
+PROBE|sw|LabelList.useLegacyFocusedItem|boolean|true|true|false|n=1
+PROBE|sw|LabelList.useLegacyFocusNotifications|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertFocusAnimationStyle": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|LabelList.vertFocusAnimationStyle|string|"fixedfocuswrap"|"floatingfocus"|"floatingfocus"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertFocusDirection": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|LabelList.vertFocusDirection|string|"none"|"up"|"up"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "wrapDividerBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|LabelList.wrapDividerBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|LabelList.wrapDividerHeight|float|24|0.5|0|n=1
+PROBE|sw|LabelList.wrapDividerLeftOffset|float|0|0.5|0|n=1
+PROBE|sw|LabelList.wrapDividerOpacity|float|1|0.5|0|n=1
+PROBE|sw|LabelList.wrapDividerWidth|float|0|0.5|0|n=1
+PROBE|sw|CheckList|fields=83
+PROBE|sw|CheckList.animateToItem|integer|-1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "checkedIconUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|CheckList.checkedIconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "checkedState": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|CheckList.checkedState|booleanarray|[]|[]|[]|n=0
+PROBE|sw|CheckList.checkOnSelect|boolean|true|true|false|n=1
+PROBE|sw|CheckList.color|color|-16843009|287454020|-1|n=1
+PROBE|sw|CheckList.columnSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|CheckList.columnWidths|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|CheckList.content|std::shared_ptr<Roku::SceneGraph::ContentNode>|invalid|invalid|invalid|n=1
+PROBE|sw|CheckList.currFocusColumn|float|-1|0.5|0|n=1
+PROBE|sw|CheckList.currFocusFeedbackOpacity|float|1|0.5|0|n=1
+PROBE|sw|CheckList.currFocusRow|float|-1|0.5|0|n=1
+PROBE|sw|CheckList.currFocusSection|float|-1|0.5|0|n=1
+PROBE|sw|CheckList.drawFocusFeedback|boolean|true|true|false|n=1
+PROBE|sw|CheckList.drawFocusFeedbackOnTop|boolean|false|true|false|n=1
+PROBE|sw|CheckList.fadeFocusFeedbackWhenAutoScrolling|boolean|false|true|false|n=1
+PROBE|sw|CheckList.fixedLayout|boolean|false|true|false|n=1
+PROBE|sw|CheckList.focusBitmapBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|CheckList.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusColumn": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|CheckList.focusColumn|integerarray|[0]|[0]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusedCheckedIconUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|CheckList.focusedCheckedIconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|CheckList.focusedColor|color|255|287454020|-1|n=1
+PROBE|sw|CheckList.focusedFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusedUncheckedIconUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|CheckList.focusedUncheckedIconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusFootprintBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|CheckList.focusFootprintBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|CheckList.focusFootprintBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusRow": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|CheckList.focusRow|integerarray|[0]|[0]|[]|n=1
+PROBE|sw|CheckList.font|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizFocusAnimationStyle": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|CheckList.horizFocusAnimationStyle|string|"floatingfocus"|"floatingfocus"|"floatingfocus"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizFocusDirection": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|CheckList.horizFocusDirection|string|"none"|"left"|"left"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemClippingRect": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|CheckList.itemClippingRect|rect2d|{height=0,width=0,x=2.14748e+09,y=2.14748e+09}|{height=4,width=3,x=1,y=2}|{height=4,width=3,x=1,y=2}|n=0
+PROBE|sw|CheckList.itemFocused|integer|-1|3|0|n=1
+PROBE|sw|CheckList.itemSelected|integer|-1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemSize": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|CheckList.itemSize|vector2d|[340,48]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemSpacing": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|CheckList.itemSpacing|vector2d|[0,0]|[11,12]|[11,12]|n=0
+PROBE|sw|CheckList.itemUnfocused|integer|-1|3|0|n=1
+PROBE|sw|CheckList.jumpToItem|integer|-1|3|0|n=1
+PROBE|sw|CheckList.numColumns|integer|1|3|1|n=2
+PROBE|sw|CheckList.numRenderPasses|integer|3|3|0|n=1
+PROBE|sw|CheckList.numRows|integer|12|3|1|n=2
+PROBE|sw|CheckList.rowHeights|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|CheckList.rowSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|CheckList.scrollingStatus|boolean|false|true|false|n=1
+PROBE|sw|CheckList.scrollSpeed|float|5|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "sectionDividerBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|CheckList.sectionDividerBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|CheckList.sectionDividerFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+PROBE|sw|CheckList.sectionDividerHeight|float|40|0.5|0|n=1
+PROBE|sw|CheckList.sectionDividerLeftOffset|float|0|0.5|0|n=1
+PROBE|sw|CheckList.sectionDividerMinWidth|float|84|0.5|0|n=1
+PROBE|sw|CheckList.sectionDividerSpacing|float|10|0.5|0|n=1
+PROBE|sw|CheckList.sectionDividerTextColor|color|-16843009|287454020|-1|n=1
+PROBE|sw|CheckList.sectionDividerTopOffset|float|0|0.5|0|n=1
+PROBE|sw|CheckList.sectionDividerWidth|float|0|0.5|0|n=1
+PROBE|sw|CheckList.skipFocusAnimations|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "textHorizAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|CheckList.textHorizAlign|string|"left"|"center"|"center"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "textVertAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|CheckList.textVertAlign|string|"top"|""|""|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uncheckedIconUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|CheckList.uncheckedIconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|CheckList.useLegacyFocusedItem|boolean|true|true|false|n=1
+PROBE|sw|CheckList.useLegacyFocusNotifications|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertFocusAnimationStyle": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|CheckList.vertFocusAnimationStyle|string|"fixedfocuswrap"|"floatingfocus"|"floatingfocus"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertFocusDirection": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|CheckList.vertFocusDirection|string|"none"|"up"|"up"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "wrapDividerBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|CheckList.wrapDividerBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|CheckList.wrapDividerHeight|float|24|0.5|0|n=1
+PROBE|sw|CheckList.wrapDividerLeftOffset|float|0|0.5|0|n=1
+PROBE|sw|CheckList.wrapDividerOpacity|float|1|0.5|0|n=1
+PROBE|sw|CheckList.wrapDividerWidth|float|0|0.5|0|n=1
+PROBE|sw|RadioButtonList|fields=81
+PROBE|sw|RadioButtonList.animateToItem|integer|-1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "checkedIconUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RadioButtonList.checkedIconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RadioButtonList.checkedItem|integer|-1|3|0|n=1
+PROBE|sw|RadioButtonList.checkOnSelect|boolean|true|true|false|n=1
+PROBE|sw|RadioButtonList.color|color|-16843009|287454020|-1|n=1
+PROBE|sw|RadioButtonList.columnSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|RadioButtonList.columnWidths|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|RadioButtonList.content|std::shared_ptr<Roku::SceneGraph::ContentNode>|invalid|invalid|invalid|n=1
+PROBE|sw|RadioButtonList.currFocusColumn|float|-1|0.5|0|n=1
+PROBE|sw|RadioButtonList.currFocusFeedbackOpacity|float|1|0.5|0|n=1
+PROBE|sw|RadioButtonList.currFocusRow|float|-1|0.5|0|n=1
+PROBE|sw|RadioButtonList.currFocusSection|float|-1|0.5|0|n=1
+PROBE|sw|RadioButtonList.drawFocusFeedback|boolean|true|true|false|n=1
+PROBE|sw|RadioButtonList.drawFocusFeedbackOnTop|boolean|false|true|false|n=1
+PROBE|sw|RadioButtonList.fadeFocusFeedbackWhenAutoScrolling|boolean|false|true|false|n=1
+PROBE|sw|RadioButtonList.fixedLayout|boolean|false|true|false|n=1
+PROBE|sw|RadioButtonList.focusBitmapBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RadioButtonList.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusColumn": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|RadioButtonList.focusColumn|integerarray|[0]|[0]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusedCheckedIconUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RadioButtonList.focusedCheckedIconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RadioButtonList.focusedColor|color|255|287454020|-1|n=1
+PROBE|sw|RadioButtonList.focusedFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusFootprintBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RadioButtonList.focusFootprintBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RadioButtonList.focusFootprintBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusRow": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|RadioButtonList.focusRow|integerarray|[0]|[0]|[]|n=1
+PROBE|sw|RadioButtonList.font|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizFocusAnimationStyle": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RadioButtonList.horizFocusAnimationStyle|string|"floatingfocus"|"floatingfocus"|"floatingfocus"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizFocusDirection": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RadioButtonList.horizFocusDirection|string|"none"|"left"|"left"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemClippingRect": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RadioButtonList.itemClippingRect|rect2d|{height=0,width=0,x=2.14748e+09,y=2.14748e+09}|{height=4,width=3,x=1,y=2}|{height=4,width=3,x=1,y=2}|n=0
+PROBE|sw|RadioButtonList.itemFocused|integer|-1|3|0|n=1
+PROBE|sw|RadioButtonList.itemSelected|integer|-1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemSize": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RadioButtonList.itemSize|vector2d|[340,48]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemSpacing": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RadioButtonList.itemSpacing|vector2d|[0,0]|[11,12]|[11,12]|n=0
+PROBE|sw|RadioButtonList.itemUnfocused|integer|-1|3|0|n=1
+PROBE|sw|RadioButtonList.jumpToItem|integer|-1|3|0|n=1
+PROBE|sw|RadioButtonList.numColumns|integer|1|3|1|n=2
+PROBE|sw|RadioButtonList.numRenderPasses|integer|3|3|0|n=1
+PROBE|sw|RadioButtonList.numRows|integer|12|3|1|n=2
+PROBE|sw|RadioButtonList.rowHeights|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|RadioButtonList.rowSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|RadioButtonList.scrollingStatus|boolean|false|true|false|n=1
+PROBE|sw|RadioButtonList.scrollSpeed|float|5|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "sectionDividerBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RadioButtonList.sectionDividerBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RadioButtonList.sectionDividerFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+PROBE|sw|RadioButtonList.sectionDividerHeight|float|40|0.5|0|n=1
+PROBE|sw|RadioButtonList.sectionDividerLeftOffset|float|0|0.5|0|n=1
+PROBE|sw|RadioButtonList.sectionDividerMinWidth|float|84|0.5|0|n=1
+PROBE|sw|RadioButtonList.sectionDividerSpacing|float|10|0.5|0|n=1
+PROBE|sw|RadioButtonList.sectionDividerTextColor|color|-16843009|287454020|-1|n=1
+PROBE|sw|RadioButtonList.sectionDividerTopOffset|float|0|0.5|0|n=1
+PROBE|sw|RadioButtonList.sectionDividerWidth|float|0|0.5|0|n=1
+PROBE|sw|RadioButtonList.skipFocusAnimations|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "textHorizAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RadioButtonList.textHorizAlign|string|"left"|"center"|"center"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "textVertAlign": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RadioButtonList.textVertAlign|string|"top"|""|""|n=0
+PROBE|sw|RadioButtonList.useLegacyFocusedItem|boolean|true|true|false|n=1
+PROBE|sw|RadioButtonList.useLegacyFocusNotifications|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertFocusAnimationStyle": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RadioButtonList.vertFocusAnimationStyle|string|"fixedfocuswrap"|"floatingfocus"|"floatingfocus"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertFocusDirection": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RadioButtonList.vertFocusDirection|string|"none"|"up"|"up"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "wrapDividerBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RadioButtonList.wrapDividerBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RadioButtonList.wrapDividerHeight|float|24|0.5|0|n=1
+PROBE|sw|RadioButtonList.wrapDividerLeftOffset|float|0|0.5|0|n=1
+PROBE|sw|RadioButtonList.wrapDividerOpacity|float|1|0.5|0|n=1
+PROBE|sw|RadioButtonList.wrapDividerWidth|float|0|0.5|0|n=1
+PROBE|sw|MarkupList|fields=72
+PROBE|sw|MarkupList.animateToItem|integer|-1|3|0|n=1
+PROBE|sw|MarkupList.columnSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|MarkupList.columnWidths|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|MarkupList.content|std::shared_ptr<Roku::SceneGraph::ContentNode>|invalid|invalid|invalid|n=1
+PROBE|sw|MarkupList.currFocusColumn|float|-1|0.5|0|n=1
+PROBE|sw|MarkupList.currFocusFeedbackOpacity|float|1|0.5|0|n=1
+PROBE|sw|MarkupList.currFocusRow|float|-1|0.5|0|n=1
+PROBE|sw|MarkupList.currFocusSection|float|-1|0.5|0|n=1
+PROBE|sw|MarkupList.drawFocusFeedback|boolean|true|true|false|n=1
+PROBE|sw|MarkupList.drawFocusFeedbackOnTop|boolean|false|true|false|n=1
+PROBE|sw|MarkupList.fadeFocusFeedbackWhenAutoScrolling|boolean|false|true|false|n=1
+PROBE|sw|MarkupList.fixedLayout|boolean|false|true|false|n=1
+PROBE|sw|MarkupList.focusBitmapBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupList.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusColumn": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|MarkupList.focusColumn|integerarray|[0]|[0]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusFootprintBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupList.focusFootprintBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MarkupList.focusFootprintBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusRow": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|MarkupList.focusRow|integerarray|[0]|[0]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizFocusAnimationStyle": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupList.horizFocusAnimationStyle|string|"floatingfocus"|"floatingfocus"|"floatingfocus"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizFocusDirection": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupList.horizFocusDirection|string|"none"|"left"|"left"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemClippingRect": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupList.itemClippingRect|rect2d|{height=0,width=0,x=2.14748e+09,y=2.14748e+09}|{height=4,width=3,x=1,y=2}|{height=4,width=3,x=1,y=2}|n=0
+PROBE|sw|MarkupList.itemComponentName|string|""|"probe"|""|n=1
+PROBE|sw|MarkupList.itemFocused|integer|-1|3|0|n=1
+PROBE|sw|MarkupList.itemSelected|integer|-1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemSize": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupList.itemSize|vector2d|[340,48]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemSpacing": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupList.itemSpacing|vector2d|[0,0]|[11,12]|[11,12]|n=0
+PROBE|sw|MarkupList.itemUnfocused|integer|-1|3|0|n=1
+PROBE|sw|MarkupList.jumpToItem|integer|-1|3|0|n=1
+PROBE|sw|MarkupList.numColumns|integer|1|3|1|n=2
+PROBE|sw|MarkupList.numRenderPasses|integer|1|3|0|n=1
+PROBE|sw|MarkupList.numRows|integer|12|3|1|n=2
+PROBE|sw|MarkupList.rowHeights|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|MarkupList.rowSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|MarkupList.scrollingStatus|boolean|false|true|false|n=1
+PROBE|sw|MarkupList.scrollSpeed|float|5|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "sectionDividerBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupList.sectionDividerBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MarkupList.sectionDividerFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+PROBE|sw|MarkupList.sectionDividerHeight|float|40|0.5|0|n=1
+PROBE|sw|MarkupList.sectionDividerLeftOffset|float|0|0.5|0|n=1
+PROBE|sw|MarkupList.sectionDividerMinWidth|float|84|0.5|0|n=1
+PROBE|sw|MarkupList.sectionDividerSpacing|float|10|0.5|0|n=1
+PROBE|sw|MarkupList.sectionDividerTextColor|color|-16843009|287454020|-1|n=1
+PROBE|sw|MarkupList.sectionDividerTopOffset|float|0|0.5|0|n=1
+PROBE|sw|MarkupList.sectionDividerWidth|float|0|0.5|0|n=1
+PROBE|sw|MarkupList.skipFocusAnimations|boolean|false|true|false|n=1
+PROBE|sw|MarkupList.useLegacyFocusedItem|boolean|true|true|false|n=1
+PROBE|sw|MarkupList.useLegacyFocusNotifications|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertFocusAnimationStyle": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupList.vertFocusAnimationStyle|string|"fixedfocuswrap"|"floatingfocus"|"floatingfocus"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertFocusDirection": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupList.vertFocusDirection|string|"none"|"up"|"up"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "wrapDividerBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupList.wrapDividerBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MarkupList.wrapDividerHeight|float|24|0.5|0|n=1
+PROBE|sw|MarkupList.wrapDividerLeftOffset|float|0|0.5|0|n=1
+PROBE|sw|MarkupList.wrapDividerOpacity|float|1|0.5|0|n=1
+PROBE|sw|MarkupList.wrapDividerWidth|float|0|0.5|0|n=1
+PROBE|sw|MarkupGrid|fields=73
+PROBE|sw|MarkupGrid.animateToItem|integer|-1|3|0|n=1
+PROBE|sw|MarkupGrid.columnSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|MarkupGrid.columnWidths|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|MarkupGrid.content|std::shared_ptr<Roku::SceneGraph::ContentNode>|invalid|invalid|invalid|n=1
+PROBE|sw|MarkupGrid.currFocusColumn|float|-1|0.5|0|n=1
+PROBE|sw|MarkupGrid.currFocusFeedbackOpacity|float|1|0.5|0|n=1
+PROBE|sw|MarkupGrid.currFocusRow|float|-1|0.5|0|n=1
+PROBE|sw|MarkupGrid.currFocusSection|float|-1|0.5|0|n=1
+PROBE|sw|MarkupGrid.drawFocusFeedback|boolean|true|true|false|n=1
+PROBE|sw|MarkupGrid.drawFocusFeedbackOnTop|boolean|true|true|false|n=1
+PROBE|sw|MarkupGrid.fadeFocusFeedbackWhenAutoScrolling|boolean|false|true|false|n=1
+PROBE|sw|MarkupGrid.fixedLayout|boolean|false|true|false|n=1
+PROBE|sw|MarkupGrid.focusBitmapBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupGrid.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusColumn": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|MarkupGrid.focusColumn|integerarray|[0]|[0]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusFootprintBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupGrid.focusFootprintBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MarkupGrid.focusFootprintBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusRow": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|MarkupGrid.focusRow|integerarray|[0]|[0]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizFocusAnimationStyle": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupGrid.horizFocusAnimationStyle|string|"floatingfocus"|"floatingfocus"|"floatingfocus"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizFocusDirection": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupGrid.horizFocusDirection|string|"none"|"left"|"left"|n=0
+PROBE|sw|MarkupGrid.imageWellBitmapUri|string|""|"pkg:/images/poster.png"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemClippingRect": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupGrid.itemClippingRect|rect2d|{height=0,width=0,x=2.14748e+09,y=2.14748e+09}|{height=4,width=3,x=1,y=2}|{height=4,width=3,x=1,y=2}|n=0
+PROBE|sw|MarkupGrid.itemComponentName|string|""|"probe"|""|n=1
+PROBE|sw|MarkupGrid.itemFocused|integer|-1|3|0|n=1
+PROBE|sw|MarkupGrid.itemSelected|integer|-1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemSize": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupGrid.itemSize|vector2d|[0,0]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemSpacing": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupGrid.itemSpacing|vector2d|[0,0]|[11,12]|[11,12]|n=0
+PROBE|sw|MarkupGrid.itemUnfocused|integer|-1|3|0|n=1
+PROBE|sw|MarkupGrid.jumpToItem|integer|-1|3|0|n=1
+PROBE|sw|MarkupGrid.numColumns|integer|1|3|1|n=2
+PROBE|sw|MarkupGrid.numRenderPasses|integer|1|3|0|n=1
+PROBE|sw|MarkupGrid.numRows|integer|1|3|1|n=2
+PROBE|sw|MarkupGrid.rowHeights|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|MarkupGrid.rowSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|MarkupGrid.scrollingStatus|boolean|false|true|false|n=1
+PROBE|sw|MarkupGrid.scrollSpeed|float|3|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "sectionDividerBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupGrid.sectionDividerBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MarkupGrid.sectionDividerFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+PROBE|sw|MarkupGrid.sectionDividerHeight|float|46|0.5|0|n=1
+PROBE|sw|MarkupGrid.sectionDividerLeftOffset|float|0|0.5|0|n=1
+PROBE|sw|MarkupGrid.sectionDividerMinWidth|float|117|0.5|0|n=1
+PROBE|sw|MarkupGrid.sectionDividerSpacing|float|10|0.5|0|n=1
+PROBE|sw|MarkupGrid.sectionDividerTextColor|color|-16843009|287454020|-1|n=1
+PROBE|sw|MarkupGrid.sectionDividerTopOffset|float|0|0.5|0|n=1
+PROBE|sw|MarkupGrid.sectionDividerWidth|float|0|0.5|0|n=1
+PROBE|sw|MarkupGrid.skipFocusAnimations|boolean|false|true|false|n=1
+PROBE|sw|MarkupGrid.useLegacyFocusedItem|boolean|true|true|false|n=1
+PROBE|sw|MarkupGrid.useLegacyFocusNotifications|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertFocusAnimationStyle": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupGrid.vertFocusAnimationStyle|string|"fixedfocuswrap"|"floatingfocus"|"floatingfocus"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertFocusDirection": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupGrid.vertFocusDirection|string|"none"|"up"|"up"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "wrapDividerBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MarkupGrid.wrapDividerBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MarkupGrid.wrapDividerHeight|float|36|0.5|0|n=1
+PROBE|sw|MarkupGrid.wrapDividerLeftOffset|float|0|0.5|0|n=1
+PROBE|sw|MarkupGrid.wrapDividerOpacity|float|1|0.5|0|n=1
+PROBE|sw|MarkupGrid.wrapDividerWidth|float|0|0.5|0|n=1
+PROBE|sw|RowList|fields=99
+PROBE|sw|RowList.animateToItem|integer|-1|3|0|n=1
+PROBE|sw|RowList.columnSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|RowList.columnWidths|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|RowList.content|std::shared_ptr<Roku::SceneGraph::ContentNode>|invalid|invalid|invalid|n=1
+PROBE|sw|RowList.currFocusColumn|float|-1|0.5|0|n=1
+PROBE|sw|RowList.currFocusFeedbackOpacity|float|1|0.5|0|n=1
+PROBE|sw|RowList.currFocusRow|float|-1|0.5|0|n=1
+PROBE|sw|RowList.currFocusSection|float|-1|0.5|0|n=1
+PROBE|sw|RowList.drawFocusFeedback|boolean|true|true|false|n=1
+PROBE|sw|RowList.drawFocusFeedbackOnTop|boolean|true|true|false|n=1
+PROBE|sw|RowList.fadeFocusFeedbackWhenAutoScrolling|boolean|false|true|false|n=1
+PROBE|sw|RowList.failedBitmapOpacity|float|1|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "failedBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RowList.failedBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RowList.fixedLayout|boolean|false|true|false|n=1
+PROBE|sw|RowList.focusBitmapBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RowList.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusColumn": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|RowList.focusColumn|integerarray|[0]|[0]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusFootprintBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RowList.focusFootprintBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RowList.focusFootprintBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusRow": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|RowList.focusRow|integerarray|[0]|[0]|[]|n=1
+PROBE|sw|RowList.focusXOffset|floatarray|[]|[1.5,2.5]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizFocusAnimationStyle": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RowList.horizFocusAnimationStyle|string|"floatingfocus"|"floatingfocus"|"floatingfocus"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizFocusDirection": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RowList.horizFocusDirection|string|"none"|"left"|"left"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "imageWellBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RowList.imageWellBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "indefiniteRowItemCount": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|RowList.indefiniteRowItemCount|booleanarray|[]|[]|[]|n=0
+PROBE|sw|RowList.itemCachingHint|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemClippingRect": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RowList.itemClippingRect|rect2d|{height=0,width=0,x=2.14748e+09,y=2.14748e+09}|{height=4,width=3,x=1,y=2}|{height=4,width=3,x=1,y=2}|n=0
+PROBE|sw|RowList.itemComponentName|string|""|"probe"|""|n=1
+PROBE|sw|RowList.itemFocused|integer|-1|3|0|n=1
+PROBE|sw|RowList.itemSelected|integer|-1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemSize": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RowList.itemSize|vector2d|[0,0]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemSpacing": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RowList.itemSpacing|vector2d|[0,0]|[11,12]|[11,12]|n=0
+PROBE|sw|RowList.itemUnfocused|integer|-1|3|0|n=1
+PROBE|sw|RowList.jumpToItem|integer|-1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "jumpToRowItem": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|RowList.jumpToRowItem|integerarray|[]|[]|[]|n=1
+PROBE|sw|RowList.loadingBitmapOpacity|float|1|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "loadingBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RowList.loadingBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RowList.maintainHorizFocusPosition|boolean|true|true|false|n=1
+PROBE|sw|RowList.numColumns|integer|1|3|1|n=2
+PROBE|sw|RowList.numRenderPasses|integer|1|3|0|n=1
+PROBE|sw|RowList.numRows|integer|1|3|1|n=2
+PROBE|sw|RowList.rowCounterRightOffset|floatarray|[]|[1.5,2.5]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rowFocusAnimationStyle": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RowList.rowFocusAnimationStyle|string|"floatingfocus"|"floatingfocus"|"floatingfocus"|n=0
+PROBE|sw|RowList.rowHeights|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|RowList.rowItemComponentNames|stringarray|[]|["a","b"]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rowItemFocused": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|RowList.rowItemFocused|integerarray|[]|[]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rowItemSelected": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|RowList.rowItemSelected|integerarray|[]|[]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rowItemSize": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RowList.rowItemSize|vector2darray|[]|[[1,2],[3,4]]|[[1,2],[3,4]]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rowItemSpacing": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RowList.rowItemSpacing|vector2darray|[]|[[1,2],[3,4]]|[[1,2],[3,4]]|n=0
+PROBE|sw|RowList.rowLabelColor|color|-1|287454020|-1|n=1
+PROBE|sw|RowList.rowLabelFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rowLabelOffset": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RowList.rowLabelOffset|vector2darray|[]|[[1,2],[3,4]]|[[1,2],[3,4]]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rowMaxFocusColumn": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|RowList.rowMaxFocusColumn|integerarray|[]|[]|[]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rowMinFocusColumn": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|RowList.rowMinFocusColumn|integerarray|[]|[]|[]|n=0
+PROBE|sw|RowList.rowSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|RowList.rowTitleComponentName|string|""|"probe"|""|n=1
+PROBE|sw|RowList.scrollingStatus|boolean|false|true|false|n=1
+PROBE|sw|RowList.scrollSpeed|float|3|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "sectionDividerBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RowList.sectionDividerBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RowList.sectionDividerFont|std::shared_ptr<Roku::SceneGraph::Font>|invalid|invalid|invalid|n=0
+PROBE|sw|RowList.sectionDividerHeight|float|0|0.5|0|n=1
+PROBE|sw|RowList.sectionDividerLeftOffset|float|0|0.5|0|n=1
+PROBE|sw|RowList.sectionDividerMinWidth|float|0|0.5|0|n=1
+PROBE|sw|RowList.sectionDividerSpacing|float|0|0.5|0|n=1
+PROBE|sw|RowList.sectionDividerTextColor|color|-1|287454020|-1|n=1
+PROBE|sw|RowList.sectionDividerTopOffset|float|0|0.5|0|n=1
+PROBE|sw|RowList.sectionDividerWidth|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "showRowCounter": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|RowList.showRowCounter|booleanarray|[]|[]|[]|n=0
+PROBE|sw|RowList.showRowCounterForShortRows|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "showRowLabel": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|RowList.showRowLabel|booleanarray|[]|[]|[]|n=0
+PROBE|sw|RowList.skipFocusAnimations|boolean|false|true|false|n=1
+PROBE|sw|RowList.useLegacyFocusedItem|boolean|true|true|false|n=1
+PROBE|sw|RowList.useLegacyFocusNotifications|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "variableWidthItems": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|RowList.variableWidthItems|booleanarray|[]|[]|[]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertFocusAnimationStyle": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RowList.vertFocusAnimationStyle|string|"fixedfocus"|"floatingfocus"|"floatingfocus"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertFocusDirection": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RowList.vertFocusDirection|string|"none"|"up"|"up"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "wrapDividerBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|RowList.wrapDividerBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|RowList.wrapDividerHeight|float|36|0.5|0|n=1
+PROBE|sw|RowList.wrapDividerLeftOffset|float|0|0.5|0|n=1
+PROBE|sw|RowList.wrapDividerOpacity|float|1|0.5|0|n=1
+PROBE|sw|RowList.wrapDividerWidth|float|0|0.5|0|n=1
+PROBE|sw|ZoomRowList|fields=71
+PROBE|sw|ZoomRowList.animateToRow|integer|-1|3|0|n=1
+PROBE|sw|ZoomRowList.content|std::shared_ptr<Roku::SceneGraph::ContentNode>|invalid|invalid|invalid|n=1
+PROBE|sw|ZoomRowList.currFocusRow|float|-1|0.5|0|n=1
+PROBE|sw|ZoomRowList.drawFocusFeedback|boolean|true|true|false|n=1
+PROBE|sw|ZoomRowList.drawFocusFeedbackOnTop|boolean|true|true|false|n=1
+PROBE|sw|ZoomRowList.fadeFocusFeedbackWhenLongPressScrolling|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "fadeOutAboveFocus": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ZoomRowList.fadeOutAboveFocus|string|"focusisattop"|""|""|n=0
+PROBE|sw|ZoomRowList.focusBitmapBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ZoomRowList.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ZoomRowList.focusLimit|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemClippingRect": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ZoomRowList.itemClippingRect|rect2d|{height=0,width=0,x=2.14748e+09,y=2.14748e+09}|{height=4,width=3,x=1,y=2}|{height=4,width=3,x=1,y=2}|n=0
+PROBE|sw|ZoomRowList.itemComponentName|string|""|"probe"|""|n=1
+PROBE|sw|ZoomRowList.itemsPerMS|float|0.003|0.5|0|n=1
+PROBE|sw|ZoomRowList.itemsPerMSLongPress|float|0.003|0.5|0|n=1
+PROBE|sw|ZoomRowList.jumpToRow|integer|-1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "jumpToRowItem": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|ZoomRowList.jumpToRowItem|integerarray|[]|[]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "remainZoomedAboveFocus": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ZoomRowList.remainZoomedAboveFocus|string|"focusisattop"|""|""|n=0
+PROBE|sw|ZoomRowList.rowCounterColor|colorarray|[]|[5,6]|[-1]|n=1
+PROBE|sw|ZoomRowList.rowCounterFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rowCounterOffset": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ZoomRowList.rowCounterOffset|vector2darray|[]|[[1,2],[3,4]]|[[1,2],[3,4]]|n=0
+PROBE|sw|ZoomRowList.rowDecorationComponentName|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|ZoomRowList.rowFocused|integer|0|3|0|n=1
+PROBE|sw|ZoomRowList.rowHeight|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|ZoomRowList.rowItemAspectRatio|floatarray|[1.77778]|[1.5,2.5]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rowItemFocused": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|ZoomRowList.rowItemFocused|integerarray|[]|[]|[]|n=1
+PROBE|sw|ZoomRowList.rowItemHeight|floatarray|[]|[1.5,2.5]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rowItemSelected": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|ZoomRowList.rowItemSelected|integerarray|[]|[]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rowItemsRendered": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|ZoomRowList.rowItemsRendered|integerarray|[]|[]|[]|n=1
+PROBE|sw|ZoomRowList.rowItemYOffset|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|ZoomRowList.rowItemZoomHeight|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|ZoomRowList.rowItemZoomYOffset|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|ZoomRowList.rowSelected|integer|-1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rowsRendered": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|ZoomRowList.rowsRendered|integerarray|[0,0]|[0,0]|[]|n=1
+PROBE|sw|ZoomRowList.rowTitleColor|colorarray|[]|[5,6]|[-1]|n=1
+PROBE|sw|ZoomRowList.rowTitleFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rowTitleOffset": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ZoomRowList.rowTitleOffset|vector2darray|[]|[[1,2],[3,4]]|[[1,2],[3,4]]|n=0
+PROBE|sw|ZoomRowList.rowUnfocused|integer|-1|3|0|n=1
+PROBE|sw|ZoomRowList.rowWidth|float|0|0.5|0|n=1
+PROBE|sw|ZoomRowList.rowZoomHeight|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|ZoomRowList.scrollingStatus|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "showRowCounter": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|ZoomRowList.showRowCounter|booleanarray|[]|[]|[]|n=0
+PROBE|sw|ZoomRowList.showRowCounterForShortRows|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "showRowTitle": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|ZoomRowList.showRowTitle|booleanarray|[]|[]|[]|n=0
+PROBE|sw|ZoomRowList.smoothLongPressScrolling|boolean|true|true|false|n=1
+PROBE|sw|ZoomRowList.spacingAfterRow|float|0|0.5|0|n=1
+PROBE|sw|ZoomRowList.spacingAfterRowItem|floatarray|[]|[1.5,2.5]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "useDefaultAspectRatio": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|ZoomRowList.useDefaultAspectRatio|booleanarray|[true]|[true]|[]|n=1
+PROBE|sw|ZoomRowList.wrap|boolean|true|true|false|n=1
+PROBE|sw|ZoomRowList.wrapDividerBitmapBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "wrapDividerBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ZoomRowList.wrapDividerBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ZoomRowList.wrapDividerHeight|float|36|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "wrapDividerOffset": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ZoomRowList.wrapDividerOffset|vector2d|[0,0]|[11,12]|[11,12]|n=0
+PROBE|sw|ZoomRowList.wrapDividerWidth|float|0|0.5|0|n=1
+PROBE|sw|TimeGrid|fields=150
+PROBE|sw|TimeGrid.animateToChannel|integer|-1|3|0|n=1
+PROBE|sw|TimeGrid.animateToItem|integer|0|3|0|n=1
+PROBE|sw|TimeGrid.autoDismissTime|time|0|12345|0|n=1
+PROBE|sw|TimeGrid.automaticLoadingDataFeedback|boolean|true|true|false|n=1
+PROBE|sw|TimeGrid.channelBlockedText|string|"Channel blocked"|"probe"|""|n=1
+PROBE|sw|TimeGrid.channelFocused|integer|-1|3|0|n=1
+PROBE|sw|TimeGrid.channelInfoAlignment|string|"left"|"right"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "channelInfoBackgroundBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.channelInfoBackgroundBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.channelInfoColumnLabel|string|""|"probe"|""|n=1
+PROBE|sw|TimeGrid.channelInfoComponentName|string|""|"probe"|""|n=1
+PROBE|sw|TimeGrid.channelInfoFocusable|boolean|false|true|false|n=1
+PROBE|sw|TimeGrid.channelInfoFocused|integer|-1|3|0|n=1
+PROBE|sw|TimeGrid.channelInfoFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+PROBE|sw|TimeGrid.channelInfoSelected|integer|-1|3|0|n=1
+PROBE|sw|TimeGrid.channelInfoTextColor|color|-16843009|287454020|-1|n=1
+PROBE|sw|TimeGrid.channelInfoUnfocused|integer|-1|3|0|n=1
+PROBE|sw|TimeGrid.channelInfoWidth|float|189|0.5|0|n=1
+PROBE|sw|TimeGrid.channelNoDataText|string|"No Data Available"|"probe"|""|n=1
+PROBE|sw|TimeGrid.channelSelected|integer|-1|3|0|n=1
+PROBE|sw|TimeGrid.channelUnfocused|integer|-1|3|0|n=1
+PROBE|sw|TimeGrid.columnSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|TimeGrid.columnWidths|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|TimeGrid.content|std::shared_ptr<Roku::SceneGraph::ContentNode>|invalid|invalid|invalid|n=1
+PROBE|sw|TimeGrid.contentStartTime|time|0|12345|0|n=1
+PROBE|sw|TimeGrid.currFocusColumn|float|-1|0.5|0|n=1
+PROBE|sw|TimeGrid.currFocusFeedbackOpacity|float|1|0.5|0|n=1
+PROBE|sw|TimeGrid.currFocusRow|float|-1|0.5|0|n=1
+PROBE|sw|TimeGrid.currFocusSection|float|-1|0.5|0|n=1
+PROBE|sw|TimeGrid.drawFocusFeedback|boolean|true|true|false|n=1
+PROBE|sw|TimeGrid.drawFocusFeedbackOnTop|boolean|false|true|false|n=1
+PROBE|sw|TimeGrid.duration|time|9000|12345|0|n=1
+PROBE|sw|TimeGrid.fadeFocusFeedbackWhenAutoScrolling|boolean|false|true|false|n=1
+PROBE|sw|TimeGrid.fillProgramGaps|boolean|false|true|false|n=1
+PROBE|sw|TimeGrid.fixedLayout|boolean|false|true|false|n=1
+PROBE|sw|TimeGrid.focusBitmapBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusColumn": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|TimeGrid.focusColumn|integerarray|[0]|[0]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusFootprintBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.focusFootprintBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.focusFootprintBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusRow": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|TimeGrid.focusRow|integerarray|[0]|[0]|[]|n=1
+PROBE|sw|TimeGrid.headerLeftMargin|float|0|0.5|0|n=1
+PROBE|sw|TimeGrid.headerText|string|""|"probe"|""|n=1
+PROBE|sw|TimeGrid.homeChannel|integer|0|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizFocusAnimationStyle": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.horizFocusAnimationStyle|string|"floatingfocus"|"floatingfocus"|"floatingfocus"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizFocusDirection": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.horizFocusDirection|string|"none"|"left"|"left"|n=0
+PROBE|sw|TimeGrid.iconColor|color|-16843009|287454020|-1|n=1
+PROBE|sw|TimeGrid.iconFocusedColor|color|255|287454020|-1|n=1
+PROBE|sw|TimeGrid.ignoreTrickPlayKeys|boolean|false|true|false|n=1
+PROBE|sw|TimeGrid.infoGridGap|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemClippingRect": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.itemClippingRect|rect2d|{height=0,width=0,x=2.14748e+09,y=2.14748e+09}|{height=4,width=3,x=1,y=2}|{height=4,width=3,x=1,y=2}|n=0
+PROBE|sw|TimeGrid.itemFocused|integer|0|3|0|n=1
+PROBE|sw|TimeGrid.itemSelected|integer|0|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemSize": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.itemSize|vector2d|[1280,52]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemSpacing": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.itemSpacing|vector2d|[0,0]|[11,12]|[11,12]|n=0
+PROBE|sw|TimeGrid.itemUnfocused|integer|0|3|0|n=1
+PROBE|sw|TimeGrid.jumpToChannel|integer|-1|3|0|n=1
+PROBE|sw|TimeGrid.jumpToChannelInfo|integer|0|3|0|n=1
+PROBE|sw|TimeGrid.jumpToItem|integer|0|3|0|n=1
+PROBE|sw|TimeGrid.jumpToProgram|integer|0|3|0|n=1
+PROBE|sw|TimeGrid.jumpToTime|time|0|12345|0|n=1
+PROBE|sw|TimeGrid.leftEdgeTargetTime|time|604800|12345|0|n=1
+PROBE|sw|TimeGrid.loadingDataText|string|"Loading Data..."|"probe"|""|n=1
+PROBE|sw|TimeGrid.maxDays|integer|7|3|0|n=1
+PROBE|sw|TimeGrid.minimumNowBarOffset|time|300|12345|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "nextBackgroundBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.nextBackgroundBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "nowBackgroundBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.nowBackgroundBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "nowBarBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.nowBarBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.nowBarBlendColor|color|-1|287454020|-1|n=1
+PROBE|sw|TimeGrid.nowBarHeight|float|410|0.5|0|n=1
+PROBE|sw|TimeGrid.nowBarOffset|float|0|0.5|0|n=1
+PROBE|sw|TimeGrid.nowBarWidth|float|3|0.5|0|n=1
+PROBE|sw|TimeGrid.nowNextHideAmPm|boolean|false|true|false|n=1
+PROBE|sw|TimeGrid.nowNextMode|boolean|false|true|false|n=1
+PROBE|sw|TimeGrid.numColumns|integer|1|3|1|n=2
+PROBE|sw|TimeGrid.numRenderPasses|integer|5|3|0|n=1
+PROBE|sw|TimeGrid.numRows|integer|6|3|1|n=2
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "overlayBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.overlayBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.overlayHeight|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "pastTimeScreenBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.pastTimeScreenBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.pastTimeScreenBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "programBackgroundBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.programBackgroundBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.programFocused|integer|0|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "programFocusedDetails": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|TimeGrid.programFocusedDetails|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=1
+PROBE|sw|TimeGrid.programHorizMargin|float|14|0.5|0|n=1
+PROBE|sw|TimeGrid.programNowNextHorizMargin|float|14|0.5|0|n=1
+PROBE|sw|TimeGrid.programNowNextTimeColor|color|-16843009|287454020|-1|n=1
+PROBE|sw|TimeGrid.programNowNextTimeFocusedColor|color|255|287454020|-1|n=1
+PROBE|sw|TimeGrid.programNowNextTimeTitleGap|float|15|0.5|0|n=1
+PROBE|sw|TimeGrid.programSelected|integer|0|3|0|n=1
+PROBE|sw|TimeGrid.programTitleColor|color|-16843009|287454020|-1|n=1
+PROBE|sw|TimeGrid.programTitleFocusedColor|color|255|287454020|-1|n=1
+PROBE|sw|TimeGrid.programTitleFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+PROBE|sw|TimeGrid.programUnfocused|integer|0|3|0|n=1
+PROBE|sw|TimeGrid.rowHeights|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|TimeGrid.rowSpacings|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|TimeGrid.scrollingStatus|boolean|false|true|false|n=1
+PROBE|sw|TimeGrid.scrollSpeed|float|5|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "sectionDividerBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.sectionDividerBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.sectionDividerFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+PROBE|sw|TimeGrid.sectionDividerHeight|float|52|0.5|0|n=1
+PROBE|sw|TimeGrid.sectionDividerLeftOffset|float|0|0.5|0|n=1
+PROBE|sw|TimeGrid.sectionDividerMinWidth|float|0|0.5|0|n=1
+PROBE|sw|TimeGrid.sectionDividerSpacing|float|0|0.5|0|n=1
+PROBE|sw|TimeGrid.sectionDividerTextColor|color|-16843009|287454020|-1|n=1
+PROBE|sw|TimeGrid.sectionDividerTopOffset|float|0|0.5|0|n=1
+PROBE|sw|TimeGrid.sectionDividerWidth|float|0|0.5|0|n=1
+PROBE|sw|TimeGrid.showLoadingDataFeedback|boolean|false|true|false|n=1
+PROBE|sw|TimeGrid.showPastTimeScreen|boolean|false|true|false|n=1
+PROBE|sw|TimeGrid.skipFocusAnimations|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "timeBarBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.timeBarBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.timeBarHeight|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "timeBarLeftMessageBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.timeBarLeftMessageBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.timeBarMessageFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "timeBarMessageIconUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.timeBarMessageIconUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.timeBarMessageText|string|""|"probe"|""|n=1
+PROBE|sw|TimeGrid.timeBarMessagingLayout|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "timeBarRightMessageBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.timeBarRightMessageBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.timeBarTwoLineLayout|boolean|false|true|false|n=1
+PROBE|sw|TimeGrid.timeLabelColor|color|-16843009|287454020|-1|n=1
+PROBE|sw|TimeGrid.timeLabelFont|std::shared_ptr<Roku::SceneGraph::Font>|<Font>|invalid|invalid|n=0
+PROBE|sw|TimeGrid.timeLabelOffset|float|14|0.5|0|n=1
+PROBE|sw|TimeGrid.useDefaultVerticalScrollMode|boolean|true|true|false|n=1
+PROBE|sw|TimeGrid.useLegacyFocusedItem|boolean|true|true|false|n=1
+PROBE|sw|TimeGrid.useLegacyFocusNotifications|boolean|true|true|false|n=1
+PROBE|sw|TimeGrid.useTunerTime|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertFocusAnimationStyle": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.vertFocusAnimationStyle|string|"fixedfocuswrap"|"floatingfocus"|"floatingfocus"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "vertFocusDirection": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.vertFocusDirection|string|"none"|"up"|"up"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "wrapDividerBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TimeGrid.wrapDividerBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TimeGrid.wrapDividerHeight|float|0|0.5|0|n=1
+PROBE|sw|TimeGrid.wrapDividerLeftOffset|float|0|0.5|0|n=1
+PROBE|sw|TimeGrid.wrapDividerOpacity|float|1|0.5|0|n=1
+PROBE|sw|TimeGrid.wrapDividerWidth|float|0|0.5|0|n=1
+PROBE|sw|Timer|fields=8
+PROBE|sw|Timer.duration|time|1|12345|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "fire": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "fire": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Timer.fire|string|invalid|invalid|invalid|n=0
+PROBE|sw|Timer.repeat|boolean|false|true|false|n=1
+PROBE|sw|Keyboard|fields=25
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Keyboard.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Keyboard.focusedKeyColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "keyboardBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Keyboard.keyboardBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Keyboard.keyColor|color|-1|287454020|-1|n=1
+PROBE|sw|Keyboard.showTextEditBox|boolean|true|true|false|n=1
+PROBE|sw|Keyboard.text|string|""|"probe"|""|n=1
+PROBE|sw|Keyboard.textEditBox|std::shared_ptr<Roku::SceneGraph::TextEditBox>|<TextEditBox>|invalid|invalid|n=0
+PROBE|sw|MiniKeyboard|fields=27
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MiniKeyboard.focusBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MiniKeyboard.focusedKeyColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "keyboardBitmapUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|MiniKeyboard.keyboardBitmapUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|MiniKeyboard.keyColor|color|-1|287454020|-1|n=1
+PROBE|sw|MiniKeyboard.lowerCase|boolean|true|true|false|n=1
+PROBE|sw|MiniKeyboard.showTextEditBox|boolean|true|true|false|n=1
+PROBE|sw|MiniKeyboard.showUiLanguageChars|boolean|false|true|false|n=1
+PROBE|sw|MiniKeyboard.text|string|""|"probe"|""|n=1
+PROBE|sw|MiniKeyboard.textEditBox|std::shared_ptr<Roku::SceneGraph::TextEditBox>|<TextEditBox>|invalid|invalid|n=0
+PROBE|sw|DynamicKeyboard|fields=26
+PROBE|sw|DynamicKeyboard.constrainKeysToButtons|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "domain": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|DynamicKeyboard.domain|string|"alphanumeric"|"email"|"email"|n=0
+PROBE|sw|DynamicKeyboard.hideTextBox|boolean|false|true|false|n=1
+PROBE|sw|DynamicKeyboard.hint|string|""|"probe"|""|n=1
+PROBE|sw|DynamicKeyboard.keyGrid|std::shared_ptr<Roku::SceneGraph::DynamicKeyGrid>|<DynamicKeyGrid>|invalid|invalid|n=0
+PROBE|sw|DynamicKeyboard.palette|std::shared_ptr<Roku::SceneGraph::RSGPalette>|invalid|invalid|invalid|n=0
+PROBE|sw|DynamicKeyboard.text|string|""|"probe"|""|n=1
+PROBE|sw|DynamicKeyboard.textEditBox|std::shared_ptr<Roku::SceneGraph::VoiceTextEditBox>|<VoiceTextEditBox>|invalid|invalid|n=0
+PROBE|sw|DynamicMiniKeyboard|fields=26
+PROBE|sw|DynamicMiniKeyboard.constrainKeysToButtons|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "domain": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|DynamicMiniKeyboard.domain|string|"generic"|"email"|"email"|n=0
+PROBE|sw|DynamicMiniKeyboard.hideTextBox|boolean|false|true|false|n=1
+PROBE|sw|DynamicMiniKeyboard.hint|string|""|"probe"|""|n=1
+PROBE|sw|DynamicMiniKeyboard.keyGrid|std::shared_ptr<Roku::SceneGraph::DynamicKeyGrid>|<DynamicKeyGrid>|invalid|invalid|n=0
+PROBE|sw|DynamicMiniKeyboard.palette|std::shared_ptr<Roku::SceneGraph::RSGPalette>|invalid|invalid|invalid|n=0
+PROBE|sw|DynamicMiniKeyboard.text|string|""|"probe"|""|n=1
+PROBE|sw|DynamicMiniKeyboard.textEditBox|std::shared_ptr<Roku::SceneGraph::VoiceTextEditBox>|<VoiceTextEditBox>|invalid|invalid|n=0
+PROBE|sw|DynamicCustomKeyboard|fields=26
+PROBE|sw|DynamicCustomKeyboard.constrainKeysToButtons|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "domain": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|DynamicCustomKeyboard.domain|string|"generic"|"email"|"email"|n=0
+PROBE|sw|DynamicCustomKeyboard.hideTextBox|boolean|false|true|false|n=1
+PROBE|sw|DynamicCustomKeyboard.hint|string|""|"probe"|""|n=1
+PROBE|sw|DynamicCustomKeyboard.keyGrid|std::shared_ptr<Roku::SceneGraph::DynamicKeyGrid>|<DynamicKeyGrid>|invalid|invalid|n=0
+PROBE|sw|DynamicCustomKeyboard.palette|std::shared_ptr<Roku::SceneGraph::RSGPalette>|invalid|invalid|invalid|n=0
+PROBE|sw|DynamicCustomKeyboard.text|string|""|"probe"|""|n=1
+PROBE|sw|DynamicCustomKeyboard.textEditBox|std::shared_ptr<Roku::SceneGraph::VoiceTextEditBox>|<VoiceTextEditBox>|invalid|invalid|n=0
+PROBE|sw|DynamicPinPad|fields=27
+PROBE|sw|DynamicPinPad.constrainKeysToButtons|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "domain": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|DynamicPinPad.domain|string|"numeric"|"email"|"email"|n=0
+PROBE|sw|DynamicPinPad.hideTextBox|boolean|false|true|false|n=1
+PROBE|sw|DynamicPinPad.hint|string|""|"probe"|""|n=1
+PROBE|sw|DynamicPinPad.keyGrid|std::shared_ptr<Roku::SceneGraph::DynamicKeyGrid>|<DynamicKeyGrid>|invalid|invalid|n=0
+PROBE|sw|DynamicPinPad.optionsKeyToggleFocus|boolean|false|true|false|n=1
+PROBE|sw|DynamicPinPad.palette|std::shared_ptr<Roku::SceneGraph::RSGPalette>|invalid|invalid|invalid|n=0
+PROBE|sw|DynamicPinPad.text|string|""|"probe"|""|n=1
+PROBE|sw|DynamicPinPad.textEditBox|std::shared_ptr<Roku::SceneGraph::VoiceTextEditBox>|<VoiceTextEditBox>|invalid|invalid|n=0
+PROBE|sw|DynamicKeyGrid|fields=29
+PROBE|sw|DynamicKeyGrid.disableKey|string|""|"probe"|""|n=1
+PROBE|sw|DynamicKeyGrid.enableKey|string|""|"probe"|""|n=1
+PROBE|sw|DynamicKeyGrid.focusVisible|boolean|true|true|false|n=1
+PROBE|sw|DynamicKeyGrid.horizWrap|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "jumpToKey": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|DynamicKeyGrid.jumpToKey|integerarray|[]|[]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "keyDefinitionUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|DynamicKeyGrid.keyDefinitionUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|DynamicKeyGrid.keyFocused|string|""|"probe"|""|n=1
+PROBE|sw|DynamicKeyGrid.keySelected|string|""|"probe"|""|n=1
+PROBE|sw|DynamicKeyGrid.mode|string|""|"probe"|""|n=1
+PROBE|sw|DynamicKeyGrid.palette|std::shared_ptr<Roku::SceneGraph::RSGPalette>|invalid|invalid|invalid|n=0
+PROBE|sw|DynamicKeyGrid.vertWrap|boolean|false|true|false|n=1
+PROBE|sw|TextEditBox|fields=37
+PROBE|sw|TextEditBox.active|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "backgroundUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TextEditBox.backgroundUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TextEditBox.centerUnderscores|boolean|false|true|false|n=1
+PROBE|sw|TextEditBox.clearOnDownKey|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "cursorPosition": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "cursorPosition": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TextEditBox.cursorPosition|unsigned int|0|0|0|n=0
+PROBE|sw|TextEditBox.fontSize|integer|-1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "fontUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TextEditBox.fontUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TextEditBox.height|float|-1|0.5|0|n=1
+PROBE|sw|TextEditBox.hintText|string|""|"probe"|""|n=1
+PROBE|sw|TextEditBox.hintTextColor|color|-1|287454020|-1|n=1
+PROBE|sw|TextEditBox.leadingEllipsis|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "maxTextLength": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "maxTextLength": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TextEditBox.maxTextLength|unsigned int|15|15|15|n=0
+PROBE|sw|TextEditBox.palette|std::shared_ptr<Roku::SceneGraph::RSGPalette>|invalid|invalid|invalid|n=0
+PROBE|sw|TextEditBox.secureLastCharacter|boolean|false|true|false|n=1
+PROBE|sw|TextEditBox.secureMode|boolean|false|true|false|n=1
+PROBE|sw|TextEditBox.showUnderscores|boolean|false|true|false|n=1
+PROBE|sw|TextEditBox.text|string|""|"probe"|""|n=1
+PROBE|sw|TextEditBox.textColor|color|-1|287454020|-1|n=1
+PROBE|sw|TextEditBox.width|float|-1|0.5|0|n=1
+PROBE|sw|VoiceTextEditBox|fields=43
+PROBE|sw|VoiceTextEditBox.active|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "backgroundUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|VoiceTextEditBox.backgroundUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|VoiceTextEditBox.centerUnderscores|boolean|false|true|false|n=1
+PROBE|sw|VoiceTextEditBox.clearOnDownKey|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "cursorPosition": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "cursorPosition": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|VoiceTextEditBox.cursorPosition|unsigned int|0|0|0|n=0
+PROBE|sw|VoiceTextEditBox.disableVoiceUnderscoreControl|boolean|false|true|false|n=1
+PROBE|sw|VoiceTextEditBox.fontSize|integer|-1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "fontUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|VoiceTextEditBox.fontUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|VoiceTextEditBox.height|float|-1|0.5|0|n=1
+PROBE|sw|VoiceTextEditBox.hintText|string|""|"probe"|""|n=1
+PROBE|sw|VoiceTextEditBox.hintTextColor|color|-1|287454020|-1|n=1
+PROBE|sw|VoiceTextEditBox.isDictating|boolean|false|true|false|n=1
+PROBE|sw|VoiceTextEditBox.leadingEllipsis|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "maxTextLength": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "maxTextLength": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|VoiceTextEditBox.maxTextLength|unsigned int|15|15|15|n=0
+PROBE|sw|VoiceTextEditBox.palette|std::shared_ptr<Roku::SceneGraph::RSGPalette>|invalid|invalid|invalid|n=0
+PROBE|sw|VoiceTextEditBox.secureLastCharacter|boolean|false|true|false|n=1
+PROBE|sw|VoiceTextEditBox.secureMode|boolean|false|true|false|n=1
+PROBE|sw|VoiceTextEditBox.showUnderscores|boolean|false|true|false|n=1
+PROBE|sw|VoiceTextEditBox.text|string|""|"probe"|""|n=1
+PROBE|sw|VoiceTextEditBox.textColor|color|-1|287454020|-1|n=1
+PROBE|sw|VoiceTextEditBox.voiceEnabled|boolean|false|false|false|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "voiceEntryType": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|VoiceTextEditBox.voiceEntryType|string|"generic"|"email"|"email"|n=0
+PROBE|sw|VoiceTextEditBox.voiceHintFont|std::shared_ptr<Roku::SceneGraph::Font>|invalid|invalid|invalid|n=0
+PROBE|sw|VoiceTextEditBox.voiceInputRegexFilter|string|""|"probe"|""|n=1
+PROBE|sw|VoiceTextEditBox.width|float|-1|0.5|0|n=1
+PROBE|sw|Overhang|fields=48
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "backgroundUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Overhang.backgroundUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Overhang.clockColor|color|-16843009|287454020|-1|n=1
+PROBE|sw|Overhang.clockText|string|""|"probe"|""|n=1
+PROBE|sw|Overhang.color|color|0|287454020|-1|n=1
+PROBE|sw|Overhang.height|float|115|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "leftDividerUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Overhang.leftDividerUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Overhang.leftDividerVertOffset|float|0|0.5|0|n=1
+PROBE|sw|Overhang.logoBaselineOffset|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "logoUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Overhang.logoUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Overhang.optionsAvailable|boolean|false|true|false|n=1
+PROBE|sw|Overhang.optionsColor|color|-16843009|287454020|-1|n=1
+PROBE|sw|Overhang.optionsDimColor|color|-16843111|287454020|-1|n=1
+PROBE|sw|Overhang.optionsIconColor|color|-1|287454020|-1|n=1
+PROBE|sw|Overhang.optionsIconDimColor|color|-1|287454020|-1|n=1
+PROBE|sw|Overhang.optionsMaxWidth|float|0|0.5|0|n=1
+PROBE|sw|Overhang.optionsText|string|""|"probe"|""|n=1
+PROBE|sw|Overhang.reducedPowerIconVisible|boolean|false|true|false|n=1
+PROBE|sw|Overhang.reloadAvatar|boolean|false|false|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rightDividerUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Overhang.rightDividerUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Overhang.rightDividerVertOffset|float|0|0.5|0|n=1
+PROBE|sw|Overhang.rightLogoBaselineOffset|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rightLogoUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Overhang.rightLogoUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|Overhang.showAvatar|boolean|false|false|false|n=0
+PROBE|sw|Overhang.showClock|boolean|true|true|false|n=1
+PROBE|sw|Overhang.showOptions|boolean|false|true|false|n=1
+PROBE|sw|Overhang.showRightLogo|boolean|false|true|false|n=1
+PROBE|sw|Overhang.title|string|""|"probe"|""|n=1
+PROBE|sw|Overhang.titleColor|color|-16843009|287454020|-1|n=1
+PROBE|sw|Overhang.tvBatteryIconBitmapName|string|""|"probe"|""|n=1
+PROBE|sw|Overhang.tvBatteryPercentText|string|""|"probe"|""|n=1
+PROBE|sw|RSGPalette|fields=5
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "colors": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|RSGPalette.colors|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=1
+PROBE|sw|Video|fields=163
+PROBE|sw|Video.allowOptionsKeyOverride|boolean|false|true|false|n=1
+PROBE|sw|Video.alwaysShowVideoPlanes|boolean|false|true|false|n=1
+PROBE|sw|Video.asyncStopSemantics|boolean|false|true|false|n=1
+PROBE|sw|Video.audioChannelsCount|integer|0|3|0|n=1
+PROBE|sw|Video.audioFormat|string|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "audioSelectionPreferences": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "audioSelectionPreferences": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Video.audioSelectionPreferences|Roku::Media::TrackAttributePreferencesList|{overrideSystem=false,values=[]}|{overrideSystem=false,values=[]}|{overrideSystem=false,values=[]}|n=0
+PROBE|sw|Video.audioTrack|string|""|""|""|n=0
+PROBE|sw|Video.autoPlayAfterSeek|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "availableAudioTracks": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "availableAudioTracks": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Video.availableAudioTracks|std::vector<Roku::Media::AlternativeAudioService, std::allocator<Roku::Media::AlternativeAudioService> >|[]|[]|[]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "availableSubtitleTracks": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "availableSubtitleTracks": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Video.availableSubtitleTracks|std::vector<Roku::Media::CaptionService, std::allocator<Roku::Media::CaptionService> >|[]|[]|[]|n=0
+PROBE|sw|Video.bookmarkerExitURL|string|""|"pkg:/images/poster.png"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "bottomRowButtonFocused": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "bottomRowButtonFocused": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Video.bottomRowButtonFocused|unsigned int|0|0|0|n=0
+PROBE|sw|Video.bottomRowButtons|array|invalid|[1,2]|invalid|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "bottomRowButtonSelected": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "bottomRowButtonSelected": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Video.bottomRowButtonSelected|unsigned int|0|0|0|n=0
+PROBE|sw|Video.bufferingBarVisibilityAuto|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "bufferingBarVisibilityBounds": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.bufferingBarVisibilityBounds|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+PROBE|sw|Video.bufferingBarVisibilityHint|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "bufferingStatus": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.bufferingStatus|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+PROBE|sw|Video.bufferingTextColor|color|0|287454020|-1|n=1
+PROBE|sw|Video.capFontPath|string|""|"probe"|""|n=1
+PROBE|sw|Video.capFontSize|integer|0|3|0|n=1
+PROBE|sw|Video.captionMode|string|"Inherit"|"Inherit"|"Inherit"|n=2
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "captionRenderArea": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.captionRenderArea|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+PROBE|sw|Video.captionsAvailable|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "cdnSwitch": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.cdnSwitch|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "cgms": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Video.cgms|string|"norestriction"|""|""|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "clipId": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "clipId": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Video.clipId|unsigned int|0|0|0|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "completedStreamInfo": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.completedStreamInfo|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+PROBE|sw|Video.content|std::shared_ptr<Roku::SceneGraph::ContentNode>|invalid|invalid|invalid|n=0
+PROBE|sw|Video.contentBlocked|boolean|false|true|false|n=1
+PROBE|sw|Video.contentClassifier|string|""|"probe"|""|n=1
+PROBE|sw|Video.contentIndex|integer|-1|3|0|n=1
+PROBE|sw|Video.contentIsPlaylist|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "controlExt": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.controlExt|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=1
+PROBE|sw|Video.currentAudioTrack|string|""|"probe"|""|n=1
+PROBE|sw|Video.currentSubtitleTrack|string|""|"probe"|""|n=1
+PROBE|sw|Video.customTitle|std::shared_ptr<Roku::SceneGraph::RenderableNode>|invalid|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "decoderStats": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.decoderStats|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+-- Type mismatch occurred when setting the "detachableMediaPlayer" field of a "Video" node
+-- Type mismatch occurred when setting the "detachableMediaPlayer" field of a "Video" node
+PROBE|sw|Video.detachableMediaPlayer|boolean|false|true|false|n=0
+PROBE|sw|Video.disableScreenSaver|boolean|false|true|false|n=1
+PROBE|sw|Video.dismissSeekWithBack|boolean|false|true|false|n=1
+PROBE|sw|Video.dolbyAtmosDetected|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "downloadedSegment": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.downloadedSegment|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+PROBE|sw|Video.drmHttpAgent|std::shared_ptr<BrightScript::HttpAgent>|skipped
+PROBE|sw|Video.dtsVirtualXDetected|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "duration": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.duration|std::chrono::duration<long long, std::ratio<1ll, 1000000000ll> >|0|0|0|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "effectiveAudioSelectionPreferences": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "effectiveAudioSelectionPreferences": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Video.effectiveAudioSelectionPreferences|std::vector<Roku::Media::TrackAttributePreferences, std::allocator<Roku::Media::TrackAttributePreferences> >|[]|[]|[]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "effectiveSubtitleSelectionPreferences": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "effectiveSubtitleSelectionPreferences": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Video.effectiveSubtitleSelectionPreferences|std::vector<Roku::Media::TrackAttributePreferences, std::allocator<Roku::Media::TrackAttributePreferences> >|[]|[]|[]|n=0
+PROBE|sw|Video.enableDecoderStats|boolean|false|true|false|n=1
+PROBE|sw|Video.enableLiveAvailabilityWindow|boolean|true|true|false|n=1
+PROBE|sw|Video.enablePivotNode|boolean|true|true|false|n=1
+PROBE|sw|Video.enableScreenSaverWhilePlaying|boolean|false|true|false|n=1
+PROBE|sw|Video.enableThumbnailTilesDuringLive|boolean|false|true|false|n=1
+PROBE|sw|Video.enableTrickPlay|boolean|true|true|false|n=1
+PROBE|sw|Video.enableTunerAbsoluteSeek|boolean|false|true|false|n=1
+PROBE|sw|Video.enableUI|boolean|true|true|false|n=1
+PROBE|sw|Video.errorCode|integer|0|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "errorInfo": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.errorInfo|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+PROBE|sw|Video.errorMsg|string|""|"probe"|""|n=1
+PROBE|sw|Video.errorStr|string|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusButton": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "focusButton": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Video.focusButton|unsigned int|0|0|0|n=0
+PROBE|sw|Video.focusedItem|string|"TrickplayBar"|"probe"|""|n=1
+PROBE|sw|Video.height|float|0|0.5|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "interstitialPods": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.interstitialPods|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "interstitialPodsProcessingDone": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.interstitialPodsProcessingDone|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "licenseStatus": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.licenseStatus|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+PROBE|sw|Video.loop|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "manifestData": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.manifestData|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+PROBE|sw|Video.maxVideoDecodeResolution|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|Video.mediaPlayerAgent|std::shared_ptr<BrightScript::MediaPlayerAgentWrapper>|skipped
+PROBE|sw|Video.mute|boolean|false|true|false|n=1
+PROBE|sw|Video.nextContentIndex|integer|-1|3|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "notificationInterval": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.notificationInterval|std::chrono::duration<long long, std::ratio<1ll, 1000000000ll> >|0.5|0.5|0|n=1
+PROBE|sw|Video.pauseBufferChanged|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "pauseBufferClipId": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "pauseBufferClipId": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Video.pauseBufferClipId|unsigned int|0|0|0|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "pauseBufferEnd": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.pauseBufferEnd|std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long long, std::ratio<1ll, 1000000000ll> > >|0|0|0|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "pauseBufferEndMargin": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.pauseBufferEndMargin|std::chrono::duration<long long, std::ratio<1ll, 1000000000ll> >|0|0|0|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "pauseBufferEpochOffset": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.pauseBufferEpochOffset|std::chrono::duration<long long, std::ratio<1ll, 1000000000ll> >|0|0|0|n=0
+PROBE|sw|Video.pauseBufferOverflow|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "pauseBufferPosition": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.pauseBufferPosition|std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long long, std::ratio<1ll, 1000000000ll> > >|0|0|0|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "pauseBufferStart": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.pauseBufferStart|std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long long, std::ratio<1ll, 1000000000ll> > >|0|0|0|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "pauseBufferStartMargin": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.pauseBufferStartMargin|std::chrono::duration<long long, std::ratio<1ll, 1000000000ll> >|0|0|0|n=0
+PROBE|sw|Video.pivotNode|std::shared_ptr<Roku::SceneGraph::RenderableNode>|invalid|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "playbackActionButtonFocused": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "playbackActionButtonFocused": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Video.playbackActionButtonFocused|unsigned int|0|0|0|n=0
+PROBE|sw|Video.playbackActionButtonFocusedTextColor|color|-1|287454020|-1|n=1
+PROBE|sw|Video.playbackActionButtonFocusedTextFont|std::shared_ptr<Roku::SceneGraph::Font>|invalid|invalid|invalid|n=0
+PROBE|sw|Video.playbackActionButtonFocusIndicatorBlendColor|color|-1|287454020|-1|n=1
+PROBE|sw|Video.playbackActionButtonHeight|float|0|0.5|0|n=1
+PROBE|sw|Video.playbackActionButtons|array|invalid|[1,2]|invalid|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "playbackActionButtonSelected": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "playbackActionButtonSelected": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Video.playbackActionButtonSelected|unsigned int|0|0|0|n=0
+PROBE|sw|Video.playbackActionButtonUnfocusedTextColor|color|-1|287454020|-1|n=1
+PROBE|sw|Video.playbackActionButtonUnfocusedTextFont|std::shared_ptr<Roku::SceneGraph::Font>|invalid|invalid|invalid|n=0
+PROBE|sw|Video.playbackSpeed|float|1|0.5|1|n=2
+PROBE|sw|Video.playPauseWithSelect|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "playStartInfo": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.playStartInfo|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "position": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.position|std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long long, std::ratio<1ll, 1000000000ll> > >|0|0|0|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "positionInfo": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.positionInfo|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+PROBE|sw|Video.resolution|string|""|"probe"|""|n=1
+PROBE|sw|Video.retrievingBarVisibilityAuto|boolean|true|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "retrievingBarVisibilityBounds": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.retrievingBarVisibilityBounds|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|{height=240,width=1280,x=0,y=480}|{height=240,width=1280,x=0,y=480}|invalid|n=1
+PROBE|sw|Video.retrievingBarVisibilityHint|boolean|false|true|false|n=1
+PROBE|sw|Video.retrievingTextColor|color|0|287454020|-1|n=1
+PROBE|sw|Video.seamlessAudioTrackSelection|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "seek": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.seek|std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long long, std::ratio<1ll, 1000000000ll> > >|0|0|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "seekClip": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.seekClip|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "seekMode": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Video.seekMode|string|"default"|"accurate"|"accurate"|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "showUI": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.showUI|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+PROBE|sw|Video.singleForegroundVideo|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "state": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Video.state|string|"none"|""|""|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "stateInfo": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.stateInfo|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "streamInfo": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.streamInfo|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "streamingSegment": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.streamingSegment|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "subtitleSelectionPreferences": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "subtitleSelectionPreferences": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Video.subtitleSelectionPreferences|Roku::Media::TrackAttributePreferencesList|{overrideSystem=false,values=[]}|{overrideSystem=false,values=[]}|{overrideSystem=false,values=[]}|n=0
+PROBE|sw|Video.subtitleTrack|string|""|"probe"|""|n=1
+PROBE|sw|Video.supplementaryAudioVolume|integer|50|3|0|n=1
+PROBE|sw|Video.suppressCaptions|boolean|false|true|false|n=1
+PROBE|sw|Video.syncTrickplayWithControl|boolean|false|true|false|n=1
+PROBE|sw|Video.teletextTrack|string|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "thumbnailTiles": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.thumbnailTiles|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "timedMetaData": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.timedMetaData|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "timedMetaData2": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.timedMetaData2|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+PROBE|sw|Video.timedMetaDataSelectionKeys|stringarray|[]|["a","b"]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "timeToStartStreaming": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.timeToStartStreaming|std::chrono::duration<long long, std::ratio<1ll, 1000000000ll> >|0|0|0|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "tracks": Type mismatch: pkg:/components/MainScene.brs(129)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "tracks": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Video.tracks|Roku::Tuner::TrackInfo|[]|[]|[]|n=0
+PROBE|sw|Video.trickPlayBackground|std::shared_ptr<Roku::SceneGraph::RenderableNode>|invalid|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "trickPlayBackgroundOverlay": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Video.trickPlayBackgroundOverlay|uri|""|"probe"|"probe"|n=0
+PROBE|sw|Video.trickPlayBarVisibilityAuto|boolean|true|true|false|n=1
+PROBE|sw|Video.trickPlayBarVisibilityHint|boolean|false|true|false|n=1
+PROBE|sw|Video.trickPlayMode|string|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "trickPlayPosition": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.trickPlayPosition|std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long long, std::ratio<1ll, 1000000000ll> > >|0|0|0|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uiMetadata": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.uiMetadata|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uiOut": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.uiOut|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=1
+PROBE|sw|Video.videoFormat|string|""|"probe"|""|n=1
+PROBE|sw|Video.videoTrack|string|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "warningInfo": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Video.warningInfo|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+PROBE|sw|Video.width|float|0|0.5|0|n=1
+PROBE|sw|Audio|fields=27
+PROBE|sw|Audio.audioFormat|string|""|"probe"|""|n=1
+PROBE|sw|Audio.autoPlayAfterSeek|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "bufferingStatus": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Audio.bufferingStatus|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "content": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Audio.content|std::shared_ptr<Roku::SceneGraph::ContentNode>|invalid|invalid|invalid|n=0
+PROBE|sw|Audio.contentIndex|integer|-1|3|0|n=1
+PROBE|sw|Audio.contentIsPlaylist|boolean|false|true|false|n=1
+PROBE|sw|Audio.duration|time|0|12345|0|n=1
+PROBE|sw|Audio.errorCode|integer|0|3|0|n=1
+PROBE|sw|Audio.errorMsg|string|""|"probe"|""|n=1
+PROBE|sw|Audio.loop|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "manifestData": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Audio.manifestData|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+PROBE|sw|Audio.mute|boolean|false|true|false|n=1
+PROBE|sw|Audio.nextContentIndex|integer|-1|3|0|n=1
+PROBE|sw|Audio.notificationInterval|time|0|12345|0|n=1
+PROBE|sw|Audio.position|time|0|12345|0|n=1
+PROBE|sw|Audio.seek|time|0|12345|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "state": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Audio.state|string|"none"|""|""|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "streamInfo": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Audio.streamInfo|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "streamingSegment": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Audio.streamingSegment|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "timedMetaData": Type mismatch: pkg:/components/MainScene.brs(129)
+PROBE|sw|Audio.timedMetaData|std::shared_ptr<std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::any, std::less<void>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::any> > > >|invalid|invalid|invalid|n=0
+PROBE|sw|Audio.timedMetaDataSelectionKeys|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|Audio.timeToStartStreaming|time|0|12345|0|n=1
+PROBE|sw|SoundEffect|fields=9
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "loadStatus": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|SoundEffect.loadStatus|string|"none"|""|""|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "state": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|SoundEffect.state|string|"none"|""|""|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|SoundEffect.uri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|SoundEffect.volume|integer|50|3|0|n=1
+PROBE|sw|TrickPlayBar|fields=27
+PROBE|sw|TrickPlayBar.currentTimeMarkerBlendColor|color|-1|287454020|-1|n=1
+PROBE|sw|TrickPlayBar.filledBarBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "filledBarImageUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TrickPlayBar.filledBarImageUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|TrickPlayBar.hashMarkBlendColor|color|-1|287454020|-1|n=1
+PROBE|sw|TrickPlayBar.hashMarkPositions|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|TrickPlayBar.textColor|color|0|287454020|-1|n=1
+PROBE|sw|TrickPlayBar.thumbBlendColor|color|-1|287454020|-1|n=1
+PROBE|sw|TrickPlayBar.trackBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "trackImageUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|TrickPlayBar.trackImageUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ProgressBar|fields=27
+PROBE|sw|ProgressBar.emptyBarBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "emptyBarImageUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ProgressBar.emptyBarImageUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ProgressBar.filledBarBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "filledBarImageUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ProgressBar.filledBarImageUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ProgressBar.height|float|0|0.5|0|n=1
+PROBE|sw|ProgressBar.percentage|integer|0|3|0|n=1
+PROBE|sw|ProgressBar.trackBlendColor|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "trackImageUri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ProgressBar.trackImageUri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|ProgressBar.width|float|0|0.5|0|n=1
+PROBE|sw|Animation|fields=14
+PROBE|sw|Animation.delay|time|0|12345|0|n=1
+PROBE|sw|Animation.duration|time|1|12345|0|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "easeFunction": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Animation.easeFunction|string|"outcubic"|"linear"|"linear"|n=0
+PROBE|sw|Animation.easeInPercent|float|0.5|0.5|0|n=1
+PROBE|sw|Animation.easeOutPercent|float|0.5|0.5|0|n=1
+PROBE|sw|Animation.optional|boolean|false|true|false|n=1
+PROBE|sw|Animation.repeat|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "state": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Animation.state|string|"stopped"|""|""|n=0
+PROBE|sw|Animation.willBeSkipped|boolean|false|true|false|n=1
+PROBE|sw|SequentialAnimation|fields=8
+PROBE|sw|SequentialAnimation.delay|time|0|12345|0|n=1
+PROBE|sw|SequentialAnimation.repeat|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "state": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|SequentialAnimation.state|string|"stopped"|""|""|n=0
+PROBE|sw|ParallelAnimation|fields=8
+PROBE|sw|ParallelAnimation.delay|time|0|12345|0|n=1
+PROBE|sw|ParallelAnimation.repeat|boolean|false|true|false|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "state": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|ParallelAnimation.state|string|"stopped"|""|""|n=0
+PROBE|sw|FloatFieldInterpolator|fields=9
+PROBE|sw|FloatFieldInterpolator.fieldToInterp|string|""|"x.opacity"|""|n=1
+PROBE|sw|FloatFieldInterpolator.fraction|float|0|0.5|0|n=1
+PROBE|sw|FloatFieldInterpolator.key|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|FloatFieldInterpolator.keyValue|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|FloatFieldInterpolator.reverse|boolean|false|true|false|n=1
+PROBE|sw|Vector2DFieldInterpolator|fields=9
+PROBE|sw|Vector2DFieldInterpolator.fieldToInterp|string|""|"x.opacity"|""|n=1
+PROBE|sw|Vector2DFieldInterpolator.fraction|float|0|0.5|0|n=1
+PROBE|sw|Vector2DFieldInterpolator.key|floatarray|[]|[1.5,2.5]|[]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "keyValue": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|Vector2DFieldInterpolator.keyValue|vector2darray|[]|[[1,2],[3,4]]|[[1,2],[3,4]]|n=0
+PROBE|sw|Vector2DFieldInterpolator.reverse|boolean|false|true|false|n=1
+PROBE|sw|ColorFieldInterpolator|fields=9
+PROBE|sw|ColorFieldInterpolator.fieldToInterp|string|""|"x.opacity"|""|n=1
+PROBE|sw|ColorFieldInterpolator.fraction|float|0|0.5|0|n=1
+PROBE|sw|ColorFieldInterpolator.key|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|ColorFieldInterpolator.keyValue|colorarray|[]|[5,6]|[-1]|n=1
+PROBE|sw|ColorFieldInterpolator.reverse|boolean|false|true|false|n=1
+PROBE|sw|BusySpinner|fields=23
+PROBE|sw|BusySpinner.clockwise|boolean|true|true|false|n=1
+PROBE|sw|BusySpinner.poster|std::shared_ptr<Roku::SceneGraph::Poster>|<Poster>|invalid|invalid|n=0
+PROBE|sw|BusySpinner.spinInterval|time|2|12345|0|n=1
+PROBE|sw|BusySpinner.uri|uri|skipped
+PROBE|sw|added.a_integer|integer|0|3|0|n=1
+PROBE|sw|added.a_longinteger|longinteger|0|3|0|n=1
+PROBE|sw|added.a_float|float|0|0.5|0|n=1
+PROBE|sw|added.a_double|double|0|0.5|0|n=1
+PROBE|sw|added.a_boolean|boolean|false|true|false|n=1
+PROBE|sw|added.a_string|string|""|"probe"|""|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "a_uri": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|added.a_uri|uri|""|"pkg:/images/poster.png"|"pkg:/images/poster.png"|n=0
+PROBE|sw|added.a_time|time|0|12345|0|n=1
+PROBE|sw|added.a_color|color|-1|287454020|-1|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "a_vector2d": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|added.a_vector2d|vector2d|[0,0]|[11,12]|[11,12]|n=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "a_rect2d": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|added.a_rect2d|rect2d|{height=0,width=0,x=2.14748e+09,y=2.14748e+09}|{height=4,width=3,x=1,y=2}|{height=4,width=3,x=1,y=2}|n=0
+PROBE|sw|added.a_intarray|intarray|[]|[5,6]|[]|n=1
+PROBE|sw|added.a_floatarray|floatarray|[]|[1.5,2.5]|[]|n=1
+PROBE|sw|added.a_boolarray|boolarray|[]|[true,false]|[]|n=1
+PROBE|sw|added.a_stringarray|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|added.a_colorarray|colorarray|[]|[5,6]|[-1]|n=1
+PROBE|sw|added.a_timearray|timearray|[]|[5,6]|[0]|n=1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "a_vector2darray": Type mismatch: pkg:/components/MainScene.brs(133)
+PROBE|sw|added.a_vector2darray|vector2darray|[]|[[1,2],[3,4]]|[[1,2],[3,4]]|n=0
+PROBE|sw|added.a_array|array|invalid|[1,2]|invalid|n=1
+PROBE|sw|added.a_assocarray|assocarray|invalid|{a=1}|invalid|n=1
+PROBE|sw|content.title|string|""|"probe"|""|n=1
+PROBE|sw|fresh.title|string|""|-|""
+PROBE|sw|content.description|string|""|"probe"|""|n=1
+PROBE|sw|fresh.description|string|""|-|""
+PROBE|sw|content.url|BrightScript::ScriptUrl|""|"pkg:/images/poster.png"|""|n=1
+PROBE|sw|fresh.url|BrightScript::ScriptUrl|""|-|""
+PROBE|sw|content.hdPosterUrl|BrightScript::ScriptUrl|""|"pkg:/images/poster.png"|""|n=1
+PROBE|sw|fresh.hdPosterUrl|BrightScript::ScriptUrl|""|-|""
+PROBE|sw|content.fhdPosterUrl|BrightScript::ScriptUrl|""|"pkg:/images/poster.png"|""|n=1
+PROBE|sw|fresh.fhdPosterUrl|BrightScript::ScriptUrl|""|-|""
+PROBE|sw|content.rating|string|""|"probe"|""|n=1
+PROBE|sw|fresh.rating|string|""|-|""
+PROBE|sw|content.releaseDate|string|""|"probe"|""|n=1
+PROBE|sw|fresh.releaseDate|string|""|-|""
+PROBE|sw|content.streamFormat|Roku::Media::Type|"NONE"|"hls"|"NONE"|n=1
+PROBE|sw|fresh.streamFormat|Roku::Media::Type|"NONE"|-|"NONE"
+PROBE|sw|content.contentType|BrightScript::ContentMetaData::ContentType|0|1|0|n=1
+PROBE|sw|fresh.contentType|BrightScript::ContentMetaData::ContentType|0|-|0
+PROBE|sw|content.shortDescriptionLine1|string|""|"probe"|""|n=1
+PROBE|sw|fresh.shortDescriptionLine1|string|""|-|""
+PROBE|sw|content.titleSeason|string|""|"probe"|""|n=1
+PROBE|sw|fresh.titleSeason|string|""|-|""
+PROBE|sw|content.actors|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|fresh.actors|stringarray|[]|-|[]
+PROBE|sw|content.categories|stringarray|[]|["a","b"]|[]|n=1
+PROBE|sw|fresh.categories|stringarray|[]|-|[]
+PROBE|sw|content.length|rostd::units::quantity<double, std::ratio<1ll, 1ll>, rostd::units::dimension<rostd::units::time<1> > >|0|0|0|n=0
+PROBE|sw|fresh.length|rostd::units::quantity<double, std::ratio<1ll, 1ll>, rostd::units::dimension<rostd::units::time<1> > >|0|-|0
+PROBE|sw|content.bookmarkPosition|rostd::units::quantity<double, std::ratio<1ll, 1ll>, rostd::units::dimension<rostd::units::time<1> > >|0|0|0|n=0
+PROBE|sw|fresh.bookmarkPosition|rostd::units::quantity<double, std::ratio<1ll, 1ll>, rostd::units::dimension<rostd::units::time<1> > >|0|-|0
+PROBE|sw|content.starRating|integer|0|3|0|n=1
+PROBE|sw|fresh.starRating|integer|0|-|0
+PROBE|sw|content.live|boolean|false|true|false|n=1
+PROBE|sw|fresh.live|boolean|false|-|false
+PROBE|sw|content.hdBranded|boolean|false|true|false|n=1
+PROBE|sw|fresh.hdBranded|boolean|false|-|false
+PROBE|sw|content.playStart|rostd::units::quantity<double, std::ratio<1ll, 1ll>, rostd::units::dimension<rostd::units::time<1> > >|0|0|0|n=0
+PROBE|sw|fresh.playStart|rostd::units::quantity<double, std::ratio<1ll, 1ll>, rostd::units::dimension<rostd::units::time<1> > >|0|-|0
+PROBE|sw|content.minBandwidth|rostd::units::quantity<int, std::ratio<128ll, 1ll>, rostd::units::dimension<rostd::units::memory_storage<1>, rostd::units::time<-1> > >|0|0|0|n=0
+PROBE|sw|fresh.minBandwidth|rostd::units::quantity<int, std::ratio<128ll, 1ll>, rostd::units::dimension<rostd::units::memory_storage<1>, rostd::units::time<-1> > >|0|-|0
+PROBE|sw|content.episodeNumber|string|""|"probe"|""|n=1
+PROBE|sw|fresh.episodeNumber|string|""|-|""
+PROBE|sw|content.textOverlayBody|string|""|"probe"|""|n=1
+PROBE|sw|fresh.textOverlayBody|string|""|-|""
+PROBE|sw|content.hdGridPosterUrl|BrightScript::ScriptUrl|""|"pkg:/images/poster.png"|""|n=1
+PROBE|sw|fresh.hdGridPosterUrl|BrightScript::ScriptUrl|""|-|""
+PROBE|sw|content.subtitleUrl|BrightScript::ScriptUrl|""|"pkg:/images/poster.png"|""|n=1
+PROBE|sw|fresh.subtitleUrl|BrightScript::ScriptUrl|""|-|""
+PROBE|set|Label.text|index|returns=-|""
+PROBE|set|Label.text|setField|returns=true|""
+PROBE|set|Label.text|setFields|returns=true|""
+PROBE|set|Label.text|addReplace|returns=-|""
+PROBE|set|Label.text|update|returns=-|""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizAlign": Type mismatch: pkg:/components/behave.brs(95)
+PROBE|set|Label.horizAlign|index|returns=-|"center"
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(97)
+PROBE|set|Label.horizAlign|setField|returns=false|"center"
+-- Type mismatch occurred when setting the "horizAlign" field of a "Label" node
+PROBE|set|Label.horizAlign|setFields|returns=true|"center"
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizAlign": Type mismatch: pkg:/components/behave.brs(101)
+PROBE|set|Label.horizAlign|addReplace|returns=-|"center"
+-- Type mismatch occurred when setting the "horizAlign" field of a "Label" node
+PROBE|set|Label.horizAlign|update|returns=-|"center"
+PROBE|set|Label.numLines|index|returns=-|0
+PROBE|set|Label.numLines|setField|returns=true|0
+PROBE|set|Label.numLines|setFields|returns=true|0
+PROBE|set|Label.numLines|addReplace|returns=-|0
+PROBE|set|Label.numLines|update|returns=-|0
+PROBE|set|Label.color|index|returns=-|-1
+PROBE|set|Label.color|setField|returns=true|-1
+PROBE|set|Label.color|setFields|returns=true|-1
+PROBE|set|Label.color|addReplace|returns=-|-1
+PROBE|set|Label.color|update|returns=-|-1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "translation": Type mismatch: pkg:/components/behave.brs(95)
+PROBE|set|Group.translation|index|returns=-|[3,4]
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(97)
+PROBE|set|Group.translation|setField|returns=false|[3,4]
+-- Type mismatch occurred when setting the "translation" field of a "RenderableNode" node
+PROBE|set|Group.translation|setFields|returns=true|[3,4]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "translation": Type mismatch: pkg:/components/behave.brs(101)
+PROBE|set|Group.translation|addReplace|returns=-|[3,4]
+-- Type mismatch occurred when setting the "translation" field of a "RenderableNode" node
+PROBE|set|Group.translation|update|returns=-|[3,4]
+PROBE|set|Group.visible|index|returns=-|false
+PROBE|set|Group.visible|setField|returns=true|false
+PROBE|set|Group.visible|setFields|returns=true|false
+PROBE|set|Group.visible|addReplace|returns=-|false
+PROBE|set|Group.visible|update|returns=-|false
+PROBE|set|LabelList.rowHeights|index|returns=-|[]
+PROBE|set|LabelList.rowHeights|setField|returns=true|[]
+PROBE|set|LabelList.rowHeights|setFields|returns=true|[]
+PROBE|set|LabelList.rowHeights|addReplace|returns=-|[]
+PROBE|set|LabelList.rowHeights|update|returns=-|[]
+PROBE|set|LabelList.jumpToItem|index|returns=-|0
+PROBE|set|LabelList.jumpToItem|setField|returns=true|0
+PROBE|set|LabelList.jumpToItem|setFields|returns=true|0
+PROBE|set|LabelList.jumpToItem|addReplace|returns=-|0
+PROBE|set|LabelList.jumpToItem|update|returns=-|0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/behave.brs(95)
+PROBE|set|Poster.uri|index|returns=-|"pkg:/images/poster.png"
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(97)
+PROBE|set|Poster.uri|setField|returns=false|"pkg:/images/poster.png"
+-- Type mismatch occurred when setting the "uri" field of a "Poster" node
+PROBE|set|Poster.uri|setFields|returns=true|"pkg:/images/poster.png"
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/behave.brs(101)
+PROBE|set|Poster.uri|addReplace|returns=-|"pkg:/images/poster.png"
+-- Type mismatch occurred when setting the "uri" field of a "Poster" node
+PROBE|set|Poster.uri|update|returns=-|"pkg:/images/poster.png"
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "jumpToTime": Type mismatch: pkg:/components/behave.brs(89)
+PROBE|set|TimeGrid.jumpToTime|index|returns=-|0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "jumpToTime": Type mismatch: pkg:/components/behave.brs(89)
+PROBE|set|TimeGrid.jumpToTime|setField|returns=true|0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "jumpToTime": Type mismatch: pkg:/components/behave.brs(89)
+PROBE|set|TimeGrid.jumpToTime|setFields|returns=true|0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "jumpToTime": Type mismatch: pkg:/components/behave.brs(89)
+PROBE|set|TimeGrid.jumpToTime|addReplace|returns=-|0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "jumpToTime": Type mismatch: pkg:/components/behave.brs(89)
+PROBE|set|TimeGrid.jumpToTime|update|returns=-|0
+PROBE|bh|setField|integer <- "1"|returns=true 1
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(116)
+PROBE|bh|setField|integer <- "abc"|returns=false 5
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(116)
+PROBE|bh|setField|integer <- {}|returns=false 5
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(116)
+PROBE|bh|setField|boolean <- "abc"|returns=false true
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(116)
+PROBE|bh|setField|boolean <- {}|returns=false true
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(116)
+PROBE|bh|setField|string <- {}|returns=false "abc"
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(116)
+PROBE|bh|setField|assocarray <- 5|returns=false {a=1}
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/behave.brs(116)
+PROBE|bh|setField|vector2d <- "abc"|returns=false [1,2]
+PROBE|bh|alias|aliasText|"" child=""
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "aliasAlign": Type mismatch: pkg:/components/behave.brs(125)
+PROBE|bh|alias|aliasAlign|"center" child="center"
+PROBE|bh|alias|aliasLines|0 child=0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "aliasUri": Type mismatch: pkg:/components/behave.brs(125)
+PROBE|bh|alias|aliasUri|"pkg:/images/poster.png" child="pkg:/images/poster.png"
+PROBE|bh|poster|loaded|"pkg:/images/poster.png" "ready" bitmap=66.6667x40 rect=0,0,66,40
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/behave.brs(17)
+PROBE|bh|poster|invalid, same step|"pkg:/images/poster.png" "ready" bitmap=66.6667x40 rect=0,0,66,40
+PROBE|bh|poster|invalid, later|"pkg:/images/poster.png" "ready" bitmap=66.6667x40 rect=0,0,66,40
+PROBE|bh|poster|loadStatus event|"loading"
+PROBE|bh|poster|loadStatus event|"failed"
+PROBE|bh|poster|empty, same step|"" "failed" bitmap=0x0 rect=0,0,0,0
+PROBE|bh|poster|empty, later|"" "failed" bitmap=0x0 rect=0,0,0,0
+PROBE|bh|label|text|rect=0,200,103,24
+PROBE|bh|label|invalid, same step|rect=0,200,0,24
+PROBE|bh|label|invalid, later|rect=0,200,0,24
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "translation": Type mismatch: pkg:/components/behave.brs(33)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "scale": Type mismatch: pkg:/components/behave.brs(34)
+PROBE|bh|label|translation invalid|[0,200] rect=0,200,54,24
+PROBE|bh|overhang|default|115 rect=0,0,1280,115
+PROBE|bh|overhang|200|200 rect=0,0,1280,200
+PROBE|bh|overhang|invalid|0 rect=0,0,1280,77
+PROBE|bh|list|event|itemFocused=0
+PROBE|bh|list|start|itemFocused=0 jump=-1 rect=276,94,248,156
+PROBE|bh|list|event|itemFocused=5
+PROBE|bh|list|jumpToItem 5|itemFocused=5 jump=5 rect=276,94,248,156
+PROBE|bh|list|event|itemFocused=0
+PROBE|bh|list|jumpToItem invalid|itemFocused=0 jump=0 rect=276,94,248,156
+PROBE|bh|list|event|itemFocused=5
+PROBE|bh|list|event|itemFocused=3
+PROBE|bh|list|animateToItem 3|itemFocused=3 jump=5 rect=276,94,248,156
+PROBE|bh|list|event|itemFocused=0
+PROBE|bh|list|animateToItem invalid|itemFocused=0 jump=5 rect=276,94,248,156
+PROBE|bh|list|event|itemFocused=0
+PROBE|bh|list|rowHeights set|itemFocused=0 jump=5 rect=276,94,248,426
+PROBE|bh|list|event|itemFocused=0
+PROBE|bh|list|rowHeights invalid []|itemFocused=0 jump=5 rect=276,94,248,336
+PROBE|bh|list|event|itemFocused=0
+PROBE|bh|list|rowSpacings invalid []|itemFocused=0 jump=5 rect=276,94,248,156
+PROBE|bh|list|event|itemFocused=0
+PROBE|bh|list|numRows invalid 1|itemFocused=0 jump=5 rect=276,94,248,66
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "itemsize": Type mismatch: pkg:/components/behave.brs(164)
+PROBE|bh|list|event|itemFocused=0
+PROBE|bh|list|itemSize invalid [200,30]|itemFocused=0 jump=5 rect=276,94,248,156
+PROBE|bh|list|event|itemFocused=0
+PROBE|bh|list|event|itemFocused=0
+PROBE|bh|list|grid start|itemFocused=0 jump=-1 rect=278,78,314,170
+PROBE|bh|list|event|itemFocused=0
+PROBE|bh|list|grid arrays set|itemFocused=0 jump=-1 rect=278,78,392,278
+PROBE|bh|list|event|itemFocused=0
+PROBE|bh|list|grid rowHeights invalid|itemFocused=0 jump=-1 rect=278,78,392,188
+PROBE|bh|list|event|itemFocused=0
+PROBE|bh|list|grid rowSpacings invalid|itemFocused=0 jump=-1 rect=278,78,392,170
+PROBE|bh|list|event|itemFocused=0
+PROBE|bh|list|grid columnWidths invalid|itemFocused=0 jump=-1 rect=278,78,332,170
+PROBE|bh|list|event|itemFocused=0
+PROBE|bh|list|grid columnSpacings invalid|itemFocused=0 jump=-1 rect=278,78,314,170
+PROBE|bh|list|event|itemFocused=0
+PROBE|bh|list|event|itemFocused=0
+PROBE|bh|list|rowlist start [0,0]|itemFocused=0 jump=-1 rect=278,78,444,164
+PROBE|bh|list|rowlist jump [2,3]|itemFocused=0 jump=-1 rect=278,78,444,164
+PROBE|bh|list|rowlist jump invalid [2,3]|itemFocused=0 jump=-1 rect=278,78,444,164
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "rowitemsize": Type mismatch: pkg:/components/behave.brs(209)
+PROBE|bh|list|rowlist rowItemSize invalid [[90,30]]|itemFocused=0 jump=-1 rect=278,78,444,164
+PROBE|bh|timer|running|"start" fired=true
+PROBE|bh|anim|running|"start" "running"
+PROBE|bh|idle|running|"run" "run"
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "control": Type mismatch: pkg:/components/behave.brs(235)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "control": Type mismatch: pkg:/components/behave.brs(236)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "control": Type mismatch: pkg:/components/behave.brs(237)
+PROBE|bh|timer|invalid|"start" fired=true
+PROBE|bh|anim|invalid|"start" "running"
+PROBE|bh|idle|invalid|"run" "run"
+PROBE|bh|timer|duration invalid|0 fired=true
+PROBE|bh|buttons|focusButton 2|2 focused=2
+PROBE|bh|buttons|focusButton invalid|0 focused=0
+PROBE|bh|pinpad|6|6 rect=0,0,272,300
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "pinlength": Type mismatch: pkg:/components/behave.brs(269)
+PROBE|bh|pinpad|invalid|6 rect=0,0,272,300
+-- Type mismatch occurred when setting the "horizalign" field of a "Label" node
+-- Type mismatch occurred when setting the "translation" field of a "Label" node
+PROBE|bh|task|finished|true
+PROBE|bh|task|text|""
+PROBE|bh|task|horizAlign|"center"
+PROBE|bh|task|numLines|0
+PROBE|bh|task|translation|[9,9]
+PROBE|bh|task|content.title|""
+PROBE|done

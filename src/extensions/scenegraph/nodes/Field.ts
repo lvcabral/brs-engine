@@ -19,7 +19,6 @@ import {
     RoArray,
     RoAssociativeArray,
     RoMessagePort,
-    ValueKind,
     Callable,
     Interpreter,
     Scope,
@@ -68,6 +67,64 @@ function isLivePortObserverOf(callback: BrsCallback, scope: Node) {
         isLivePortFor(callback.observer, scope)
     );
 }
+
+/**
+ * Built-in fields that reject `invalid` although their type has a default: the strings that only take some
+ * values, the unsigned integers, and a few structured ones. DEVICE-MEASURED, `invalid-field-probe`.
+ */
+const KeptOnInvalid: ReadonlySet<string> = new Set([
+    "audioselectionpreferences",
+    "availableaudiotracks",
+    "availablesubtitletracks",
+    "bitmapmargins",
+    "bullettype",
+    "captionhorizalignment",
+    "captionvertalignment",
+    "cgms",
+    "childrenderorder",
+    "clipid",
+    "control",
+    "cursorposition",
+    "domain",
+    "drawingstyles",
+    "easefunction",
+    "fadeoutabovefocus",
+    "graphicalign",
+    "horizalign",
+    "horizalignment",
+    "horizfocusanimationstyle",
+    "horizfocusdirection",
+    "horizorigin",
+    "icontype",
+    "keyboarddomain",
+    "keylayouttype",
+    "layoutdirection",
+    "loaddisplaymode",
+    "loadstatus",
+    "maxtextlength",
+    "namedtextstyle",
+    "pinlength",
+    "playbackactionbuttonfocused",
+    "playbackactionbuttonselected",
+    "posterdisplaymode",
+    "remainzoomedabovefocus",
+    "rendertracking",
+    "rowfocusanimationstyle",
+    "seekmode",
+    "state",
+    "subtitleselectionpreferences",
+    "targetrects",
+    "texthorizalign",
+    "textvertalign",
+    "vertalign",
+    "vertalignment",
+    "vertfocusanimationstyle",
+    "vertfocusdirection",
+    "vertorigin",
+    "voiceentrytype",
+]);
+
+const GridCounts: ReadonlySet<string> = new Set(["numrows", "numcolumns"]);
 
 export class Field {
     // Observer collections are allocated lazily. A node like ContentNode registers ~100 default
@@ -267,7 +324,8 @@ export class Field {
         private readonly alwaysNotify: boolean = false,
         private readonly system: boolean = false,
         private hidden: boolean = false,
-        private valueRef: boolean = false
+        private valueRef: boolean = false,
+        private uri: boolean = false
     ) {
         this.value = this.convertValue(value);
         this.noteTransformDetach();
@@ -294,6 +352,11 @@ export class Field {
 
     isSystem() {
         return this.system;
+    }
+
+    /** Marks a string field declared with the `uri` type, which doesn't take `invalid`. */
+    markUri() {
+        this.uri = true;
     }
 
     isAlwaysNotify() {
@@ -324,7 +387,7 @@ export class Field {
     /**
      * Builds an independent Field with this one's metadata and value — every attribute travels by
      * construction, so a newly added one cannot silently vanish from a copy the way hand-passing the
-     * 7 positional constructor arguments dropped `valueRef`. A container value is copied so the new
+     * positional constructor arguments dropped `valueRef`. A container value is copied so the new
      * Field owns its storage (a by-ref field would otherwise hand the same AA to both
      * `orig.getRef()` and `clone.getRef()`). NOT carried: `container` and the observer collections.
      * @returns An independent Field with this field's name, type, flags and value.
@@ -334,7 +397,16 @@ export class Field {
             this.value instanceof RoAssociativeArray || this.value instanceof RoArray
                 ? this.value.deepCopy()
                 : this.value;
-        return new Field(this.name, owned, this.type, this.alwaysNotify, this.system, this.hidden, this.valueRef);
+        return new Field(
+            this.name,
+            owned,
+            this.type,
+            this.alwaysNotify,
+            this.system,
+            this.hidden,
+            this.valueRef,
+            this.uri
+        );
     }
 
     /**
@@ -467,12 +539,10 @@ export class Field {
     }
 
     canAcceptValue(value: BrsType) {
-        // Objects are allowed to be set to invalid.
-        const fieldIsObject = getValueKindFromFieldType(this.type) === ValueKind.Object;
+        if (isInvalid(value)) {
+            return this.valueForInvalid() !== undefined;
+        }
         if (
-            (fieldIsObject && isInvalid(value) && !this.keepsValueOnInvalid()) ||
-            // Invalid assigned to a scalar field is accepted and reset to the type default (see convertValue).
-            (isInvalid(value) && this.scalarDefault() !== undefined) ||
             (isAnyNumber(this.value) && isAnyNumber(value)) ||
             (isBrsString(this.value) && isBrsString(value)) ||
             (isBrsString(this.value) && isAnyNumber(value)) ||
@@ -672,6 +742,9 @@ export class Field {
     }
 
     private convertValue(value: BrsType) {
+        if (isInvalid(value)) {
+            value = this.valueForInvalid() ?? value;
+        }
         if (isAnyNumber(value) && value.kind !== getValueKindFromFieldType(this.type)) {
             if (isBoxedNumber(value)) {
                 value = value.unbox();
@@ -679,10 +752,6 @@ export class Field {
             value = this.convertNumber(value);
         } else if (isBrsBoolean(value) && this.type === FieldKind.String) {
             value = new BrsString(value.toBoolean() ? "1" : "0");
-        } else if (isInvalid(value) && this.scalarDefault() !== undefined) {
-            value = this.scalarDefault()!;
-        } else if (isInvalid(value) && this.type === FieldKind.StringArray) {
-            value = new RoArray([]);
         } else if (isBrsString(value) && this.type === FieldKind.Boolean) {
             value = BrsBoolean.from(value.getValue().toLowerCase() === "true");
         } else if (isBrsBoolean(value) && this.type === FieldKind.BoolArray) {
@@ -707,24 +776,27 @@ export class Field {
         return value;
     }
 
-    // A vector2d or vector2darray field keeps its value when invalid is assigned, as on a device.
-    private keepsValueOnInvalid(): boolean {
-        return this.type === FieldKind.Vector2D || this.type === FieldKind.Vector2DArray;
-    }
-
     /**
-     * The default a field is reset to when invalid is assigned to it, or undefined when the field keeps
-     * its value. A device resets number, boolean and time fields to the type default. It also resets
-     * string and floatarray fields declared by an app, but keeps the value of a built-in string field, since those
-     * include validated enums (horizAlign, loadDisplayMode) and uris, which the engine does not tell
-     * apart from plain strings. Other array, vector and color fields keep their value as well.
+     * The value an assignment of `invalid` stores: the type's default (not the declared one), or undefined when
+     * the field doesn't take `invalid` and keeps its value. DEVICE-MEASURED, `invalid-field-probe`.
      */
-    private scalarDefault(): BrsType | undefined {
+    valueForInvalid(): BrsType | undefined {
+        if (this.uri || (this.system && KeptOnInvalid.has(this.name.toLowerCase()))) {
+            return undefined;
+        }
         switch (this.type) {
+            case FieldKind.Vector2D:
+            case FieldKind.Vector2DArray:
+            case FieldKind.Rect2D:
+            case FieldKind.Function:
+            case FieldKind.Interface:
+            case FieldKind.Object:
+                return undefined;
             case FieldKind.String:
-                return this.system ? undefined : new BrsString("");
+                return new BrsString("");
             case FieldKind.Int32:
-                return new Int32(0);
+                // A grid has at least one row and one column.
+                return new Int32(this.system && GridCounts.has(this.name.toLowerCase()) ? 1 : 0);
             case FieldKind.Int64:
                 return new Int64(0);
             case FieldKind.Float:
@@ -734,10 +806,19 @@ export class Field {
                 return new Double(0);
             case FieldKind.Boolean:
                 return BrsBoolean.False;
+            case FieldKind.Color:
+                return new Int32(-1);
+            case FieldKind.IntArray:
             case FieldKind.FloatArray:
-                return this.system ? undefined : new RoArray([]);
+            case FieldKind.BoolArray:
+            case FieldKind.StringArray:
+                return new RoArray([]);
+            case FieldKind.ColorArray:
+                return new RoArray([new Int32(-1).box()]);
+            case FieldKind.TimeArray:
+                return new RoArray([new Double(0).box()]);
             default:
-                return undefined;
+                return BrsInvalid.Instance;
         }
     }
 
