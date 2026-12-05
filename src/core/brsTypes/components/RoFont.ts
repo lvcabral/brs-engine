@@ -15,6 +15,69 @@ import { BrsCanvas, BrsCanvasContext2D, MeasuredText } from "../interfaces/IfDra
  */
 const MeasureCacheLimit = 4096;
 
+/**
+ * Cap on the characters held by the memoized measurements of one font. Each entry keys on its full
+ * text, so a few thousand long texts (descriptions, scrolling paragraphs) would hold that much text
+ * in memory on top of the entry count limit.
+ */
+const MeasureCacheCharLimit = 1 << 20;
+
+const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+
+/**
+ * Finds the longest prefix of `text`, cut between user-perceived characters (never inside a
+ * surrogate pair, a flag, a joined emoji sequence or a base with its combining marks), whose
+ * `measure` is at most `maxWidth`. The whole text is assumed not to fit, and a prefix that does not
+ * fit is assumed to have no longer prefix that does. The search widens from the start, then halves,
+ * so it segments and measures text in proportion to the kept prefix, not to the whole text.
+ * Returns the prefix length in UTF-16 units and its measured width (the empty prefix's when none fits).
+ */
+function fitPrefix(text: string, maxWidth: number, measure: (prefix: string) => number) {
+    let width = measure("");
+    const segments = graphemes.segment(text)[Symbol.iterator]();
+    const cuts: number[] = []; // grapheme start offsets read so far; cuts[0] is the empty prefix
+    const cutAt = (i: number) => {
+        while (cuts.length <= i) {
+            const next = segments.next();
+            if (next.done) {
+                return text.length;
+            }
+            cuts.push(next.value.index);
+        }
+        return cuts[i];
+    };
+    // fit only grows on success, so `width` ends as the width of the final fit
+    const fitsAt = (i: number) => {
+        const cut = cutAt(i);
+        if (cut >= text.length) {
+            return false;
+        }
+        const prefixWidth = measure(text.slice(0, cut));
+        if (prefixWidth > maxWidth) {
+            return false;
+        }
+        width = prefixWidth;
+        return true;
+    };
+    let fit = 0;
+    let over = 1;
+    if (width <= maxWidth) {
+        while (fitsAt(over)) {
+            fit = over;
+            over *= 2;
+        }
+        while (fit + 1 < over) {
+            const mid = (fit + over) >> 1;
+            if (fitsAt(mid)) {
+                fit = mid;
+            } else {
+                over = mid;
+            }
+        }
+    }
+    return { length: cutAt(fit), width };
+}
+
 export class RoFont extends BrsComponent implements BrsValue {
     readonly kind = ValueKind.Object;
     private readonly family: string;
@@ -28,7 +91,7 @@ export class RoFont extends BrsComponent implements BrsValue {
      * family/size/bold/italic are immutable, so they need no part in the key).
      *
      * Measuring is the single most expensive thing the text path does — a canvas `font` assignment
-     * plus `measureText`, and for an ellipsized string one `measureText` per character removed — and
+     * plus `measureText`, and for an ellipsized string a binary search of `measureText` calls — and
      * it is asked the same question over and over: a `LayoutGroup` lays out by running its children
      * as *measurement* passes (`renderNode` with no draw target), and `Group.isDirty` is only cleared
      * on a real frame draw, so every such pass re-measured every label underneath it. Appending one
@@ -39,6 +102,8 @@ export class RoFont extends BrsComponent implements BrsValue {
      * Entries are returned as-is rather than copied, so callers must treat them as read-only.
      */
     private readonly measureCache = new Map<string, { width: number; text: string; ellipsized: boolean }>();
+    /** Characters of text held by `measureCache` entries, bounded by `MeasureCacheCharLimit`. */
+    private measureCacheChars = 0;
 
     // Constructor can only be used by RoFontRegistry()
     constructor(family: BrsString, size: Int32, bold: BrsBoolean, italic: BrsBoolean, metrics: FontMetrics) {
@@ -74,30 +139,29 @@ export class RoFont extends BrsComponent implements BrsValue {
         const ctx = this.canvas.getContext("2d", { alpha: false }) as BrsCanvasContext2D;
         ctx.font = this.toFontString();
         ctx.textBaseline = "top";
-        let measuredWidth = ctx.measureText(text).width;
-        let length = maxWidth ? Math.min(measuredWidth, maxWidth) : measuredWidth;
+        let width = ctx.measureText(text).width;
         let ellipsizedText = text;
         let ellipsized = false;
 
-        if (ellipsis && maxWidth && measuredWidth > maxWidth) {
-            // Ellipsize the text
-            let ellipsisWidth = ctx.measureText(ellipsis).width;
-            let truncatedText = text;
-
-            while (truncatedText.length > 0 && ctx.measureText(truncatedText).width + ellipsisWidth > maxWidth) {
-                truncatedText = truncatedText.slice(0, -1);
-            }
-
-            ellipsizedText = truncatedText + ellipsis;
-            length = ctx.measureText(ellipsizedText).width;
+        if (ellipsis && maxWidth && width > maxWidth) {
+            const fit = fitPrefix(text, maxWidth, (prefix) => ctx.measureText(prefix + ellipsis).width);
+            ellipsizedText = text.slice(0, fit.length) + ellipsis;
+            width = fit.width;
             ellipsized = true;
         }
+        // Text wider than the box, an ellipsis that does not fit on its own included, reports the box width.
+        const length = maxWidth ? Math.min(width, maxWidth) : width;
 
         const measured = { width: Math.round(length), text: ellipsizedText, ellipsized };
-        if (this.measureCache.size >= MeasureCacheLimit) {
+        if (
+            this.measureCache.size >= MeasureCacheLimit ||
+            this.measureCacheChars + text.length > MeasureCacheCharLimit
+        ) {
             this.measureCache.clear();
+            this.measureCacheChars = 0;
         }
         this.measureCache.set(cacheKey, measured);
+        this.measureCacheChars += text.length;
         return measured;
     }
 
