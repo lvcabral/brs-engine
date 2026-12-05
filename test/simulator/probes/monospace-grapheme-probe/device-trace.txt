@@ -1,0 +1,23 @@
+PROBE|plain|width= 200 |ellipsized=false
+PROBE|decomposed|width= 280 |ellipsized=false
+PROBE|precomposed|width= 240 |ellipsized=false
+PROBE|emoji|width= 240 |ellipsized=false
+PROBE|flag|width= 400 |ellipsized=false
+PROBE|cut-decomposed|width= 280 |ellipsized=false
+PROBE|cut-precomposed|width= 280 |ellipsized=false
+PROBE|cut-emoji|width= 280 |ellipsized=false
+PROBE|cut-flag|width= 280 |ellipsized=false
+PROBE|cut-ascii|width= 280 |ellipsized=false
+PROBE|label|ellipsized=false
+PROBE|rendered|plain|ellipsized=false
+PROBE|rendered|decomposed|ellipsized=false
+PROBE|rendered|precomposed|ellipsized=false
+PROBE|rendered|emoji|ellipsized=false
+PROBE|rendered|flag|ellipsized=false
+PROBE|rendered|cut-decomposed|ellipsized=true
+PROBE|rendered|cut-precomposed|ellipsized=true
+PROBE|rendered|cut-emoji|ellipsized=true
+PROBE|rendered|cut-flag|ellipsized=true
+PROBE|rendered|cut-ascii|ellipsized=true
+PROBE|rendered|label|ellipsized=true
+PROBE|done

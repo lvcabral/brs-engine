@@ -148,6 +148,47 @@ describe("MonospaceLabel node", () => {
         ).toBe("ab...");
     });
 
+    describe("non-ASCII text, laid out per UTF-8 byte as a device does (monospace-grapheme-probe)", () => {
+        const ACUTE = "\u0301";
+        const SMILE = "\u{1F600}";
+        const FLAG = "\u{1F1E7}\u{1F1F7}";
+
+        function monospace(text, width = 0) {
+            const label = SGNodeFactory.createNode("MonospaceLabel");
+            label.setValue("characterWidth", new Float(40));
+            label.setValue("width", new Float(width));
+            label.setValue("text", new BrsString(text));
+            return label;
+        }
+
+        /** The drawn glyphs as "text@cell" for 40 px cells. */
+        function cells(label) {
+            return captureGlyphs(label).map((g) => `${g.text}@${Math.floor(g.x / 40)}`);
+        }
+
+        test.each([
+            ["precomposed é", "Caf\u00e9X", ["C@0", "a@1", "f@2", "X@5"], 240],
+            ["decomposed é", `Cafe${ACUTE}X`, ["C@0", "a@1", "f@2", "e@3", "X@6"], 280],
+            ["an emoji", `A${SMILE}B`, ["A@0", "B@5"], 240],
+            ["a flag", `A${FLAG}B`, ["A@0", "B@9"], 400],
+        ])("gives every byte of %s a cell and draws only ASCII", (_name, text, glyphs, width) => {
+            const label = monospace(text);
+            expect(cells(label)).toEqual(glyphs);
+            expect(label.getMeasured().width).toBe(width);
+        });
+
+        test.each([
+            ["decomposed é", `e${ACUTE}`.repeat(12), ["e@0", "e@3", ".@4", ".@5", ".@6"]],
+            ["precomposed é", "\u00e9".repeat(12), [".@4", ".@5", ".@6"]],
+            ["an emoji cut mid-sequence", `A${SMILE}`.repeat(12), ["A@0", ".@1", ".@2", ".@3"]],
+            ["a flag", FLAG.repeat(12), [".@4", ".@5", ".@6"]],
+        ])("ellipsizes %s by bytes", (_name, text, glyphs) => {
+            const label = monospace(text, 280); // 7 cells: 4 bytes + "..."
+            expect(cells(label)).toEqual(glyphs);
+            expect(label.getValueJS("isTextEllipsized")).toBe(true);
+        });
+    });
+
     test("horizAlign offsets the whole run within an oversized width", () => {
         const make = (align) => {
             const label = SGNodeFactory.createNode("MonospaceLabel");
