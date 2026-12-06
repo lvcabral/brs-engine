@@ -2,8 +2,22 @@ const fs = require("fs");
 const path = require("path");
 const { createCanvas } = require("canvas");
 const brs = require("../../../packages/node/bin/brs.node");
-const { RoBitmap } = brs.types;
+const { RoBitmap, RoAssociativeArray, BrsString, Int32, BrsBoolean, RoRegion, sweepIdleTints } = brs.types;
 const { pixel, countReads } = require("../../testUtils/canvas");
+
+function bitmap(width, height) {
+    return new RoBitmap(
+        new RoAssociativeArray([
+            { name: new BrsString("width"), value: new Int32(width) },
+            { name: new BrsString("height"), value: new Int32(height) },
+            { name: new BrsString("alphaEnable"), value: BrsBoolean.True },
+        ])
+    );
+}
+
+function region(source, x, y, width, height) {
+    return new RoRegion(source, new Int32(x), new Int32(y), new Int32(width), new Int32(height));
+}
 
 describe("RoBitmap 9-patch parsing", () => {
     it("flags non 9-patch bitmaps and returns no patch sizes", () => {
@@ -203,7 +217,6 @@ describe("RoBitmap 9-patch parsing", () => {
 });
 
 describe("RoBitmap tint cache", () => {
-    const { RoAssociativeArray, BrsString, Int32, BrsBoolean, RoRegion, sweepIdleTints } = brs.types;
     const RED = 0xff0000ff;
     const GREEN = 0x00ff00ff;
     const BLUE = 0x0000ffff;
@@ -216,15 +229,9 @@ describe("RoBitmap tint cache", () => {
     }
 
     function whiteBitmap(size = 8, height = size) {
-        const bitmap = new RoBitmap(
-            new RoAssociativeArray([
-                { name: new BrsString("width"), value: new Int32(size) },
-                { name: new BrsString("height"), value: new Int32(height) },
-                { name: new BrsString("alphaEnable"), value: BrsBoolean.True },
-            ])
-        );
-        bitmap.clearCanvas(0xffffffff);
-        return bitmap;
+        const white = bitmap(size, height);
+        white.clearCanvas(0xffffffff);
+        return white;
     }
 
     function alternate(bitmap) {
@@ -285,10 +292,6 @@ describe("RoBitmap tint cache", () => {
             expect(pixel(bitmap.getRgbaCanvas(rgba))).toEqual([level, 0, 0, 255]);
         }
     });
-
-    function region(bitmap, x, y, width, height) {
-        return new RoRegion(bitmap, new Int32(x), new Int32(y), new Int32(width), new Int32(height));
-    }
 
     it("re-tints after a region of the bitmap is drawn tinted into it", () => {
         // Device-checked (test/simulator/probes/bitmap-tint-cache-probe, self.region).
@@ -431,6 +434,39 @@ describe("RoBitmap tint cache", () => {
         expect(pixel(red, 3, 3)).toEqual([255, 0, 0, 255]);
     });
 
+    describe("settings that leave the pixels alone keep the tinted copies", () => {
+        const { Interpreter } = brs;
+        const interpreter = new Interpreter();
+        const call = (object, method, ...args) => object.getMethod(method).call(interpreter, ...args);
+        const cases = [
+            [
+                "roRegion.Offset",
+                (bmp, rgn) => call(rgn, "offset", new Int32(4), new Int32(0), new Int32(0), new Int32(0)),
+            ],
+            ["roRegion.Set", (bmp, rgn) => call(rgn, "set", region(bmp, 8, 0, 8, 8))],
+            ["roRegion.SetPretranslation", (bmp, rgn) => call(rgn, "setPretranslation", new Int32(-4), new Int32(-4))],
+            ["roRegion.SetScaleMode", (bmp, rgn) => call(rgn, "setScaleMode", new Int32(1))],
+            ["roRegion.SetWrap", (bmp, rgn) => call(rgn, "setWrap", BrsBoolean.True)],
+            ["roRegion.SetAlphaEnable", (bmp, rgn) => call(rgn, "setAlphaEnable", BrsBoolean.False)],
+            ["roBitmap.SetAlphaEnable", (bmp) => call(bmp, "setAlphaEnable", BrsBoolean.False)],
+        ];
+        for (const [name, change] of cases) {
+            it(name, () => {
+                const bitmap = whiteBitmap(16, 8);
+                const rgn = region(bitmap, 0, 0, 8, 8);
+                const red = bitmap.getRgbaCanvas(RED);
+                const green = bitmap.getRgbaCanvas(GREEN);
+                const counter = countReads(bitmap);
+                change(bitmap, rgn);
+                expect(rgn.getRgbaCanvas(RED)).toBe(red);
+                expect(rgn.getRgbaCanvas(GREEN)).toBe(green);
+                expect(counter.reads).toBe(0);
+                expect(pixel(red)).toEqual([255, 0, 0, 255]);
+                expect(pixel(green)).toEqual([0, 255, 0, 255]);
+            });
+        }
+    });
+
     it("repaints an existing copy instead of adding a scratch canvas past the global budget", () => {
         // Each holds a scratch canvas and its source pixels: 2 x 4M of the 16M budget.
         const full = [whiteBitmap(2000), whiteBitmap(2000)];
@@ -448,5 +484,284 @@ describe("RoBitmap tint cache", () => {
         for (const bitmap of [...full, over]) {
             bitmap.dispose();
         }
+    });
+});
+
+describe("RoBitmap area tints for regions", () => {
+    const { drawRotatedObject } = brs.types;
+    const TINT = 0xc08040ff;
+
+    // Every pixel different, some translucent, so a shifted or missing neighbour shows up.
+    function atlas(width = 512, height = 256) {
+        const bmp = bitmap(width, height);
+        const ctx = bmp.getContext();
+        const image = ctx.createImageData(width, height);
+        for (let y = 0; y < height; y++) {
+            for (let x = 0; x < width; x++) {
+                const i = (y * width + x) * 4;
+                image.data.set([(x * 7) % 256, (y * 13) % 256, ((x + y) * 5) % 256, (x * y) % 3 ? 255 : 128], i);
+            }
+        }
+        ctx.putImageData(image, 0, 0);
+        bmp.makeDirty();
+        return bmp;
+    }
+
+    // What drawing the region from the whole tinted bitmap gives: the region of a bitmap holding those pixels, untinted.
+    function wholeTinted(source) {
+        const copy = bitmap(source.width, source.height);
+        copy.getContext().drawImage(source.getRgbaCanvas(TINT), 0, 0);
+        return copy;
+    }
+
+    function target() {
+        const bmp = bitmap(256, 256);
+        bmp.clearCanvas(0x404040ff);
+        return bmp;
+    }
+
+    function pixels(bmp) {
+        return bmp.getContext().getImageData(0, 0, bmp.width, bmp.height).data;
+    }
+
+    // Smooth scaling by a fraction samples from the area's origin rather than the bitmap's, which can round a
+    // channel 1 off (measured in brs-desktop too: under 0.05% of the pixels); everything else is exact.
+    const cases = [
+        ["at 1:1", { rect: [100, 60, 40, 30] }, (dst, rgn, rgba) => dst.drawImage(rgn, 20, 30, 1, 1, rgba)],
+        [
+            "scaled up, smooth",
+            { rect: [100, 60, 40, 30], smooth: true, rounding: 1 },
+            (dst, rgn, rgba) => dst.drawImage(rgn, 3, 5, 2.7, 3.1, rgba),
+        ],
+        [
+            "scaled down, smooth",
+            { rect: [64, 32, 200, 150], smooth: true },
+            (dst, rgn, rgba) => dst.drawImage(rgn, 9, 7, 0.23, 0.31, rgba),
+        ],
+        [
+            "mirrored",
+            { rect: [100, 60, 40, 30], smooth: true, rounding: 1 },
+            (dst, rgn, rgba) => dst.drawImage(rgn, 200, 90, -1.5, 1.5, rgba),
+        ],
+        [
+            "rotated, smooth",
+            { rect: [100, 60, 40, 30], smooth: true },
+            (dst, rgn, rgba) => drawRotatedObject(dst, rgn, 128, 64, 33, rgba),
+        ],
+        [
+            "past the bitmap's edge",
+            { rect: [490, 230, 64, 64], smooth: true, rounding: 1 },
+            (dst, rgn, rgba) => dst.drawImage(rgn, 10, 10, 1.7, 1.7, rgba),
+        ],
+        [
+            "at the bitmap's origin",
+            { rect: [0, 0, 24, 24] },
+            (dst, rgn, rgba) => dst.drawImage(rgn, 10, 10, 1, 1, rgba),
+        ],
+        [
+            "scaled by a whole number, smooth",
+            { rect: [100, 60, 40, 30], smooth: true },
+            (dst, rgn, rgba) => dst.drawImage(rgn, 3, 5, 2, 3, rgba),
+        ],
+        [
+            "with a negative width and height",
+            { rect: [180, 130, -80, -20] },
+            (dst, rgn, rgba) => dst.drawImage(rgn, 60, 50, 1, 1, rgba),
+        ],
+        [
+            "scaled far down, smooth",
+            { rect: [64, 32, 128, 128], smooth: true },
+            (dst, rgn, rgba) => dst.drawImage(rgn, 9, 7, 0.02, 0.02, rgba),
+        ],
+        [
+            "wrapping",
+            { rect: [480, 200, 64, 100], wrap: true },
+            (dst, rgn, rgba) => dst.drawImage(rgn, 10, 10, 1, 1, rgba),
+        ],
+    ];
+    for (const [name, { rect, smooth, wrap, rounding = 0 }, draw] of cases) {
+        it(`draws the same pixels as the whole tinted bitmap, ${name}`, () => {
+            const source = atlas();
+            const expected = target();
+            const reference = region(wholeTinted(source), ...rect);
+            const actual = target();
+            const rgn = region(source, ...rect);
+            for (const r of [reference, rgn]) {
+                r.scaleMode = smooth ? 1 : 0;
+                r.wrap = !!wrap;
+            }
+            draw(expected, reference, undefined);
+            draw(actual, rgn, TINT);
+            if (rounding === 0) {
+                expect(pixels(actual)).toEqual(pixels(expected));
+                return;
+            }
+            const [a, e] = [pixels(actual), pixels(expected)];
+            let largest = 0;
+            let changed = 0;
+            for (let i = 0; i < a.length; i++) {
+                largest = Math.max(largest, Math.abs(a[i] - e[i]));
+                changed += a[i] === e[i] ? 0 : 1;
+            }
+            expect(largest).toBeLessThanOrEqual(rounding);
+            expect(changed / a.length).toBeLessThan(0.01);
+        });
+    }
+
+    it("reads back only the area around the region", () => {
+        const source = atlas(2048, 1024);
+        const counter = countReads(source);
+        target().drawImage(region(source, 640, 320, 64, 64), 0, 0, 1, 1, TINT);
+        expect(counter.areas).toEqual([128 * 128]);
+    });
+
+    it("re-tints the area after the bitmap is drawn into", () => {
+        const source = atlas();
+        const rgn = region(source, 100, 60, 40, 30);
+        target().drawImage(rgn, 0, 0, 1, 1, TINT);
+        source.clearCanvas(0xffffffff);
+        const dst = target();
+        dst.drawImage(rgn, 0, 0, 1, 1, TINT);
+        expect(pixel(dst.getCanvas(), 5, 5)).toEqual([0xc0, 0x80, 0x40, 255]);
+    });
+
+    it("keeps the area tints of one bitmap within the bitmap's size", () => {
+        const source = atlas(1024, 512);
+        const dst = target();
+        for (let i = 0; i < 200; i++) {
+            dst.drawImage(region(source, (i * 61) % 960, (i * 37) % 448, 64, 64), 0, 0, 1, 1, TINT);
+            expect(source.areaTintPixels).toBeLessThanOrEqual(1024 * 512);
+        }
+        source.dispose();
+        expect(source.areaTintPixels).toBe(0);
+    });
+
+    it("tints the whole bitmap once instead of cycling through more areas than fit", () => {
+        // 64 distinct 32x32 tiles: each pads to a 96x96 area, far more than a 256x256 bitmap's worth.
+        const source = atlas(256, 256);
+        const dst = target();
+        const tiles = [];
+        for (let i = 0; i < 64; i++) {
+            tiles.push(region(source, (i % 8) * 32, Math.floor(i / 8) * 32, 32, 32));
+        }
+        for (const tile of tiles) {
+            dst.drawImage(tile, 0, 0, 1, 1, TINT);
+        }
+        expect(source.areaTintPixels).toBeLessThanOrEqual(256 * 256);
+        const counter = countReads(source);
+        for (let frame = 0; frame < 3; frame++) {
+            for (const tile of tiles) {
+                dst.drawImage(tile, 0, 0, 1, 1, TINT);
+            }
+        }
+        expect(counter.reads).toBe(0);
+    });
+
+    it("draws a region from the whole bitmap's tint when it already has it", () => {
+        const source = atlas();
+        source.getRgbaCanvas(TINT);
+        target().drawImage(region(source, 100, 60, 40, 30), 0, 0, 1, 1, TINT);
+        expect(source.areaTints).toBeUndefined();
+    });
+
+    it("tints the whole bitmap for a smooth draw scaled below the area's padding", () => {
+        for (const smooth of [true, false]) {
+            const source = atlas();
+            const rgn = region(source, 100, 60, 40, 30);
+            rgn.scaleMode = smooth ? 1 : 0;
+            target().drawImage(rgn, 0, 0, 0.02, 0.02, TINT);
+            expect(source.areaTints?.size).toBe(smooth ? undefined : 1);
+        }
+    });
+
+    it("releases idle area tints, and makes room for new areas with them", () => {
+        let now = performance.now() + 1e7;
+        sweepIdleTints(now);
+        const source = atlas(256, 256);
+        const dst = target();
+        // Seven 96x96 areas fill the 256x256 budget.
+        const first = [];
+        for (let i = 0; i < 7; i++) {
+            first.push(region(source, (i % 4) * 64 + 32, Math.floor(i / 4) * 128 + 32, 32, 32));
+        }
+        for (const tile of first) {
+            dst.drawImage(tile, 0, 0, 1, 1, TINT);
+        }
+        const caches = [...source.areaTints.values()];
+        expect(caches.length).toBe(7);
+        now += 2000;
+        sweepIdleTints(now);
+        // The sweep released every copy, the first ones included.
+        for (const cache of caches) {
+            expect(cache.entries.size).toBe(0);
+        }
+        // An area at a new place replaces idle ones rather than falling back to the whole bitmap.
+        dst.drawImage(region(source, 200, 200, 32, 32), 0, 0, 1, 1, TINT);
+        expect(source.tints).toBeUndefined();
+        expect(source.areaTints.size).toBeLessThanOrEqual(7);
+        source.dispose();
+    });
+
+    it("tints a region covering most of its bitmap with the whole bitmap", () => {
+        const source = atlas(128, 128);
+        target().drawImage(region(source, 8, 8, 100, 100), 0, 0, 1, 1, TINT);
+        expect(source.areaTints).toBeUndefined();
+        expect(source.tints).toBeDefined();
+    });
+
+    it("keeps an atlas's area copies within half the global budget, leaving the rest to others", () => {
+        // Release what earlier tests left, so only this test's copies count in the global budget.
+        sweepIdleTints(performance.now() + 1e8);
+        const source = atlas(2048, 1024);
+        const dst = target();
+        const tiles = [];
+        for (let i = 0; i < 128; i++) {
+            tiles.push(region(source, (i % 32) * 64, Math.floor(i / 32) * 256, 64, 64));
+        }
+        const colors = [0xff0000ff, 0x00ff00ff, 0x0000ffff, 0xffff00ff, 0xff00ffff, 0x00ffffff, 0xff8000ff, 0x8000ffff];
+        for (let pass = 0; pass < 2; pass++) {
+            for (const color of colors) {
+                for (const tile of tiles) {
+                    dst.drawImage(tile, 0, 0, 1, 1, color);
+                }
+            }
+        }
+        let copies = 0;
+        for (const cache of source.areaTints.values()) {
+            copies += cache.entries.size * cache.pixels;
+        }
+        expect(copies).toBeLessThanOrEqual(8_000_000);
+        // A bitmap first tinted two ways after the atlas still gets a copy of each.
+        const other = bitmap(512, 512);
+        for (let i = 0; i < 4; i++) {
+            other.getRgbaCanvas(i % 2 ? 0x80ff80ff : 0xff8080ff);
+        }
+        expect(other.tints.entries.size).toBe(2);
+        source.dispose();
+        other.dispose();
+    });
+
+    it("repaints only the whole tint when a bitmap whose areas overflowed changes", () => {
+        // 40 tiles pad to more areas than a 512x512 bitmap's worth, so the last ones use the whole tint.
+        const source = atlas(512, 512);
+        const dst = target();
+        const tiles = [];
+        for (let i = 0; i < 40; i++) {
+            tiles.push(region(source, (i % 16) * 32, Math.floor(i / 16) * 32, 32, 32));
+        }
+        const frame = () => {
+            for (const tile of tiles) {
+                dst.drawImage(tile, 0, 0, 1, 1, TINT);
+            }
+        };
+        frame();
+        expect(source.tints).toBeDefined();
+        const counter = countReads(source);
+        for (let i = 0; i < 3; i++) {
+            source.makeDirty();
+            frame();
+        }
+        expect(counter.reads).toBe(3);
+        source.dispose();
     });
 });

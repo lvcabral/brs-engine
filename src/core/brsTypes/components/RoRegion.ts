@@ -6,6 +6,7 @@ import { Interpreter } from "../../interpreter";
 import { RuntimeError, RuntimeErrorDetail } from "../../error/BrsError";
 import { Int32 } from "../Int32";
 import { RoBitmap } from "./RoBitmap";
+import { TintCache } from "./TintCache";
 import { RoScreen } from "./RoScreen";
 import {
     BrsCanvas,
@@ -164,7 +165,6 @@ export class RoRegion extends BrsComponent implements BrsValue, BrsDraw2D {
                 this.y = newY;
             }
         }
-        this.bitmap.makeDirty();
         // TODO: Check what is the effect on collision parameters
     }
 
@@ -217,6 +217,17 @@ export class RoRegion extends BrsComponent implements BrsValue, BrsDraw2D {
             return this.bitmap.getRgbaCanvas(rgba);
         }
         return this.bitmap.getCanvas();
+    }
+
+    /**
+     * The tints of the region's area of its bitmap, or `undefined` to tint the whole bitmap.
+     * `smoothScale` gives the draw's smallest scale when it is smoothed.
+     */
+    getAreaTint(rgba: number, smoothScale?: () => number): TintCache | undefined {
+        if (this.wrap || !(this.bitmap instanceof RoBitmap)) {
+            return undefined;
+        }
+        return this.bitmap.getAreaTint(rgba, this.x, this.y, this.width, this.height, smoothScale);
     }
 
     setCanvasAlpha(alphaEnable: boolean) {
@@ -512,7 +523,6 @@ export class RoRegion extends BrsComponent implements BrsValue, BrsDraw2D {
                 this.wrap = srcRegion.wrap;
                 this.collisionCircle = srcRegion.collisionCircle;
                 this.collisionRect = srcRegion.collisionRect;
-                this.bitmap.makeDirty();
                 return BrsInvalid.Instance;
             },
         });
@@ -591,7 +601,6 @@ export class RoRegion extends BrsComponent implements BrsValue, BrsDraw2D {
             impl: (_: Interpreter, translationX: Int32, translationY: Int32) => {
                 this.translationX = translationX.getValue();
                 this.translationY = translationY.getValue();
-                this.bitmap.makeDirty();
                 return BrsInvalid.Instance;
             },
         });
@@ -606,7 +615,6 @@ export class RoRegion extends BrsComponent implements BrsValue, BrsDraw2D {
             },
             impl: (_: Interpreter, scaleMode: Int32) => {
                 this.scaleMode = scaleMode.getValue();
-                this.bitmap.makeDirty();
                 return BrsInvalid.Instance;
             },
         });
@@ -635,7 +643,6 @@ export class RoRegion extends BrsComponent implements BrsValue, BrsDraw2D {
             },
             impl: (_: Interpreter, wrap: BrsBoolean) => {
                 this.wrap = wrap.toBoolean();
-                this.bitmap.makeDirty();
                 return BrsInvalid.Instance;
             },
         });

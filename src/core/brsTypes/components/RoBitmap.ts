@@ -18,10 +18,32 @@ import {
     releaseCanvas,
     rgbaIntToHex,
 } from "../interfaces/IfDraw2D";
-import { TintCache } from "./TintCache";
+import { TintCache, TintGroup } from "./TintCache";
 import { BrsDevice } from "../../device/BrsDevice";
 import { DecodedImage, decodeImage, imageMimeType } from "../../device/ImageDecoder";
 import { GraphicsTexture, nextAddress, registerTexture, unregisterTexture } from "../../device/Graphics";
+
+/** Pixels each side of a region that an area tint includes, and the grid its edges are aligned to. */
+const AREA_MARGIN = 32;
+const AREA_GRID = 32;
+/** A region whose area is more than 1/AREA_MAX_SHARE of its bitmap is tinted with the whole bitmap. */
+const AREA_MAX_SHARE = 4;
+/** Base for packing an area's edges, in grid cells, into one numeric key (bitmaps up to 8192 cells a side). */
+const AREA_KEY_BASE = 8192;
+
+/** An area edge in grid cells: edges are on the grid except where clamped to the bitmap's, which rounds up apart. */
+function areaCell(edge: number): number {
+    return Math.ceil(edge / AREA_GRID);
+}
+
+/** The grid-aligned span of an area tint along one axis, padding a region from `start` by `size` (may be negative). */
+function areaSpan(start: number, size: number, limit: number): [number, number] {
+    const low = Math.min(start, start + size);
+    return [
+        Math.max(0, Math.floor((low - AREA_MARGIN) / AREA_GRID) * AREA_GRID),
+        Math.min(limit, Math.ceil((low + Math.abs(size) + AREA_MARGIN) / AREA_GRID) * AREA_GRID),
+    ];
+}
 
 /** Parsed 9-patch (`.9.png`) layout, in source-pixel units (excluding the 1px marker border). */
 export interface NinePatch {
@@ -49,6 +71,14 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
     private alphaEnable: boolean;
     /** Tinted copies of this bitmap, made on its first tinted draw. */
     private tints?: TintCache;
+    /** Tints of areas around regions, keyed by area. See `getAreaTint`. */
+    private areaTints?: Map<number, TintCache>;
+    /** Pixels the area tints cover, one area each; kept within the bitmap's own size. */
+    private areaTintPixels = 0;
+    /** The copies of every area tint, which share one budget. */
+    private readonly areaCopies: TintGroup = { pixels: 0 };
+    /** Bumped on every pixel write; each tint cache compares it when used. */
+    private readonly pixelVersion = { version: 0 };
     scaleMode: number;
     readonly address: string = nextAddress();
     /** This bitmap's entry in the texture-memory registry (developer mode only). */
@@ -165,8 +195,74 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
     }
 
     getRgbaCanvas(rgba: number): BrsCanvas {
-        this.tints ??= new TintCache(this.canvas, this.context);
+        this.tints ??= new TintCache(this.canvas, this.context, this.pixelVersion);
         return this.tints.get(rgba);
+    }
+
+    /**
+     * Returns the tints of the area around a region of this bitmap, so a region of an atlas is tinted without tinting
+     * the whole atlas; the area's origin is the cache's `x`/`y`. The area pads the region and is aligned to a grid,
+     * so filtering and mipmaps sample the same neighbouring pixels a draw from the whole tinted bitmap does.
+     * `smoothScale` gives the draw's smallest scale when it is smoothed.
+     * Returns `undefined` to tint the whole bitmap instead: when the whole bitmap has this tint or drew with it lately (so
+     * a bitmap redrawn every frame repaints one whole tint, not every area and the whole tint too), for a region
+     * covering a large part of it, for a smoothed draw scaled below 1/AREA_MARGIN (its mipmaps would sample past the
+     * padding), and when a new area would not fit next to the areas in use.
+     */
+    getAreaTint(
+        rgba: number,
+        x: number,
+        y: number,
+        width: number,
+        height: number,
+        smoothScale?: () => number
+    ): TintCache | undefined {
+        if (this.tints?.inUse(rgba)) {
+            return undefined;
+        }
+        const [left, right] = areaSpan(x, width, this.width);
+        const [top, bottom] = areaSpan(y, height, this.height);
+        const pixels = (right - left) * (bottom - top);
+        const budget = this.width * this.height;
+        if (right <= left || bottom <= top || pixels * AREA_MAX_SHARE > budget) {
+            return undefined;
+        }
+        if (smoothScale && smoothScale() * AREA_MARGIN < 1) {
+            return undefined;
+        }
+        const key =
+            ((areaCell(left) * AREA_KEY_BASE + areaCell(top)) * AREA_KEY_BASE + areaCell(right)) * AREA_KEY_BASE +
+            areaCell(bottom);
+        this.areaTints ??= new Map();
+        let cache = this.areaTints.get(key);
+        if (!cache) {
+            if (this.areaTintPixels + pixels > budget && !this.releaseIdleAreas(budget - pixels)) {
+                // The areas in use already add up to the bitmap's size. Evicting one would make the draws that use
+                // it re-tint it, and so on around the set every frame; one whole tint costs no more than these
+                // areas and is then reused.
+                return undefined;
+            }
+            const rect = { x: left, y: top, width: right - left, height: bottom - top };
+            cache = new TintCache(this.canvas, this.context, this.pixelVersion, { rect, group: this.areaCopies });
+            this.areaTints.set(key, cache);
+            this.areaTintPixels += pixels;
+        }
+        return cache;
+    }
+
+    /** Releases area tints unused for a while, until they fit in `limit` pixels. */
+    private releaseIdleAreas(limit: number): boolean {
+        for (const [key, cache] of this.areaTints!) {
+            if (this.areaTintPixels <= limit) {
+                break;
+            }
+            if (cache.isIdle()) {
+                cache.release();
+                this.areaTintPixels -= cache.pixels;
+                this.areaTints!.delete(key);
+            }
+        }
+        return this.areaTintPixels <= limit;
     }
 
     setCanvasAlpha(enable: boolean) {
@@ -174,7 +270,6 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
         if (this.texture) {
             this.texture.alpha = enable;
         }
-        this.makeDirty();
     }
 
     getCanvasAlpha(): boolean {
@@ -185,8 +280,9 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
         return this.drawable;
     }
 
+    /** Only for pixel writes - games change region/alpha settings around every atlas draw, which don't touch pixels */
     makeDirty() {
-        this.tints?.markStale();
+        this.pixelVersion.version++;
     }
 
     finishDraw(): void {
@@ -211,6 +307,13 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
         }
         releaseCanvas(this.canvas);
         this.tints?.release();
+        if (this.areaTints) {
+            for (const cache of this.areaTints.values()) {
+                cache.release();
+            }
+            this.areaTints.clear();
+            this.areaTintPixels = 0;
+        }
     }
 
     /** Returns the parsed 9-patch layout, or `undefined` for non 9-patch bitmaps. */
