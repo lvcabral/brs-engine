@@ -97,9 +97,15 @@ export function sweepIdleTints(now = performance.now()) {
     }
 }
 
-/** The copies of every area cache of one surface, which share the `AREA_MAX_PIXELS` budget. */
+/** Pixels held by the copies of every area cache of one surface. */
 export interface TintGroup {
     pixels: number;
+}
+
+/** The part of a surface an area cache tints, and the group its copies count in. */
+export interface TintArea {
+    rect: Rect;
+    group: TintGroup;
 }
 
 /** A counter its owner bumps whenever the surface's pixels or size change. Kept apart from the owner, so a cache
@@ -126,10 +132,9 @@ interface TintEntry {
  * becomes the tint's copy when it is drawn again before another tint takes it.
  * The surface's pixels are kept between tints only while it is painted with two tints between changes.
  *
- * An area cache shares `AREA_MAX_PIXELS` with the surface's other area caches, its first copy included.
- * As for a whole surface, its first copy is left out of the global budget: the first copies of a surface's areas
- * add up to at most the surface's size. The sweep releases all of an idle area cache's copies, the first included:
- * a bitmap can have many area caches, and nothing else would free their first copies.
+ * An area cache's copies, its first included, count in its group's `AREA_MAX_PIXELS`; its first copy stays out of
+ * the global budget, as a whole surface's does. The sweep releases all of an idle area cache's copies, the first
+ * included: a bitmap can have many area caches, and nothing else would free their first copies.
  */
 export class TintCache {
     private readonly entries = new Map<number, TintEntry>();
@@ -155,16 +160,12 @@ export class TintCache {
     /** The surface's `version` the current epoch's copies are painted from. */
     private seenVersion: number;
 
-    /**
-     * `area` limits the copies to that part of the surface; they are then the area's size, at its origin. Its copies
-     * count in `group`, with those of the surface's other areas.
-     */
+    /** `area` limits the copies to that part of the surface; they are then the area's size, at its origin. */
     constructor(
         private readonly surface: BrsCanvas,
         private readonly context: BrsCanvasContext2D,
         private readonly surfaceVersion: SurfaceVersion,
-        private readonly area?: Rect,
-        private readonly group?: TintGroup
+        private readonly area?: TintArea
     ) {
         this.seenVersion = surfaceVersion.version;
     }
@@ -233,13 +234,14 @@ export class TintCache {
      */
     trim(now: number) {
         const idleSince = now - IDLE_MS;
-        let latest: TintEntry | undefined;
-        for (const entry of this.entries.values()) {
-            if (!latest || entry.lastUsed > latest.lastUsed) {
-                latest = entry;
+        let kept: TintEntry | undefined;
+        if (!this.area) {
+            for (const entry of this.entries.values()) {
+                if (!kept || entry.lastUsed > kept.lastUsed) {
+                    kept = entry;
+                }
             }
         }
-        const kept = this.area ? undefined : latest;
         for (const [key, entry] of this.entries) {
             if (entry !== kept && entry.lastUsed < idleSince) {
                 releaseCanvas(entry.canvas);
@@ -260,19 +262,19 @@ export class TintCache {
 
     /** The origin of the copies in the surface: the area's, or 0,0 for the whole surface. */
     get x(): number {
-        return this.area?.x ?? 0;
+        return this.area?.rect.x ?? 0;
     }
 
     get y(): number {
-        return this.area?.y ?? 0;
+        return this.area?.rect.y ?? 0;
     }
 
     private get width(): number {
-        return this.area?.width ?? this.surface.width;
+        return this.area?.rect.width ?? this.surface.width;
     }
 
     private get height(): number {
-        return this.area?.height ?? this.surface.height;
+        return this.area?.rect.height ?? this.surface.height;
     }
 
     get pixels(): number {
@@ -285,8 +287,8 @@ export class TintCache {
         if (this.entries.size >= MAX_ENTRIES) {
             return false;
         }
-        if (this.group) {
-            return this.group.pixels + pixels <= AREA_MAX_PIXELS;
+        if (this.area) {
+            return this.area.group.pixels + pixels <= AREA_MAX_PIXELS;
         }
         return pixels === 0 ? this.entries.size === 0 : (this.entries.size + 1) * pixels <= MAX_PIXELS;
     }
@@ -402,9 +404,9 @@ export class TintCache {
         const held = copies * pixels;
         heldPixels += held - this.held;
         this.held = held;
-        if (this.group) {
+        if (this.area) {
             const grouped = this.entries.size * pixels;
-            this.group.pixels += grouped - this.grouped;
+            this.area.group.pixels += grouped - this.grouped;
             this.grouped = grouped;
         }
         if (held > 0 || (this.area && this.entries.size > 0)) {

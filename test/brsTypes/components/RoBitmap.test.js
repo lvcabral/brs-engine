@@ -2,8 +2,22 @@ const fs = require("fs");
 const path = require("path");
 const { createCanvas } = require("canvas");
 const brs = require("../../../packages/node/bin/brs.node");
-const { RoBitmap } = brs.types;
+const { RoBitmap, RoAssociativeArray, BrsString, Int32, BrsBoolean, RoRegion, sweepIdleTints } = brs.types;
 const { pixel, countReads } = require("../../testUtils/canvas");
+
+function bitmap(width, height) {
+    return new RoBitmap(
+        new RoAssociativeArray([
+            { name: new BrsString("width"), value: new Int32(width) },
+            { name: new BrsString("height"), value: new Int32(height) },
+            { name: new BrsString("alphaEnable"), value: BrsBoolean.True },
+        ])
+    );
+}
+
+function region(source, x, y, width, height) {
+    return new RoRegion(source, new Int32(x), new Int32(y), new Int32(width), new Int32(height));
+}
 
 describe("RoBitmap 9-patch parsing", () => {
     it("flags non 9-patch bitmaps and returns no patch sizes", () => {
@@ -203,7 +217,6 @@ describe("RoBitmap 9-patch parsing", () => {
 });
 
 describe("RoBitmap tint cache", () => {
-    const { RoAssociativeArray, BrsString, Int32, BrsBoolean, RoRegion, sweepIdleTints } = brs.types;
     const RED = 0xff0000ff;
     const GREEN = 0x00ff00ff;
     const BLUE = 0x0000ffff;
@@ -216,15 +229,9 @@ describe("RoBitmap tint cache", () => {
     }
 
     function whiteBitmap(size = 8, height = size) {
-        const bitmap = new RoBitmap(
-            new RoAssociativeArray([
-                { name: new BrsString("width"), value: new Int32(size) },
-                { name: new BrsString("height"), value: new Int32(height) },
-                { name: new BrsString("alphaEnable"), value: BrsBoolean.True },
-            ])
-        );
-        bitmap.clearCanvas(0xffffffff);
-        return bitmap;
+        const white = bitmap(size, height);
+        white.clearCanvas(0xffffffff);
+        return white;
     }
 
     function alternate(bitmap) {
@@ -285,10 +292,6 @@ describe("RoBitmap tint cache", () => {
             expect(pixel(bitmap.getRgbaCanvas(rgba))).toEqual([level, 0, 0, 255]);
         }
     });
-
-    function region(bitmap, x, y, width, height) {
-        return new RoRegion(bitmap, new Int32(x), new Int32(y), new Int32(width), new Int32(height));
-    }
 
     it("re-tints after a region of the bitmap is drawn tinted into it", () => {
         // Device-checked (test/simulator/probes/bitmap-tint-cache-probe, self.region).
@@ -485,19 +488,8 @@ describe("RoBitmap tint cache", () => {
 });
 
 describe("RoBitmap area tints for regions", () => {
-    const { RoAssociativeArray, BrsString, Int32, BrsBoolean, RoRegion, sweepIdleTints } = brs.types;
     const { drawRotatedObject } = brs.types;
     const TINT = 0xc08040ff;
-
-    function bitmap(width, height) {
-        return new RoBitmap(
-            new RoAssociativeArray([
-                { name: new BrsString("width"), value: new Int32(width) },
-                { name: new BrsString("height"), value: new Int32(height) },
-                { name: new BrsString("alphaEnable"), value: BrsBoolean.True },
-            ])
-        );
-    }
 
     // Every pixel different, some translucent, so a shifted or missing neighbour shows up.
     function atlas(width = 512, height = 256) {
@@ -520,10 +512,6 @@ describe("RoBitmap area tints for regions", () => {
         const copy = bitmap(source.width, source.height);
         copy.getContext().drawImage(source.getRgbaCanvas(TINT), 0, 0);
         return copy;
-    }
-
-    function region(bmp, x, y, width, height) {
-        return new RoRegion(bmp, new Int32(x), new Int32(y), new Int32(width), new Int32(height));
     }
 
     function target() {
@@ -622,15 +610,9 @@ describe("RoBitmap area tints for regions", () => {
 
     it("reads back only the area around the region", () => {
         const source = atlas(2048, 1024);
-        const ctx = source.getContext();
-        const read = ctx.getImageData.bind(ctx);
-        const sizes = [];
-        ctx.getImageData = (x, y, w, h) => {
-            sizes.push(w * h);
-            return read(x, y, w, h);
-        };
+        const counter = countReads(source);
         target().drawImage(region(source, 640, 320, 64, 64), 0, 0, 1, 1, TINT);
-        expect(sizes).toEqual([128 * 128]);
+        expect(counter.areas).toEqual([128 * 128]);
     });
 
     it("re-tints the area after the bitmap is drawn into", () => {

@@ -243,7 +243,7 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
                 return undefined;
             }
             const rect = { x: left, y: top, width: right - left, height: bottom - top };
-            cache = new TintCache(this.canvas, this.context, this.pixelVersion, rect, this.areaCopies);
+            cache = new TintCache(this.canvas, this.context, this.pixelVersion, { rect, group: this.areaCopies });
             this.areaTints.set(key, cache);
             this.areaTintPixels += pixels;
         }

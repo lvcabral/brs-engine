@@ -10,9 +10,10 @@ function pixel(canvas, x = 0, y = 0) {
 function countReads(surface) {
     const ctx = surface.getContext();
     const read = ctx.getImageData.bind(ctx);
-    const counter = { reads: 0 };
+    const counter = { reads: 0, areas: [] };
     ctx.getImageData = (...args) => {
         counter.reads++;
+        counter.areas.push(args[2] * args[3]);
         return read(...args);
     };
     return counter;

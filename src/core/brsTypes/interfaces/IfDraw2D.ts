@@ -1437,11 +1437,11 @@ export function drawObjectToComponent(
         const allowWrap = component instanceof RoCompositor || object instanceof RoRegion;
 
         const chunks = getDrawChunks(destOffset, allowWrap, object, x, y, scaleX, scaleY);
+        const areaX = areaTint?.x ?? 0;
+        const areaY = areaTint?.y ?? 0;
         for (const chunk of chunks) {
-            if (areaTint) {
-                chunk.sx -= areaTint.x;
-                chunk.sy -= areaTint.y;
-            }
+            chunk.sx -= areaX;
+            chunk.sy -= areaY;
             if (!alphaEnable) {
                 // Use the chunk's own (already-signed) dw/dh, not sw/sh * scaleX/scaleY: a wrap
                 // sub-chunk's sw/sh (eg. missingHorizontal) aren't the same value its dw/dh are

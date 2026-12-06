@@ -41,6 +41,11 @@ export class RoAnimatedImage extends BrsComponent implements BrsValue, BrsDraw2D
     private frameCanvas?: BrsCanvas;
     /** Tinted copies of the frame, made on the first tinted draw. */
     private tints?: TintCache;
+    /** Bumped when the frame source renders a new frame. Kept apart from the source, so the tint cache doesn't
+     *  keep its decoded frames alive. */
+    private readonly frameVersion = { version: 0 };
+    /** The frame source's `version` last seen by `renderFrame`. */
+    private renderedVersion = -1;
     /** True once `setFrameSource`/`renderAtElapsed` (the SceneGraph `AnimatedImage` node's entry
      *  points) has been called — see `refreshFrame`'s doc comment. */
     private sgDriven = false;
@@ -115,13 +120,11 @@ export class RoAnimatedImage extends BrsComponent implements BrsValue, BrsDraw2D
 
     getRgbaCanvas(rgba: number): BrsCanvas {
         const canvas = this.getCanvas();
-        const source = this.frameSource;
-        if (canvas === noFrame || !source) {
+        if (canvas === noFrame || !this.frameSource) {
             return canvas;
         }
-        // A frame source renders every frame onto the same canvas, bumping its `version`, so the cache lives
-        // until the source changes.
-        this.tints ??= new TintCache(canvas, canvas.getContext("2d") as BrsCanvasContext2D, source);
+        // A frame source renders every frame onto the same canvas, so the cache lives until the source changes.
+        this.tints ??= new TintCache(canvas, canvas.getContext("2d") as BrsCanvasContext2D, this.frameVersion);
         return this.tints.get(rgba);
     }
 
@@ -182,6 +185,7 @@ export class RoAnimatedImage extends BrsComponent implements BrsValue, BrsDraw2D
         this.frameCanvas = undefined;
         this.tints?.release();
         this.tints = undefined;
+        this.renderedVersion = -1;
     }
 
     /** Renders the current playback frame, if content is loaded and playing.
@@ -222,9 +226,13 @@ export class RoAnimatedImage extends BrsComponent implements BrsValue, BrsDraw2D
         }
     }
 
-    /** Renders the frame visible at `elapsedMs`; the tint cache sees the change through the source's `version`. */
+    /** Renders the frame visible at `elapsedMs`, bumping `frameVersion` when it changed the canvas. */
     private renderFrame(source: AnimatedFrameSource, elapsedMs: number) {
         this.frameCanvas = source.renderAt(elapsedMs);
+        if (source.version !== this.renderedVersion) {
+            this.renderedVersion = source.version;
+            this.frameVersion.version++;
+        }
     }
 
     /**
