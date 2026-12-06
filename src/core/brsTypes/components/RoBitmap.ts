@@ -18,7 +18,7 @@ import {
     releaseCanvas,
     rgbaIntToHex,
 } from "../interfaces/IfDraw2D";
-import { TintCache } from "./TintCache";
+import { TintCache, TintGroup } from "./TintCache";
 import { BrsDevice } from "../../device/BrsDevice";
 import { DecodedImage, decodeImage, imageMimeType } from "../../device/ImageDecoder";
 import { GraphicsTexture, nextAddress, registerTexture, unregisterTexture } from "../../device/Graphics";
@@ -73,6 +73,10 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
     private tints?: TintCache;
     /** Tints of areas around regions, keyed by area. See `getAreaTint`. */
     private areaTints?: Map<number, TintCache>;
+    /** Pixels the area tints cover, one area each; kept within the bitmap's own size. */
+    private areaTintPixels = 0;
+    /** The copies of every area tint, which share one budget. */
+    private readonly areaCopies: TintGroup = { pixels: 0 };
     /** Bumped on every pixel write; each tint cache compares it when used. */
     private readonly pixelVersion = { version: 0 };
     scaleMode: number;
@@ -200,7 +204,8 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
      * the whole atlas; the area's origin is the cache's `x`/`y`. The area pads the region and is aligned to a grid,
      * so filtering and mipmaps sample the same neighbouring pixels a draw from the whole tinted bitmap does.
      * `smoothScale` gives the draw's smallest scale when it is smoothed.
-     * Returns `undefined` to tint the whole bitmap instead: when the whole bitmap already has this tint, for a region
+     * Returns `undefined` to tint the whole bitmap instead: when the whole bitmap has this tint or drew with it lately (so
+     * a bitmap redrawn every frame repaints one whole tint, not every area and the whole tint too), for a region
      * covering a large part of it, for a smoothed draw scaled below 1/AREA_MARGIN (its mipmaps would sample past the
      * padding), and when a new area would not fit next to the areas in use.
      */
@@ -212,7 +217,7 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
         height: number,
         smoothScale?: () => number
     ): TintCache | undefined {
-        if (this.tints?.has(rgba)) {
+        if (this.tints?.inUse(rgba)) {
             return undefined;
         }
         const [left, right] = areaSpan(x, width, this.width);
@@ -238,35 +243,26 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
                 return undefined;
             }
             const rect = { x: left, y: top, width: right - left, height: bottom - top };
-            cache = new TintCache(this.canvas, this.context, this.pixelVersion, rect);
+            cache = new TintCache(this.canvas, this.context, this.pixelVersion, rect, this.areaCopies);
             this.areaTints.set(key, cache);
+            this.areaTintPixels += pixels;
         }
         return cache;
     }
 
-    /** Pixels the area tints cover, one area each; kept within the bitmap's own size. */
-    private get areaTintPixels(): number {
-        let pixels = 0;
-        for (const cache of this.areaTints?.values() ?? []) {
-            pixels += cache.pixels;
-        }
-        return pixels;
-    }
-
     /** Releases area tints unused for a while, until they fit in `limit` pixels. */
     private releaseIdleAreas(limit: number): boolean {
-        let pixels = this.areaTintPixels;
         for (const [key, cache] of this.areaTints!) {
-            if (pixels <= limit) {
+            if (this.areaTintPixels <= limit) {
                 break;
             }
             if (cache.isIdle()) {
                 cache.release();
-                pixels -= cache.pixels;
+                this.areaTintPixels -= cache.pixels;
                 this.areaTints!.delete(key);
             }
         }
-        return pixels <= limit;
+        return this.areaTintPixels <= limit;
     }
 
     setCanvasAlpha(enable: boolean) {
@@ -316,6 +312,7 @@ export class RoBitmap extends BrsComponent implements BrsValue, BrsDraw2D {
                 cache.release();
             }
             this.areaTints.clear();
+            this.areaTintPixels = 0;
         }
     }
 

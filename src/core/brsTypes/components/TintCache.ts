@@ -13,6 +13,11 @@ import {
 const MAX_ENTRIES = 64;
 const MAX_PIXELS = 4_000_000;
 /**
+ * Most tinted copies one surface's area caches keep together: half the global budget, so an atlas tinted per
+ * region keeps more copies than a whole surface would but leaves the other half to other surfaces.
+ */
+const AREA_MAX_PIXELS = 8_000_000;
+/**
  * Most pixels held across every surface beyond its first tinted copy: the other copies, the scratch canvas
  * and the kept source pixels. Past it a surface repaints a copy it already has for each new tint.
  */
@@ -92,6 +97,11 @@ export function sweepIdleTints(now = performance.now()) {
     }
 }
 
+/** The copies of every area cache of one surface, which share the `AREA_MAX_PIXELS` budget. */
+export interface TintGroup {
+    pixels: number;
+}
+
 /** A counter its owner bumps whenever the surface's pixels or size change. Kept apart from the owner, so a cache
  *  the sweep still tracks doesn't keep the owner alive. */
 export interface SurfaceVersion {
@@ -116,8 +126,10 @@ interface TintEntry {
  * becomes the tint's copy when it is drawn again before another tint takes it.
  * The surface's pixels are kept between tints only while it is painted with two tints between changes.
  *
- * An area cache counts every copy, its first included, in the global budget, and the sweep releases all of
- * them once idle: a bitmap can have many area caches, and nothing else would free their first copies.
+ * An area cache shares `AREA_MAX_PIXELS` with the surface's other area caches, its first copy included.
+ * As for a whole surface, its first copy is left out of the global budget: the first copies of a surface's areas
+ * add up to at most the surface's size. The sweep releases all of an idle area cache's copies, the first included:
+ * a bitmap can have many area caches, and nothing else would free their first copies.
  */
 export class TintCache {
     private readonly entries = new Map<number, TintEntry>();
@@ -137,16 +149,22 @@ export class TintCache {
     private lastUsed = 0;
     /** This cache's share of `heldPixels`. */
     private held = 0;
+    /** This cache's share of its group's `pixels`. */
+    private grouped = 0;
 
     /** The surface's `version` the current epoch's copies are painted from. */
     private seenVersion: number;
 
-    /** `area` limits the copies to that part of the surface; they are then the area's size, at its origin. */
+    /**
+     * `area` limits the copies to that part of the surface; they are then the area's size, at its origin. Its copies
+     * count in `group`, with those of the surface's other areas.
+     */
     constructor(
         private readonly surface: BrsCanvas,
         private readonly context: BrsCanvasContext2D,
         private readonly surfaceVersion: SurfaceVersion,
-        private readonly area?: Rect
+        private readonly area?: Rect,
+        private readonly group?: TintGroup
     ) {
         this.seenVersion = surfaceVersion.version;
     }
@@ -174,10 +192,19 @@ export class TintCache {
         return canvas;
     }
 
-    /** Whether `rgba`'s copy is painted from the surface's current pixels, so `get` returns it without painting. */
-    has(rgba: number): boolean {
+    /**
+     * Whether `rgba` has a copy painted from the surface's current pixels, or one used within `IDLE_MS` that `get`
+     * repaints once for every draw until the surface changes again.
+     */
+    inUse(rgba: number): boolean {
         const entry = this.entries.get(rgba >>> 8);
-        return this.surfaceVersion.version === this.seenVersion && entry?.epoch === this.epoch;
+        if (!entry) {
+            return false;
+        }
+        return (
+            entry.lastUsed >= clock - IDLE_MS ||
+            (this.surfaceVersion.version === this.seenVersion && entry.epoch === this.epoch)
+        );
     }
 
     /** Whether the cache went unused for `IDLE_MS`, so the sweep has released or will release its copies. */
@@ -252,16 +279,23 @@ export class TintCache {
         return this.width * this.height;
     }
 
-    private get capacity(): number {
+    /** Whether one more copy fits in the surface's budget, or the budget its area caches share. */
+    private hasRoom(): boolean {
         const pixels = this.pixels;
-        return pixels === 0 ? 1 : Math.min(MAX_ENTRIES, Math.floor(MAX_PIXELS / pixels));
+        if (this.entries.size >= MAX_ENTRIES) {
+            return false;
+        }
+        if (this.group) {
+            return this.group.pixels + pixels <= AREA_MAX_PIXELS;
+        }
+        return pixels === 0 ? this.entries.size === 0 : (this.entries.size + 1) * pixels <= MAX_PIXELS;
     }
 
     /** Returns the scratch canvas, already painted with `key`, keeping it as that tint's copy if one fits. */
     private reuseScratch(key: number, now: number): BrsCanvas {
         const scratch = this.scratch!;
         this.scratchUsed = now;
-        if (this.entries.size < this.capacity) {
+        if (this.hasRoom()) {
             this.entries.set(key, { canvas: scratch, epoch: this.epoch, lastUsed: now });
             this.scratch = undefined;
             this.account();
@@ -295,7 +329,7 @@ export class TintCache {
         if (stale !== undefined) {
             return this.rekey(stale, key, now);
         }
-        if (this.entries.size < this.capacity && heldPixels + pixels <= GLOBAL_MAX_PIXELS && this.missedBefore(key)) {
+        if (this.hasRoom() && heldPixels + pixels <= GLOBAL_MAX_PIXELS && this.missedBefore(key)) {
             return this.add(key, now);
         }
         const idleSince = now - IDLE_MS;
@@ -361,14 +395,19 @@ export class TintCache {
         return false;
     }
 
-    /** Updates this cache's share of `heldPixels` and its place in the sweep. */
+    /** Updates this cache's share of `heldPixels` and of its group, and its place in the sweep. */
     private account() {
-        const free = this.area ? 0 : 1;
-        const copies = Math.max(0, this.entries.size - free) + (this.scratch ? 1 : 0) + (this.source ? 1 : 0);
-        const held = copies * this.pixels;
+        const pixels = this.pixels;
+        const copies = Math.max(0, this.entries.size - 1) + (this.scratch ? 1 : 0) + (this.source ? 1 : 0);
+        const held = copies * pixels;
         heldPixels += held - this.held;
         this.held = held;
-        if (held > 0) {
+        if (this.group) {
+            const grouped = this.entries.size * pixels;
+            this.group.pixels += grouped - this.grouped;
+            this.grouped = grouped;
+        }
+        if (held > 0 || (this.area && this.entries.size > 0)) {
             trimmable.add(this);
         } else {
             trimmable.delete(this);

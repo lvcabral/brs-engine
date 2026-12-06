@@ -726,4 +726,60 @@ describe("RoBitmap area tints for regions", () => {
         expect(source.areaTints).toBeUndefined();
         expect(source.tints).toBeDefined();
     });
+
+    it("keeps an atlas's area copies within half the global budget, leaving the rest to others", () => {
+        // Release what earlier tests left, so only this test's copies count in the global budget.
+        sweepIdleTints(performance.now() + 1e8);
+        const source = atlas(2048, 1024);
+        const dst = target();
+        const tiles = [];
+        for (let i = 0; i < 128; i++) {
+            tiles.push(region(source, (i % 32) * 64, Math.floor(i / 32) * 256, 64, 64));
+        }
+        const colors = [0xff0000ff, 0x00ff00ff, 0x0000ffff, 0xffff00ff, 0xff00ffff, 0x00ffffff, 0xff8000ff, 0x8000ffff];
+        for (let pass = 0; pass < 2; pass++) {
+            for (const color of colors) {
+                for (const tile of tiles) {
+                    dst.drawImage(tile, 0, 0, 1, 1, color);
+                }
+            }
+        }
+        let copies = 0;
+        for (const cache of source.areaTints.values()) {
+            copies += cache.entries.size * cache.pixels;
+        }
+        expect(copies).toBeLessThanOrEqual(8_000_000);
+        // A bitmap first tinted two ways after the atlas still gets a copy of each.
+        const other = bitmap(512, 512);
+        for (let i = 0; i < 4; i++) {
+            other.getRgbaCanvas(i % 2 ? 0x80ff80ff : 0xff8080ff);
+        }
+        expect(other.tints.entries.size).toBe(2);
+        source.dispose();
+        other.dispose();
+    });
+
+    it("repaints only the whole tint when a bitmap whose areas overflowed changes", () => {
+        // 40 tiles pad to more areas than a 512x512 bitmap's worth, so the last ones use the whole tint.
+        const source = atlas(512, 512);
+        const dst = target();
+        const tiles = [];
+        for (let i = 0; i < 40; i++) {
+            tiles.push(region(source, (i % 16) * 32, Math.floor(i / 16) * 32, 32, 32));
+        }
+        const frame = () => {
+            for (const tile of tiles) {
+                dst.drawImage(tile, 0, 0, 1, 1, TINT);
+            }
+        };
+        frame();
+        expect(source.tints).toBeDefined();
+        const counter = countReads(source);
+        for (let i = 0; i < 3; i++) {
+            source.makeDirty();
+            frame();
+        }
+        expect(counter.reads).toBe(3);
+        source.dispose();
+    });
 });
