@@ -14,11 +14,19 @@ export class RoFloat extends BrsComponent implements BrsValue, Unboxable {
         super("roFloat");
 
         this.intrinsic = new Float(isBrsNumber(initialValue) ? initialValue.getValue() : 0);
+    }
+
+    /**
+     * Built on first method access rather than in the constructor: an roFloat is allocated for every
+     * member of a rect2d, vector2d or floatarray field, on each write and each read of the field.
+     */
+    protected buildMethods() {
         this.registerMethods({
             ifFloat: [this.getFloat, this.setFloat],
             ifToStr: [new IfToStr(this, "%g").toStr],
         });
     }
+
     getValue(): number {
         return this.intrinsic.getValue();
     }
@@ -49,24 +57,28 @@ export class RoFloat extends BrsComponent implements BrsValue, Unboxable {
 
     // -------------- ifFloat --------------
 
-    private readonly getFloat = new Callable("getFloat", {
-        signature: {
-            args: [],
-            returns: ValueKind.Float,
-        },
-        impl: (_interpreter) => {
-            return this.intrinsic;
-        },
-    });
+    private get getFloat(): Callable {
+        return new Callable("getFloat", {
+            signature: {
+                args: [],
+                returns: ValueKind.Float,
+            },
+            impl: (_interpreter) => {
+                return this.intrinsic;
+            },
+        });
+    }
 
-    private readonly setFloat = new Callable("setFloat", {
-        signature: {
-            args: [new StdlibArgument("value", ValueKind.Float)],
-            returns: ValueKind.Void,
-        },
-        impl: (_interpreter, value: Float) => {
-            this.intrinsic = value;
-            return BrsInvalid.Instance;
-        },
-    });
+    private get setFloat(): Callable {
+        return new Callable("setFloat", {
+            signature: {
+                args: [new StdlibArgument("value", ValueKind.Float)],
+                returns: ValueKind.Void,
+            },
+            impl: (_interpreter, value: Float) => {
+                this.intrinsic = value;
+                return BrsInvalid.Instance;
+            },
+        });
+    }
 }
