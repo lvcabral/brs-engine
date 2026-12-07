@@ -769,10 +769,10 @@ export class Field {
             }
         }
         return new RoAssociativeArray([
-            { name: new BrsString("x"), value: new Float(rectObject.x) },
-            { name: new BrsString("y"), value: new Float(rectObject.y) },
-            { name: new BrsString("width"), value: new Float(rectObject.width) },
-            { name: new BrsString("height"), value: new Float(rectObject.height) },
+            { name: new BrsString("x"), value: new Float(rectObject.x).box() },
+            { name: new BrsString("y"), value: new Float(rectObject.y).box() },
+            { name: new BrsString("width"), value: new Float(rectObject.width).box() },
+            { name: new BrsString("height"), value: new Float(rectObject.height).box() },
         ]);
     }
 

@@ -6,6 +6,13 @@ sub main()
     node.r = { x: 1, y: 2, width: 3, height: 4 }
     print type(node.r.x); " "; type(node.r.width)
 
+    ' getFields() and an observer's getData() hand back the stored rect2d
+    port = createObject("roMessagePort")
+    node.observeField("r", port)
+    node.r = [5, 6, 7, 8]
+    msg = wait(100, port)
+    print type(node.getFields().r.x); " "; type(msg.getData().height)
+
     node.addField("fa", "floatarray", false)
     node.fa = [1, 2]
     print type(node.fa[0]); " "; type(node.fa[1])

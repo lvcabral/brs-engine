@@ -2,7 +2,7 @@ const scenegraph = require("../../../packages/scenegraph/lib/brs-sg.node.js");
 const core = require("../../../packages/node/bin/brs.node.js");
 
 const { SGNodeFactory } = scenegraph;
-const { BrsString, Int32, RoArray, RoAssociativeArray, ValueKind } = core;
+const { BrsString, Int32, RoArray, RoAssociativeArray, RoFloat, ValueKind } = core;
 
 /**
  * On a device the components of rect2d and vector2d fields (translation included) and the
@@ -26,7 +26,8 @@ describe("rect2d, vector2d and floatarray elements are stored as Float", () => {
         const rect = node.getValue("r");
         expect(rect).toBeInstanceOf(RoAssociativeArray);
         for (const key of ["x", "y", "width", "height"]) {
-            expect(kindOf(rect.get(new BrsString(key)))).toBe(ValueKind.Float);
+            // Stored boxed: getData() and getFields() return the stored members without copying them.
+            expect(rect.get(new BrsString(key))).toBeInstanceOf(RoFloat);
         }
         expect(node.getValueJS("r")).toEqual({ x: 1, y: 2, width: 3, height: 4 });
     });

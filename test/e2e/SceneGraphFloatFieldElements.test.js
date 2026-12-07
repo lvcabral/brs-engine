@@ -21,10 +21,11 @@ describe("SceneGraph float element types", () => {
 
         expect(allArgs(outputStreams.stdout.write).map((arg) => arg.trimEnd())).toEqual([
             "roFloat roFloat", // rect2d
+            "roFloat roFloat", // rect2d via getFields() and getData()
             "roFloat roFloat", // floatarray
             "roFloat roFloat", // vector2d
             "roFloat roFloat", // translation
-            " 5", // 1 + 4, value unchanged
+            " 13", // 5 + 8, value unchanged
         ]);
     });
 });
