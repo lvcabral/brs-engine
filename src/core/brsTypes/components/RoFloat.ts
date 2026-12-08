@@ -1,7 +1,7 @@
 import { BrsComponent } from "./BrsComponent";
 import { BrsValue, ValueKind, BrsBoolean, BrsInvalid } from "../BrsType";
 import { Callable, StdlibArgument } from "../Callable";
-import { BrsType, isBrsNumber } from "..";
+import { BrsNumber, BrsType, isBrsNumber } from "..";
 import { Unboxable } from "../Boxing";
 import { Float } from "../Float";
 import { IfToStr } from "../interfaces/IfToStr";
@@ -10,10 +10,14 @@ export class RoFloat extends BrsComponent implements BrsValue, Unboxable {
     readonly kind = ValueKind.Object;
     private intrinsic: Float;
 
-    constructor(initialValue: Float) {
+    constructor(initialValue: BrsNumber | number) {
         super("roFloat");
 
-        this.intrinsic = new Float(isBrsNumber(initialValue) ? initialValue.getValue() : 0);
+        if (typeof initialValue === "number") {
+            this.intrinsic = new Float(initialValue);
+        } else {
+            this.intrinsic = new Float(isBrsNumber(initialValue) ? initialValue.getValue() : 0);
+        }
     }
 
     /**
