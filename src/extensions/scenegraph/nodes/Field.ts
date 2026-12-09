@@ -750,7 +750,7 @@ export class Field {
         let members: FloatSource[] = [0, 0, 0, 0];
         if (value instanceof RoArray) {
             if (value.elements.length === 4 && value.elements.every((item) => isAnyNumber(item))) {
-                members = value.elements as FloatSource[];
+                members = value.elements;
             }
         } else if (value instanceof RoAssociativeArray) {
             const rectValue = fromAssociativeArray(value);
@@ -768,7 +768,7 @@ export class Field {
         let members: FloatSource[] = [];
         if (value instanceof RoArray) {
             if (value.elements.length === 2 && value.elements.every((item) => isAnyNumber(item))) {
-                members = value.elements as FloatSource[];
+                members = value.elements;
             }
         } else if (value instanceof RoAssociativeArray) {
             const vecValue = fromAssociativeArray(value);
