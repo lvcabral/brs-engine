@@ -40,7 +40,11 @@ describe("colorize", () => {
         expect(colorize("error: bad")).toContain(chalk.red("error:"));
         expect(colorize("value 42")).toContain(chalk.ansi256(122)("42"));
         expect(colorize('say "hi"')).toBe(`say ${chalk.ansi256(222)('"hi"')}`);
+        expect(colorize("ip 10.0.0.1")).toBe(
+            `ip ${["10.", "0.", "0.", "1"].map((n) => chalk.ansi256(122)(n)).join("")}`
+        );
         expect(colorize("<Node>")).toBe(chalk.greenBright("<Node>"));
+        expect(colorize("a <b <Node>")).toBe(`a <b ${chalk.greenBright("<Node>")}`);
         expect(colorize("mail bob@example.com now")).toBe(`mail ${chalk.blueBright("bob@example.com")} now`);
         expect(colorize("see https://example.com/a")).toBe(`see ${chalk.blue.underline("https://example.com/a")}`);
     });
@@ -57,6 +61,24 @@ describe("colorize", () => {
 
     it("colors a long line with an @ and no dot in a bounded time", () => {
         for (const line of ["a".repeat(65000) + "@", "a@".repeat(32500)]) {
+            const start = Date.now();
+            const result = colorize(line);
+            const elapsed = Date.now() - start;
+            expect(result).toBe(line);
+            expect(elapsed).toBeLessThan(1000);
+        }
+    });
+
+    it("colors a long run of digits followed by a letter in a bounded time", () => {
+        for (const line of ["1".repeat(65000) + "a", "1.".repeat(32500) + "a"]) {
+            const start = Date.now();
+            colorize(line);
+            expect(Date.now() - start).toBeLessThan(1000);
+        }
+    });
+
+    it("colors a long line of unclosed delimiters and quotes in a bounded time", () => {
+        for (const line of ["<".repeat(130000), '"' + "<a ".repeat(60000), '"\n'.repeat(65000) + '"']) {
             const start = Date.now();
             const result = colorize(line);
             const elapsed = Date.now() - start;
