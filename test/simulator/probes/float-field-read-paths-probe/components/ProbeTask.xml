@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ProbeTask" extends="Task">
+    <interface>
+        <field id="target" type="node" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/types.brs" />
+    <script type="text/brightscript"><![CDATA[
+sub init()
+    m.top.functionName = "runProbe"
+end sub
+
+sub runProbe()
+    n = m.top.target
+    all = n.getFields()
+    for each f in ["r", "v", "fa", "va", "translation", "scale", "clippingRect"]
+        print "PROBE|task.direct|" + f + "|" + memberTypes(n[f])
+        print "PROBE|task.getFields|" + f + "|" + memberTypes(all[f])
+    end for
+end sub
+]]></script>
+</component>

@@ -2,11 +2,11 @@ import {
     BrsBoolean,
     BrsComponent,
     BrsInvalid,
+    BoxedNumber,
     BrsNumber,
     BrsString,
     BrsType,
     Double,
-    FlexObject,
     Float,
     Int32,
     Int64,
@@ -18,6 +18,7 @@ import {
     isInvalid,
     RoArray,
     RoAssociativeArray,
+    RoFloat,
     RoMessagePort,
     Callable,
     Interpreter,
@@ -35,6 +36,20 @@ import { getBrsValueFromFieldType, getValueKindFromFieldType } from "../factory/
 import { fromAssociativeArray, toAssociativeArray, jsValueOf } from "../factory/Serializer";
 import { BrsCallback, FieldKind, isContentNode, isFont } from "../SGTypes";
 import { convertHexColor } from "../SGUtil";
+
+/** A number that becomes an roFloat element of a float field. */
+type FloatSource = BrsNumber | BoxedNumber | number;
+
+const rectKeys = ["x", "y", "width", "height"];
+
+/**
+ * An element of a rect2d, vector2d, vector2darray or floatarray field: always an roFloat on a device,
+ * even when the app assigned whole numbers.
+ * @param value The element's number, boxed or not.
+ */
+function toRoFloat(value: FloatSource): RoFloat {
+    return new RoFloat(typeof value !== "number" && isBoxedNumber(value) ? value.unbox() : value);
+}
 
 /**
  * Whether a port observer can still receive events (see `Task.threadPorts`). Optional-called so
@@ -750,6 +765,8 @@ export class Field {
             value = BrsBoolean.from(value.getValue().toLowerCase() === "true");
         } else if (isBrsBoolean(value) && this.type === FieldKind.BoolArray) {
             value = new RoArray([value]);
+        } else if (this.type === FieldKind.FloatArray && value instanceof RoArray) {
+            value = this.convertFloatArray(value);
         } else if (this.type === FieldKind.Rect2D) {
             value = this.convertRect2D(value);
         } else if (this.type === FieldKind.Vector2D) {
@@ -819,57 +836,48 @@ export class Field {
         } else if (this.type === FieldKind.IntArray || this.type === FieldKind.ColorArray) {
             newValue = new RoArray([new Int32(value.getValue()).box()]);
         } else if (this.type === FieldKind.FloatArray) {
-            newValue = new RoArray([new Float(value.getValue()).box()]);
+            newValue = new RoArray([toRoFloat(value)]);
         } else if (this.type === FieldKind.TimeArray) {
             newValue = new RoArray([new Double(value.getValue()).box()]);
         }
         return newValue;
     }
 
+    private convertFloatArray(value: RoArray): RoArray {
+        return new RoArray(value.elements.map((element) => (isAnyNumber(element) ? toRoFloat(element) : element)));
+    }
+
     private convertRect2D(value: BrsType): RoAssociativeArray {
-        const rectObject: FlexObject = { x: 0, y: 0, width: 0, height: 0 };
+        let members: FloatSource[] = [0, 0, 0, 0];
         if (value instanceof RoArray) {
-            const rectArray = jsValueOf(value);
-            if (
-                Array.isArray(rectArray) &&
-                rectArray.length === 4 &&
-                rectArray.every((item: any) => typeof item === "number")
-            ) {
-                rectObject.x = rectArray[0];
-                rectObject.y = rectArray[1];
-                rectObject.width = rectArray[2];
-                rectObject.height = rectArray[3];
+            if (value.elements.length === 4 && value.elements.every((item) => isAnyNumber(item))) {
+                members = value.elements;
             }
         } else if (value instanceof RoAssociativeArray) {
             const rectValue = fromAssociativeArray(value);
-            if (
-                typeof rectValue.x === "number" &&
-                typeof rectValue.y === "number" &&
-                typeof rectValue.width === "number" &&
-                typeof rectValue.height === "number"
-            ) {
-                rectObject.x = rectValue.x;
-                rectObject.y = rectValue.y;
-                rectObject.width = rectValue.width;
-                rectObject.height = rectValue.height;
+            const sides = rectKeys.map((key) => rectValue[key]);
+            if (sides.every((side) => typeof side === "number")) {
+                members = sides;
             }
         }
-        return toAssociativeArray(rectObject);
+        return new RoAssociativeArray(
+            rectKeys.map((key, index) => ({ name: new BrsString(key), value: toRoFloat(members[index]) }))
+        );
     }
 
     private convertVector2D(value: BrsType): RoArray {
-        const vectorArray: number[] = [];
+        let members: FloatSource[] = [];
         if (value instanceof RoArray) {
-            if (value.elements.length === 2 && value.elements.every((item: any) => isAnyNumber(item))) {
-                return value;
+            if (value.elements.length === 2 && value.elements.every((item) => isAnyNumber(item))) {
+                members = value.elements;
             }
         } else if (value instanceof RoAssociativeArray) {
             const vecValue = fromAssociativeArray(value);
             if (typeof vecValue.x === "number" && typeof vecValue.y === "number") {
-                vectorArray.push(vecValue.x, vecValue.y);
+                members = [vecValue.x, vecValue.y];
             }
         }
-        return new RoArray(vectorArray.map((num) => new Float(num).box()));
+        return new RoArray(members.map((member) => toRoFloat(member)));
     }
 
     private convertVector2DArray(value: BrsType): RoArray {
