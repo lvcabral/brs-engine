@@ -1,0 +1,13 @@
+title=Mouse Probe
+subtitle=Mouselook + WASD (brs-engine mouse_controls)
+major_version=1
+minor_version=0
+build_version=00001
+ui_resolutions=hd
+splash_min_time=0
+
+##   brs-engine custom manifest entries (see docs/customization.md#app-manifest)
+##   mouse_controls: lets a host that enables mouse capture lock the mouse to the display (#1395)
+##   multi_key_events: real key-down/key-up for every key, so WASD diagonals work
+mouse_controls=1
+multi_key_events=1

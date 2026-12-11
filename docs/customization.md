@@ -113,6 +113,7 @@ There is also a way BrightScript apps can change the behavior of the simulation 
 -   `multi_key_events=1`: If this flag is defined, will inform the simulator to handle multiple key events in parallel, instead of the default Roku behavior, that is handling one key at a time.
 -   `cors_proxy=0`: If this flag is defined with `zero`, the engine will disable the `corsProxy` URL for the app, if configured in the `DeviceInfo` object.
 -   `multi_controllers=1` **(experimental, simulator only)**: If this flag is defined, enables full support for multiple simultaneous game controllers, an expanded button map (X/Y, L1/R1/L2/R2, independent right stick), and the `GetValue()` analog extension on `roUniversalControlEvent`. This is a `brs-engine`-only capability with no real-Roku equivalent, and its API may change in future engine versions. See [Multiple Controllers Support](#multiple-controllers-support) below.
+-   `mouse_controls=1` **(experimental, simulator only)**: If this flag is defined, a host that enables mouse capture lets the user lock the mouse to the display by clicking it; the buttons then arrive as `roUniversalControlEvent`s from the `MS:1` remote and the motion is read with `roRemoteInfo.GetMouseMovement()`. This is a `brs-engine`-only capability with no real-Roku equivalent, and its API may change in future engine versions. See [Mouse Controls](remote-control.md#mouse-controls).
 
 **Note:** these special `manifest` entries are ignored by Roku Devices.
 
