@@ -2,7 +2,8 @@ const scenegraph = require("../../../packages/scenegraph/lib/brs-sg.node.js");
 const core = require("../../../packages/node/bin/brs.node.js");
 
 const { sgRoot } = scenegraph;
-const { BrsDevice, DataType, DataBufferIndex, AnalogBufferIndex, AnalogBufferSize } = core;
+const { BrsDevice, DataType, DataBufferIndex, AnalogBufferIndex, AnalogBufferSize, MouseBufferIndex, MouseBufferSize } =
+    core;
 
 /**
  * Rendezvous tracing lives in the shared control array rather than in a per-thread field, for two
@@ -53,17 +54,19 @@ describe("rendezvous logging flag", () => {
         expect(sgRoot.logRendezvous).toBe(false);
     });
 
-    test("does not collide with the key buffer or analog controller state that follow it", () => {
+    test("does not collide with the key buffer, analog controller or mouse state that follow it", () => {
         // The key buffer occupies KeyBufferSize * KeyArraySpots slots starting at RID, followed by
-        // the analog controller state block, and `DataBufferIndex` is derived from the end of that
-        // block so status slots can be added above RDZ freely.
+        // the analog controller state block and the mouse movement block, and `DataBufferIndex` is
+        // derived from the end of those blocks so status slots can be added above RDZ freely.
         expect(DataType.RDZ).toBeLessThan(DataType.RID);
         expect(AnalogBufferIndex).toBe(DataType.RID + 5 * 3);
-        expect(DataBufferIndex).toBe(AnalogBufferIndex + AnalogBufferSize);
+        expect(MouseBufferIndex).toBe(AnalogBufferIndex + AnalogBufferSize);
+        expect(DataBufferIndex).toBe(MouseBufferIndex + MouseBufferSize);
 
         sgRoot.logRendezvous = true;
         expect(Atomics.load(sharedArray, DataType.RID)).toBe(-1);
         expect(Atomics.load(sharedArray, DataType.KEY)).toBe(-1);
         expect(Atomics.load(sharedArray, AnalogBufferIndex)).toBe(-1);
+        expect(Atomics.load(sharedArray, MouseBufferIndex)).toBe(-1);
     });
 });

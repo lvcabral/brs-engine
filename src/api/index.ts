@@ -19,6 +19,8 @@ import {
     RemoteType,
     TaskState,
     DataBufferIndex,
+    MouseBufferIndex,
+    MouseBufferSize,
     DataBufferSize,
     getExitReason,
     isAppData,
@@ -116,6 +118,8 @@ export {
     sendInput,
     setDebugState,
     getDebugState,
+    isMouseCaptured,
+    releaseMouse,
 } from "./control";
 
 // Display API
@@ -291,6 +295,8 @@ async function initializeEngine(customDeviceInfo?: Partial<DeviceInfo>, options:
             apiException(event, data);
         } else if (event === "debugState") {
             disableDebug = !data;
+        } else if (event === "mouseCapture") {
+            notifyAll(event, data);
         }
     });
     subscribeSound("api", (event: string, data: any) => {
@@ -760,6 +766,10 @@ function resetArray() {
     // reset that starts each app, rather than silently turning itself off.
     Atomics.store(sharedArray, DataType.RDZ, deviceData.logRendezvous ? 1 : 0);
     Atomics.store(sharedArray, DataType.RDT, rendezvousTracking);
+    // Mouse motion is summed into its slots, so they start from zero, not the sentinel
+    for (let i = 0; i < MouseBufferSize; i++) {
+        Atomics.store(sharedArray, MouseBufferIndex + i, 0);
+    }
 }
 
 /**

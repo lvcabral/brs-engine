@@ -155,6 +155,7 @@ async function main() {
         debugToConsole: true,
         customKeys: customKeys,
         showStats: true,
+        enableMouse: true, // Only apps with `mouse_controls=1` in the manifest capture the mouse
     });
 }
 // File selector

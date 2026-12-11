@@ -1,6 +1,7 @@
 import { BrsValue, ValueKind, BrsString, BrsBoolean } from "../BrsType";
 import { BrsComponent } from "./BrsComponent";
-import { BrsType, Int32 } from "..";
+import { BrsType, Float, Int32 } from "..";
+import { RoAssociativeArray } from "./RoAssociativeArray";
 import { Callable, StdlibArgument } from "../Callable";
 import { Interpreter } from "../../interpreter";
 import { RemoteControl } from "../../common";
@@ -12,7 +13,7 @@ export class RoRemoteInfo extends BrsComponent implements BrsValue {
     constructor() {
         super("roRemoteInfo");
         this.registerMethods({
-            ifRemoteInfo: [this.getModel, this.isAwake, this.hasFeature],
+            ifRemoteInfo: [this.getModel, this.isAwake, this.hasFeature, this.getMouseMovement],
         });
     }
 
@@ -55,16 +56,38 @@ export class RoRemoteInfo extends BrsComponent implements BrsValue {
             returns: ValueKind.Boolean,
         },
         impl: (interpreter: Interpreter, feature: BrsString, remoteIndex: Int32) => {
-            // MuteSwitch feature always returns true in Roku; `multi_controllers` is a
-            // brs-engine-only capability flag (no Roku equivalent) - unconditional so apps can
-            // detect a simulator new enough to support `roUniversalControlEvent.GetValue()`
-            // before calling it, regardless of whether the app's manifest turns the behavior on.
-            const features = ["muteswitch", "multi_controllers"];
+            // MuteSwitch feature always returns true in Roku; `multi_controllers` and `mouse` are
+            // brs-engine-only capability flags (no Roku equivalent) - unconditional so apps can
+            // detect a simulator new enough to support `roUniversalControlEvent.GetValue()` and
+            // `roRemoteInfo.GetMouseMovement()` before calling them, regardless of whether the
+            // app's manifest turns the behavior on.
+            const features = ["muteswitch", "multi_controllers", "mouse"];
             const remote = getRemote(interpreter, remoteIndex.getValue());
             if (remote.features.length) {
                 features.push(...remote.features);
             }
             return BrsBoolean.from(features.includes(feature.value.toLowerCase()));
+        },
+    });
+
+    /**
+     * [brs-engine extension - no equivalent on real Roku hardware] Returns the relative mouse
+     * motion since the previous call as `{ x, y, wheel }` (Floats, in screen pixels) and resets
+     * it. Only populated when the app manifest sets `mouse_controls=1` and the host has captured
+     * the pointer; otherwise every value is 0, so apps can poll it unconditionally each frame.
+     */
+    private readonly getMouseMovement = new Callable("getMouseMovement", {
+        signature: {
+            args: [],
+            returns: ValueKind.Object,
+        },
+        impl: (_: Interpreter) => {
+            const { x, y, wheel } = BrsDevice.getMouseMovement();
+            return new RoAssociativeArray([
+                { name: new BrsString("x"), value: new Float(x) },
+                { name: new BrsString("y"), value: new Float(y) },
+                { name: new BrsString("wheel"), value: new Float(wheel) },
+            ]);
         },
     });
 }

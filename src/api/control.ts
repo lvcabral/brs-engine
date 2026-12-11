@@ -16,6 +16,10 @@ import {
     BufferType,
     AnalogAxis,
     analogSlotBase,
+    MouseAxis,
+    MouseBufferIndex,
+    MouseButtonCodes,
+    MouseFixedPoint,
 } from "../core/common";
 /// #if BROWSER
 import { deviceData } from "./package";
@@ -62,10 +66,11 @@ const rokuKeys: Map<string, number> = new Map([
     ["yellow", 1114228],
     ["blue", 1114229],
     ["exit", 1114230],
+    ...MouseButtonCodes,
 ]);
 
 // Initialize Control Module
-const controls = { keyboard: true, gamePads: true };
+const controls = { keyboard: true, gamePads: true, mouse: false };
 let sharedArray: Int32Array;
 let sendKeysEnabled = false;
 let disableDebug: boolean = false;
@@ -97,6 +102,10 @@ export function initControlModule(array: Int32Array, options: any = {}) {
     if (options.customExtendedPadButtons instanceof Map) {
         setCustomExtendedPadButtons(options.customExtendedPadButtons);
     }
+    if (typeof options.enableMouse === "boolean") {
+        controls.mouse = options.enableMouse;
+    }
+    initMouseCapture();
     deviceData.remoteControls.push({ model: 10001, features: ["wifi", "keyboard"] });
     gameControl.on("connect", gamePadOnHandler);
     gameControl.on("disconnect", gamePadOffHandler);
@@ -133,10 +142,15 @@ function notifyAll(eventName: string, eventData?: any) {
 
 /**
  * Sets the control mode configuration.
- * @param newState Object with control state properties (keyboard, gamePads)
+ * @param newState Object with control state properties (keyboard, gamePads, mouse)
  */
 export function setControlMode(newState: object) {
     Object.assign(controls, newState);
+    /// #if BROWSER
+    if (!controls.mouse) {
+        releaseMouse();
+    }
+    /// #endif
 }
 
 /**
@@ -155,6 +169,8 @@ export function enableSendKeys(enable: boolean) {
     } else {
         document.removeEventListener("keydown", keyDownHandler);
         document.removeEventListener("keyup", keyUpHandler);
+        // The app has ended (or stopped taking input): give the pointer back
+        releaseMouse();
     }
     /// #endif
     sendKeysEnabled = enable;
@@ -187,6 +203,7 @@ export function sendKey(key: string, mod: number, type: RemoteType = RemoteType.
             Atomics.store(sharedArray, DataType.RID + next, type + index);
             Atomics.store(sharedArray, DataType.MOD + next, mod);
             Atomics.store(sharedArray, DataType.KEY + next, code + mod);
+            trackHeld(key.toLowerCase(), mod, type, index);
             notifyAll("control", { key: key.toLowerCase(), mod: mod });
         }
     } else if (key.slice(0, 4).toLowerCase() === "lit_") {
@@ -195,8 +212,34 @@ export function sendKey(key: string, mod: number, type: RemoteType = RemoteType.
             Atomics.store(sharedArray, DataType.RID + next, type + index);
             Atomics.store(sharedArray, DataType.MOD + next, mod);
             Atomics.store(sharedArray, DataType.KEY + next, key.codePointAt(4)! + mod);
+            trackHeld(key, mod, type, index);
             notifyAll("control", { key: key, mod: mod });
         }
+    }
+}
+
+// Keyboard and mouse keys currently held down, so they can be released when the mouse capture
+// ends: after a blur, their real key-up/button-up events never arrive.
+const heldKeys: Map<string, { key: string; type: RemoteType; index: number }> = new Map();
+
+function trackHeld(key: string, mod: number, type: RemoteType, index: number) {
+    if (type !== RemoteType.WD && type !== RemoteType.MS) {
+        return;
+    }
+    const id = `${type + index}:${key}`;
+    if (mod === 0) {
+        heldKeys.set(id, { key, type, index });
+    } else {
+        heldKeys.delete(id);
+    }
+}
+
+/** Sends a release for every keyboard key and mouse button still held down. */
+function releaseHeldKeys() {
+    const held = [...heldKeys.values()];
+    heldKeys.clear();
+    for (const { key, type, index } of held) {
+        sendKey(key, 100, type, index);
     }
 }
 
@@ -310,7 +353,7 @@ function keyUpHandler(event: KeyboardEvent) {
  *               still prevented, but no key event is sent to the app
  */
 function handleKeyboardEvent(event: KeyboardEvent, mod: number, repeat = false) {
-    if (!controls.keyboard) {
+    if (!controls.keyboard || isCaptureEscape(event, mod)) {
         return;
     }
     let keyCode: string = event.code;
@@ -545,5 +588,173 @@ function pollAnalogGamepads() {
 function writeAnalogAxis(index: number, value: number | undefined) {
     const v = Math.max(-1, Math.min(1, value ?? 0));
     Atomics.store(sharedArray, index, Math.round(v * 1000));
+}
+
+// Mouse Capture (brs-engine extension - no equivalent on real Roku hardware)
+// Opt-in on both sides: the host enables it (`enableMouse` option or `setControlMode({ mouse: true })`)
+// and the running app sets `mouse_controls=1` in its manifest (mirrored as DataType.MSE). Clicking
+// the display canvas then locks the pointer to it; while locked, relative motion and the wheel
+// are summed into the shared array (read and reset by `roRemoteInfo.GetMouseMovement()`) and the
+// buttons are sent as key events from the `MS:1` remote. Esc (the browser's rule), losing focus,
+// hiding the page, turning the mode off or the app ending releases it.
+const mouseButtons = ["mouseleft", "mousemiddle", "mouseright", "mouseback", "mouseforward"];
+const MouseRemoteIndex = 1;
+const WheelLinePixels = 16;
+let mouseCaptured = false;
+let captureEndedAt = 0;
+let escapeSwallowed = false;
+// Chrome still delivers the Esc keydown that releases the pointer lock, sometimes after the
+// `pointerlockchange`; this window covers that ordering.
+const CaptureEscapeWindowMs = 500;
+let mouseInitialized = false;
+
+function getDisplayCanvas(): HTMLCanvasElement | null {
+    return document.getElementById("display") as HTMLCanvasElement | null;
+}
+
+/** Whether the running app's manifest has `mouse_controls=1`, as mirrored by the worker. */
+function isMouseApp(): boolean {
+    return sharedArray !== undefined && Atomics.load(sharedArray, DataType.MSE) === 1;
+}
+
+/**
+ * Whether the pointer is currently captured by the display.
+ * @returns True while the mouse is locked to the display canvas
+ */
+export function isMouseCaptured() {
+    return mouseCaptured;
+}
+
+/** Releases the pointer if it is captured by the display (no-op otherwise). */
+export function releaseMouse() {
+    if (
+        typeof document !== "undefined" &&
+        document.pointerLockElement &&
+        document.pointerLockElement === getDisplayCanvas()
+    ) {
+        document.exitPointerLock();
+    }
+}
+
+function initMouseCapture() {
+    if (mouseInitialized || typeof document === "undefined") {
+        return;
+    }
+    mouseInitialized = true;
+    document.addEventListener("click", mouseClickHandler);
+    document.addEventListener("pointerlockchange", pointerLockChangeHandler);
+    document.addEventListener("mousemove", mouseMoveHandler);
+    document.addEventListener("mousedown", mouseButtonHandler);
+    document.addEventListener("mouseup", mouseButtonHandler);
+    document.addEventListener("wheel", mouseWheelHandler, { passive: false });
+    document.addEventListener("contextmenu", (event: MouseEvent) => {
+        if (mouseCaptured) {
+            event.preventDefault();
+        }
+    });
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") {
+            releaseMouse();
+        }
+    });
+    globalThis.addEventListener?.("blur", releaseMouse);
+}
+
+function mouseClickHandler(event: MouseEvent) {
+    const display = getDisplayCanvas();
+    if (!display || event.target !== display || mouseCaptured) {
+        return;
+    }
+    if (!controls.mouse || !sendKeysEnabled || !isMouseApp()) {
+        return;
+    }
+    // Raw (unaccelerated) motion where supported, which is what mouselook wants
+    // (older browsers return nothing and ignore the option, so they never reach the warning)
+    const lockDisplay = display.requestPointerLock as (options?: object) => Promise<void> | void;
+    const lock = async (options?: object) => {
+        await lockDisplay.call(display, options);
+    };
+    lock({ unadjustedMovement: true })
+        .catch(async () => lock())
+        .catch(() => {
+            notifyAll("warning", "[control] Unable to capture the mouse (pointer lock was refused)");
+        });
+}
+
+function pointerLockChangeHandler() {
+    const captured = document.pointerLockElement !== null && document.pointerLockElement === getDisplayCanvas();
+    if (captured === mouseCaptured) {
+        return;
+    }
+    mouseCaptured = captured;
+    if (!captured) {
+        captureEndedAt = Date.now();
+    }
+    if (!captured) {
+        releaseHeldKeys();
+    }
+    notifyAll("mouseCapture", captured);
+}
+
+/**
+ * Whether this keyboard event is the Esc that releases the mouse capture (the browser's rule), or
+ * its key-up. It is swallowed so the app doesn't also get a Back press from it.
+ * @param event Keyboard event
+ * @param mod Key modifier (0 = down, 100 = up)
+ */
+function isCaptureEscape(event: KeyboardEvent, mod: number): boolean {
+    if (event.code !== "Escape") {
+        return false;
+    }
+    if (mod === 100 && escapeSwallowed) {
+        escapeSwallowed = false;
+        event.preventDefault();
+        return true;
+    }
+    if (mod === 0 && (mouseCaptured || Date.now() - captureEndedAt < CaptureEscapeWindowMs)) {
+        escapeSwallowed = true;
+        event.preventDefault();
+        return true;
+    }
+    return false;
+}
+
+function addMouseMotion(axis: MouseAxis, value: number) {
+    const fixed = Math.round(value * MouseFixedPoint);
+    if (fixed !== 0) {
+        Atomics.add(sharedArray, MouseBufferIndex + axis, fixed);
+    }
+}
+
+function mouseMoveHandler(event: MouseEvent) {
+    if (mouseCaptured) {
+        addMouseMotion(MouseAxis.X, event.movementX);
+        addMouseMotion(MouseAxis.Y, event.movementY);
+    }
+}
+
+function mouseButtonHandler(event: MouseEvent) {
+    if (!mouseCaptured || !controls.mouse) {
+        return;
+    }
+    const key = mouseButtons[event.button];
+    if (key) {
+        sendKey(key, event.type === "mousedown" ? 0 : 100, RemoteType.MS, MouseRemoteIndex);
+    }
+    event.preventDefault();
+}
+
+function mouseWheelHandler(event: WheelEvent) {
+    if (!mouseCaptured) {
+        return;
+    }
+    let delta = event.deltaY;
+    if (event.deltaMode === WheelEvent.DOM_DELTA_LINE) {
+        delta *= WheelLinePixels;
+    } else if (event.deltaMode === WheelEvent.DOM_DELTA_PAGE) {
+        delta *= getDisplayCanvas()?.clientHeight ?? 1;
+    }
+    addMouseMotion(MouseAxis.Wheel, delta);
+    event.preventDefault();
 }
 /// #endif
