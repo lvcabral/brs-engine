@@ -320,10 +320,8 @@ export class MultiStyleLabel extends Group {
             const uri = typeof fontUri === "string" ? fontUri : "";
             const size = this.resolveFontSize(ciGet(style, "fontSize"));
             const font = SGNodeFactory.createNode(SGNodeType.Font) as Font;
-            if (uri.startsWith("font:")) {
-                // System fonts are fixed size; fontSize is ignored.
-                font.setSystemFont(uri.slice(5));
-            } else if (uri !== "") {
+            // A Font node ignores the size for a fixed-size system font name.
+            if (uri !== "") {
                 font.setValue("uri", new BrsString(uri));
                 if (size > 0) {
                     font.setSize(size);

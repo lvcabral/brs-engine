@@ -47,7 +47,7 @@ export class Font extends Node {
 
     setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind) {
         const fieldName = index.toLowerCase();
-        if (fieldName === "uri" && isBrsString(value)) {
+        if (fieldName === "uri" && isBrsString(value) && !value.getValue().startsWith(SystemFontPrefix)) {
             this.fontRegistry.registerFont(value.getValue(), true);
         }
         super.setValue(index, value, alwaysNotify, kind);
@@ -84,19 +84,43 @@ export class Font extends Node {
         return isFont(font) ? font.createDrawFont() : BrsInvalid.Instance;
     }
 
-    createDrawFont() {
-        const systemFamily = systemFonts.get(this.systemFont.toLowerCase())?.family ?? "";
-        let fontFamily = systemFamily;
+    /**
+     * Resolves the font family and size to draw with. A `uri` with the lowercase `font:` prefix names
+     * a system font (the name is case-insensitive): `SystemFontFile` and `BoldSystemFontFile` draw the
+     * system family at this node's `size`, a fixed system font name draws that font at its own size and
+     * ignores `size`, and any other name resolves to nothing.
+     */
+    private resolveFace(): { family: string; size: number } | undefined {
         const uri = this.getUri();
-        if (uri !== "") {
-            fontFamily = this.fontRegistry.getFontFamily(uri) ?? fontFamily;
+        if (uri === "") {
+            return { family: systemFonts.get(this.systemFont.toLowerCase())?.family ?? "", size: this.getSize() };
+        } else if (!uri.startsWith(SystemFontPrefix)) {
+            return { family: this.fontRegistry.getFontFamily(uri) ?? "", size: this.getSize() };
         }
-        const fontId = `${fontFamily}-${this.getSize()}`;
+        const name = uri.slice(SystemFontPrefix.length).toLowerCase();
+        const fileFamily = systemFontFiles.get(name);
+        if (fileFamily !== undefined) {
+            return { family: fileFamily, size: this.getSize() };
+        }
+        const systemFont = systemFonts.get(name);
+        if (systemFont) {
+            return { family: systemFont.family, size: this.resolution === "HD" ? systemFont.hd : systemFont.fhd };
+        }
+        return undefined;
+    }
+
+    createDrawFont() {
+        const face = this.resolveFace();
+        if (face === undefined) {
+            return BrsInvalid.Instance;
+        }
+        const fontFamily = face.family;
+        const fontId = `${fontFamily}-${face.size}`;
         let drawFont = Font.DrawFontCache.get(fontId);
         if (!drawFont) {
             const maybeFont = this.fontRegistry.createFont(
                 new BrsString(fontFamily),
-                new Int32(this.getSize()),
+                new Int32(face.size),
                 BrsBoolean.False,
                 BrsBoolean.False
             );
@@ -133,6 +157,10 @@ type FontDef = {
     hd: number;
 };
 const systemFonts: Map<string, FontDef> = new Map();
+/** Variable-size system font files (`font:SystemFontFile`), lowercase name to family. */
+const systemFontFiles: Map<string, string> = new Map();
+/** The prefix of a system font name, matched case-sensitively like a device. */
+const SystemFontPrefix = "font:";
 
 function initSystemFonts(fontRegistry: RoFontRegistry) {
     if (systemFonts.size > 0) {
@@ -146,6 +174,8 @@ function initSystemFonts(fontRegistry: RoFontRegistry) {
     // Register SceneGraph system fonts
     const fontRegular = fontRegistry.registerFont(`common:/Fonts/${config.sceneGraph.regular}`, true);
     const fontBold = fontRegistry.registerFont(`common:/Fonts/${config.sceneGraph.bold}`, true);
+    systemFontFiles.set("systemfontfile", fontRegular);
+    systemFontFiles.set("boldsystemfontfile", fontBold);
     for (const font of config.systemFonts) {
         systemFonts.set(font.name.toLowerCase(), {
             family: font.bold ? fontBold : fontRegular,

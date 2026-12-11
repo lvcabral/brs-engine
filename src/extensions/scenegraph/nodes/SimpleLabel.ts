@@ -16,7 +16,7 @@ export class SimpleLabel extends Group {
         { name: "text", type: "string", value: "" },
         { name: "color", type: "color", value: "0xddddddff" },
         { name: "fontUri", type: "uri", value: "" },
-        { name: "fontSize", type: "integer", value: "0" },
+        { name: "fontSize", type: "integer", value: "24" },
         { name: "horizOrigin", type: "string", value: "left" },
         { name: "vertOrigin", type: "string", value: "top" },
     ];
@@ -51,19 +51,16 @@ export class SimpleLabel extends Group {
         if (this.font && this.appliedFont === signature) {
             return;
         }
-        this.font ||= SGNodeFactory.createNode(SGNodeType.Font) as Font;
-        if (uri.startsWith("font:")) {
-            // System fonts are fixed size; the fontSize field is ignored.
-            this.font.setSystemFont(uri.slice(5));
-        } else if (uri !== "") {
-            this.font.setValue("uri", new BrsString(uri));
+        // Without a fontUri the system default font is drawn at its fixed size, ignoring fontSize.
+        // A Font node also ignores the size for a fixed-size system font name.
+        const font = SGNodeFactory.createNode(SGNodeType.Font) as Font;
+        if (uri !== "") {
+            font.setValue("uri", new BrsString(uri));
             if (size > 0) {
-                this.font.setSize(size);
+                font.setSize(size);
             }
-        } else if (size > 0) {
-            // No fontUri: keep the system default family but honor the size.
-            this.font.setSize(size);
         }
+        this.font = font;
         this.appliedFont = signature;
     }
 
