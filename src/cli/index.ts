@@ -17,7 +17,6 @@ import envPaths from "env-paths";
 import { ImageData } from "canvas";
 import chalk from "chalk";
 import { Command } from "commander";
-import stripAnsi from "strip-ansi";
 import { deviceData, loadAppZip, updateAppZip, subscribePackage, mountExt, setupDeepLink } from "./package";
 import {
     deriveMaxColumns,
@@ -31,6 +30,7 @@ import {
     setLogFile,
     closeLogFile,
 } from "./display";
+import { colorize } from "./colorize";
 import { startKeyboardControl, stopKeyboardControl, handleDebuggerCommand } from "./keyboard";
 import { startUpdateCheck, printUpdateNotice } from "./update";
 import { isNumber } from "../api/util";
@@ -872,34 +872,6 @@ function handleStringMessage(message: string) {
     } else if (!["start", "command", "reset", "video", "audio", "sfx", "syslog", "end"].includes(mType)) {
         writeTerminalText(chalk.blueBright(message.trimEnd()) + "\n");
     }
-}
-
-/**
- * Applies color formatting to console messages using chalk.
- * Highlights keywords, numbers, emails, URLs, and quoted strings with different colors.
- * @param log - The log message to colorize
- * @returns The colorized string with ANSI color codes
- */
-function colorize(log: string) {
-    return log
-        .replaceAll(/\b(down|error|errors|failure|fail|fatal|false)(:|\b)/gi, chalk.red("$1$2"))
-        .replaceAll(/\b(warning|warn|test|null|undefined|invalid)(:|\b)/gi, chalk.yellow("$1$2"))
-        .replaceAll(/\b(help|hint|info|information|true|log)(:|\b)/gi, chalk.cyan("$1$2"))
-        .replaceAll(/\b(running|success|successfully|valid)(:|\b)/gi, chalk.green("$1$2"))
-        .replaceAll(/\b(debug|roku|brs|brightscript)(:|\b)/gi, chalk.magenta("$1$2"))
-        .replaceAll(/(\b\d+\.?\d*?\b)/g, chalk.ansi256(122)(`$1`)) // Numeric
-        .replaceAll(/\S+@\S+\.\S+/g, (match: string) => {
-            return chalk.blueBright(stripAnsi(match)); // E-Mail
-        })
-        .replaceAll(/\b([a-z]+):\/{1,2}[^\/].*/gi, (match: string) => {
-            return chalk.blue.underline(stripAnsi(match)); // URL
-        })
-        .replaceAll(/<(.*?)>/g, (match: string) => {
-            return chalk.greenBright(stripAnsi(match)); // Delimiters < >
-        })
-        .replaceAll(/"(.*?)"/g, (match: string) => {
-            return chalk.ansi256(222)(stripAnsi(match)); // Quotes
-        });
 }
 
 /**
