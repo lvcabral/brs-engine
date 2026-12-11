@@ -11,37 +11,26 @@ import stripAnsi from "strip-ansi";
 /**
  * Applies color formatting to console messages using chalk.
  * Highlights keywords, numbers, emails, URLs, and quoted strings with different colors.
- * Every pass runs in linear time, so a long line does not stall the output: no pattern lets two
- * quantifiers compete for the same characters, and the delimiter and quote scans stop at the next delimiter.
+ * Every pass runs in linear time, so long lines do not stall the output.
  * @param log - The log message to colorize
  * @returns The colorized string with ANSI color codes
  */
 export function colorize(log: string) {
-    let result = log
-        .replaceAll(/\b(down|error|errors|failure|fail|fatal|false)(:|\b)/gi, chalk.red("$1$2"))
-        .replaceAll(/\b(warning|warn|test|null|undefined|invalid)(:|\b)/gi, chalk.yellow("$1$2"))
-        .replaceAll(/\b(help|hint|info|information|true|log)(:|\b)/gi, chalk.cyan("$1$2"))
-        .replaceAll(/\b(running|success|successfully|valid)(:|\b)/gi, chalk.green("$1$2"))
-        .replaceAll(/\b(debug|roku|brs|brightscript)(:|\b)/gi, chalk.magenta("$1$2"))
-        .replaceAll(/(\b\d+(?:\.(?=\w)|\b))/g, chalk.ansi256(122)(`$1`)); // Numeric
-    // E-Mail: inside a token without whitespace, \S+@\S+\.\S+ matches the whole token when an "@" follows
-    // the first character and a "." sits two or more characters after it, but not at the end of the token.
-    result = result.replaceAll(/\S+/g, (tok: string) => {
-        const at = tok.indexOf("@", 1);
-        const dot = tok.lastIndexOf(".", tok.length - 2);
-        return at > 0 && dot >= at + 2 ? chalk.blueBright(stripAnsi(tok)) : tok;
-    });
-    // The URL pass is linear; the ":/" check only skips it for lines that cannot hold a URL.
-    if (result.includes(":/")) {
-        result = result.replaceAll(/\b([a-z]+):\/{1,2}[^\/].*/gi, (match: string) => {
-            return chalk.blue.underline(stripAnsi(match)); // URL
-        });
-    }
-    return result
-        .replaceAll(/<[^<>\n]*>/g, (match: string) => {
-            return chalk.greenBright(stripAnsi(match)); // Delimiters < >
+    return log
+        .replaceAll(/\b(?:down|error|errors|failure|fail|fatal|false)(?::|\b)/gi, chalk.red("$&"))
+        .replaceAll(/\b(?:warning|warn|test|null|undefined|invalid)(?::|\b)/gi, chalk.yellow("$&"))
+        .replaceAll(/\b(?:help|hint|info|information|true|log)(?::|\b)/gi, chalk.cyan("$&"))
+        .replaceAll(/\b(?:running|success|successfully|valid)(?::|\b)/gi, chalk.green("$&"))
+        .replaceAll(/\b(?:debug|roku|brs|brightscript)(?::|\b)/gi, chalk.magenta("$&"))
+        .replaceAll(/\b\d+(?:\.(?=\w)|\b)/g, chalk.ansi256(122)("$&")) // Numeric
+        .replaceAll(/(?<!\S)[^\s@]*@\S*/g, (tok) => {
+            // E-Mail: same as \S+@\S+\.\S+ on a whole token: an "@" after the first character
+            // and a "." two or more characters after it, but not at the end of the token.
+            const at = tok.indexOf("@", 1);
+            const dot = tok.lastIndexOf(".", tok.length - 2);
+            return at > 0 && dot >= at + 2 ? chalk.blueBright(stripAnsi(tok)) : tok;
         })
-        .replaceAll(/"[^"\n]*"/g, (match: string) => {
-            return chalk.ansi256(222)(stripAnsi(match)); // Quotes
-        });
+        .replaceAll(/\b[a-z]+:\/{1,2}[^/].*/gi, (m) => chalk.blue.underline(stripAnsi(m))) // URL
+        .replaceAll(/<[^<>\n]*>/g, (m) => chalk.greenBright(stripAnsi(m))) // Delimiters < >
+        .replaceAll(/"[^"\n]*"/g, (m) => chalk.ansi256(222)(stripAnsi(m))); // Quotes
 }

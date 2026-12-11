@@ -10,7 +10,7 @@ function loadColorize() {
     const { outputText } = ts.transpileModule(source, {
         compilerOptions: {
             module: ts.ModuleKind.CommonJS,
-            target: ts.ScriptTarget.ES2021,
+            target: ts.ScriptTarget.ES2019,
             esModuleInterop: true,
         },
         fileName: filePath,
@@ -49,41 +49,21 @@ describe("colorize", () => {
         expect(colorize("see https://example.com/a")).toBe(`see ${chalk.blue.underline("https://example.com/a")}`);
     });
 
-    it("colors a long line without spaces in a bounded time", () => {
-        const line = "a".repeat(65000);
+    // Quadratic matching takes seconds on these lines; linear matching takes a few milliseconds.
+    it.each([
+        ["a long word", "a".repeat(65000)],
+        ["a long word ending in @", "a".repeat(65000) + "@"],
+        ["many @ and no dot", "a@".repeat(32500)],
+        ["digits followed by a letter", "1".repeat(65000) + "a"],
+        ["dotted digits followed by a letter", "1.".repeat(32500) + "a"],
+        ["unclosed delimiters", "<".repeat(130000)],
+        ["an unclosed quote before delimiters", '"' + "<a ".repeat(60000)],
+        ["unclosed quotes on many lines", '"\n'.repeat(65000) + '"'],
+    ])("colors %s in a bounded time", (_name, line) => {
         const start = Date.now();
         const result = colorize(line);
         const elapsed = Date.now() - start;
-        expect(result).toBe(line);
-        // quadratic matching takes several seconds here, linear takes a few milliseconds
+        expect(result.replaceAll(/\x1b\[[\d;]*m/g, "")).toBe(line);
         expect(elapsed).toBeLessThan(1000);
-    });
-
-    it("colors a long line with an @ and no dot in a bounded time", () => {
-        for (const line of ["a".repeat(65000) + "@", "a@".repeat(32500)]) {
-            const start = Date.now();
-            const result = colorize(line);
-            const elapsed = Date.now() - start;
-            expect(result).toBe(line);
-            expect(elapsed).toBeLessThan(1000);
-        }
-    });
-
-    it("colors a long run of digits followed by a letter in a bounded time", () => {
-        for (const line of ["1".repeat(65000) + "a", "1.".repeat(32500) + "a"]) {
-            const start = Date.now();
-            colorize(line);
-            expect(Date.now() - start).toBeLessThan(1000);
-        }
-    });
-
-    it("colors a long line of unclosed delimiters and quotes in a bounded time", () => {
-        for (const line of ["<".repeat(130000), '"' + "<a ".repeat(60000), '"\n'.repeat(65000) + '"']) {
-            const start = Date.now();
-            const result = colorize(line);
-            const elapsed = Date.now() - start;
-            expect(result).toBe(line);
-            expect(elapsed).toBeLessThan(1000);
-        }
     });
 });
