@@ -130,8 +130,9 @@ export class Label extends Group {
                 measured = { text: "", width: 0, height: 0, ellipsized: false };
             }
         } else {
+            // Without wrap only the text before the first newline is drawn.
             measured = this.drawText(
-                textField,
+                textField.split("\n", 1)[0],
                 font,
                 color,
                 opacity,

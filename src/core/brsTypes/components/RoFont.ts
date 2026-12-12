@@ -230,12 +230,6 @@ export class RoFont extends BrsComponent implements BrsValue {
         return { width, height, text: ellipsizedText, ellipsized };
     }
 
-    getTopAdjust(): number {
-        const height = this.metrics.lineHeight * this.size;
-        const ascent = Math.max(this.metrics.ascent * this.size, this.size);
-        return (height - ascent) / 2;
-    }
-
     /**
      * The Y offset from the top of this font's line-height box (`measureTextHeight()`) to where a
      * baseline draw (`textBaseline = "alphabetic"`) should land, built from this font's own declared
@@ -244,20 +238,11 @@ export class RoFont extends BrsComponent implements BrsValue {
      * independently-drawn text needs to line up: two separate Labels, grid cells, a keyboard row, a
      * PIN pad, an EPG time bar — a per-string-ink offset would put a "0" and a "g" at different
      * heights in the same row (real ink ascent for a 20px "0"/"g" pair differs by several px), and
-     * two sibling components with/without a descender would visibly drift apart. Replaces the old
-     * `textBaseline = "top"` + `getTopAdjust()` combo, which also had a `textBaseline = "top"`
-     * cross-engine inconsistency (browsers don't agree on exactly which font-internal metric it
-     * anchors to) that `"alphabetic"` sidesteps.
+     * two sibling components with/without a descender would visibly drift apart.
      *
-     * Deliberately does NOT clamp ascent to a minimum of `size` the way `getTopAdjust()` does:
-     * `RoFontRegistry` always derives `lineHeight` as `ascent + descent (+ lineGap)`, so the raw,
-     * unclamped ascent/descent pair fits `lineHeight` exactly (`topSlack` is just half the line gap).
-     * Reusing `getTopAdjust()`'s clamp here — combined with an explicit descent term this method has
-     * and `getTopAdjust()` doesn't — inflates `ascent + descent` past `lineHeight` for any font whose
-     * real ascent ratio is below 1.0 (both bundled fonts qualify), which pushes the drawn baseline low
-     * enough to clip a descender (a "g", "y", …) past the bottom of `measureTextHeight()` — most
-     * visible where a caller's box has little slack above `measureTextHeight()` already, e.g.
-     * `PosterGrid`'s caption zone.
+     * The ascent is not clamped to a minimum of `size`: `RoFontRegistry` derives `lineHeight` as
+     * `ascent + descent (+ lineGap)`, so the raw pair fits it exactly (`topSlack` is half the line gap),
+     * while a clamp would push the baseline low enough to clip descenders in a tight box.
      */
     getBaselineOffset(): number {
         const lineHeight = this.metrics.lineHeight * this.size;

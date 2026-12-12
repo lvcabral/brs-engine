@@ -30,6 +30,7 @@ import { SGNodeType } from ".";
 import {
     composeSceneScale,
     convertHexColor,
+    drawTranslationOf,
     IDENTITY_SCENE_MAP,
     mapRectToScene,
     invertSceneMap,
@@ -58,12 +59,6 @@ const EMPTY_RECT: Rect = Object.freeze({ x: 0, y: 0, width: 0, height: 0 });
 /** `rect`, or `EMPTY_RECT` when it is the unset `{Inf,...}` a pass that found nothing visible leaves. */
 function rectOrEmpty(rect: Rect): Rect {
     return Number.isFinite(rect.x) ? rect : EMPTY_RECT;
-}
-
-/** `origin + R(angle) * translation`: where a node at `translation` sits under `origin`. */
-function drawTranslationOf(translation: number[], origin: number[], angle: number): number[] {
-    const turned = angle === 0 ? translation : rotateTranslation(translation, angle);
-    return [origin[0] + turned[0], origin[1] + turned[1]];
 }
 
 export class Group extends Node {
