@@ -3,7 +3,7 @@ import { FieldKind, FieldModel } from "../SGTypes";
 import { SGNodeType } from ".";
 import { Label } from "./Label";
 import { Font } from "./Font";
-import { rotateTranslation } from "../SGUtil";
+import { drawTranslationOf } from "../SGUtil";
 
 const utf8Encoder = new TextEncoder();
 const utf8Decoder = new TextDecoder();
@@ -120,16 +120,8 @@ export class MonospaceLabel extends Label {
                     const centerOffset =
                         i === 0 && firstCharTrueLeftAlign ? 0 : (cellWidth - drawFont.measureTextWidth(char).width) / 2;
                     const local = [startX + i * cellWidth + centerOffset, startY];
-                    const screen = rotation === 0 ? local : rotateTranslation(local, rotation);
-                    draw2D.doDrawRotatedText(
-                        char,
-                        rect.x + screen[0],
-                        rect.y + screen[1],
-                        color,
-                        opacity,
-                        drawFont,
-                        rotation
-                    );
+                    const [x, y] = drawTranslationOf(local, [rect.x, rect.y], rotation);
+                    draw2D.doDrawRotatedText(char, x, y, color, opacity, drawFont, rotation);
                 }
             });
         }

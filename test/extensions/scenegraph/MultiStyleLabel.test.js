@@ -3,7 +3,7 @@ const path = require("path");
 const scenegraph = require("../../../packages/scenegraph/lib/brs-sg.node.js");
 const core = require("../../../packages/node/bin/brs.node.js");
 
-const { SGNodeFactory, sgRoot } = scenegraph;
+const { SGNodeFactory, sgRoot, brsValueOf } = scenegraph;
 const { BrsDevice, BrsString, BrsBoolean, Int32, Float, RoArray, RoAssociativeArray } = core;
 
 /** A float vector for translation/scale-style fields. */
@@ -50,17 +50,17 @@ function captureSpans(label) {
     return spans;
 }
 
+beforeAll(() => {
+    // MultiStyleLabel resolves its fonts from the common: volume; mount it once.
+    const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
+    BrsDevice.fileSystem.setup(commonZip.buffer, new ArrayBuffer(1024 * 1024), new ArrayBuffer(1024 * 1024));
+});
+
+afterEach(() => {
+    sgRoot.setFocused();
+});
+
 describe("MultiStyleLabel node", () => {
-    beforeAll(() => {
-        // MultiStyleLabel resolves its fonts from the common: volume; mount it once.
-        const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
-        BrsDevice.fileSystem.setup(commonZip.buffer, new ArrayBuffer(1024 * 1024), new ArrayBuffer(1024 * 1024));
-    });
-
-    afterEach(() => {
-        sgRoot.setFocused();
-    });
-
     test("is wired into the factory as a MultiStyleLabel subtype", () => {
         const label = SGNodeFactory.createNode("MultiStyleLabel");
         expect(label).toBeDefined();
@@ -235,6 +235,191 @@ describe("MultiStyleLabel node", () => {
     });
 });
 
+/** Line layout measured on a device with test/simulator/probes/label-newline-probe (#1398). */
+describe("MultiStyleLabel lines", () => {
+    const LINE = 22; // SmallSystemFont in HD
+    const BIG = 30; // LargeSystemFont in HD
+    const GAP = 8;
+    const LONG = "A line that is far too long to fit the width";
+
+    /** Renders the text in SmallSystemFont and returns the drawn lines, top to bottom. */
+    function layout(text, fields = {}) {
+        const label = SGNodeFactory.createNode("MultiStyleLabel");
+        label.setValue(
+            "drawingStyles",
+            drawingStyles({ default: { fontUri: "font:SmallSystemFont" }, big: { fontUri: "font:LargeSystemFont" } })
+        );
+        for (const [name, value] of Object.entries(fields)) {
+            label.setValue(name, brsValueOf(value));
+        }
+        label.setValue("text", new BrsString(text));
+        const lines = new Map();
+        const clips = [];
+        const draw2D = {
+            doDrawRotatedText(token, x, y, color, opacity, font) {
+                const top = Math.round(y + font.getBaselineOffset());
+                const line = lines.get(top) ?? { text: "", x, y };
+                line.text += token;
+                lines.set(top, line);
+            },
+            pushClip: (rect) => clips.push(rect),
+            popClip: () => clips.push("pop"),
+        };
+        label.renderNode(fakeInterpreter, [0, 0], 0, 1, draw2D);
+        const { width, height } = label.getMeasured();
+        const drawn = [...lines.values()];
+        return {
+            texts: drawn.map((line) => line.text),
+            tops: drawn.map((line) => Math.round(line.y)),
+            lefts: drawn.map((line) => line.x),
+            ellipsized: label.getValueJS("isTextEllipsized"),
+            width,
+            height,
+            clips,
+        };
+    }
+
+    test.each([{}, { width: 300 }, { width: 300, wrap: true }, { wrap: true }])(
+        "draws a line per newline with %j",
+        (fields) => {
+            const { texts, tops, height, ellipsized } = layout("One\nTwo\nThree", fields);
+            expect(texts).toEqual(["One", "Two", "Three"]);
+            expect(tops).toEqual([0, LINE + GAP, 2 * (LINE + GAP)]);
+            expect(height).toBe(3 * LINE + 2 * GAP);
+            expect(ellipsized).toBe(false);
+        }
+    );
+
+    test("draws text at the same height as a Label", () => {
+        const label = SGNodeFactory.createNode("Label");
+        label.setValue("font", new BrsString("font:SmallSystemFont"));
+        label.setValue("text", new BrsString("One"));
+        let labelY;
+        label.renderNode(fakeInterpreter, [0, 0], 0, 1, {
+            doDrawRotatedText: (_text, _x, y) => {
+                labelY = y;
+            },
+        });
+        expect(layout("One").tops[0]).toBe(Math.round(labelY));
+    });
+
+    test("without wrap each line is ellipsized on its own", () => {
+        const { texts, ellipsized, height } = layout(`${LONG}\nTwo\n${LONG}`, { width: 200 });
+        expect(texts).toHaveLength(3);
+        expect(texts[0]).toMatch(/^A line.*\.\.\.$/);
+        expect(texts[1]).toBe("Two");
+        expect(texts[2]).toBe(texts[0]);
+        expect(ellipsized).toBe(true);
+        expect(height).toBe(3 * LINE + 2 * GAP);
+    });
+
+    test("keeps empty lines, and a trailing newline adds only the gap", () => {
+        expect(layout("One\n\nThree").tops).toEqual([0, 2 * (LINE + GAP)]);
+        expect(layout("\nTwo").tops).toEqual([LINE + GAP]);
+        expect(layout("One\n").height).toBe(LINE + GAP);
+        expect(layout("One\n\n").height).toBe(2 * (LINE + GAP));
+        expect(layout("\n").height).toBe(LINE + GAP);
+    });
+
+    test("the gap of a trailing newline moves aligned text up without clipping it", () => {
+        const { tops, clips } = layout("One\n", { height: LINE + 2, vertAlign: "bottom" });
+        expect(tops).toEqual([2 - GAP]);
+        expect(clips).toEqual([]);
+    });
+
+    test("each line is as tall as its own tallest span", () => {
+        expect(layout("One\n<big>Two</big>").height).toBe(LINE + GAP + BIG);
+        expect(layout("<big>One</big>\nTwo").height).toBe(BIG + GAP + LINE);
+    });
+
+    test("numLines and maxLines cut lines without an ellipsis", () => {
+        for (const fields of [{ numLines: 2 }, { maxLines: 2 }, { maxLines: 2, width: 300, wrap: true }]) {
+            const { texts, ellipsized } = layout("One\nTwo\nThree", fields);
+            expect(texts).toEqual(["One", "Two"]);
+            expect(ellipsized).toBe(false);
+        }
+        const wrapped = layout(LONG, { width: 200, wrap: true, maxLines: 1 });
+        expect(wrapped.texts).toHaveLength(1);
+        expect(wrapped.texts[0]).not.toContain("...");
+        expect(wrapped.ellipsized).toBe(false);
+    });
+
+    test("numLines reserves the height of its missing lines, and the text aligns within it", () => {
+        const full = 3 * LINE + 2 * GAP;
+        expect(layout("One\nTwo", { numLines: 3 }).height).toBe(full);
+        expect(layout("One\nTwo", { numLines: 3, vertAlign: "bottom" }).tops).toEqual([LINE + GAP, 2 * (LINE + GAP)]);
+        expect(layout("One\n<big>Two</big>", { numLines: 3 }).height).toBe(LINE + 2 * (GAP + BIG));
+    });
+
+    test("height draws only the lines that fit whole", () => {
+        const two = 2 * LINE + GAP;
+        expect(layout("One\nTwo\nThree", { height: two }).texts).toEqual(["One", "Two"]);
+        expect(layout("One\nTwo\nThree", { height: two - 1 }).texts).toEqual(["One"]);
+        expect(layout("One\n<big>Two</big>", { height: two }).texts).toEqual(["One"]);
+        const none = layout("One", { height: LINE - 1 });
+        expect(none.texts).toEqual([]);
+        expect(none.height).toBe(LINE - 1);
+    });
+
+    test("height ellipsizes only text cut in the middle of a wrapped paragraph", () => {
+        const fields = { width: 200, wrap: true, height: LINE };
+        expect(layout(LONG, fields).texts[0]).toMatch(/\.\.\.$/);
+        expect(layout(LONG, fields).ellipsized).toBe(true);
+        expect(layout("One\nTwo", fields).texts).toEqual(["One"]);
+        expect(layout("One\nTwo", fields).ellipsized).toBe(false);
+    });
+
+    test("displayPartialLines draws the lines that touch the height, clipped and aligned as a whole", () => {
+        const fields = { width: 300, height: 50, displayPartialLines: true };
+        const top = layout("One\nTwo\nThree", fields);
+        expect(top.texts).toEqual(["One", "Two"]);
+        expect(top.height).toBe(50);
+        expect(top.clips).toEqual([{ x: 0, y: 0, width: 300, height: 50 }, "pop"]);
+        const bottom = layout("One\nTwo\nThree", { ...fields, vertAlign: "bottom" });
+        expect(bottom.texts).toEqual(["Two", "Three"]);
+        expect(bottom.tops.at(-1)).toBe(50 - LINE);
+        expect(layout("One", fields).clips).toEqual([]);
+    });
+
+    test("a rotated label turns its lines and spans around its origin as one block", () => {
+        const label = SGNodeFactory.createNode("MultiStyleLabel");
+        label.setValue("drawingStyles", drawingStyles({ default: { fontUri: "font:SmallSystemFont" } }));
+        label.setValue("rotation", new Float(-Math.PI / 2)); // clockwise: the next line goes to the left
+        label.setValue("translation", vector([100, 50]));
+        label.setValue("text", new BrsString("One two\nThree"));
+        const drawn = {};
+        label.renderNode(fakeInterpreter, [0, 0], 0, 1, {
+            doDrawRotatedText: (text, x, y) => {
+                drawn[text] = [x, y];
+            },
+        });
+        expect(drawn.One[0]).toBeCloseTo(100);
+        expect(drawn.One[1]).toBeCloseTo(50);
+        expect(drawn.two[0]).toBeCloseTo(100);
+        expect(drawn.two[1]).toBeCloseTo(50 + layout("One ").width);
+        expect(drawn.Three[0]).toBeCloseTo(100 - LINE - GAP);
+        expect(drawn.Three[1]).toBeCloseTo(50);
+    });
+
+    test("displayPartialLines clips a rotated label to its upright bounding box", () => {
+        const fields = { width: 300, height: 50, displayPartialLines: true, rotation: -Math.PI / 2 };
+        const { texts, clips } = layout("One\nTwo\nThree", fields);
+        const [clip, pop] = clips;
+        expect(texts.join("")).toBe("OneTwoThree");
+        expect(clip.x).toBeCloseTo(-50);
+        expect(clip.y).toBeCloseTo(0);
+        expect(clip.width).toBeCloseTo(50);
+        expect(clip.height).toBeCloseTo(300);
+        expect(pop).toBe("pop");
+    });
+
+    test("without a width, lines align to the widest one", () => {
+        const { lefts, width } = layout("One\nTwo longer", { horizAlign: "right" });
+        expect(lefts[1]).toBe(0);
+        expect(lefts[0]).toBeCloseTo(width - layout("One").width);
+    });
+});
+
 /**
  * Regression: `scale` used to be a no-op on MultiStyleLabel (it extends Group directly with its
  * own renderNodeContent/renderLabel, bypassing Group.drawText's scale bracket and never calling
@@ -243,10 +428,6 @@ describe("MultiStyleLabel node", () => {
  * rect passed to updateBoundingRects.
  */
 describe("MultiStyleLabel scale", () => {
-    afterEach(() => {
-        sgRoot.setFocused();
-    });
-
     function styledLabel({ scale, translation = [0, 0] } = {}) {
         const label = SGNodeFactory.createNode("MultiStyleLabel");
         label.setValue("drawingStyles", drawingStyles({ default: { fontUri: "font:MediumSystemFont" } }));

@@ -2259,3 +2259,17 @@ follows the node's own links".
 Regression: `focus-steal-app`, `container-redirect-focus-app` and `dialog-buttongroup-focus-app` in
 `test/cli/`, and `Focus.test.js` (port observers stand in for BrightScript ones; the tests set
 `sgRoot.setLastFocusTarget` where a BrightScript `setFocus` would).
+
+## `MultiStyleLabel` lines are not `Label` lines
+
+The `LabelBase` reference describes one layout for both nodes. A device has two, so do not merge them or "fix"
+`MultiStyleLabel` to the reference:
+
+-   **Newlines.** `MultiStyleLabel` starts a line at every newline whatever `wrap` is, and without `wrap` ellipsizes each
+    line on its own. `Label` without `wrap` draws only the text before the first newline.
+-   **Line height.** Each `MultiStyleLabel` line is as tall as its own tallest span, plus a fixed 12 FHD / 8 HD gap.
+-   **Cut lines.** `numLines`/`maxLines` never add an ellipsis to a `MultiStyleLabel`; `height` adds one only when it cuts
+    a wrapped paragraph in the middle. `Label` always adds one.
+-   **Baseline.** Lines are placed with `RoFont.getBaselineOffset()`, so the text sits at the same height as in a `Label`.
+
+Regression: "MultiStyleLabel lines" in `MultiStyleLabel.test.js`. Evidence: `test/simulator/probes/label-newline-probe`.

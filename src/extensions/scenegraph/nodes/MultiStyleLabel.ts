@@ -4,7 +4,7 @@ import { type Font, createLabelFont, isSystemFontFileName } from "./Font";
 import { FieldKind, FieldModel } from "../SGTypes";
 import { SGNodeType } from ".";
 import { SGNodeFactory } from "../factory/NodeFactory";
-import { convertHexColor } from "../SGUtil";
+import { convertHexColor, drawTranslationOf, rotateRect } from "../SGUtil";
 
 /** A resolved drawing style: a configured Font node (none when it draws no text) plus its text color. */
 interface DrawStyle {
@@ -23,12 +23,15 @@ interface Token {
     newline: boolean;
 }
 
-/** A laid-out line: an ordered list of tokens with its overall width/height. */
+/** A laid-out line: an ordered list of tokens sharing a baseline `ascent` below the line's top. */
 interface Line {
     tokens: Token[];
     width: number;
     height: number;
+    ascent: number;
     ellipsized: boolean;
+    /** Whether the text continues on the next line because it was wrapped, not because of a newline. */
+    wrapped: boolean;
 }
 
 /**
@@ -184,108 +187,130 @@ export class MultiStyleLabel extends Group {
         const maxLines = this.getValueJS("maxLines") as number;
         const displayPartialLines = this.getValueJS("displayPartialLines") as boolean;
 
-        const empty: MeasuredText = { text: fullText, width: 0, height: 0, ellipsized: false };
         const tokens = this.tokenize(this.parseRuns(fullText));
         if (tokens.length === 0) {
             this.setEllipsized(false);
-            return empty;
+            return { text: fullText, width: 0, height: 0, ellipsized: false };
         }
 
-        // Roku keeps a constant line advance based on the label's leading text and
-        // baseline-aligns each span, so larger inline fonts overflow upward rather than
-        // pushing the lines apart. Use the first run's font as the baseline reference.
-        const baseToken = tokens.find((token) => !token.newline) ?? tokens[0];
-        const baseLineHeight = baseToken.height;
-        const baseAscent = baseLineHeight - 2 * baseToken.font.getTopAdjust();
-
-        // Build the lines of text.
-        let lines: Line[];
-        if (wrap) {
-            // wrap=true with no width renders nothing (LabelBase wrapping rule).
-            if (rect.width <= 0) {
-                this.setEllipsized(false);
-                return empty;
-            }
-            lines = this.wrapTokens(tokens, rect.width);
-        } else {
-            // wrap=false is always a single line (up to the first newline).
-            lines = [this.singleLine(tokens, rect.width, ellipsis, onBoundary)];
-        }
-
-        // Limit the rendered line count by height / numLines / maxLines.
-        let limit = Number.POSITIVE_INFINITY;
-        if (rect.height > 0 && baseLineHeight > 0) {
-            limit = Math.max(1, Math[displayPartialLines ? "ceil" : "floor"](rect.height / baseLineHeight));
-        } else if (numLines > 0) {
-            limit = numLines;
-        } else if (maxLines > 0) {
-            limit = maxLines;
-        }
-        let rendered = lines;
-        if (lines.length > limit) {
-            rendered = lines.slice(0, limit);
-            const last = rendered.length - 1;
-            const fit = rect.width > 0 ? rect.width : rendered[last].width;
-            rendered[last] = this.ellipsizeTokenLine(rendered[last], fit, ellipsis, onBoundary);
-        }
-
-        // Stack lines by their own ascent/descent and baseline-align each span. A larger
-        // inline font raises its line's ascent, pushing the line down to make room for it
-        // (matching Roku) while all spans share a common baseline. A line with no taller span
-        // keeps the base line height.
-        const baseDescent = baseLineHeight - baseAscent;
-        const lineMetrics = rendered.map((line) => {
-            let ascent = baseAscent;
-            let descent = baseDescent;
-            for (const token of line.tokens) {
-                const topAdjust = token.font.getTopAdjust();
-                ascent = Math.max(ascent, token.height - 2 * topAdjust);
-                descent = Math.max(descent, 2 * topAdjust);
-            }
-            return { ascent, descent };
-        });
-        const blockHeight = lineMetrics.reduce((acc, m) => acc + m.ascent + m.descent, 0);
-        let maxWidth = 0;
-        let ellipsized = false;
-        let y = rect.y;
-        if (rect.height > blockHeight) {
-            if (vertAlign === "center") {
-                y += (rect.height - blockHeight) / 2;
-            } else if (vertAlign === "bottom") {
-                y += rect.height - blockHeight;
+        const allLines = this.breakLines(tokens, rect.width, wrap, ellipsis, onBoundary);
+        const limit = numLines > 0 ? numLines : maxLines;
+        // With displayPartialLines every line is kept and the block is clipped to the height.
+        let lines = allLines;
+        if (rect.height <= 0) {
+            lines = limit > 0 ? allLines.slice(0, limit) : allLines;
+        } else if (!displayPartialLines) {
+            lines = this.fitLines(allLines, rect.height);
+            const last = lines.at(-1);
+            if (last?.wrapped) {
+                lines[lines.length - 1] = this.ellipsizeTokenLine(last, rect.width, ellipsis, onBoundary);
             }
         }
-        scale ??= this.getValueJS("scale") as number[];
-        this.withScale(draw2D, rect.x, rect.y, scale, () => {
-            for (let i = 0; i < rendered.length; i++) {
-                const line = rendered[i];
-                const { ascent, descent } = lineMetrics[i];
-                const baseline = y + ascent;
-                maxWidth = Math.max(maxWidth, line.width);
-                ellipsized ||= line.ellipsized;
-                let x = rect.x;
-                if (rect.width > line.width) {
-                    if (horizAlign === "center") {
-                        x += (rect.width - line.width) / 2;
-                    } else if (horizAlign === "right") {
-                        x += rect.width - line.width;
+
+        const textHeight = this.stackHeight(lines);
+        // A newline at the end of the text adds the line gap, but no line.
+        const endsInNewline = tokens.at(-1)!.newline && lines.length === allLines.length;
+        const blockHeight = endsInNewline ? textHeight + this.lineGap() : textHeight;
+        let boxHeight = rect.height;
+        if (boxHeight <= 0) {
+            // numLines reserves its missing lines, each as tall as the last one.
+            const missing = numLines - lines.length;
+            boxHeight = missing > 0 ? textHeight + missing * (lines.at(-1)!.height + this.lineGap()) : blockHeight;
+        }
+        const textWidth = lines.reduce((max, line) => Math.max(max, line.width), 0);
+        const box: Rect = { ...rect, width: rect.width > 0 ? rect.width : textWidth, height: boxHeight };
+        let top = 0;
+        if (vertAlign === "center") {
+            top = (boxHeight - blockHeight) / 2;
+        } else if (vertAlign === "bottom") {
+            top = boxHeight - blockHeight;
+        }
+        if (draw2D) {
+            const clip = displayPartialLines && blockHeight > boxHeight;
+            scale ??= this.getValueJS("scale") as number[];
+            this.withScale(draw2D, rect.x, rect.y, scale, () => {
+                if (clip) {
+                    // A device clips a rotated label to its upright bounding box.
+                    draw2D.pushClip(rotateRect(box, rotation));
+                }
+                try {
+                    this.drawLines(draw2D, lines, box, top, horizAlign, rotation, opacity);
+                } finally {
+                    if (clip) {
+                        draw2D.popClip();
                     }
                 }
-                for (const token of line.tokens) {
-                    if (token.text.length > 0) {
-                        // Place this span's baseline on the line baseline (the layout pass above
-                        // still stacks lines by font metrics — a stable, content-independent line
-                        // pitch).
-                        const drawY = token.font.getBaselineDrawY(baseline);
-                        draw2D?.doDrawRotatedText(token.text, x, drawY, token.color, opacity, token.font, rotation);
-                    }
-                    x += token.width;
-                }
-                y += ascent + descent;
-            }
-        });
+            });
+        }
+        const ellipsized = lines.some((line) => line.ellipsized);
         this.setEllipsized(ellipsized);
-        return { text: fullText, width: maxWidth, height: blockHeight, ellipsized };
+        return { text: fullText, width: textWidth, height: boxHeight, ellipsized };
+    }
+
+    /**
+     * Draws the lines stacked from `top`, with every span of a line on the line's baseline. Positions are
+     * relative to the corner of `box`, and the block is rotated around it as a whole.
+     */
+    private drawLines(
+        draw2D: IfDraw2D,
+        lines: Line[],
+        box: Rect,
+        top: number,
+        horizAlign: string,
+        rotation: number,
+        opacity: number
+    ) {
+        const origin = [box.x, box.y];
+        const gap = this.lineGap();
+        for (const line of lines) {
+            // Lines clipped away are skipped, with the gap as slack for glyphs taller than their line. The
+            // clip of a rotated label is larger than its box, so there every line is drawn.
+            const visible = rotation !== 0 || (top < box.height + gap && top + line.height > -gap);
+            if (visible) {
+                const baseline = top + line.ascent;
+                let x = 0;
+                if (horizAlign === "center") {
+                    x = Math.max(0, (box.width - line.width) / 2);
+                } else if (horizAlign === "right") {
+                    x = Math.max(0, box.width - line.width);
+                }
+                for (const { text, font, color, width } of line.tokens) {
+                    if (text.length > 0) {
+                        const local = [x, font.getBaselineDrawY(baseline)];
+                        const [drawX, drawY] = drawTranslationOf(local, origin, rotation);
+                        draw2D.doDrawRotatedText(text, drawX, drawY, color, opacity, font, rotation);
+                    }
+                    x += width;
+                }
+            }
+            top += line.height + gap;
+        }
+    }
+
+    /** The space between lines, the same as a Label's default `lineSpacing`. */
+    private lineGap() {
+        return this.resolution === "FHD" ? 12 : 8;
+    }
+
+    /** The height of the lines stacked with the gap between them. */
+    private stackHeight(lines: Line[]) {
+        const gaps = Math.max(0, lines.length - 1) * this.lineGap();
+        return lines.reduce((total, line) => total + line.height, gaps);
+    }
+
+    /** The leading lines that fit whole in `height`, which may be none. */
+    private fitLines(lines: Line[], height: number): Line[] {
+        let bottom = 0;
+        let count = 0;
+        for (const line of lines) {
+            bottom += line.height;
+            if (bottom > height) {
+                break;
+            }
+            bottom += this.lineGap();
+            count++;
+        }
+        return lines.slice(0, count);
     }
 
     protected setEllipsized(ellipsized: boolean) {
@@ -450,56 +475,71 @@ export class MultiStyleLabel extends Group {
         return tokens;
     }
 
+    /** Builds a line as tall as its tallest span above the baseline plus its deepest one below it. */
     private makeLine(tokens: Token[]): Line {
         let width = 0;
-        let height = 0;
+        let ascent = 0;
+        let descent = 0;
         for (const token of tokens) {
+            const baseline = token.font.getBaselineOffset();
             width += token.width;
-            height = Math.max(height, token.height);
+            ascent = Math.max(ascent, baseline);
+            descent = Math.max(descent, token.height - baseline);
         }
-        return { tokens, width, height, ellipsized: false };
+        return { tokens, width, height: Math.round(ascent + descent), ascent, ellipsized: false, wrapped: false };
     }
 
-    /** Builds the single line rendered when `wrap` is false (up to first newline). */
-    private singleLine(tokens: Token[], width: number, ellipsis: string, onBoundary: boolean): Line {
-        const lineTokens: Token[] = [];
+    /**
+     * Breaks the text into lines. Every newline starts a line, whatever `wrap` is (unlike a Label). With
+     * `wrap` and a width, text wider than the label continues on more lines; otherwise each line that is
+     * too wide is ellipsized.
+     */
+    private breakLines(tokens: Token[], width: number, wrap: boolean, ellipsis: string, onBoundary: boolean): Line[] {
+        const lines: Line[] = [];
+        const addParagraph = (paragraph: Token[]) => {
+            if (wrap && width > 0) {
+                lines.push(...this.wrapTokens(paragraph, width));
+                return;
+            }
+            const line = this.makeLine(paragraph);
+            const overflows = width > 0 && line.width > width;
+            lines.push(overflows ? this.ellipsizeTokenLine(line, width, ellipsis, onBoundary) : line);
+        };
+        let paragraph: Token[] = [];
         for (const token of tokens) {
             if (token.newline) {
-                break;
+                // An empty line keeps the newline token, which gives it the height of its font.
+                addParagraph(paragraph.length > 0 ? paragraph : [token]);
+                paragraph = [];
+            } else {
+                paragraph.push(token);
             }
-            lineTokens.push(token);
         }
-        let line = this.makeLine(lineTokens);
-        if (width > 0 && line.width > width) {
-            line = this.ellipsizeTokenLine(line, width, ellipsis, onBoundary);
+        if (paragraph.length > 0) {
+            addParagraph(paragraph);
         }
-        return line;
+        return lines;
     }
 
-    /** Greedily wraps tokens into lines no wider than `width`, breaking at newlines. */
+    /** Greedily wraps the tokens of one paragraph into lines no wider than `width`. */
     private wrapTokens(tokens: Token[], width: number): Line[] {
         const lines: Line[] = [];
         let current: Token[] = [];
         let currentWidth = 0;
         const flush = () => {
-            if (current.length > 0 || lines.length === 0) {
-                lines.push(this.makeLine(current));
+            if (current.length === 0) {
+                return;
             }
+            lines.push(this.makeLine(current));
             current = [];
             currentWidth = 0;
         };
         for (const token of tokens) {
-            if (token.newline) {
-                flush();
-                continue;
-            }
             if (token.width > width) {
                 // A single token wider than the line: break it by characters.
-                if (current.length > 0) {
-                    flush();
-                }
+                flush();
                 for (const piece of this.breakToken(token, width)) {
-                    if (currentWidth + piece.width > width && current.length > 0) {
+                    if (currentWidth + piece.width > width) {
                         flush();
                     }
                     current.push(piece);
@@ -507,7 +547,7 @@ export class MultiStyleLabel extends Group {
                 }
                 continue;
             }
-            if (currentWidth + token.width > width && current.length > 0) {
+            if (currentWidth + token.width > width) {
                 flush();
                 if (token.text.trim() === "") {
                     // Drop whitespace that would otherwise lead a wrapped line.
@@ -518,6 +558,9 @@ export class MultiStyleLabel extends Group {
             currentWidth += token.width;
         }
         flush();
+        for (const line of lines.slice(0, -1)) {
+            line.wrapped = true;
+        }
         return lines;
     }
 
@@ -531,13 +574,10 @@ export class MultiStyleLabel extends Group {
 
     /**
      * Trims a line to fit `maxWidth` and appends the ellipsis. Used both for
-     * width overflow and for line-count truncation, so it always ends with the
+     * width overflow and for wrapped text cut by the height, so it always ends with the
      * ellipsis. `onBoundary` ellipsizes by whole words; otherwise by characters.
      */
     private ellipsizeTokenLine(line: Line, maxWidth: number, ellipsis: string, onBoundary: boolean): Line {
-        if (line.tokens.length === 0) {
-            return { ...line, ellipsized: true };
-        }
         const lastToken = line.tokens.at(-1)!;
         const budget = maxWidth - lastToken.font.measureTextWidth(ellipsis).width;
         const result: Token[] = [];

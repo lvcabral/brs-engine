@@ -60,5 +60,4 @@ at `fontSize`, and `fontSize` defaulted to 0. `MultiStyleLabel` treated every ta
 
 The engine now matches these rules. `engine-trace.txt` still differs from the device in the font metrics (the engine's
 glyphs measure 1-3 px wider or narrower), in a `Label`'s default font size (34 on a device, 36 in the engine) and for
-a `Font` without a `size` (the engine draws it at the default size). A `MultiStyleLabel` without `wrap` draws the text
-after a `\n` on a second line on a device, while the engine stops at the newline (the `msl*` cases measure one line).
+a `Font` without a `size` (the engine draws it at the default size).

@@ -99,6 +99,19 @@ describe("Label node wrap/vertAlign", () => {
         expect(bottomYs[0]).toBeGreaterThan(topYs[0]);
     });
 
+    test("without wrap only the text before the first newline is drawn and ellipsized", () => {
+        const draw = (text) => {
+            const label = SGNodeFactory.createNode("Label");
+            label.setValue("width", new Float(200));
+            label.setValue("text", new BrsString(text));
+            return { texts: captureLineTexts(label), ellipsized: label.getValueJS("isTextEllipsized") };
+        };
+        const long = "A line that is far too long to fit the width";
+        expect(draw("One\nTwo")).toEqual({ texts: ["One"], ellipsized: false });
+        expect(draw(`One\n${long}`)).toEqual({ texts: ["One"], ellipsized: false });
+        expect(draw(`${long}\nTwo`).ellipsized).toBe(true);
+    });
+
     /**
      * Regression: wrap="true" must break on an embedded chr(10) even when the whole string
      * (newlines and all) measures narrower than the label's width. The reference is explicit:

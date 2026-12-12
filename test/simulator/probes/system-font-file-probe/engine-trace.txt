@@ -15,11 +15,11 @@ PROBE|slMedium20|fontUri=font:MediumSystemFont|fontSize=20|w=244|h=36
 PROBE|slNoUri|fontUri=|fontSize=24|w=244|h=36
 PROBE|slNoUri40|fontUri=|fontSize=40|w=244|h=36
 PROBE|msl|w=1800|h=50
-PROBE|mslRef|w=440|h=36
-PROBE|mslUnknown|w=440|h=33
-PROBE|mslPrefixCap|w=440|h=33
-PROBE|mslSizeOnly|w=440|h=33
-PROBE|mslNoStyle|w=440|h=33
+PROBE|mslRef|w=440|h=84
+PROBE|mslUnknown|w=440|h=78
+PROBE|mslPrefixCap|w=440|h=78
+PROBE|mslSizeOnly|w=440|h=78
+PROBE|mslNoStyle|w=440|h=78
 PROBE|mswSmall|w=223|h=33
 PROBE|mswUnknown30|w=223|h=33
 PROBE|mswUnknown50|w=223|h=33

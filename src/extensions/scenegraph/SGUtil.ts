@@ -217,6 +217,12 @@ export function rotateTranslation(translation: number[], rotation: number) {
     return [translation[0] * cos - translation[1] * sin, translation[0] * sin + translation[1] * cos];
 }
 
+/** `origin + R(angle) * translation`: where `translation` lands under `origin`. */
+export function drawTranslationOf(translation: number[], origin: number[], angle: number): number[] {
+    const turned = angle === 0 ? translation : rotateTranslation(translation, angle);
+    return [origin[0] + turned[0], origin[1] + turned[1]];
+}
+
 /**
  * Merges two bounding rectangles into a single bounding box.
  * Returns a copy of valid rect if the other is invalid.
