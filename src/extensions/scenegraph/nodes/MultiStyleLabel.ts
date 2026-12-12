@@ -1,16 +1,6 @@
-import {
-    AAMember,
-    Interpreter,
-    BrsBoolean,
-    BrsString,
-    BrsType,
-    IfDraw2D,
-    MeasuredText,
-    Rect,
-    RoFont,
-} from "brs-engine";
+import { AAMember, Interpreter, BrsBoolean, BrsType, IfDraw2D, MeasuredText, Rect, RoFont } from "brs-engine";
 import { Group } from "./Group";
-import { type Font, resolveFontUri } from "./Font";
+import { type Font, createLabelFont, isSystemFontFileName } from "./Font";
 import { FieldKind, FieldModel } from "../SGTypes";
 import { SGNodeType } from ".";
 import { SGNodeFactory } from "../factory/NodeFactory";
@@ -336,17 +326,13 @@ export class MultiStyleLabel extends Group {
      * it ends with `SystemFontFile`, which draws no text.
      */
     private styleFont(fontUri: string, size: number): Font | undefined {
-        const uri = fontUri === "" ? "font:SystemFontFile" : resolveFontUri(fontUri);
-        if (uri === undefined) {
-            return /systemfontfile$/i.test(fontUri) ? undefined : this.getDefaultStyle().font;
+        if (fontUri === "") {
+            // Without a fontSize this is size 1, like a Font node without a size: no visible text.
+            return createLabelFont("font:SystemFontFile", size > 0 ? size : 1);
         }
-        const font = SGNodeFactory.createNode(SGNodeType.Font) as Font;
-        font.setValue("uri", new BrsString(uri));
-        // A Font node ignores the size for a fixed-size system font name.
-        if (size > 0) {
-            font.setSize(size);
-        } else if (fontUri === "") {
-            font.setSize(1);
+        const font = createLabelFont(fontUri, size);
+        if (font === undefined && !isSystemFontFileName(fontUri)) {
+            return this.getDefaultStyle().font;
         }
         return font;
     }

@@ -1,6 +1,6 @@
-import { AAMember, Interpreter, BrsString, BrsType, IfDraw2D, MeasuredText, Rect, RoFont } from "brs-engine";
+import { AAMember, Interpreter, BrsType, IfDraw2D, MeasuredText, Rect, RoFont } from "brs-engine";
 import { Group } from "./Group";
-import { type Font, resolveFontUri } from "./Font";
+import { type Font, createLabelFont } from "./Font";
 import { FieldKind, FieldModel } from "../SGTypes";
 import { SGNodeType } from ".";
 import { SGNodeFactory } from "../factory/NodeFactory";
@@ -53,21 +53,8 @@ export class SimpleLabel extends Group {
             return;
         }
         this.appliedFont = signature;
-        const fontUri = uri === "" ? "" : resolveFontUri(uri);
-        if (fontUri === undefined) {
-            // A font: name that is not a system font draws no text.
-            this.font = undefined;
-            return;
-        }
-        // A Font node ignores the size for a fixed-size system font name.
-        const font = SGNodeFactory.createNode(SGNodeType.Font) as Font;
-        if (fontUri !== "") {
-            font.setValue("uri", new BrsString(fontUri));
-            if (size > 0) {
-                font.setSize(size);
-            }
-        }
-        this.font = font;
+        // A font: name that is not a system font draws no text.
+        this.font = uri === "" ? (SGNodeFactory.createNode(SGNodeType.Font) as Font) : createLabelFont(uri, size);
     }
 
     getMeasured() {
