@@ -47,7 +47,7 @@ export class Font extends Node {
 
     setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind) {
         const fieldName = index.toLowerCase();
-        if (fieldName === "uri" && isBrsString(value) && !value.getValue().startsWith(SystemFontPrefix)) {
+        if (fieldName === "uri" && isBrsString(value) && !hasSystemFontPrefix(value.getValue())) {
             this.fontRegistry.registerFont(value.getValue(), true);
         }
         super.setValue(index, value, alwaysNotify, kind);
@@ -88,14 +88,16 @@ export class Font extends Node {
      * Resolves the font family and size to draw with. A `uri` with the lowercase `font:` prefix names
      * a system font (the name is case-insensitive): `SystemFontFile` and `BoldSystemFontFile` draw the
      * system family at this node's `size`, a fixed system font name draws that font at its own size and
-     * ignores `size`, and any other name resolves to nothing.
+     * ignores `size`, and any other name, or the prefix in another case, resolves to nothing.
      */
     private resolveFace(): { family: string; size: number } | undefined {
         const uri = this.getUri();
         if (uri === "") {
             return { family: systemFonts.get(this.systemFont.toLowerCase())?.family ?? "", size: this.getSize() };
-        } else if (!uri.startsWith(SystemFontPrefix)) {
+        } else if (!hasSystemFontPrefix(uri)) {
             return { family: this.fontRegistry.getFontFamily(uri) ?? "", size: this.getSize() };
+        } else if (!uri.startsWith(SystemFontPrefix)) {
+            return undefined;
         }
         const name = uri.slice(SystemFontPrefix.length).toLowerCase();
         const fileFamily = systemFontFiles.get(name);
@@ -159,8 +161,30 @@ type FontDef = {
 const systemFonts: Map<string, FontDef> = new Map();
 /** Variable-size system font files (`font:SystemFontFile`), lowercase name to family. */
 const systemFontFiles: Map<string, string> = new Map();
-/** The prefix of a system font name, matched case-sensitively like a device. */
+/** System font names in their exact case, as `SimpleLabel` and `MultiStyleLabel` match them. */
+const exactSystemFontNames: Set<string> = new Set();
+/** The prefix of a system font name. */
 const SystemFontPrefix = "font:";
+
+function hasSystemFontPrefix(uri: string) {
+    return uri.slice(0, SystemFontPrefix.length).toLowerCase() === SystemFontPrefix;
+}
+
+/**
+ * Resolves the `fontUri` of a `SimpleLabel` or a `MultiStyleLabel` style to a Font node `uri`. There the
+ * `font:` prefix matches in any case and a system font name only in its exact case, the reverse of a
+ * Font node's own `uri`.
+ * @param fontUri The `fontUri` value, not empty.
+ * @returns The `uri` for a Font node, or undefined for a `font:` name that is not a system font.
+ */
+export function resolveFontUri(fontUri: string): string | undefined {
+    if (!hasSystemFontPrefix(fontUri)) {
+        return fontUri;
+    }
+    initSystemFonts(getFontRegistry());
+    const name = fontUri.slice(SystemFontPrefix.length);
+    return exactSystemFontNames.has(name) ? SystemFontPrefix + name : undefined;
+}
 
 function initSystemFonts(fontRegistry: RoFontRegistry) {
     if (systemFonts.size > 0) {
@@ -176,7 +200,10 @@ function initSystemFonts(fontRegistry: RoFontRegistry) {
     const fontBold = fontRegistry.registerFont(`common:/Fonts/${config.sceneGraph.bold}`, true);
     systemFontFiles.set("systemfontfile", fontRegular);
     systemFontFiles.set("boldsystemfontfile", fontBold);
+    exactSystemFontNames.add("SystemFontFile");
+    exactSystemFontNames.add("BoldSystemFontFile");
     for (const font of config.systemFonts) {
+        exactSystemFontNames.add(font.name);
         systemFonts.set(font.name.toLowerCase(), {
             family: font.bold ? fontBold : fontRegular,
             fhd: font.fhd,

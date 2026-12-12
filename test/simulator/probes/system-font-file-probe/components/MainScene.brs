@@ -5,6 +5,116 @@ sub init()
         "big": { "fontUri": "font:SystemFontFile", "fontSize": 50, "color": "#FFFF00FF" }
         "bold": { "fontUri": "font:BoldSystemFontFile", "fontSize": 30, "color": "#00FFFFFF" }
     }
+    ' MultiStyleLabel styles with a font name that does not resolve, and with only a fontSize
+    m.mslCases = []
+    y = 20
+    for each c in [
+        { id: "mslRef", style: { "fontUri": "font:MediumSystemFont", "fontSize": 30 } }
+        { id: "mslUnknown", style: { "fontUri": "font:NoSuchFont", "fontSize": 30 } }
+        { id: "mslPrefixCap", style: { "fontUri": "Font:SystemFontFile", "fontSize": 30 } }
+        { id: "mslSizeOnly", style: { "fontSize": 60 } }
+        { id: "mslNoStyle", style: invalid }
+    ]
+        msl = CreateObject("roSGNode", "MultiStyleLabel")
+        msl.id = c.id
+        msl.translation = [480, y]
+        msl.width = 440
+        styles = { "default": { "fontUri": "font:SmallSystemFont", "color": "#FFFFFFFF" } }
+        if c.style <> invalid
+            c.style.color = "#FFFF00FF"
+            styles.x = c.style
+        end if
+        msl.drawingStyles = styles
+        msl.text = "A <x>one" + chr(10) + "two</x> B"
+        m.top.appendChild(msl)
+        m.mslCases.push(c.id)
+        y = y + 130
+    end for
+    ' One-line MultiStyleLabels sized to their text: the width tells which font a style resolved to
+    y = 660
+    for each c in [
+        { id: "mswSmall", def: "font:SmallSystemFont", style: { "fontUri": "font:SmallSystemFont", "fontSize": 50 } }
+        { id: "mswUnknown30", def: "font:SmallSystemFont", style: { "fontUri": "font:NoSuchFont", "fontSize": 30 } }
+        { id: "mswUnknown50", def: "font:SmallSystemFont", style: { "fontUri": "font:NoSuchFont", "fontSize": 50 } }
+        { id: "mswUnknownLargeDef", def: "font:LargeSystemFont", style: { "fontUri": "font:NoSuchFont", "fontSize": 50 } }
+        { id: "mswPrefixCap50", def: "font:SmallSystemFont", style: { "fontUri": "Font:SystemFontFile", "fontSize": 50 } }
+        { id: "mswMissingFile50", def: "font:SmallSystemFont", style: { "fontUri": "pkg:/fonts/none.ttf", "fontSize": 50 } }
+        { id: "mswFile50", def: "font:SmallSystemFont", style: { "fontUri": "font:SystemFontFile", "fontSize": 50 } }
+    ]
+        msl = CreateObject("roSGNode", "MultiStyleLabel")
+        msl.id = c.id
+        msl.translation = [480, y]
+        c.style.color = "#FFFF00FF"
+        msl.drawingStyles = { "default": { "fontUri": c.def, "color": "#FFFFFFFF" }, "x": c.style }
+        msl.text = "<x>Probe Text 123</x>"
+        m.top.appendChild(msl)
+        m.mslCases.push(c.id)
+        y = y + 60
+    end for
+    ' What makes a style valid, and the font text uses without one
+    y = 20
+    for each c in [
+        { id: "msvColorOnly", styles: { "default": { "fontUri": "font:SmallSystemFont" }, "x": { "color": "#FFFF00FF" } }, text: "<x>Probe Text 123</x>" }
+        { id: "msvUriOnly", styles: { "default": { "fontUri": "font:SmallSystemFont" }, "x": { "fontUri": "font:LargeSystemFont" } }, text: "<x>Probe Text 123</x>" }
+        { id: "msvUnknownUri", styles: { "default": { "fontUri": "font:SmallSystemFont" }, "x": { "fontUri": "font:NoSuchFont" } }, text: "<x>Probe Text 123</x>" }
+        { id: "msvEmptyUri", styles: { "default": { "fontUri": "font:SmallSystemFont" }, "x": { "fontUri": "", "fontSize": 50 } }, text: "<x>Probe Text 123</x>" }
+        { id: "msvNoStyles", styles: {}, text: "Probe Text 123" }
+        { id: "msvNoDefault", styles: { "x": { "fontUri": "font:LargeSystemFont" } }, text: "Probe Text 123" }
+        { id: "msvDefaultUnknown", styles: { "default": { "fontUri": "font:NoSuchFont" } }, text: "Probe Text 123" }
+        { id: "msvDefaultSizeOnly", styles: { "default": { "fontSize": 50 } }, text: "Probe Text 123" }
+        { id: "msvEmptyUriNoSize", styles: { "default": { "fontUri": "font:SmallSystemFont" }, "x": { "fontUri": "" } }, text: "<x>Probe Text 123</x>" }
+        { id: "msvUpperFixed", styles: { "default": { "fontUri": "font:SmallSystemFont" }, "x": { "fontUri": "FONT:LARGESYSTEMFONT" } }, text: "<x>Probe Text 123</x>" }
+        { id: "msvLiteralRef", styles: { "default": { "fontUri": "font:SmallSystemFont" } }, text: "<x>Probe Text 123</x>" }
+    ]
+        msl = CreateObject("roSGNode", "MultiStyleLabel")
+        msl.id = c.id
+        msl.translation = [1400, y]
+        msl.color = "0xFFFFFFFF"
+        msl.drawingStyles = c.styles
+        msl.text = c.text
+        m.top.appendChild(msl)
+        m.mslCases.push(c.id)
+        y = y + 70
+    end for
+    ' SimpleLabel fontUri spellings
+    for each c in [
+        { id: "slvPrefixCap", uri: "Font:SystemFontFile" }
+        { id: "slvUnknown", uri: "font:NoSuchFont" }
+        { id: "slvMissingFile", uri: "pkg:/fonts/none.ttf" }
+    ]
+        sl = CreateObject("roSGNode", "SimpleLabel")
+        sl.id = c.id
+        sl.translation = [1400, y]
+        sl.text = "Probe Text 123"
+        sl.fontUri = c.uri
+        sl.fontSize = 40
+        m.top.appendChild(sl)
+        m.mslCases.push(c.id)
+        y = y + 60
+    end for
+    ' Spelling grid: each uri through Font.uri, SimpleLabel.fontUri and a MultiStyleLabel style, all at size 50
+    m.gridCases = []
+    gy = 700
+    for each uri in ["font:SystemFontFile", "Font:SystemFontFile", "FONT:SystemFontFile", "font:SYSTEMFONTFILE", "FONT:SYSTEMFONTFILE", "font:LargeSystemFont", "Font:LargeSystemFont", "FONT:LargeSystemFont", "font:LARGESYSTEMFONT", "FONT:LARGESYSTEMFONT", "font:NoSuchFont", "font:NoSuchFontFile", "font:BoldSystemFontFILE", "font:Whatever", "font:", "font:SmallSystemFontFile", "font:BoldSystemFont", "font:systemfontfile"]
+        f = CreateObject("roSGNode", "Font")
+        f.uri = uri
+        f.size = 50
+        lbl = CreateObject("roSGNode", "Label")
+        lbl.text = "Probe Text 123"
+        lbl.font = f
+        sl = CreateObject("roSGNode", "SimpleLabel")
+        sl.text = "Probe Text 123"
+        sl.fontUri = uri
+        sl.fontSize = 50
+        msl = CreateObject("roSGNode", "MultiStyleLabel")
+        msl.drawingStyles = { "default": { "fontUri": "font:SmallSystemFont" }, "x": { "fontUri": uri, "fontSize": 50 } }
+        msl.text = "<x>Probe Text 123</x>"
+        for each n in [lbl, sl, msl]
+            n.translation = [1920, gy]
+            m.top.appendChild(n)
+        end for
+        m.gridCases.push({ uri: uri, nodes: [lbl, sl, msl] })
+    end for
     dyn = m.top.findNode("dyn")
     y = 20
     ' Reference: the fixed system fonts' sizes, and the file fonts at the same sizes
@@ -80,6 +190,12 @@ sub report()
         print "PROBE|" + id + "|fontUri=" + n.fontUri + "|fontSize=" + n.fontSize.toStr() + "|" + rectInfo(n)
     end for
     print "PROBE|msl|" + rectInfo(m.msl)
+    for each id in m.mslCases
+        print "PROBE|" + id + "|" + rectInfo(m.top.findNode(id))
+    end for
+    for each g in m.gridCases
+        print "PROBE|grid|" + g.uri + "|font=" + rectInfo(g.nodes[0]) + "|simple=" + rectInfo(g.nodes[1]) + "|msl=" + rectInfo(g.nodes[2])
+    end for
     for each id in m.dynCases
         n = m.top.findNode(id)
         print "PROBE|" + id + "|" + fontInfo(n.font) + "|" + rectInfo(n)

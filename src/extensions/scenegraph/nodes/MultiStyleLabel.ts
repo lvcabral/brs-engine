@@ -10,15 +10,15 @@ import {
     RoFont,
 } from "brs-engine";
 import { Group } from "./Group";
-import type { Font } from "./Font";
+import { type Font, resolveFontUri } from "./Font";
 import { FieldKind, FieldModel } from "../SGTypes";
 import { SGNodeType } from ".";
 import { SGNodeFactory } from "../factory/NodeFactory";
 import { convertHexColor } from "../SGUtil";
 
-/** A resolved drawing style: a configured Font node plus its text color. */
+/** A resolved drawing style: a configured Font node (none when it draws no text) plus its text color. */
 interface DrawStyle {
-    font: Font;
+    font?: Font;
     color: number;
 }
 
@@ -317,24 +317,38 @@ export class MultiStyleLabel extends Group {
             }
             const style = def as Record<string, unknown>;
             const fontUri = ciGet(style, "fontUri");
-            const uri = typeof fontUri === "string" ? fontUri : "";
-            const size = this.resolveFontSize(ciGet(style, "fontSize"));
-            const font = SGNodeFactory.createNode(SGNodeType.Font) as Font;
-            // A Font node ignores the size for a fixed-size system font name.
-            if (uri !== "") {
-                font.setValue("uri", new BrsString(uri));
-                if (size > 0) {
-                    font.setSize(size);
-                }
-            } else if (size > 0) {
-                font.setSize(size);
+            if (typeof fontUri !== "string") {
+                // A style without a fontUri is no style: its tags are drawn as text.
+                continue;
             }
+            const font = this.styleFont(fontUri, this.resolveFontSize(ciGet(style, "fontSize")));
             const colorValue = ciGet(style, "color");
             const color = typeof colorValue === "string" && colorValue.length ? convertHexColor(colorValue) : nodeColor;
             // Markup tag matching is case-insensitive, so key the styles map by lowercase name.
             this.styles.set(styleName.toLowerCase(), { font, color });
         }
         this.appliedStyles = signature;
+    }
+
+    /**
+     * The Font node of a drawing style. An empty fontUri draws the system font family at the style's
+     * fontSize. A `font:` name that is not a system font falls back to the label's default font, unless
+     * it ends with `SystemFontFile`, which draws no text.
+     */
+    private styleFont(fontUri: string, size: number): Font | undefined {
+        const uri = fontUri === "" ? "font:SystemFontFile" : resolveFontUri(fontUri);
+        if (uri === undefined) {
+            return /systemfontfile$/i.test(fontUri) ? undefined : this.getDefaultStyle().font;
+        }
+        const font = SGNodeFactory.createNode(SGNodeType.Font) as Font;
+        font.setValue("uri", new BrsString(uri));
+        // A Font node ignores the size for a fixed-size system font name.
+        if (size > 0) {
+            font.setSize(size);
+        } else if (fontUri === "") {
+            font.setSize(1);
+        }
+        return font;
     }
 
     /** A drawing style's fontSize may be a number or an `{ fhd, hd }` map. */
@@ -357,7 +371,10 @@ export class MultiStyleLabel extends Group {
         if (this.defaultStyle) {
             this.defaultStyle.color = color;
         } else {
-            this.defaultStyle = { font: SGNodeFactory.createNode(SGNodeType.Font) as Font, color };
+            // Without a usable default style the label draws in SmallSystemFont.
+            const font = SGNodeFactory.createNode(SGNodeType.Font) as Font;
+            font.setSystemFont("SmallSystemFont");
+            this.defaultStyle = { font, color };
         }
         return this.defaultStyle;
     }
@@ -365,7 +382,7 @@ export class MultiStyleLabel extends Group {
     /** Resolves a style name to a draw font + color, falling back to default. */
     private resolveStyle(styleName: string): { drawFont: RoFont; color: number } | undefined {
         const entry = this.styles.get(styleName.toLowerCase()) ?? this.styles.get("default") ?? this.getDefaultStyle();
-        const drawFont = entry.font.createDrawFont();
+        const drawFont = entry.font?.createDrawFont();
         if (!(drawFont instanceof RoFont)) {
             return undefined;
         }
@@ -380,10 +397,14 @@ export class MultiStyleLabel extends Group {
         let last = 0;
         let match: RegExpExecArray | null;
         while ((match = tagRe.exec(text)) !== null) {
+            const name = match[2].toLowerCase();
+            if (!this.styles.has(name)) {
+                // A tag that names no style is drawn as text.
+                continue;
+            }
             if (match.index > last) {
                 runs.push({ text: text.slice(last, match.index), style: stack.at(-1)! });
             }
-            const name = match[2].toLowerCase();
             if (match[1] === "/") {
                 // Closing tag: pop the matching style (tolerant of mismatches).
                 const idx = stack.lastIndexOf(name);

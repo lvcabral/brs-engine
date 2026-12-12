@@ -36,10 +36,11 @@ function systemFace(name) {
 function drawingStyles(styles) {
     const members = [];
     for (const [name, def] of Object.entries(styles)) {
-        const style = [
-            { name: new BrsString("fontUri"), value: new BrsString(def.fontUri) },
-            { name: new BrsString("fontSize"), value: new Int32(def.fontSize) },
-        ];
+        const style = [];
+        if (def.fontUri !== undefined)
+            style.push({ name: new BrsString("fontUri"), value: new BrsString(def.fontUri) });
+        if (def.fontSize !== undefined) style.push({ name: new BrsString("fontSize"), value: new Int32(def.fontSize) });
+        if (def.color !== undefined) style.push({ name: new BrsString("color"), value: new BrsString(def.color) });
         members.push({ name: new BrsString(name), value: new RoAssociativeArray(style) });
     }
     return new RoAssociativeArray(members);
@@ -151,11 +152,81 @@ describe("system font names in a font uri (device: system-font-file-probe)", () 
             expect(drawnFonts(simpleLabel(undefined, 40))[0]).toMatchObject(systemDefault);
         });
 
+        test("matches the font: prefix in any case and the name only in its exact case", () => {
+            const regular = systemFace("MediumSystemFont").family;
+            expect(drawnFonts(simpleLabel("Font:SystemFontFile", 40))[0]).toMatchObject({ family: regular, size: 40 });
+            expect(drawnFonts(simpleLabel("FONT:LargeSystemFont", 40))[0]).toMatchObject(systemFace("LargeSystemFont"));
+            expect(drawnFonts(simpleLabel("font:SYSTEMFONTFILE", 40))).toEqual([]);
+            expect(drawnFonts(simpleLabel("font:largesystemfont", 40))).toEqual([]);
+            expect(drawnFonts(simpleLabel("font:NoSuchFont", 40))).toEqual([]);
+        });
+
+        test("keeps its Font node when fontSize changes without a fontUri", () => {
+            const label = simpleLabel(undefined, 40);
+            const font = label.font;
+            label.setValue("fontSize", new Int32(60));
+            expect(label.font).toBe(font);
+        });
+
         test("going back to no fontUri drops the earlier font", () => {
             const label = simpleLabel("font:SystemFontFile", 40);
             drawnFonts(label);
             label.setValue("fontUri", new BrsString(""));
             expect(drawnFonts(label)[0]).toMatchObject(face(SGNodeFactory.createNode("Font")));
+        });
+    });
+
+    describe("MultiStyleLabel", () => {
+        function multiStyleLabel(styles, text) {
+            const label = SGNodeFactory.createNode("MultiStyleLabel");
+            label.setValue("drawingStyles", drawingStyles(styles));
+            label.setValue("text", new BrsString(text));
+            return label;
+        }
+        const small = () => systemFace("SmallSystemFont");
+
+        test("draws a tag that names no style, or a style without a fontUri, as text", () => {
+            for (const x of [undefined, { color: "#FFFF00FF" }, { fontSize: 60 }]) {
+                const styles = { default: { fontUri: "font:SmallSystemFont" } };
+                if (x) styles.x = x;
+                const texts = drawnFonts(multiStyleLabel(styles, "<x>Probe</x> B")).map((f) => f.text);
+                expect(texts).toEqual(["<x>Probe</x>", "B"]);
+            }
+        });
+
+        test("draws in SmallSystemFont without a usable default style", () => {
+            expect(drawnFonts(multiStyleLabel({}, "Probe"))[0]).toMatchObject(small());
+            expect(drawnFonts(multiStyleLabel({ default: { fontSize: 50 } }, "Probe"))[0]).toMatchObject(small());
+            expect(drawnFonts(multiStyleLabel({ default: { fontUri: "font:NoSuchFont" } }, "Probe"))[0]).toMatchObject(
+                small()
+            );
+        });
+
+        test("falls back to SmallSystemFont for a font: name that is not a system font", () => {
+            const styles = { default: { fontUri: "font:LargeSystemFont" } };
+            for (const fontUri of ["font:NoSuchFont", "font:LARGESYSTEMFONT", "font:NoSuchFontFile", "font:"]) {
+                styles.x = { fontUri, fontSize: 50 };
+                expect(drawnFonts(multiStyleLabel(styles, "<x>Probe</x>"))[0]).toMatchObject(small());
+            }
+        });
+
+        test("draws no text for a name ending with SystemFontFile in another case", () => {
+            for (const fontUri of ["font:SYSTEMFONTFILE", "font:BoldSystemFontFILE", "font:SmallSystemFontFile"]) {
+                const styles = { default: { fontUri: "font:SmallSystemFont" }, x: { fontUri, fontSize: 50 } };
+                expect(drawnFonts(multiStyleLabel(styles, "<x>Probe</x> B")).map((f) => f.text)).toEqual(["B"]);
+            }
+        });
+
+        test("matches the font: prefix in any case", () => {
+            const regular = systemFace("MediumSystemFont").family;
+            const styles = { x: { fontUri: "Font:SystemFontFile", fontSize: 50 } };
+            expect(drawnFonts(multiStyleLabel(styles, "<x>Probe</x>"))[0]).toMatchObject({ family: regular, size: 50 });
+        });
+
+        test("an empty fontUri draws the system font family at fontSize", () => {
+            const regular = systemFace("MediumSystemFont").family;
+            const styles = { x: { fontUri: "", fontSize: 50 } };
+            expect(drawnFonts(multiStyleLabel(styles, "<x>Probe</x>"))[0]).toMatchObject({ family: regular, size: 50 });
         });
     });
 

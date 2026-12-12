@@ -1,6 +1,6 @@
 import { AAMember, Interpreter, BrsString, BrsType, IfDraw2D, MeasuredText, Rect, RoFont } from "brs-engine";
 import { Group } from "./Group";
-import type { Font } from "./Font";
+import { type Font, resolveFontUri } from "./Font";
 import { FieldKind, FieldModel } from "../SGTypes";
 import { SGNodeType } from ".";
 import { SGNodeFactory } from "../factory/NodeFactory";
@@ -47,21 +47,27 @@ export class SimpleLabel extends Group {
     private refreshFont() {
         const uri = (this.getValueJS("fontUri") as string) ?? "";
         const size = (this.getValueJS("fontSize") as number) ?? 0;
-        const signature = `${uri}|${size}`;
-        if (this.font && this.appliedFont === signature) {
+        // Without a fontUri the system default font is drawn at its fixed size, ignoring fontSize.
+        const signature = uri === "" ? "" : `${uri}|${size}`;
+        if (this.appliedFont === signature) {
             return;
         }
-        // Without a fontUri the system default font is drawn at its fixed size, ignoring fontSize.
-        // A Font node also ignores the size for a fixed-size system font name.
+        this.appliedFont = signature;
+        const fontUri = uri === "" ? "" : resolveFontUri(uri);
+        if (fontUri === undefined) {
+            // A font: name that is not a system font draws no text.
+            this.font = undefined;
+            return;
+        }
+        // A Font node ignores the size for a fixed-size system font name.
         const font = SGNodeFactory.createNode(SGNodeType.Font) as Font;
-        if (uri !== "") {
-            font.setValue("uri", new BrsString(uri));
+        if (fontUri !== "") {
+            font.setValue("uri", new BrsString(fontUri));
             if (size > 0) {
                 font.setSize(size);
             }
         }
         this.font = font;
-        this.appliedFont = signature;
     }
 
     getMeasured() {
