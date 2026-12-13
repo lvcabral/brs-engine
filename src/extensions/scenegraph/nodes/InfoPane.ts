@@ -300,7 +300,7 @@ export class InfoPane extends Group {
         if (!(drawFont instanceof RoFont)) {
             return measuredHeight;
         }
-        const lines = this.breakTextIntoLines(text, drawFont, width);
+        const lines = this.breakTextIntoLines(text.trimEnd(), drawFont, width);
         if (!lines.length) {
             return measuredHeight;
         }

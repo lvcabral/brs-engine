@@ -369,6 +369,34 @@ describe("MultiStyleLabel lines", () => {
         expect(layout("One\nTwo", fields).ellipsized).toBe(false);
     });
 
+    test("lines are aligned as one block, and the ones that end below the height are not drawn", () => {
+        const text = "One\nTwo\nThree";
+        const height = 2 * LINE + GAP;
+        const bottom = layout(text, { height, vertAlign: "bottom" });
+        expect(bottom.texts).toEqual(["One", "Two", "Three"]);
+        expect(bottom.tops).toEqual([-LINE - GAP, 0, LINE + GAP]);
+        expect(bottom.clips).toEqual([]);
+        expect(layout(text, { height, vertAlign: "center" }).texts).toEqual(["One", "Two"]);
+        expect(layout("One", { height: 10, vertAlign: "bottom" }).tops).toEqual([10 - LINE]);
+        expect(layout("One", { height: 10, vertAlign: "center" }).texts).toEqual([]);
+    });
+
+    test("a wrapped paragraph cut by the height keeps the paragraphs after it", () => {
+        const fields = { width: 200, wrap: true, vertAlign: "bottom" };
+        const { texts, tops, ellipsized } = layout(`${LONG}\nTwo\nThree`, { ...fields, height: LINE + GAP });
+        expect(texts).toEqual([expect.stringMatching(/^A line.*\S\.\.\.$/), "Two", "Three"]);
+        expect(tops.at(-1)).toBe(GAP);
+        expect(ellipsized).toBe(true);
+        expect(layout(`One\n${LONG}`, { ...fields, height: LINE }).texts[1]).toMatch(/\.\.\.$/);
+    });
+
+    test("spaces before the ellipsis are dropped", () => {
+        for (const ellipsizeOnBoundary of [false, true]) {
+            const fields = { width: layout("One      ...").width, ellipsizeOnBoundary };
+            expect(layout("One          Two", fields).texts).toEqual(["One..."]);
+        }
+    });
+
     test("displayPartialLines draws the lines that touch the height, clipped and aligned as a whole", () => {
         const fields = { width: 300, height: 50, displayPartialLines: true };
         const top = layout("One\nTwo\nThree", fields);
@@ -378,7 +406,6 @@ describe("MultiStyleLabel lines", () => {
         const bottom = layout("One\nTwo\nThree", { ...fields, vertAlign: "bottom" });
         expect(bottom.texts).toEqual(["Two", "Three"]);
         expect(bottom.tops.at(-1)).toBe(50 - LINE);
-        expect(layout("One", fields).clips).toEqual([]);
     });
 
     test("a rotated label turns its lines and spans around its origin as one block", () => {
@@ -411,6 +438,43 @@ describe("MultiStyleLabel lines", () => {
         expect(clip.width).toBeCloseTo(50);
         expect(clip.height).toBeCloseTo(300);
         expect(pop).toBe("pop");
+    });
+
+    test("displayPartialLines without a width or a height draws nothing, but measures the text", () => {
+        for (const fields of [{ width: 300 }, { height: 50 }, {}]) {
+            const { texts, height } = layout("One", { ...fields, displayPartialLines: true });
+            expect(texts).toEqual([]);
+            expect(height).toBe(fields.height ?? LINE);
+        }
+    });
+
+    test("a trailing newline counts as a line without height", () => {
+        expect(layout("One\n", { numLines: 1 }).height).toBe(LINE);
+        expect(layout("One\n", { maxLines: 1 }).height).toBe(LINE);
+        expect(layout("One\n", { numLines: 2 }).height).toBe(LINE + GAP);
+        expect(layout("One\n", { numLines: 3 }).height).toBe(LINE + 2 * GAP);
+    });
+
+    test("spaces at the end don't make a line overflow", () => {
+        const { width } = layout("One Two");
+        const { texts, ellipsized } = layout("One Two    ", { width });
+        expect(texts[0].trimEnd()).toBe("One Two");
+        expect(ellipsized).toBe(false);
+    });
+
+    test("a wrapped line drops the one space it breaks at", () => {
+        const space = layout("a b").width - layout("ab").width;
+        const one = layout("One").width;
+        const fields = { width: one + 5 * space, wrap: true, horizAlign: "right" };
+        expect(layout("One Two", fields).lefts[0]).toBeCloseTo(5 * space, 0);
+        expect(layout("One    Two", fields).lefts[0]).toBeCloseTo(2 * space, 0);
+    });
+
+    test("spaces that don't fit on a wrapped line only leave an empty line at the end of a paragraph", () => {
+        const fields = { width: layout("Two").width + 1, wrap: true };
+        expect(layout("One    Two", fields).tops).toEqual([0, LINE + GAP]);
+        expect(layout("One    \nTwo", fields).tops).toEqual([0, 2 * (LINE + GAP)]);
+        expect(layout("One    ", fields).height).toBe(2 * LINE + GAP);
     });
 
     test("without a width, lines align to the widest one", () => {

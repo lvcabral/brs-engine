@@ -82,6 +82,104 @@ sub init()
         { id: "rotCenter", width: 300, rotation: -0.3, horizAlign: "center", text: "One" + lf + "Two longer" }
         { id: "rotWrap", width: 200, rotation: -0.3, wrap: true, text: "One" + lf + "Two" }
         { id: "wrapBoth", width: 440, wrap: true, text: long + lf + long }
+        { id: "num3h100", width: 440, height: 100, numLines: 3, text: "One" }
+        { id: "num3one", width: 440, numLines: 3, text: "One" }
+        { id: "num3max1", width: 440, numLines: 3, maxLines: 1, text: "One" + lf + "Two" }
+        { id: "num3space0", width: 440, numLines: 3, lineSpacing: 0, text: "One" }
+        { id: "num3space30", width: 440, numLines: 3, lineSpacing: 30, text: "One" }
+        { id: "num3empty", width: 440, numLines: 3, text: "" }
+        { id: "num3w0", numLines: 3, text: "One" }
+        { id: "wrapNum3bot", width: 440, wrap: true, numLines: 3, vertAlign: "bottom", text: long }
+        { id: "wrapNum3ctr", width: 440, wrap: true, numLines: 3, vertAlign: "center", text: long }
+        { id: "wrapNum3nl", width: 440, wrap: true, numLines: 3, vertAlign: "bottom", text: "One" + lf }
+        { id: "wrapNum3emp", width: 440, wrap: true, numLines: 3, text: "" }
+        { id: "empty", width: 440, text: "" }
+        { id: "emptyW0", text: "" }
+        { id: "emptyWrap", width: 440, wrap: true, text: "" }
+        { id: "wrapOnly", width: 440, wrap: true, text: lf }
+        { id: "wrapTrail2", width: 440, wrap: true, text: "One" + lf + lf }
+        { id: "wrapTrailMax", width: 440, wrap: true, maxLines: 1, text: "One" + lf }
+        { id: "wrapTrailBot", width: 440, height: 100, wrap: true, vertAlign: "bottom", text: "One" + lf }
+        { id: "wrapTrailH40", width: 440, height: 40, wrap: true, text: "One" + lf }
+        { id: "wrapW0long", wrap: true, text: long + lf + "Two" }
+        { id: "wrapW0h100", wrap: true, height: 100, text: "One" + lf + "Two" }
+        { id: "wrapW0num3", wrap: true, numLines: 3, text: "One" + lf + "Two" }
+        { id: "w0trailing", text: "One" + lf }
+        { id: "w0three", text: "One" + lf + "Two" + lf + "Three" }
+        { id: "h20bottom", width: 440, height: 20, vertAlign: "bottom", text: "One" }
+        { id: "h20center", width: 440, height: 20, vertAlign: "center", text: "One" }
+        { id: "h20partBot", width: 440, height: 20, vertAlign: "bottom", displayPartialLines: true, text: "One" }
+        { id: "h20partLong", width: 440, height: 20, displayPartialLines: true, text: long }
+        { id: "wrapH20one", width: 440, height: 20, wrap: true, text: "One" }
+        { id: "wrapH20emp", width: 440, height: 20, wrap: true, text: "" }
+        { id: "wrapH20part", width: 440, height: 20, wrap: true, displayPartialLines: true, text: "One" }
+        { id: "wrapPartBot", width: 440, height: 70, wrap: true, vertAlign: "bottom", displayPartialLines: true, text: "One" + lf + "Two" + lf + "Three" }
+        { id: "wrapPartCtr", width: 440, height: 70, wrap: true, vertAlign: "center", displayPartialLines: true, text: "One" + lf + "Two" + lf + "Three" }
+        { id: "wrapPartLong", width: 220, height: 70, wrap: true, displayPartialLines: true, text: long }
+        { id: "wrapPartH40", width: 440, height: 40, wrap: true, displayPartialLines: true, text: "One" + lf + "Two" }
+        { id: "wrapPartH100", width: 440, height: 100, wrap: true, displayPartialLines: true, text: "One" + lf + "Two" }
+        { id: "wrapPartMax", width: 440, wrap: true, maxLines: 1, displayPartialLines: true, text: long }
+        { id: "rotVert", width: 300, height: 80, rotation: -0.3, vertAlign: "bottom", horizAlign: "right", text: "One" }
+        { id: "rotWrapPart", width: 200, height: 50, rotation: -0.3, wrap: true, displayPartialLines: true, text: "One" + lf + "Two" + lf + "Three" }
+        { id: "rotWrapCtr", width: 200, height: 100, rotation: -0.3, wrap: true, horizAlign: "center", vertAlign: "bottom", text: "One" + lf + "Two" }
+        { id: "part0", width: 440, displayPartialLines: true, text: "One" }
+        { id: "part0w0", displayPartialLines: true, text: "One" }
+        { id: "part0num2", width: 440, numLines: 2, displayPartialLines: true, text: "One" + lf + "Two" }
+        { id: "wrapPart0", width: 440, wrap: true, displayPartialLines: true, text: long }
+        { id: "wrapPart0num3", width: 440, wrap: true, numLines: 3, displayPartialLines: true, text: long }
+        { id: "wrapPartMaxH", width: 440, height: 70, wrap: true, maxLines: 1, displayPartialLines: true, text: long }
+        { id: "wrapPart34b", width: 440, height: 34, wrap: true, vertAlign: "bottom", displayPartialLines: true, text: "One" + lf + "Two" + lf + "Three" }
+        { id: "wrapPart36b", width: 440, height: 36, wrap: true, vertAlign: "bottom", displayPartialLines: true, text: "One" + lf + "Two" + lf + "Three" }
+        { id: "wrapPart46b", width: 440, height: 46, wrap: true, vertAlign: "bottom", displayPartialLines: true, text: "One" + lf + "Two" + lf + "Three" }
+        { id: "wrapPart48b", width: 440, height: 48, wrap: true, vertAlign: "bottom", displayPartialLines: true, text: "One" + lf + "Two" + lf + "Three" }
+        { id: "wrapPart84b", width: 440, height: 84, wrap: true, vertAlign: "bottom", displayPartialLines: true, text: "One" + lf + "Two" + lf + "Three" }
+        { id: "wrapTrailSp", width: 440, wrap: true, text: "One" + lf + " " + lf }
+        { id: "partW0h70", height: 70, displayPartialLines: true, text: "One" + lf + "Two" }
+        { id: "rotPart0", width: 300, rotation: -0.3, displayPartialLines: true, text: "One" }
+        { id: "trailSpR", width: 440, horizAlign: "right", text: "One    " }
+        { id: "wrapTrailSpR", width: 440, wrap: true, horizAlign: "right", text: "One    " }
+        { id: "wrapMidSpR", width: 440, wrap: true, horizAlign: "right", text: "One    " + lf + "Two" }
+        { id: "wrapSoftR", width: 440, wrap: true, horizAlign: "right", text: long }
+        { id: "wrapLead", width: 440, wrap: true, text: lf + "Two" }
+        { id: "wrapLeadSp", width: 440, wrap: true, text: "    Two" }
+        { id: "wrapSpaces", width: 440, wrap: true, text: "    " }
+        { id: "wrapMidLead", width: 440, wrap: true, text: "One" + lf + "    Two" }
+        { id: "partH70long", width: 440, height: 70, displayPartialLines: true, vertAlign: "center", text: long }
+        { id: "wrapTrailH20", width: 440, height: 20, wrap: true, text: "One" + lf }
+        { id: "w0trailSp", text: "One    " }
+        { id: "w0midSp", text: "One    " + lf + "Two" }
+        { id: "midSpR", width: 440, horizAlign: "right", text: "One    " + lf + "Two" }
+        { id: "w0spaces", text: "    " }
+        { id: "fitTrim", width: 135, text: "One Two    " }
+        { id: "softSp", width: 100, wrap: true, text: "One    Two" }
+        { id: "softSpR", width: 100, wrap: true, horizAlign: "right", text: "One    Two" }
+        { id: "softTight", width: 64, wrap: true, text: "One Two" }
+        { id: "w0cr", text: "One" + chr(13) + lf + "Two" }
+        { id: "w0tab", text: "One" + chr(9) }
+        { id: "w0nbsp", text: "One" + chr(160) + chr(160) }
+        { id: "hyphenSoft", width: 100, wrap: true, horizAlign: "right", text: "One - Two" }
+        { id: "num1trail", width: 440, numLines: 1, text: "One" + lf }
+        { id: "max1trail", width: 440, maxLines: 1, text: "One" + lf }
+        { id: "num2trail", width: 440, numLines: 2, text: "One" + lf }
+        { id: "tightSp", width: 64, wrap: true, text: "One    Two" }
+        { id: "overSpNl", width: 64, wrap: true, text: "One    " + lf + "Two" }
+        { id: "overSpBig", width: 110, wrap: true, text: "One     " + lf + "Two" }
+        { id: "negSpacing", width: 440, wrap: true, lineSpacing: -10, height: 60, text: "One" + lf + "Two" + lf + "Three" }
+        { id: "wrapFitEnd", width: 135, wrap: true, text: "One Two    Three" }
+        { id: "h80bot3", width: 440, height: 80, vertAlign: "bottom", text: "One" + lf + "Two" + lf + "Three" }
+        { id: "h80ctr3", width: 440, height: 80, vertAlign: "center", text: "One" + lf + "Two" + lf + "Three" }
+        { id: "h20bot2", width: 440, height: 20, vertAlign: "bottom", text: "One" + lf + "Two" }
+        { id: "h20botLong", width: 440, height: 20, wrap: true, vertAlign: "bottom", text: long }
+        { id: "cutSp437", width: 437, text: long }
+        { id: "cutSp441", width: 441, text: long }
+        { id: "cutSp445", width: 445, text: long }
+        { id: "cutSpaces", width: 150, text: "One        Two longer" }
+        { id: "midCutBot", width: 440, height: 90, wrap: true, vertAlign: "bottom", text: "One" + lf + long + lf + "Three" }
+        { id: "firstCutBot", width: 440, height: 60, wrap: true, vertAlign: "bottom", text: long + lf + "Two" + lf + "Three" }
+        { id: "lastCutBot", width: 440, height: 60, wrap: true, vertAlign: "bottom", text: "One" + lf + "Two" + lf + long }
+        { id: "cutCenter", width: 220, height: 90, wrap: true, vertAlign: "center", text: long }
+        { id: "cutNum1", width: 440, height: 90, numLines: 1, vertAlign: "bottom", text: "One" + lf + "Two" }
+        { id: "cutTrail", width: 440, height: 90, wrap: true, vertAlign: "bottom", text: "One" + lf + "Two" + lf + lf }
     ]
     m.perPage = 12
     m.page = -1

@@ -19,7 +19,7 @@ function expectWholeCharacterSlices(text, pieces) {
 
 /**
  * Expects `drawn` to be the longest prefix of `text`, cut between whole characters, that fits
- * `width` next to "...", where `widthOf` measures a text with no width limit. widthOf rounds the
+ * `width` next to "...", without the spaces at its end, where `widthOf` measures a text with no width limit. widthOf rounds the
  * joined width the cut is chosen on, so a width that fits stays <= width and one that does not
  * rounds to >= width.
  */
@@ -28,7 +28,8 @@ function expectLongestEllipsis(text, drawn, width, widthOf) {
     const prefix = drawn.slice(0, -3);
     expectWholeCharacterSlices(text, [prefix]);
     expect(widthOf(drawn)).toBeLessThanOrEqual(width);
-    const next = graphemeBoundaries(text).find((b) => b > prefix.length);
+    const spaces = text.length - prefix.length - text.slice(prefix.length).trimStart().length;
+    const next = graphemeBoundaries(text).find((b) => b > prefix.length + spaces);
     expect(widthOf(text.slice(0, next) + "...")).toBeGreaterThanOrEqual(width);
 }
 

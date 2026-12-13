@@ -4,7 +4,7 @@ import { type Font, createLabelFont, isSystemFontFileName } from "./Font";
 import { FieldKind, FieldModel } from "../SGTypes";
 import { SGNodeType } from ".";
 import { SGNodeFactory } from "../factory/NodeFactory";
-import { convertHexColor, drawTranslationOf, rotateRect } from "../SGUtil";
+import { convertHexColor, drawTranslationOf } from "../SGUtil";
 
 /** A resolved drawing style: a configured Font node (none when it draws no text) plus its text color. */
 interface DrawStyle {
@@ -195,27 +195,24 @@ export class MultiStyleLabel extends Group {
 
         const allLines = this.breakLines(tokens, rect.width, wrap, ellipsis, onBoundary);
         const limit = numLines > 0 ? numLines : maxLines;
-        // With displayPartialLines every line is kept and the block is clipped to the height.
         let lines = allLines;
         if (rect.height <= 0) {
             lines = limit > 0 ? allLines.slice(0, limit) : allLines;
         } else if (!displayPartialLines) {
-            lines = this.fitLines(allLines, rect.height);
-            const last = lines.at(-1);
-            if (last?.wrapped) {
-                lines[lines.length - 1] = this.ellipsizeTokenLine(last, rect.width, ellipsis, onBoundary);
-            }
+            lines = this.cutParagraphs(allLines, rect.width, rect.height, ellipsis, onBoundary);
         }
 
         const textHeight = this.stackHeight(lines);
-        // A newline at the end of the text adds the line gap, but no line.
-        const endsInNewline = tokens.at(-1)!.newline && lines.length === allLines.length;
+        // A newline at the end of the text adds a line without height, after the line gap.
+        const cut = rect.height <= 0 && limit > 0 && limit <= lines.length;
+        const endsInNewline = tokens.at(-1)!.newline && !cut;
         const blockHeight = endsInNewline ? textHeight + this.lineGap() : textHeight;
         let boxHeight = rect.height;
         if (boxHeight <= 0) {
             // numLines reserves its missing lines, each as tall as the last one.
-            const missing = numLines - lines.length;
-            boxHeight = missing > 0 ? textHeight + missing * (lines.at(-1)!.height + this.lineGap()) : blockHeight;
+            const missing = Math.max(0, numLines - lines.length - (endsInNewline ? 1 : 0));
+            const lastHeight = endsInNewline ? 0 : lines.at(-1)!.height;
+            boxHeight = blockHeight + missing * (lastHeight + this.lineGap());
         }
         const textWidth = lines.reduce((max, line) => Math.max(max, line.width), 0);
         const box: Rect = { ...rect, width: rect.width > 0 ? rect.width : textWidth, height: boxHeight };
@@ -226,20 +223,9 @@ export class MultiStyleLabel extends Group {
             top = boxHeight - blockHeight;
         }
         if (draw2D) {
-            const clip = displayPartialLines && blockHeight > boxHeight;
             scale ??= this.getValueJS("scale") as number[];
-            this.withScale(draw2D, rect.x, rect.y, scale, () => {
-                if (clip) {
-                    // A device clips a rotated label to its upright bounding box.
-                    draw2D.pushClip(rotateRect(box, rotation));
-                }
-                try {
-                    this.drawLines(draw2D, lines, box, top, horizAlign, rotation, opacity);
-                } finally {
-                    if (clip) {
-                        draw2D.popClip();
-                    }
-                }
+            this.withTextBox(draw2D, rect, rotation, scale, displayPartialLines, () => {
+                this.drawLines(draw2D, lines, box, top, horizAlign, rotation, opacity, displayPartialLines);
             });
         }
         const ellipsized = lines.some((line) => line.ellipsized);
@@ -249,7 +235,8 @@ export class MultiStyleLabel extends Group {
 
     /**
      * Draws the lines stacked from `top`, with every span of a line on the line's baseline. Positions are
-     * relative to the corner of `box`, and the block is rotated around it as a whole.
+     * relative to the corner of `box`, and the block is rotated around it as a whole. Lines that end below
+     * the box are not drawn, except `partialLines`, which are clipped.
      */
     private drawLines(
         draw2D: IfDraw2D,
@@ -258,14 +245,19 @@ export class MultiStyleLabel extends Group {
         top: number,
         horizAlign: string,
         rotation: number,
-        opacity: number
+        opacity: number,
+        partialLines: boolean
     ) {
         const origin = [box.x, box.y];
         const gap = this.lineGap();
         for (const line of lines) {
-            // Lines clipped away are skipped, with the gap as slack for glyphs taller than their line. The
-            // clip of a rotated label is larger than its box, so there every line is drawn.
-            const visible = rotation !== 0 || (top < box.height + gap && top + line.height > -gap);
+            const bottom = top + line.height;
+            let visible = bottom <= box.height + 0.01;
+            if (partialLines) {
+                // Lines clipped away are skipped, with the gap as slack for glyphs taller than their line.
+                // The clip of a rotated label is larger than its box, so there every line is drawn.
+                visible = rotation !== 0 || (top < box.height + gap && bottom > -gap);
+            }
             if (visible) {
                 const baseline = top + line.ascent;
                 let x = 0;
@@ -298,19 +290,26 @@ export class MultiStyleLabel extends Group {
         return lines.reduce((total, line) => total + line.height, gaps);
     }
 
-    /** The leading lines that fit whole in `height`, which may be none. */
-    private fitLines(lines: Line[], height: number): Line[] {
-        let bottom = 0;
-        let count = 0;
-        for (const line of lines) {
-            bottom += line.height;
-            if (bottom > height) {
-                break;
+    /**
+     * Cuts each wrapped paragraph, with an ellipsis, at the line whose next one would end below `height`.
+     * The paragraphs after it are kept: they count for the alignment, and are drawn when they fit.
+     */
+    private cutParagraphs(lines: Line[], width: number, height: number, ellipsis: string, onBoundary: boolean) {
+        const gap = this.lineGap();
+        const kept: Line[] = [];
+        let top = 0;
+        let cutting = false;
+        for (const [index, line] of lines.entries()) {
+            if (cutting) {
+                cutting = line.wrapped;
+                continue;
             }
-            bottom += this.lineGap();
-            count++;
+            cutting = line.wrapped && top + line.height + gap + lines[index + 1].height > height;
+            const keptLine = cutting ? this.ellipsizeTokenLine(line, width, ellipsis, onBoundary) : line;
+            kept.push(keptLine);
+            top += keptLine.height + gap;
         }
-        return lines.slice(0, count);
+        return kept;
     }
 
     protected setEllipsized(ellipsized: boolean) {
@@ -502,7 +501,7 @@ export class MultiStyleLabel extends Group {
                 return;
             }
             const line = this.makeLine(paragraph);
-            const overflows = width > 0 && line.width > width;
+            const overflows = width > 0 && line.width > width && this.inkWidth(line) > width;
             lines.push(overflows ? this.ellipsizeTokenLine(line, width, ellipsis, onBoundary) : line);
         };
         let paragraph: Token[] = [];
@@ -521,43 +520,62 @@ export class MultiStyleLabel extends Group {
         return lines;
     }
 
-    /** Greedily wraps the tokens of one paragraph into lines no wider than `width`. */
+    /** The width of the line without the whitespace at its end. */
+    private inkWidth(line: Line) {
+        const { tokens } = line;
+        let { width } = line;
+        for (let i = tokens.length - 1; i >= 0 && tokens[i].text.trim() === ""; i--) {
+            width -= tokens[i].width;
+        }
+        return width;
+    }
+
+    /**
+     * Greedily wraps the tokens of one paragraph into lines no wider than `width`. A line that breaks at
+     * whitespace drops the one space it breaks at. Spaces that don't fit on it are not carried to the next
+     * line, but leave an empty line at the end of the paragraph.
+     */
     private wrapTokens(tokens: Token[], width: number): Line[] {
         const lines: Line[] = [];
         let current: Token[] = [];
         let currentWidth = 0;
-        const flush = () => {
-            if (current.length === 0) {
-                return;
+        let dropped: Token | undefined;
+        const isBlank = (token?: Token) => token?.text.trim() === "";
+        const breakLine = () => {
+            if (current.length > 1 && isBlank(current.at(-1))) {
+                current.pop();
             }
-            lines.push(this.makeLine(current));
+            if (current.length > 0) {
+                lines.push(this.makeLine(current));
+            }
             current = [];
             currentWidth = 0;
         };
         for (const token of tokens) {
-            if (token.width > width) {
-                // A single token wider than the line: break it by characters.
-                flush();
-                for (const piece of this.breakToken(token, width)) {
-                    if (currentWidth + piece.width > width) {
-                        flush();
-                    }
-                    current.push(piece);
-                    currentWidth += piece.width;
+            if (isBlank(token) && (dropped || currentWidth + token.width > width)) {
+                if (!dropped) {
+                    breakLine();
                 }
+                dropped = token;
                 continue;
             }
+            dropped = undefined;
             if (currentWidth + token.width > width) {
-                flush();
-                if (token.text.trim() === "") {
-                    // Drop whitespace that would otherwise lead a wrapped line.
-                    continue;
-                }
+                breakLine();
             }
-            current.push(token);
-            currentWidth += token.width;
+            // A single token wider than the line is broken by characters.
+            for (const piece of token.width > width ? this.breakToken(token, width) : [token]) {
+                if (currentWidth + piece.width > width) {
+                    breakLine();
+                }
+                current.push(piece);
+                currentWidth += piece.width;
+            }
         }
-        flush();
+        if (dropped) {
+            current = [{ ...dropped, text: "", width: 0 }];
+        }
+        lines.push(this.makeLine(current));
         for (const line of lines.slice(0, -1)) {
             line.wrapped = true;
         }
@@ -588,12 +606,7 @@ export class MultiStyleLabel extends Group {
                 used += token.width;
                 continue;
             }
-            if (onBoundary) {
-                // Whole-word ellipsis: drop trailing whitespace-only tokens.
-                while (result.length > 0 && result.at(-1)!.text.trim() === "") {
-                    result.pop();
-                }
-            } else {
+            if (!onBoundary) {
                 // Character-level truncation within the overflowing token.
                 const truncated = token.font.fitPrefix(token.text, budget - used);
                 if (truncated.length > 0) {
@@ -602,6 +615,10 @@ export class MultiStyleLabel extends Group {
                 }
             }
             break;
+        }
+        // Spaces before the ellipsis are dropped.
+        while (result.length > 0 && result.at(-1)!.text.trim() === "") {
+            result.pop();
         }
         const ellipsisFont = result.length > 0 ? result.at(-1)!.font : lastToken.font;
         const ellipsisColor = result.length > 0 ? result.at(-1)!.color : lastToken.color;
