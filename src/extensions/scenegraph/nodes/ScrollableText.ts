@@ -256,6 +256,8 @@ export class ScrollableText extends Group {
     }
 
     private computeLines(text: string, drawFont: RoFont, width: number) {
+        // Newlines and spaces at the end of the text add no lines to scroll to.
+        text = text?.trimEnd();
         if (!text || width <= 0) {
             return [];
         }

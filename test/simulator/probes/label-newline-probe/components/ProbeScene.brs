@@ -180,6 +180,12 @@ sub init()
         { id: "cutCenter", width: 220, height: 90, wrap: true, vertAlign: "center", text: long }
         { id: "cutNum1", width: 440, height: 90, numLines: 1, vertAlign: "bottom", text: "One" + lf + "Two" }
         { id: "cutTrail", width: 440, height: 90, wrap: true, vertAlign: "bottom", text: "One" + lf + "Two" + lf + lf }
+        { id: "fitTrimR", width: 140, horizAlign: "right", text: "One Two    " }
+        { id: "fitTrimNl", width: 140, text: "One Two    " + lf + "Two" }
+        { id: "blankCut", width: 64, height: 40, wrap: true, text: "One " }
+        { id: "blankCutBot", width: 64, height: 40, wrap: true, vertAlign: "bottom", text: "One " }
+        { id: "blankCutNl", width: 64, height: 40, wrap: true, text: "One " + lf + "Two" }
+        { id: "blankCutNlBot", width: 64, height: 90, wrap: true, vertAlign: "bottom", text: "One " + lf + "Two" }
     ]
     m.perPage = 12
     m.page = -1

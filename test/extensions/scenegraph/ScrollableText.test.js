@@ -4,7 +4,7 @@ const scenegraph = require("../../../packages/scenegraph/lib/brs-sg.node.js");
 const core = require("../../../packages/node/bin/brs.node.js");
 
 const { SGNodeFactory, sgRoot } = scenegraph;
-const { BrsDevice, BrsString, Float, RoArray } = core;
+const { BrsDevice, BrsBoolean, BrsString, Float, RoArray } = core;
 
 /** Minimal interpreter accepted by renderNode → renderChildren (never dereferenced when draw2D is absent). */
 const fakeInterpreter = {};
@@ -121,5 +121,45 @@ describe("ScrollableText node scale", () => {
             popScale() {},
         };
         expect(() => node.renderNode(fakeInterpreter, [0, 0], 0, 1, draw2D)).not.toThrow();
+    });
+});
+
+/** Measured on a device: newlines and spaces at the end of the text are not lines to scroll to. */
+describe("ScrollableText with blank lines at the end", () => {
+    beforeAll(() => {
+        const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
+        BrsDevice.fileSystem.setup(commonZip.buffer, new ArrayBuffer(1024 * 1024), new ArrayBuffer(1024 * 1024));
+    });
+
+    const LINE = 22; // SmallSystemFont in HD
+
+    /** Whether the node takes a down key. It finds out what fits only when it is drawn. */
+    function scrollsDown(node) {
+        const draw2D = new Proxy({}, { get: () => () => {} });
+        node.renderNode(fakeInterpreter, [0, 0], 0, 1, draw2D);
+        return node.handleKey("down", true);
+    }
+
+    test.each([
+        ["One\n", LINE, false],
+        ["One\n \n  ", LINE, false],
+        ["One\nTwo", LINE, true],
+    ])("whether %j in a box of %i px scrolls is %s", (text, height, expected) => {
+        const node = SGNodeFactory.createNode("ScrollableText");
+        node.setValue("font", new BrsString("font:SmallSystemFont"));
+        node.setValue("width", new Float(300));
+        node.setValue("height", new Float(height));
+        node.setValue("text", new BrsString(text));
+        expect(scrollsDown(node)).toBe(expected);
+    });
+
+    test("a scrollable StdDlgTextItem is as tall as its text, and doesn't scroll", () => {
+        for (const text of ["Hello", "Hello\n", "Hello\nthere\n"]) {
+            const item = SGNodeFactory.createNode("StdDlgTextItem");
+            item.setValue("scrollable", BrsBoolean.True);
+            item.setValue("text", new BrsString(text));
+            item.layoutItem(400);
+            expect(scrollsDown(item.getFocusWidget())).toBe(false);
+        }
     });
 });

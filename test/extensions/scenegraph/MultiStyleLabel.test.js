@@ -390,6 +390,13 @@ describe("MultiStyleLabel lines", () => {
         expect(layout(`One\n${LONG}`, { ...fields, height: LINE }).texts[1]).toMatch(/\.\.\.$/);
     });
 
+    test("a wrapped line is not ellipsized when only spaces don't fit in the height", () => {
+        const fields = { width: layout("One").width + 1, height: LINE + 2, wrap: true };
+        expect(layout("One ", fields)).toMatchObject({ texts: ["One"], ellipsized: false });
+        expect(layout("One \nTwo", fields)).toMatchObject({ texts: ["One"], ellipsized: false });
+        expect(layout("One ", { ...fields, vertAlign: "bottom" }).tops).toEqual([2]);
+    });
+
     test("spaces before the ellipsis are dropped", () => {
         for (const ellipsizeOnBoundary of [false, true]) {
             const fields = { width: layout("One      ...").width, ellipsizeOnBoundary };
@@ -457,9 +464,14 @@ describe("MultiStyleLabel lines", () => {
 
     test("spaces at the end don't make a line overflow", () => {
         const { width } = layout("One Two");
-        const { texts, ellipsized } = layout("One Two    ", { width });
+        const spaced = layout("One Two    ");
+        const fields = { width: width + 1, horizAlign: "right" };
+        const { texts, lefts, ellipsized, width: measured } = layout("One Two    ", fields);
         expect(texts[0].trimEnd()).toBe("One Two");
         expect(ellipsized).toBe(false);
+        // They still count for the alignment, so the text starts left of the box.
+        expect(measured).toBe(fields.width);
+        expect(lefts[0]).toBeCloseTo(fields.width - spaced.width);
     });
 
     test("a wrapped line drops the one space it breaks at", () => {

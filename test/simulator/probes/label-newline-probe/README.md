@@ -7,8 +7,8 @@ position of a `Label`).
 
 ## Run
 
-Device: `ROKU_IP=<ip> ROKU_PASS=<password> ./drive.sh` writes `device-trace.txt` and `device-page{1..15}.jpg`.
-Engine: `./engine.sh` runs `brs-cli` and writes `engine-trace.txt` and `engine-page{1..15}.png`.
+Device: `ROKU_IP=<ip> ROKU_PASS=<password> ./drive.sh` writes `device-trace.txt` and `device-page{1..16}.jpg`.
+Engine: `./engine.sh` runs `brs-cli` and writes `engine-trace.txt` and `engine-page{1..16}.png`.
 
 Each case shows a `Label` on the left and a `MultiStyleLabel` on the right, in `SmallSystemFont`, over a box with the
 case's `width` and `height` (a thin line when there is no `height`). Output format:
@@ -27,7 +27,8 @@ Both nodes:
 - `rotation` turns all the lines as one block around the label's origin.
 - A wrapped line drops the one space it breaks at (`softSpR`). Spaces that don't fit on it are dropped as well, but leave
   an empty line when a newline follows (`tightSp`, `overSpNl`).
-- Spaces at the end don't count when checking if text is too wide (`fitTrim`). Spaces before an ellipsis are dropped
+- Spaces at the end don't count when checking if text is too wide (`fitTrim`), or when a `MultiStyleLabel` is cut by
+  `height` (`blankCut`). They do count when a `MultiStyleLabel` is aligned, so its text can start left of it (`fitTrimR`). Spaces before an ellipsis are dropped
   (`cutSpaces`).
 
 `Label`:
@@ -54,4 +55,5 @@ Both nodes:
 - Without a `width`, `horizAlign` aligns the lines to the widest one.
 
 The engine matches these rules. Its glyphs and line heights differ from the device's by 1-3 px, which changes what fits in
-a few cases (`h81`, `fitTrim`, `wrapFitEnd`, `wrapPart46b`, `cutSp445`). A device also draws a box for a tab (`w0tab`).
+a few cases (`h81`, `fitTrim`, `wrapFitEnd`, `wrapPart46b`, `cutSp445`). Two more differences remain: a device draws a box
+for a tab (`w0tab`), and breaks a `MultiStyleLabel` word that fits when the spaces after it don't (`blankCutNlBot`).

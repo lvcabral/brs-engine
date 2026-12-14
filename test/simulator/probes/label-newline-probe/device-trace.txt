@@ -365,4 +365,17 @@ PROBE|cutNum1|label|x=0|y=0|w=440|h=90|ellipsized=false
 PROBE|cutNum1|msl|x=0|y=0|w=440|h=90|ellipsized=false
 PROBE|cutTrail|label|x=0|y=0|w=440|h=90|ellipsized=false
 PROBE|cutTrail|msl|x=0|y=0|w=440|h=90|ellipsized=false
+PROBE|fitTrimR|label|x=0|y=0|w=140|h=35|ellipsized=false
+PROBE|fitTrimR|msl|x=0|y=0|w=140|h=35|ellipsized=false
+PROBE|fitTrimNl|label|x=0|y=0|w=140|h=35|ellipsized=false
+PROBE|fitTrimNl|msl|x=0|y=0|w=140|h=82|ellipsized=false
+PROBE|blankCut|label|x=0|y=0|w=64|h=40|ellipsized=false
+PROBE|blankCut|msl|x=0|y=0|w=64|h=40|ellipsized=false
+PROBE|blankCutBot|label|x=0|y=0|w=64|h=40|ellipsized=false
+PROBE|blankCutBot|msl|x=0|y=0|w=64|h=40|ellipsized=false
 PROBE|page15 done
+PROBE|blankCutNl|label|x=0|y=0|w=64|h=40|ellipsized=true
+PROBE|blankCutNl|msl|x=0|y=0|w=64|h=40|ellipsized=false
+PROBE|blankCutNlBot|label|x=0|y=0|w=64|h=90|ellipsized=true
+PROBE|blankCutNlBot|msl|x=0|y=0|w=64|h=90|ellipsized=false
+PROBE|page16 done

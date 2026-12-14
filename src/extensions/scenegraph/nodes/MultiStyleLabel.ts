@@ -230,7 +230,7 @@ export class MultiStyleLabel extends Group {
         }
         const ellipsized = lines.some((line) => line.ellipsized);
         this.setEllipsized(ellipsized);
-        return { text: fullText, width: textWidth, height: boxHeight, ellipsized };
+        return { text: fullText, width: Math.min(textWidth, box.width), height: boxHeight, ellipsized };
     }
 
     /**
@@ -260,11 +260,12 @@ export class MultiStyleLabel extends Group {
             }
             if (visible) {
                 const baseline = top + line.ascent;
+                // Spaces at the end can make the line wider than the box, and then it starts left of it.
                 let x = 0;
                 if (horizAlign === "center") {
-                    x = Math.max(0, (box.width - line.width) / 2);
+                    x = (box.width - line.width) / 2;
                 } else if (horizAlign === "right") {
-                    x = Math.max(0, box.width - line.width);
+                    x = box.width - line.width;
                 }
                 for (const { text, font, color, width } of line.tokens) {
                     if (text.length > 0) {
@@ -305,7 +306,9 @@ export class MultiStyleLabel extends Group {
                 continue;
             }
             cutting = line.wrapped && top + line.height + gap + lines[index + 1].height > height;
-            const keptLine = cutting ? this.ellipsizeTokenLine(line, width, ellipsis, onBoundary) : line;
+            // A line left empty by the spaces that didn't fit is dropped without an ellipsis.
+            const cutsText = cutting && this.inkWidth(lines[index + 1]) > 0;
+            const keptLine = cutsText ? this.ellipsizeTokenLine(line, width, ellipsis, onBoundary) : line;
             kept.push(keptLine);
             top += keptLine.height + gap;
         }
