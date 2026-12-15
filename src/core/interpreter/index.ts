@@ -2484,7 +2484,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
  */
 export function throwIfReturn(result: Stmt.ExecResult): BrsType {
     if (result instanceof Stmt.ReturnValue) {
-        throw result;
+        throw new Stmt.ThrownReturn(result.location, result.value);
     }
     return result;
 }
