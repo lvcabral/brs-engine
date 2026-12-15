@@ -76,8 +76,8 @@ export class XMLHttpRequest {
     private _opts: any;
 
     // Holds http.js objects
-    private _request: any;
-    private _response: any;
+    private _request: any = null;
+    private _response: any = null;
 
     // Request settings
     private _settings: any = {};
@@ -125,8 +125,6 @@ export class XMLHttpRequest {
     constructor(opts?: any) {
         this._opts = opts ?? {};
         this._headers = { ...defaultHeaders };
-        this._request = null;
-        this._response = null;
 
         // Event listeners
         this._listeners = {};
