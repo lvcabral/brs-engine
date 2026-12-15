@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component name="DecoScene" extends="Scene">
+    <children>
+        <ZoomRowList id="list" translation="[80,100]" itemComponentName="Item" rowWidth="1200"
+            rowDecorationComponentName="[&quot;RowDeco&quot;]" showRowTitle="[false]"
+            rowHeight="[200]" rowZoomHeight="[260]" rowItemHeight="[150]" rowItemZoomHeight="[200]"
+            rowItemAspectRatio="[1.5]" spacingAfterRow="20" spacingAfterRowItem="[10]" />
+    </children>
+</component>

@@ -16,7 +16,7 @@ import {
 } from "brs-engine";
 import { sgRoot } from "../SGRoot";
 import { ContentNode } from "./ContentNode";
-import { customNodeExists } from "../factory/NodeFactory";
+import { createNode, customNodeExists } from "../factory/NodeFactory";
 import { brsValueOf, jsValueOf } from "../factory/Serializer";
 import { Font } from "./Font";
 import { Group } from "./Group";
@@ -92,6 +92,8 @@ export class ZoomRowList extends ArrayGrid {
     protected readonly marginY: number;
     protected readonly gap: number;
     protected readonly rowItemComps: Group[][] = [[]];
+    /** One `rowDecorationComponentName` instance per row, created when the row is first drawn. */
+    private readonly rowDecorations: (Group | undefined)[] = [];
     /** The row whose items report `rowHasFocus`: it changes only when a motion settles (DEVICE-MEASURED). */
     private flaggedRow = 0;
     /** Each row drawn in the last frame, from the list's origin. */
@@ -155,10 +157,14 @@ export class ZoomRowList extends ArrayGrid {
 
     setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind) {
         const fieldName = index.toLowerCase();
+        if (fieldName === "rowdecorationcomponentname") {
+            this.rowDecorations.length = 0;
+        }
         if (fieldName === "content") {
             super.setValue(index, value, alwaysNotify, kind);
             this.rowItemComps.length = 0;
             this.rowItemComps.push([]);
+            this.rowDecorations.length = 0;
             this.refreshContent();
             if (this.content.length > 0) {
                 this.setFocusedItem(0);
@@ -626,7 +632,15 @@ export class ZoomRowList extends ArrayGrid {
             };
 
             this.renderedRowRects.set(rowIndex, { ...rowRect, x: 0, y: rowTop - rect.y });
+            const decoration = this.updateRowDecoration(interpreter, rowIndex, rowRect, metrics);
+            const decorationFirst = decoration?.getValueJS("drawBeforeItems") === true;
+            if (decoration && decorationFirst) {
+                decoration.renderNode(interpreter, [rowRect.x, rowRect.y], rotation, opacity, draw2D);
+            }
             const triple = this.renderRow(interpreter, rowIndex, rowRect, metrics, rotation, opacity, draw2D);
+            if (decoration && !decorationFirst) {
+                decoration.renderNode(interpreter, [rowRect.x, rowRect.y], rotation, opacity, draw2D);
+            }
 
             if (triple) {
                 rowItemsRendered.push(new Int32(triple[0]), new Int32(triple[1]), new Int32(triple[2]));
@@ -995,6 +1009,51 @@ export class ZoomRowList extends ArrayGrid {
         if (focused && drawFocus && drawFocusOnTop) {
             this.renderFocus(itemRect, opacity, nodeFocus, draw2D);
         }
+    }
+
+    /**
+     * Creates (on first draw) and updates the row's `rowDecorationComponentName` instance. It is a child
+     * of the row's ZoomRowItem, so its origin is the row's top-left and its size is the row width and the
+     * ZoomRowItem height. Only the fields the component declares are set, in the documented order, so
+     * `rowContent` observers already see valid width/height/focus values.
+     */
+    private updateRowDecoration(interpreter: Interpreter, rowIndex: number, rowRect: Rect, metrics: RowMetrics) {
+        const names = this.getValueJS("rowDecorationComponentName");
+        const name =
+            Array.isArray(names) && names.length ? String(names[Math.min(rowIndex, names.length - 1)] ?? "") : "";
+        if (!name.trim() || !customNodeExists(name)) {
+            return undefined;
+        }
+        let decoration = this.rowDecorations[rowIndex];
+        if (!decoration) {
+            const node = createNode(name, interpreter, this);
+            if (!(node instanceof Group)) {
+                return undefined;
+            }
+            node.setNodeParent(this);
+            decoration = node;
+            this.rowDecorations[rowIndex] = node;
+        }
+        const row = this.content[rowIndex];
+        const items = row?.getNodeChildren().length ?? 0;
+        const focused = this.rowFocus[rowIndex] ?? 0;
+        const percent = this.publishedPercent(this.motionRowWeight(rowIndex));
+        // The documented update order; rowContent is only written when the row's node changes.
+        const updates: [string, BrsType | undefined][] = [
+            ["width", new Float(this.rowWidth || rowRect.width)],
+            ["height", new Float(metrics.rowHeight)],
+            ["rowFocused", new Int32(focused)],
+            ["rowCounterText", new BrsString(items ? `${focused + 1} of ${items}` : "")],
+            ["rowContent", row && decoration.getValue("rowContent") !== row ? row : undefined],
+            ["rowFocusPercent", new Float(percent)],
+            ["rowHeightPercent", new Float(percent)],
+        ];
+        for (const [field, value] of updates) {
+            if (value && decoration.hasNodeField(field.toLowerCase())) {
+                decoration.setValue(field, value, false);
+            }
+        }
+        return decoration;
     }
 
     private renderRowTitle(rowIndex: number, rect: Rect, interiorWidth: number, opacity: number, draw2D?: IfDraw2D) {
