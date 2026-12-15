@@ -442,7 +442,7 @@ export class IfDraw2D {
         ctx.fillStyle = rgbaIntToHex(rgba, this.component.getCanvasAlpha());
         ctx.font = font.toFontString();
         ctx.textBaseline = "alphabetic";
-        ctx.fillText(text, baseX + x, baseY + y + font.getBaselineOffset());
+        drawLaidOutText(ctx, font, text, baseX + x, baseY + y + font.getBaselineOffset());
         ctx.restore();
         this.component.makeDirty();
     }
@@ -471,7 +471,7 @@ export class IfDraw2D {
         ctx.fillStyle = rgbaIntToHex(rgba, this.component.getCanvasAlpha());
         ctx.font = font.toFontString();
         ctx.textBaseline = "alphabetic";
-        ctx.fillText(text, 0, font.getBaselineOffset());
+        drawLaidOutText(ctx, font, text, 0, font.getBaselineOffset());
         ctx.restore();
         this.component.makeDirty();
     }
@@ -1787,4 +1787,18 @@ type BlitStyle = {
 function resolveBlitStyle(rgba?: number, opacity?: number): BlitStyle {
     const factor = opacity === undefined || opacity < 0 || opacity >= 1 ? 1 : opacity;
     return { rgba: hasTint(rgba) ? rgba : undefined, alpha: Math.max(0, blitAlphaOf(rgba) * factor) };
+}
+
+/** Draws text at the device's whole-pixel glyph positions (`RoFont.layoutText`), or whole when it cannot. */
+function drawLaidOutText(ctx: BrsCanvasContext2D, font: RoFont, text: string, x: number, y: number) {
+    const layout = font.layoutText(text, ctx);
+    if (!layout) {
+        ctx.fillText(text, x, y);
+        return;
+    }
+    for (let i = 0; i < layout.chars.length; i++) {
+        if (layout.chars[i] !== " ") {
+            ctx.fillText(layout.chars[i], x + layout.x[i], y);
+        }
+    }
 }

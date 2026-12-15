@@ -108,6 +108,17 @@ function longestPrefix(text: string, maxWidth: number, measure: (prefix: string)
     return { prefix: text.slice(0, cuts.at(fit)), width };
 }
 
+/** Text laid out glyph by glyph: Latin, Greek, Cyrillic, punctuation, currency and symbols, no combining marks. */
+const SimpleTextPattern =
+    /^[\u0020-\u007e\u00a0-\u02af\u0370-\u03ff\u0400-\u04ff\u1e00-\u1eff\u2000-\u206f\u20a0-\u20cf\u2100-\u214f\u2190-\u21ff\u2200-\u22ff\u25a0-\u25ff\u2600-\u26ff]*$/;
+
+/** A string's pen x per character, from `RoFont.layoutText`. */
+export interface GlyphLayout {
+    chars: string[];
+    x: number[];
+    width: number;
+}
+
 export class RoFont extends BrsComponent implements BrsValue {
     readonly kind = ValueKind.Object;
     private readonly family: string;
@@ -134,6 +145,10 @@ export class RoFont extends BrsComponent implements BrsValue {
     private readonly measureCache = new Map<string, { width: number; text: string; ellipsized: boolean }>();
     /** Characters of text held by `measureCache` entries, bounded by `MeasureCacheCharLimit`. */
     private measureCacheChars = 0;
+    /** Advance of one character and kerning of one character pair, in px at this font's size. */
+    private readonly charAdvance = new Map<string, number>();
+    private readonly pairKerning = new Map<string, number>();
+    private readonly layoutCache = new Map<string, GlyphLayout | null>();
 
     // Constructor can only be used by RoFontRegistry()
     constructor(family: BrsString, size: Int32, bold: BrsBoolean, italic: BrsBoolean, metrics: FontMetrics) {
@@ -150,8 +165,25 @@ export class RoFont extends BrsComponent implements BrsValue {
         this.canvas = getFontRegistry().canvas;
     }
 
+    /**
+     * One line's height, as a device reports it for a `Label`: the ascent and the descent each
+     * rounded up to whole pixels, plus one. DEVICE-MEASURED (Label `boundingRect()` on a Roku Express
+     * 4K+, Product Sans 80/26/22 px: 99/33/29, a 2-line 22 px label with lineSpacing 12: 70); the
+     * bundled system font gives 18/26 for Tiny and 1 px over SmallerBold/Largest (device 21/31,
+     * 61/91), where `round(lineHeight * size)` was 1–2 px short at every size.
+     */
     measureTextHeight() {
-        return Math.round(this.metrics.lineHeight * this.size);
+        return this.ascentPx() + Math.ceil(this.metrics.descent * this.size - 1e-6) + 1;
+    }
+
+    /** The font's nominal size in pixels. */
+    getPointSize() {
+        return this.size;
+    }
+
+    /** The ascent in whole pixels: where a device puts the baseline below the line's top. */
+    private ascentPx() {
+        return Math.ceil(this.metrics.ascent * this.size - 1e-6);
     }
 
     measureTextWidth(text: string, maxWidth?: number, ellipsis?: string) {
@@ -169,12 +201,13 @@ export class RoFont extends BrsComponent implements BrsValue {
         const ctx = this.canvas.getContext("2d", { alpha: false }) as BrsCanvasContext2D;
         ctx.font = this.toFontString();
         ctx.textBaseline = "top";
-        let width = ctx.measureText(text).width;
+        const advance = (str: string) => this.layoutText(str, ctx)?.width ?? ctx.measureText(str).width;
+        let width = advance(text);
         let ellipsizedText = text;
         let ellipsized = false;
 
         if (ellipsis && maxWidth && width > maxWidth) {
-            const fit = longestPrefix(text, maxWidth, (prefix) => ctx.measureText(prefix + ellipsis).width);
+            const fit = longestPrefix(text, maxWidth, (prefix) => advance(prefix + ellipsis));
             ellipsizedText = fit.prefix + ellipsis;
             width = fit.width;
             ellipsized = true;
@@ -193,6 +226,69 @@ export class RoFont extends BrsComponent implements BrsValue {
         this.measureCache.set(cacheKey, measured);
         this.measureCacheChars += text.length;
         return measured;
+    }
+
+    /**
+     * Pen positions of a string laid out the way a Roku device does: each glyph's advance, its pair
+     * kerning included, is floored to whole pixels before the pen moves on. DEVICE-MEASURED (Roku
+     * Express 4K+, Product Sans Bold 80/34 px, ink extent of each word): fractional advances, as a
+     * canvas lays out a string, run 1–4 px wide per word (13.8 px total error over 5 words); floored
+     * advances match within 1.3 px total, and a 3-word 80 px title lands on every word's edges.
+     *
+     * Returns null for text a per-character layout cannot draw faithfully (combining marks, complex
+     * scripts, surrogate pairs): that keeps the canvas layout.
+     */
+    layoutText(text: string, ctx?: BrsCanvasContext2D): GlyphLayout | null {
+        const cached = this.layoutCache.get(text);
+        if (cached !== undefined) {
+            return cached;
+        }
+        let layout: GlyphLayout | null = null;
+        if (SimpleTextPattern.test(text)) {
+            if (!ctx) {
+                ctx = this.canvas.getContext("2d", { alpha: false }) as BrsCanvasContext2D;
+                ctx.font = this.toFontString();
+            }
+            const chars = Array.from(text);
+            const x: number[] = [];
+            let pen = 0;
+            for (let i = 0; i < chars.length; i++) {
+                x.push(pen);
+                let adv = this.advanceOf(chars[i], ctx);
+                if (i + 1 < chars.length) {
+                    adv += this.kerningOf(chars[i], chars[i + 1], ctx);
+                }
+                pen += Math.floor(adv + 1e-6);
+            }
+            layout = { chars, x, width: pen };
+        }
+        if (this.layoutCache.size >= MeasureCacheLimit) {
+            this.layoutCache.clear();
+        }
+        this.layoutCache.set(text, layout);
+        return layout;
+    }
+
+    private advanceOf(char: string, ctx: BrsCanvasContext2D) {
+        let adv = this.charAdvance.get(char);
+        if (adv === undefined) {
+            adv = ctx.measureText(char).width;
+            this.charAdvance.set(char, adv);
+        }
+        return adv;
+    }
+
+    private kerningOf(left: string, right: string, ctx: BrsCanvasContext2D) {
+        const key = left + right;
+        let kern = this.pairKerning.get(key);
+        if (kern === undefined) {
+            kern = ctx.measureText(key).width - this.advanceOf(left, ctx) - this.advanceOf(right, ctx);
+            if (Math.abs(kern) < 1e-3) {
+                kern = 0;
+            }
+            this.pairKerning.set(key, kern);
+        }
+        return kern;
     }
 
     /**
@@ -245,11 +341,9 @@ export class RoFont extends BrsComponent implements BrsValue {
      * while a clamp would push the baseline low enough to clip descenders in a tight box.
      */
     getBaselineOffset(): number {
-        const lineHeight = this.metrics.lineHeight * this.size;
-        const ascent = this.metrics.ascent * this.size;
-        const descent = this.metrics.descent * this.size;
-        const topSlack = Math.max(0, (lineHeight - ascent - descent) / 2);
-        return topSlack + ascent;
+        // DEVICE-MEASURED with measureTextHeight(): the baseline sits ceil(ascent) below the top
+        // (80/26/22 px labels land within 0.2 px of the device).
+        return this.ascentPx();
     }
 
     /**

@@ -507,6 +507,16 @@ export class Group extends Node {
             } else {
                 measured = drawFont.measureText(fullText, rect.width, ellipsis);
                 text = measured.text;
+                if (measured.ellipsized && ellipsis !== "" && this.getValueJS("ellipsizeOnBoundary") === true) {
+                    // Ellipsize by whole words. DEVICE-MEASURED (Roku Express 4K+, an 80 px title in a 724 px
+                    // label): "BIG CITY NIGHTS" -> "BIG CITY ...": the space before the cut stays.
+                    const kept = text.slice(0, text.length - ellipsis.length);
+                    const cut = kept.lastIndexOf(" ");
+                    if (cut > 0) {
+                        text = kept.slice(0, cut + 1) + ellipsis;
+                        measured = { ...drawFont.measureText(text), ellipsized: true };
+                    }
+                }
             }
             this.cachedLines[index] = measured;
         } else {
@@ -524,7 +534,10 @@ export class Group extends Node {
                 textX += rect.width - measured.width;
             }
         }
-        if (rect.height > measured.height) {
+        // A line taller than its box is still aligned in it, overflowing both edges when centered.
+        // DEVICE-MEASURED (Roku Express 4K+: a 99 px line in an 88 px box, vertAlign center, draws its
+        // ink 5–6 px above the box top).
+        if (rect.height > 0 && rect.height !== measured.height) {
             if (vertAlign === "center") {
                 textY += (rect.height - measured.height) / 2;
             } else if (vertAlign === "bottom") {
@@ -680,7 +693,10 @@ export class Group extends Node {
                     }
                 } else {
                     lines.push(currentMeasure);
-                    currentMeasure = font.measureText(word);
+                    // A line never starts with the space it broke at.
+                    currentMeasure = /^\s$/.test(word)
+                        ? { text: "", width: 0, height: 0, ellipsized: false }
+                        : font.measureText(word);
                 }
             }
         }

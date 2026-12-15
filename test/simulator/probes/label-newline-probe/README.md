@@ -40,8 +40,10 @@ Before the fix, the engine drew only the first line of a `MultiStyleLabel` witho
 lines, ellipsized lines cut by `numLines` and `maxLines`, and drew the text about 7 px too low. A `Label` with a
 `width` drew the newline as a space, followed by the rest of the text.
 
-The engine's `MultiStyleLabel` now matches on every case, except that its line heights are 1-2 px shorter than the
-device's. That makes a second line fit in the `h81` case. These `Label` differences remain:
+The engine's `MultiStyleLabel` now matches on every case. Its line height was 1-2 px shorter than the device's (33
+instead of 35 for `SmallSystemFont` in FHD), which made a second line fit in the `h81` case. With the line height a
+device uses, `ceil(ascent) + ceil(descent) + 1` (`RoFont.measureTextHeight`), `engine-trace.txt` matches
+`device-trace.txt` in 138 of 156 heights, up from 55. These `Label` differences remain:
 
 - Without a `width`, a device measures the width of the whole text, newlines included (`w0` is 227 wide, but only "One"
   is drawn). The engine measures the text it draws.
