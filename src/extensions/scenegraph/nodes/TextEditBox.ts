@@ -47,6 +47,7 @@ export class TextEditBox extends Group {
     private readonly hintLabel: Label;
     private readonly chromePaddingX: number;
     private readonly lineHeight: number;
+    private readonly pointSize: number;
     private height: number = 0;
     private paddingX: number = 0;
     private paddingY: number = 0;
@@ -101,6 +102,10 @@ export class TextEditBox extends Group {
         const fallbackLineHeight = this.resolution === "FHD" ? 36 : 24;
         const drawFont = Font.drawFontOf(this.textLabel.getValue("font"));
         this.lineHeight = drawFont instanceof RoFont ? drawFont.measureTextHeight() : fallbackLineHeight;
+        // The chrome and the centering offset follow the font's nominal size, the line box its
+        // real height. DEVICE-MEASURED (texteditbox-vertical-anchor-probe, FHD): custom background
+        // y=-18 h=38, built-in chrome h=73 (72 here).
+        this.pointSize = drawFont instanceof RoFont ? drawFont.getPointSize() : fallbackLineHeight;
 
         this.chromePaddingX = this.resolution === "FHD" ? 33 : 22;
         this.lastBackgroundUri = this.getValueJS("backgroundUri") as string;
@@ -153,11 +158,11 @@ export class TextEditBox extends Group {
             this.paddingX = 0;
             this.paddingY = 0;
             this.height = this.lineHeight;
-            this.contentOffsetY = -this.lineHeight / 2;
+            this.contentOffsetY = -this.pointSize / 2;
         } else {
             this.paddingX = this.chromePaddingX;
-            this.paddingY = this.lineHeight / 2;
-            this.height = this.lineHeight + this.paddingY * 2;
+            this.paddingY = this.pointSize / 2;
+            this.height = this.pointSize + this.paddingY * 2;
             this.contentOffsetY = 0;
         }
         this.setValueSilent("height", new Float(this.height));

@@ -121,8 +121,9 @@ describe("ScrollingLabel marquee across pass kinds", () => {
             probe.setValue("text", new BrsString(text));
             return probe.getMeasured();
         };
-        // A text whose width rounds down to a whole pixel W yet still overflows W.
-        const text = Array.from({ length: 55 }, (_, i) => "Wide " + "il".repeat(i + 5)).find(
+        // A text whose width rounds down to a whole pixel W yet still overflows W. Latin text is laid out
+        // in whole pixels (RoFont.layoutText), so the combining accent keeps it on the canvas layout.
+        const text = Array.from({ length: 55 }, (_, i) => "Wide\u0301 " + "il".repeat(i + 5)).find(
             (t) => measured(t, measured(t).width).ellipsized
         );
         expect(text).toBeDefined();
