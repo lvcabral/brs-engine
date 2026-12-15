@@ -20,6 +20,8 @@ import { normalizeBlendColor } from "../SGUtil";
 import { applyNodeEffect } from "./Effect";
 
 export class Poster extends Group {
+    private static readonly displayModes = ["noscale", "scaletofit", "scaletozoom", "limitsize"];
+
     readonly defaultFields: FieldModel[] = [
         { name: "uri", type: "uri" },
         { name: "width", type: "float", value: "0.0" },
@@ -27,7 +29,7 @@ export class Poster extends Group {
         { name: "loadSync", type: "boolean", value: "false" },
         { name: "loadWidth", type: "float", value: "0.0" },
         { name: "loadHeight", type: "float", value: "0.0" },
-        { name: "loadDisplayMode", type: "string", value: "noScale" },
+        { name: "loadDisplayMode", type: "string", value: "noscale" },
         { name: "loadStatus", type: "string", value: "none" },
         { name: "bitmapWidth", type: "float", value: "0.0" },
         { name: "bitmapHeight", type: "float", value: "0.0" },
@@ -101,6 +103,13 @@ export class Poster extends Group {
                 super.setValue("bitmapHeight", new Float(0));
                 const margins = { left: 0, right: 0, top: 0, bottom: 0 };
                 super.setValue("bitmapMargins", brsValueOf(margins));
+            }
+        } else if (fieldName === "loaddisplaymode") {
+            // A device reads this enum back in lowercase, and an unknown value as an empty string.
+            const mode = jsValueOf(value);
+            if (typeof mode === "string") {
+                const normalized = mode.toLowerCase();
+                value = new BrsString(Poster.displayModes.includes(normalized) ? normalized : "");
             }
         }
         super.setValue(index, value, alwaysNotify, kind);
