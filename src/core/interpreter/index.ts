@@ -115,6 +115,36 @@ const POLL_INTERVAL_MS = 5;
 const MainEnvironment: Environment = new Environment(new RoAssociativeArray([]));
 
 /**
+ * Determines whether or not the provided pair of values are allowed to be compared to each other.
+ * @param left the left-hand side of a comparison operator
+ * @param operator the operator to use when comparing `left` and `right`
+ * @param right the right-hand side of a comparison operator
+ * @returns `true` if `left` and `right` are allowed to be compared to each other with `operator`,
+ *          otherwise `false`.
+ */
+function canCheckEquality(left: BrsType, operator: Lexeme, right: BrsType): boolean {
+    if (left.kind === ValueKind.Invalid || right.kind === ValueKind.Invalid) {
+        // anything can be checked for *equality* with `invalid`, but greater than / less than comparisons
+        // are type mismatches
+        return operator === Lexeme.Equal || operator === Lexeme.LessGreater;
+    }
+
+    return (
+        (left.kind < ValueKind.Dynamic || isUnboxable(left) || isComparable(left)) &&
+        (right.kind < ValueKind.Dynamic || isUnboxable(right) || isComparable(right))
+    );
+}
+
+/** The variable-name suffixes that pin a variable's type. */
+const TYPE_DESIGNATORS: Record<string, ValueKind> = {
+    $: ValueKind.String,
+    "%": ValueKind.Int32,
+    "!": ValueKind.Float,
+    "#": ValueKind.Double,
+    "&": ValueKind.Int64,
+};
+
+/**
  * The Interpreter is responsible for executing statements and expressions
  */
 export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType> {
@@ -603,14 +633,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
 
         let name = statement.name.text;
 
-        const typeDesignators: Record<string, ValueKind> = {
-            $: ValueKind.String,
-            "%": ValueKind.Int32,
-            "!": ValueKind.Float,
-            "#": ValueKind.Double,
-            "&": ValueKind.Int64,
-        };
-        const requiredType = typeDesignators[name.at(-1) ?? ""];
+        const requiredType = TYPE_DESIGNATORS[name.at(-1) ?? ""];
         if (requiredType) {
             const coercedValue = tryCoerce(value, requiredType);
             if (coercedValue) {
@@ -719,27 +742,6 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         }
         if (isUnboxable(right)) {
             right = right.unbox();
-        }
-
-        /**
-         * Determines whether or not the provided pair of values are allowed to be compared to each other.
-         * @param left the left-hand side of a comparison operator
-         * @param operator the operator to use when comparing `left` and `right`
-         * @param right the right-hand side of a comparison operator
-         * @returns `true` if `left` and `right` are allowed to be compared to each other with `operator`,
-         *          otherwise `false`.
-         */
-        function canCheckEquality(left: BrsType, operator: Lexeme, right: BrsType): boolean {
-            if (left.kind === ValueKind.Invalid || right.kind === ValueKind.Invalid) {
-                // anything can be checked for *equality* with `invalid`, but greater than / less than comparisons
-                // are type mismatches
-                return operator === Lexeme.Equal || operator === Lexeme.LessGreater;
-            }
-
-            return (
-                (left.kind < ValueKind.Dynamic || isUnboxable(left) || isComparable(left)) &&
-                (right.kind < ValueKind.Dynamic || isUnboxable(right) || isComparable(right))
-            );
         }
 
         switch (lexeme) {
@@ -1977,13 +1979,6 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         if (satisfiedSignature) {
             try {
                 let signature = satisfiedSignature.signature;
-                args = args.map((arg, index) => {
-                    // any arguments of type "object" must be automatically boxed
-                    if (signature.args[index]?.type.kind === ValueKind.Object && isBoxable(arg)) {
-                        return arg.box();
-                    }
-                    return arg;
-                });
                 const result = this.inSubEnv((subInterpreter): BrsType | Stmt.ReturnValue => {
                     if (hostNode) {
                         subInterpreter.environment.hostNode = hostNode;
@@ -1998,7 +1993,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
                         });
                     }
                     try {
-                        const returnValue = callee.callRaw(this, args);
+                        const returnValue = callee.callRaw(this, args, satisfiedSignature);
                         if (callee.isUserDefined()) this.popFromStack();
                         return returnValue;
                     } catch (err: any) {
