@@ -2,6 +2,7 @@ import * as Expr from "./Expression";
 import { Token, Identifier, Location, Lexeme } from "../lexer";
 import { BrsType, BrsInvalid } from "../brsTypes";
 import { BlockEnd, ReturnValue } from "./BlockEndReason";
+import type { Interpreter } from "../interpreter";
 
 /** What running a statement yields: a value, or a `return` making its way out of the function. */
 export type ExecResult = BrsType | ReturnValue;
@@ -50,6 +51,9 @@ export interface Statement {
      * it once and cache it, since `execute` reads it for every statement it runs.
      */
     location: Location;
+
+    /** This statement compiled to a closure, built on its first run (see `interpreter/Compile.ts`). */
+    compiled?: (interpreter: Interpreter) => ExecResult;
 }
 
 export class Assignment implements Statement {
@@ -255,6 +259,11 @@ export class If implements Statement {
 export class Increment implements Statement {
     constructor(readonly value: Expr.Expression, readonly token: Token) {}
 
+    /** The set statement `++`/`--` on a member runs, built once (see `visitIncrement`). */
+    declare setter?: DottedSet | IndexedSet;
+    /** The value the setter stores, read by its value expression. */
+    declare slotValue?: BrsType;
+
     accept<R>(visitor: Visitor<R>): ExecResult {
         return visitor.visitIncrement(this);
     }
@@ -429,6 +438,11 @@ export class For implements Statement {
         readonly increment: Expr.Expression,
         readonly body: Block
     ) {}
+
+    /** The loop counter as a variable expression, built once (see `visitFor`). */
+    declare counterVariable?: Expr.Variable;
+    /** The counter's step statement, built for the last increment the loop ran with. */
+    declare step?: { increment: BrsType & { getValue(): any }; statement: Assignment };
 
     accept<R>(visitor: Visitor<R>): ExecResult {
         return visitor.visitFor(this);

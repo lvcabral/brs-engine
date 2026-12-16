@@ -546,6 +546,48 @@ describe("end to end syntax", () => {
         ]);
     });
 
+    test("compiled-paths.brs", async () => {
+        await execute([resourceFile("compiled-paths.brs")], outputStreams);
+
+        // each pass prints the same: the first compiles the nodes, the second runs the compiled closures
+        const pass = [
+            " 3 1 4 1truefalse", // 2: + - * / < >
+            " 5 3 8 2falsetrue", // boxed roInt
+            " 3.5 1.5 5 1.25truefalse",
+            " 2.5 0.5 3 0.75truefalse", // boxed roFloat
+            "abcdtruefalse", // strings
+            " 1 3 8 4 4", // mod \ ^ << >>
+            "truefalsetruefalse", // = <> <= >=
+            "-4false-1", // unary
+            " 9", // grouping
+            "falsetruetruetrue", // and/or
+            " 0 1",
+            "calls 2", // short-circuited and/or skip their right-hand side
+            " 3 12 22 32 2", // ++/-- on a member, an index and a variable
+            "0 1 2 3 4 5 6",
+            "0 2 4 6",
+            "0 3 6",
+            "6 4 2 0", // one for loop, run with a different step each time
+            "obj 42 8", // m of a method, indexed callee, nested calls
+            "Invalid", // optional chaining
+            " 2 2",
+            "then",
+            "else if",
+            "then",
+            "then",
+            "else if", // true, false, boxed true, 1, 0
+            " 3 2str 5", // type designators
+            " 24 13 118", // type mismatch, at its own line
+            " 236 13 124", // dot on invalid, at its own line
+        ];
+        expect(allArgs(outputStreams.stdout.write).map((arg) => arg.trimEnd())).toEqual([
+            "pass 1",
+            ...pass,
+            "pass 2",
+            ...pass,
+        ]);
+    });
+
     test("dot-chaining.brs", async () => {
         await execute([resourceFile("dot-chaining.brs")], outputStreams);
 

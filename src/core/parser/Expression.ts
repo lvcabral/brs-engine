@@ -1,6 +1,7 @@
 import { Token, Identifier, Location } from "../lexer";
 import { BrsType, Argument, ValueKind, BrsString } from "../brsTypes";
 import { Block } from "./Statement";
+import type { Interpreter } from "../interpreter";
 
 export interface Visitor<T> {
     visitBinary(expression: Binary): T;
@@ -31,6 +32,9 @@ export interface Expression {
      * it once and cache it, since `evaluate` reads it for every node it visits.
      */
     location: Location;
+
+    /** This expression compiled to a closure, built on its first evaluation (see `interpreter/Compile.ts`). */
+    compiled?: (interpreter: Interpreter) => BrsType;
 }
 
 export class Binary implements Expression {
