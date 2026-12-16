@@ -13,6 +13,10 @@ export class RoInt extends BrsComponent implements BrsValue, Unboxable {
         super("roInt");
 
         this.intrinsic = new Int32(isBrsNumber(initialValue) ? initialValue.getValue() : 0);
+    }
+
+    /** Built on the first method access: boxing a value (e.g. an "object" argument) allocates one of these. */
+    protected buildMethods() {
         const toStr = new IfToStr(this).toStr;
         this.registerMethods({
             ifInt: [this.getInt, this.setInt],
@@ -53,24 +57,28 @@ export class RoInt extends BrsComponent implements BrsValue, Unboxable {
 
     // ---------- ifInt ----------
 
-    private readonly getInt = new Callable("getInt", {
-        signature: {
-            args: [],
-            returns: ValueKind.Double,
-        },
-        impl: (_interpreter) => {
-            return this.intrinsic;
-        },
-    });
+    private get getInt(): Callable {
+        return new Callable("getInt", {
+            signature: {
+                args: [],
+                returns: ValueKind.Double,
+            },
+            impl: (_interpreter) => {
+                return this.intrinsic;
+            },
+        });
+    }
 
-    private readonly setInt = new Callable("setInt", {
-        signature: {
-            args: [new StdlibArgument("value", ValueKind.Int32)],
-            returns: ValueKind.Void,
-        },
-        impl: (_interpreter, value: Int32) => {
-            this.intrinsic = value;
-            return BrsInvalid.Instance;
-        },
-    });
+    private get setInt(): Callable {
+        return new Callable("setInt", {
+            signature: {
+                args: [new StdlibArgument("value", ValueKind.Int32)],
+                returns: ValueKind.Void,
+            },
+            impl: (_interpreter, value: Int32) => {
+                this.intrinsic = value;
+                return BrsInvalid.Instance;
+            },
+        });
+    }
 }

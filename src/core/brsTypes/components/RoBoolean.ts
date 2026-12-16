@@ -20,6 +20,10 @@ export class RoBoolean extends BrsComponent implements BrsValue, Unboxable {
         if (initialValue instanceof BrsBoolean) {
             this.intrinsic = initialValue;
         }
+    }
+
+    /** Built on the first method access: boxing a value (e.g. an "object" argument) allocates one of these. */
+    protected buildMethods() {
         this.registerMethods({
             ifBoolean: [this.getBoolean, this.setBoolean],
             ifToStr: [new IfToStr(this).toStr],
@@ -58,24 +62,28 @@ export class RoBoolean extends BrsComponent implements BrsValue, Unboxable {
 
     // -------------- ifBoolean -------------- //
 
-    private readonly getBoolean = new Callable("getBoolean", {
-        signature: {
-            args: [],
-            returns: ValueKind.Boolean,
-        },
-        impl: (_: Interpreter) => {
-            return this.intrinsic;
-        },
-    });
+    private get getBoolean(): Callable {
+        return new Callable("getBoolean", {
+            signature: {
+                args: [],
+                returns: ValueKind.Boolean,
+            },
+            impl: (_: Interpreter) => {
+                return this.intrinsic;
+            },
+        });
+    }
 
-    private readonly setBoolean = new Callable("setBoolean", {
-        signature: {
-            args: [new StdlibArgument("value", ValueKind.Boolean)],
-            returns: ValueKind.Void,
-        },
-        impl: (_, value: BrsBoolean) => {
-            this.intrinsic = value;
-            return BrsInvalid.Instance;
-        },
-    });
+    private get setBoolean(): Callable {
+        return new Callable("setBoolean", {
+            signature: {
+                args: [new StdlibArgument("value", ValueKind.Boolean)],
+                returns: ValueKind.Void,
+            },
+            impl: (_, value: BrsBoolean) => {
+                this.intrinsic = value;
+                return BrsInvalid.Instance;
+            },
+        });
+    }
 }
