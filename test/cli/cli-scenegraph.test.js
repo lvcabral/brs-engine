@@ -221,6 +221,26 @@ describe.concurrent("cli scenegraph", () => {
         expect(stderr).toContain('-- Interface field alias failed: Node "label1" has no field named "nosuchfield"');
     }, 30000);
 
+    test("ZoomRowList creates a rowDecorationComponentName instance per row and feeds its fields", async () => {
+        // Roku docs (ZoomRowList.rowDecorationComponentName): one instance per visible row, sized to the
+        // row width and the ZoomRowItem height, its declared fields set in the documented order.
+        let command = ["node", brsCliPath, "-r zoomrowlist-decoration-app", "source/main.brs", "-c 0"].join(" ");
+
+        let { stdout } = await exec(command, {
+            cwd: path.join(__dirname, "resources"),
+        });
+
+        expect(stdout.split("\n").map((line) => line.trimEnd())).toEqual([
+            "=== ZoomRowList Row Decoration ===",
+            "decoration Row 0: width= 1200 height= 260 focused= 0 counter=1 of 3",
+            "decoration Row 1: width= 1200 height= 200 focused= 0 counter=1 of 3",
+            "=== Test Complete ===",
+            "------ Finished 'main.brs' execution [EXIT_USER_NAV] ------",
+            "",
+            "",
+        ]);
+    }, 30000);
+
     it("SceneGraph Observers Test", async () => {
         let command = ["node", brsCliPath, "-r observer-app", "source/main.brs", "-c 0"].join(" ");
 
