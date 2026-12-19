@@ -72,8 +72,16 @@ export class GotoLabel extends BlockEnd {
     }
 }
 
-/** An error thrown to handle a `return` statement. */
-export class ReturnValue extends BlockEnd {
+/**
+ * The result of a `return` statement, handed back to the caller as a value. Not an `Error`: one is made
+ * on every `return`, and building an `Error` costs far more than this object.
+ */
+export class ReturnValue {
+    constructor(readonly location: Location, readonly value?: BrsType) {}
+}
+
+/** A `return` thrown by a caller that can't hand it back as a value. */
+export class ThrownReturn extends BlockEnd {
     constructor(readonly location: Location, readonly value?: BrsType) {
         super("`return` encountered", location);
     }
