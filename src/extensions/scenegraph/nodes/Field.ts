@@ -2,11 +2,11 @@ import {
     BrsBoolean,
     BrsComponent,
     BrsInvalid,
+    BoxedNumber,
     BrsNumber,
     BrsString,
     BrsType,
     Double,
-    FlexObject,
     Float,
     Int32,
     Int64,
@@ -18,8 +18,8 @@ import {
     isInvalid,
     RoArray,
     RoAssociativeArray,
+    RoFloat,
     RoMessagePort,
-    ValueKind,
     Callable,
     Interpreter,
     Scope,
@@ -32,13 +32,27 @@ import {
 } from "brs-engine";
 import { Node } from "./Node";
 import { RoSGNodeEvent } from "../events/RoSGNodeEvent";
-import { getValueKindFromFieldType } from "../factory/NodeFactory";
+import { getBrsValueFromFieldType, getValueKindFromFieldType } from "../factory/NodeFactory";
 import { fromAssociativeArray, toAssociativeArray, jsValueOf } from "../factory/Serializer";
 import { BrsCallback, FieldKind, isContentNode, isFont } from "../SGTypes";
 import { convertHexColor } from "../SGUtil";
 
+/** A number that becomes an roFloat element of a float field. */
+type FloatSource = BrsNumber | BoxedNumber | number;
+
+const rectKeys = ["x", "y", "width", "height"];
+
 /**
- * Whether a port observer can still receive events (see `detachLaunchedPorts`). Optional-called so
+ * An element of a rect2d, vector2d, vector2darray or floatarray field: always an roFloat on a device,
+ * even when the app assigned whole numbers.
+ * @param value The element's number, boxed or not.
+ */
+function toRoFloat(value: FloatSource): RoFloat {
+    return new RoFloat(typeof value !== "number" && isBoxedNumber(value) ? value.unbox() : value);
+}
+
+/**
+ * Whether a port observer can still receive events (see `Task.threadPorts`). Optional-called so
  * this bundle still runs against a brs-engine without `isDetached`.
  * @param port The port registered as an observer.
  */
@@ -48,12 +62,12 @@ function isAttachedPort(port: RoMessagePort) {
 
 /**
  * Whether a port observer stands for a port the node's thread can still read: one that is attached,
- * or one a running Task took with it at launch.
+ * or one whose real port is on a running Task's thread.
  * @param port The port registered as an observer.
  * @param scope Node that registered it.
  */
 function isLivePortFor(port: RoMessagePort, scope: Node) {
-    return isAttachedPort(port) || scope.holdsLaunchedPort(port);
+    return isAttachedPort(port) || scope.holdsThreadPort(port);
 }
 
 /**
@@ -68,6 +82,64 @@ function isLivePortObserverOf(callback: BrsCallback, scope: Node) {
         isLivePortFor(callback.observer, scope)
     );
 }
+
+/**
+ * Built-in fields that reject `invalid` although their type has a default: the strings that only take some
+ * values, the unsigned integers, and a few structured ones. DEVICE-MEASURED, `invalid-field-probe`.
+ */
+const KeptOnInvalid: ReadonlySet<string> = new Set([
+    "audioselectionpreferences",
+    "availableaudiotracks",
+    "availablesubtitletracks",
+    "bitmapmargins",
+    "bullettype",
+    "captionhorizalignment",
+    "captionvertalignment",
+    "cgms",
+    "childrenderorder",
+    "clipid",
+    "control",
+    "cursorposition",
+    "domain",
+    "drawingstyles",
+    "easefunction",
+    "fadeoutabovefocus",
+    "graphicalign",
+    "horizalign",
+    "horizalignment",
+    "horizfocusanimationstyle",
+    "horizfocusdirection",
+    "horizorigin",
+    "icontype",
+    "keyboarddomain",
+    "keylayouttype",
+    "layoutdirection",
+    "loaddisplaymode",
+    "loadstatus",
+    "maxtextlength",
+    "namedtextstyle",
+    "pinlength",
+    "playbackactionbuttonfocused",
+    "playbackactionbuttonselected",
+    "posterdisplaymode",
+    "remainzoomedabovefocus",
+    "rendertracking",
+    "rowfocusanimationstyle",
+    "seekmode",
+    "state",
+    "subtitleselectionpreferences",
+    "targetrects",
+    "texthorizalign",
+    "textvertalign",
+    "vertalign",
+    "vertalignment",
+    "vertfocusanimationstyle",
+    "vertfocusdirection",
+    "vertorigin",
+    "voiceentrytype",
+]);
+
+const GridCounts: ReadonlySet<string> = new Set(["numrows", "numcolumns"]);
 
 export class Field {
     // Observer collections are allocated lazily. A node like ContentNode registers ~100 default
@@ -467,10 +539,10 @@ export class Field {
     }
 
     canAcceptValue(value: BrsType) {
-        // Objects are allowed to be set to invalid.
-        const fieldIsObject = getValueKindFromFieldType(this.type) === ValueKind.Object;
+        if (isInvalid(value)) {
+            return this.valueForInvalid() !== undefined;
+        }
         if (
-            (fieldIsObject && isInvalid(value)) ||
             (isAnyNumber(this.value) && isAnyNumber(value)) ||
             (isBrsString(this.value) && isBrsString(value)) ||
             (isBrsString(this.value) && isAnyNumber(value)) ||
@@ -478,7 +550,7 @@ export class Field {
             (isBrsBoolean(this.value) && isBrsString(value))
         ) {
             return true;
-        } else if (this.type === FieldKind.String && isStringComp(value)) {
+        } else if (FieldKind.holdsString(this.type) && isStringComp(value)) {
             return true;
         } else if (this.type === FieldKind.StringArray && value instanceof RoArray) {
             return value.elements.every((element) => isBrsString(element));
@@ -627,17 +699,21 @@ export class Field {
      * looking at its observer list — and `isPortObserved` answers true for any scope once a single
      * unscoped port observer exists, which would broadcast every update to every task. Recording
      * the originating thread id makes the fan-out exact.
+     *
+     * The thread id maps to the Task run that observed (`Task.runNumber`): a Task keeps its thread id when
+     * it is run again, but the ports of its earlier runs are gone.
      */
-    private remotePortObservers?: Set<number>;
+    private remotePortObservers?: Map<number, number>;
 
     /**
      * Registers a task thread as a port observer of this field.
      * @param threadId Task thread that called observeField with a port.
+     * @param run The Task's run number.
      */
-    addRemotePortObserver(threadId: number) {
+    addRemotePortObserver(threadId: number, run: number) {
         this.hidden = false;
-        this.remotePortObservers ??= new Set();
-        this.remotePortObservers.add(threadId);
+        this.remotePortObservers ??= new Map();
+        this.remotePortObservers.set(threadId, run);
     }
 
     /**
@@ -651,9 +727,10 @@ export class Field {
     /**
      * Checks whether a task thread observes this field through a port.
      * @param threadId Task thread to test.
+     * @param run The Task's current run number.
      */
-    hasRemotePortObserver(threadId: number) {
-        return this.remotePortObservers?.has(threadId) ?? false;
+    hasRemotePortObserver(threadId: number, run: number) {
+        return this.remotePortObservers?.get(threadId) === run;
     }
 
     /** Raises `transformDetachUsed` when this is an `inheritParentTransform` field set to false. */
@@ -670,19 +747,26 @@ export class Field {
     }
 
     private convertValue(value: BrsType) {
+        if (isInvalid(value)) {
+            // Keeps the caller's `invalid` when that is what the field holds: every new node has such fields.
+            const stored = this.valueForInvalid();
+            if (stored && !isInvalid(stored)) {
+                value = stored;
+            }
+        }
         if (isAnyNumber(value) && value.kind !== getValueKindFromFieldType(this.type)) {
             if (isBoxedNumber(value)) {
                 value = value.unbox();
             }
             value = this.convertNumber(value);
-        } else if (isBrsBoolean(value) && this.type === FieldKind.String) {
+        } else if (isBrsBoolean(value) && FieldKind.holdsString(this.type)) {
             value = new BrsString(value.toBoolean() ? "1" : "0");
-        } else if (isInvalid(value) && this.type === FieldKind.StringArray) {
-            value = new RoArray([]);
         } else if (isBrsString(value) && this.type === FieldKind.Boolean) {
             value = BrsBoolean.from(value.getValue().toLowerCase() === "true");
         } else if (isBrsBoolean(value) && this.type === FieldKind.BoolArray) {
             value = new RoArray([value]);
+        } else if (this.type === FieldKind.FloatArray && value instanceof RoArray) {
+            value = this.convertFloatArray(value);
         } else if (this.type === FieldKind.Rect2D) {
             value = this.convertRect2D(value);
         } else if (this.type === FieldKind.Vector2D) {
@@ -691,7 +775,7 @@ export class Field {
             value = this.convertVector2DArray(value);
         } else if (this.type === FieldKind.ColorArray && value instanceof RoArray) {
             value = this.convertColorArray(value);
-        } else if (this.type === FieldKind.String && isStringComp(value)) {
+        } else if (FieldKind.holdsString(this.type) && isStringComp(value)) {
             value = new BrsString(value.getValue());
         } else if (this.type === FieldKind.Font && value instanceof Node && !isFont(value)) {
             // A device stores invalid for a node that is not a Font, without a type mismatch warning.
@@ -701,6 +785,40 @@ export class Field {
             value = value.box();
         }
         return value;
+    }
+
+    /**
+     * The value an assignment of `invalid` stores: the type's default (not the declared one), or undefined when
+     * the field doesn't take `invalid` and keeps its value. DEVICE-MEASURED, `invalid-field-probe`.
+     */
+    valueForInvalid(): BrsType | undefined {
+        if (this.system && KeptOnInvalid.has(this.name.toLowerCase())) {
+            return undefined;
+        }
+        switch (this.type) {
+            case FieldKind.Uri:
+            case FieldKind.Vector2D:
+            case FieldKind.Vector2DArray:
+            case FieldKind.Rect2D:
+            case FieldKind.Function:
+            case FieldKind.Interface:
+            case FieldKind.Object:
+                return undefined;
+            case FieldKind.Node:
+            case FieldKind.Font:
+            case FieldKind.Array:
+            case FieldKind.AssocArray:
+                return BrsInvalid.Instance;
+            case FieldKind.ColorArray:
+                return new RoArray([new Int32(-1).box()]);
+            case FieldKind.TimeArray:
+                return new RoArray([new Double(0).box()]);
+            default:
+                // A grid has at least one row and one column.
+                return this.system && GridCounts.has(this.name.toLowerCase())
+                    ? new Int32(1)
+                    : getBrsValueFromFieldType(this.type);
+        }
     }
 
     private convertNumber(value: BrsNumber): BrsType {
@@ -713,62 +831,53 @@ export class Field {
             newValue = new Int64(value.getValue());
         } else if (this.type === FieldKind.Double) {
             newValue = new Double(value.getValue());
-        } else if (this.type === FieldKind.String) {
+        } else if (FieldKind.holdsString(this.type)) {
             newValue = new BrsString(value.toString());
         } else if (this.type === FieldKind.IntArray || this.type === FieldKind.ColorArray) {
             newValue = new RoArray([new Int32(value.getValue()).box()]);
         } else if (this.type === FieldKind.FloatArray) {
-            newValue = new RoArray([new Float(value.getValue()).box()]);
+            newValue = new RoArray([toRoFloat(value)]);
         } else if (this.type === FieldKind.TimeArray) {
             newValue = new RoArray([new Double(value.getValue()).box()]);
         }
         return newValue;
     }
 
+    private convertFloatArray(value: RoArray): RoArray {
+        return new RoArray(value.elements.map((element) => (isAnyNumber(element) ? toRoFloat(element) : element)));
+    }
+
     private convertRect2D(value: BrsType): RoAssociativeArray {
-        const rectObject: FlexObject = { x: 0, y: 0, width: 0, height: 0 };
+        let members: FloatSource[] = [0, 0, 0, 0];
         if (value instanceof RoArray) {
-            const rectArray = jsValueOf(value);
-            if (
-                Array.isArray(rectArray) &&
-                rectArray.length === 4 &&
-                rectArray.every((item: any) => typeof item === "number")
-            ) {
-                rectObject.x = rectArray[0];
-                rectObject.y = rectArray[1];
-                rectObject.width = rectArray[2];
-                rectObject.height = rectArray[3];
+            if (value.elements.length === 4 && value.elements.every((item) => isAnyNumber(item))) {
+                members = value.elements;
             }
         } else if (value instanceof RoAssociativeArray) {
             const rectValue = fromAssociativeArray(value);
-            if (
-                typeof rectValue.x === "number" &&
-                typeof rectValue.y === "number" &&
-                typeof rectValue.width === "number" &&
-                typeof rectValue.height === "number"
-            ) {
-                rectObject.x = rectValue.x;
-                rectObject.y = rectValue.y;
-                rectObject.width = rectValue.width;
-                rectObject.height = rectValue.height;
+            const sides = rectKeys.map((key) => rectValue[key]);
+            if (sides.every((side) => typeof side === "number")) {
+                members = sides;
             }
         }
-        return toAssociativeArray(rectObject);
+        return new RoAssociativeArray(
+            rectKeys.map((key, index) => ({ name: new BrsString(key), value: toRoFloat(members[index]) }))
+        );
     }
 
     private convertVector2D(value: BrsType): RoArray {
-        const vectorArray: number[] = [];
+        let members: FloatSource[] = [];
         if (value instanceof RoArray) {
-            if (value.elements.length === 2 && value.elements.every((item: any) => isAnyNumber(item))) {
-                return value;
+            if (value.elements.length === 2 && value.elements.every((item) => isAnyNumber(item))) {
+                members = value.elements;
             }
         } else if (value instanceof RoAssociativeArray) {
             const vecValue = fromAssociativeArray(value);
             if (typeof vecValue.x === "number" && typeof vecValue.y === "number") {
-                vectorArray.push(vecValue.x, vecValue.y);
+                members = [vecValue.x, vecValue.y];
             }
         }
-        return new RoArray(vectorArray.map((num) => new Float(num).box()));
+        return new RoArray(members.map((member) => toRoFloat(member)));
     }
 
     private convertVector2DArray(value: BrsType): RoArray {
@@ -928,6 +1037,9 @@ export class Field {
         interpreter.inSubEnv((subInterpreter) => {
             callback.running = true;
             subInterpreter.environment.hostNode = hostNode;
+            // The registered environment's `m` isn't always the component's: an XML `onChange` has its component
+            // type's, and an observer registered by an object's method has that object.
+            subInterpreter.environment.setM(hostNode.m);
             subInterpreter.environment.setRootM(hostNode.m);
             // Check whether the callback is expecting an event parameter.
             const eventSatisfaction = Field.satisfiedByEvent(observer, event);

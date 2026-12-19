@@ -14,28 +14,28 @@ let anonCounter = 0;
  * reported by `Callable.toString()`. Some BrightScript libraries identify a function argument
  * by round-tripping it through `toStr()` and then passing that name to `observeField`
  * (e.g. rokucommunity/promises' `observeFieldScoped(node, field, sub(...))`). Anonymous
- * `Callable`s are minted per evaluation, so this map is capped (oldest entries evicted) to keep
- * memory bounded no matter how many anonymous functions an app creates — resolution only ever
- * needs the most recently created ones, since the lookup happens synchronously right after
- * the function value is produced.
+ * `Callable`s are minted per evaluation, so this is a fixed ring of the latest ones (`$anon_N` in
+ * slot `N % ANON_REGISTRY_MAX`, a newer one replacing the older) to keep memory bounded no matter
+ * how many anonymous functions an app creates — resolution only ever needs the most recently
+ * created ones, since the lookup happens synchronously right after the function value is produced.
+ * A ring rather than a Map: function literals are evaluated in hot loops.
  */
-const anonRegistry = new Map<string, Callable>();
 const ANON_REGISTRY_MAX = 1024;
+const anonRegistry = new Array<Callable | undefined>(ANON_REGISTRY_MAX);
 
 /** Registers an anonymous `Callable` so it can be looked up by its generated name. */
-function registerAnonymousCallable(callable: Callable) {
-    anonRegistry.set(callable.getName().toLowerCase(), callable);
-    if (anonRegistry.size > ANON_REGISTRY_MAX) {
-        const oldest = anonRegistry.keys().next().value;
-        if (oldest !== undefined) {
-            anonRegistry.delete(oldest);
-        }
-    }
+function registerAnonymousCallable(callable: Callable, id: number) {
+    anonRegistry[id % ANON_REGISTRY_MAX] = callable;
 }
 
 /** Resolves an anonymous `Callable` previously registered under `name` (case-insensitive). */
 export function resolveAnonymousCallable(name: string): Callable | undefined {
-    return anonRegistry.get(name.toLowerCase());
+    const match = /^\$anon_(\d+)$/i.exec(name);
+    if (!match) {
+        return undefined;
+    }
+    const callable = anonRegistry[Number(match[1]) % ANON_REGISTRY_MAX];
+    return callable?.getName() === `$anon_${match[1]}` ? callable : undefined;
 }
 
 /** An argument to a BrightScript `function` or `sub`. */
@@ -221,6 +221,10 @@ export class Callable implements Brs.BrsValue, Brs.Boxable {
 
         let mutableArgs = [...satisfiedSignature.coercedArgs];
 
+        if (!this.userDefined) {
+            return this.callBuiltIn(interpreter, signature, impl, mutableArgs);
+        }
+
         return interpreter.inSubEnv((subInterpreter): Brs.BrsType | ReturnValue => {
             // first, we need to evaluate all of the parameter default values
             // and define them in a new environment
@@ -240,6 +244,50 @@ export class Callable implements Brs.BrsValue, Brs.Boxable {
             // then return whatever the selected implementation would return
             return impl(subInterpreter, ...mutableArgs);
         });
+    }
+
+    /**
+     * Calls a built-in, which takes its arguments directly, so there's no environment to define them in.
+     * The arguments are still referenced during the call: one made just for it (e.g. an inline `CreateObject`)
+     * has no other reference, and is disposed when this one is released.
+     * @param interpreter the interpreter to execute this callable in.
+     * @param signature the signature the arguments satisfy.
+     * @param impl the implementation to call.
+     * @param args the coerced arguments, to which the missing default values are added.
+     * @returns whatever the implementation returns.
+     */
+    private callBuiltIn(
+        interpreter: Interpreter,
+        signature: Signature,
+        impl: CallableImplementation,
+        args: Brs.BrsType[]
+    ): Brs.BrsType | ReturnValue {
+        const params = signature.args;
+        let referenced = false;
+        for (let i = 0; i < params.length; i++) {
+            const defaultValue = params[i].defaultValue;
+            if (defaultValue && args[i] == null) {
+                args[i] = interpreter.evaluate(defaultValue);
+            }
+            const arg = args[i];
+            if (arg instanceof Brs.BrsComponent) {
+                arg.addReference();
+                referenced = true;
+            }
+        }
+        if (!referenced) {
+            return impl(interpreter, ...args);
+        }
+        try {
+            return impl(interpreter, ...args);
+        } finally {
+            for (let i = 0; i < params.length; i++) {
+                const arg = args[i];
+                if (arg instanceof Brs.BrsComponent) {
+                    arg.removeReference();
+                }
+            }
+        }
     }
 
     /**
@@ -271,7 +319,7 @@ export class Callable implements Brs.BrsValue, Brs.Boxable {
             // costs no memory) so `toStr()` output is stable; unbounded growth is prevented by the
             // capped registry, not by the id scheme.
             this.name = `$anon_${++anonCounter}`;
-            registerAnonymousCallable(this);
+            registerAnonymousCallable(this, anonCounter);
         }
     }
 

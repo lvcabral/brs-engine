@@ -135,12 +135,12 @@ export class ArrayGrid extends Group implements UITransition {
         { name: "drawFocusFeedback", type: "boolean", value: "true" },
         { name: "fadeFocusFeedbackWhenAutoScrolling", type: "boolean", value: "false" },
         { name: "currFocusFeedbackOpacity", type: "float", value: "0" },
-        { name: "focusBitmapUri", type: "string", value: "" },
-        { name: "focusFootprintBitmapUri", type: "string", value: "" },
+        { name: "focusBitmapUri", type: "uri", value: "" },
+        { name: "focusFootprintBitmapUri", type: "uri", value: "" },
         { name: "focusBitmapBlendColor", type: "color", value: "0xFFFFFFFF" },
         { name: "focusFootprintBlendColor", type: "color", value: "0xFFFFFFFF" },
         { name: "focusFeedbackPoster", type: "node" }, // Introduced in OS 16.0
-        { name: "wrapDividerBitmapUri", type: "string", value: "" },
+        { name: "wrapDividerBitmapUri", type: "uri", value: "" },
         { name: "wrapDividerWidth", type: "float", value: "0" },
         { name: "wrapDividerHeight", type: "float", value: "36" },
         { name: "fixedLayout", type: "boolean", value: "false" },
@@ -149,7 +149,7 @@ export class ArrayGrid extends Group implements UITransition {
         { name: "columnWidths", type: "floatarray", value: "[]" },
         { name: "rowSpacings", type: "floatarray", value: "[]" },
         { name: "columnSpacings", type: "floatarray", value: "[]" },
-        { name: "sectionDividerBitmapUri", type: "string", value: "" },
+        { name: "sectionDividerBitmapUri", type: "uri", value: "" },
         { name: "sectionDividerFont", type: "font", value: "font:SmallestSystemFont" },
         { name: "sectionDividerTextColor", type: "color", value: "0xddddddff" },
         { name: "sectionDividerSpacing", type: "float", value: "0.0" },
@@ -378,7 +378,7 @@ export class ArrayGrid extends Group implements UITransition {
             // it — `renderFocus` re-reads the field every draw, because `Node.cloneNode` aliases a
             // node-valued field onto the SAME node while still re-running this constructor, which
             // would desync a cache from the field the moment a grid is cloned.
-            if (!(value instanceof Poster)) {
+            if (!(value instanceof Poster) || value.isSelfOrAncestorOf(this)) {
                 return false;
             }
             value.setNodeParent(this);

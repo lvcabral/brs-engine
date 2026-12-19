@@ -39,3 +39,24 @@ describe("BrsComponent without registered methods", () => {
         expect(component.getMethod("PING")).toBeDefined();
     });
 });
+
+describe("BrsComponent.hasInterface on a lazy component", () => {
+    const { RoAssociativeArray } = brs.types;
+
+    it("answers a name that isn't an interface name without building the methods", () => {
+        // Every `obj.field` read asks this, so it must not build the method table of each new AA.
+        const aa = new RoAssociativeArray([]);
+        expect(aa.hasInterface("x")).toBe(false);
+        expect(aa.hasInterface("position")).toBe(false);
+        expect(aa.hasInterface("i")).toBe(false);
+        expect(aa.methodsBuilt).toBe(false);
+    });
+
+    it("still finds its interfaces, in any case", () => {
+        const aa = new RoAssociativeArray([]);
+        expect(aa.hasInterface("ifAssociativeArray")).toBe(true);
+        expect(aa.hasInterface("IFASSOCIATIVEARRAY")).toBe(true);
+        expect(aa.hasInterface("ifArray")).toBe(false);
+        expect(aa.hasInterface("if")).toBe(false);
+    });
+});

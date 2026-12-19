@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ProbeScene" extends="BaseScene">
+    <interface>
+        <field id="check" type="string" alwaysNotify="true" onChange="onCheck" />
+        <field id="queueRun" type="boolean" alwaysNotify="true" onChange="onQueueRun" />
+        <function name="touch" />
+        <function name="askSibling" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Bitmaps.brs" />
+    <script type="text/brightscript" uri="pkg:/components/ProbeScene.brs" />
+</component>

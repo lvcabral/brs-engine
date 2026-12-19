@@ -40,6 +40,12 @@ export function runDebugger(
     errMessage?: string,
     errNumber?: number
 ) {
+    // Poll before opening a session (a step continues this thread's own): wait for another thread's
+    // session to end, and honor a pending exit, which the prompt would discard.
+    if (interpreter.debugMode !== DebugMode.STEP && BrsDevice.checkBreakCommand(false) === DebugCommand.EXIT) {
+        interpreter.debugMode = DebugMode.EXIT;
+        return false;
+    }
     // Debugger Introduction Message
     debuggerIntro(interpreter, lastLoc, nextLoc, errMessage, errNumber);
     // Debugger Loop

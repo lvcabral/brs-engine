@@ -256,4 +256,137 @@ describe("Callable", () => {
             ).toEqual([]);
         });
     });
+
+    describe("built-in calls", () => {
+        const { Callable, StdlibArgument, ValueKind, Int32, BrsInvalid, BrsString } = BrsTypes;
+
+        function builtIn(impl) {
+            return new Callable("builtIn", {
+                signature: {
+                    args: [
+                        new StdlibArgument("value", ValueKind.Int32),
+                        new StdlibArgument("label", ValueKind.String, new BrsString("default")),
+                    ],
+                    returns: ValueKind.Dynamic,
+                },
+                impl,
+            });
+        }
+
+        it("runs in the caller's environment, without defining its parameters there", () => {
+            const interpreter = new Interpreter();
+            const caller = interpreter.environment;
+            let seen;
+            const result = builtIn((inner, value, label) => {
+                seen = inner.environment;
+                return new Int32(value.getValue() + label.value.length);
+            }).call(interpreter, new Int32(3));
+            expect(result.getValue()).toBe(10);
+            expect(seen).toBe(caller);
+            expect(caller.has({ text: "value" })).toBe(false);
+            expect(caller.has({ text: "label" })).toBe(false);
+        });
+
+        it("passes default values for the arguments left out", () => {
+            const interpreter = new Interpreter();
+            let labels = [];
+            const fn = builtIn((_, __, label) => {
+                labels.push(label.value);
+                return BrsInvalid.Instance;
+            });
+            fn.call(interpreter, new Int32(1));
+            fn.call(interpreter, new Int32(1), new BrsString("given"));
+            expect(labels).toEqual(["default", "given"]);
+        });
+
+        describe("component arguments", () => {
+            const { BrsComponent } = BrsTypes;
+
+            function takesObject(impl) {
+                return new Callable("takesObject", {
+                    signature: {
+                        args: [new StdlibArgument("object", ValueKind.Object)],
+                        returns: ValueKind.Dynamic,
+                    },
+                    impl,
+                });
+            }
+
+            function disposable() {
+                const component = new BrsComponent("roTest");
+                component.kind = ValueKind.Object;
+                component.dispose = vi.fn();
+                return component;
+            }
+
+            it("disposes one made just for the call, after it", () => {
+                const temporary = disposable();
+                takesObject((_, object) => {
+                    expect(object.getReferenceCount()).toBe(1);
+                    expect(object.dispose).not.toHaveBeenCalled();
+                    return BrsInvalid.Instance;
+                }).call(new Interpreter(), temporary);
+                expect(temporary.getReferenceCount()).toBe(0);
+                expect(temporary.dispose).toHaveBeenCalledTimes(1);
+            });
+
+            it("keeps one the caller or the built-in holds", () => {
+                const held = disposable();
+                held.addReference();
+                takesObject(() => BrsInvalid.Instance).call(new Interpreter(), held);
+                expect(held.getReferenceCount()).toBe(1);
+
+                const stored = disposable();
+                takesObject((_, object) => {
+                    object.addReference();
+                    return BrsInvalid.Instance;
+                }).call(new Interpreter(), stored);
+                expect(stored.getReferenceCount()).toBe(1);
+                expect(stored.dispose).not.toHaveBeenCalled();
+            });
+
+            it("releases it when the built-in throws", () => {
+                const temporary = disposable();
+                const throws = takesObject(() => {
+                    throw new Error("failed");
+                });
+                expect(() => throws.call(new Interpreter(), temporary)).toThrow("failed");
+                expect(temporary.dispose).toHaveBeenCalledTimes(1);
+            });
+        });
+    });
+
+    describe("anonymous callables", () => {
+        const { Callable, ValueKind, BrsInvalid, resolveAnonymousCallable } = BrsTypes;
+        const anonymous = () =>
+            new Callable(undefined, {
+                signature: { args: [], returns: ValueKind.Void },
+                impl: () => BrsInvalid.Instance,
+            });
+
+        it("resolves an anonymous callable by its generated name, in any case", () => {
+            const fn = anonymous();
+            expect(fn.getName()).toMatch(/^\$anon_\d+$/);
+            expect(resolveAnonymousCallable(fn.getName())).toBe(fn);
+            expect(resolveAnonymousCallable(fn.getName().toUpperCase())).toBe(fn);
+        });
+
+        it("keeps the latest 1024, so an older one no longer resolves", () => {
+            const old = anonymous();
+            const newer = [];
+            for (let i = 0; i < 1024; i++) {
+                newer.push(anonymous());
+            }
+            expect(resolveAnonymousCallable(old.getName())).toBeUndefined();
+            expect(resolveAnonymousCallable(newer[0].getName())).toBe(newer[0]);
+            expect(resolveAnonymousCallable(newer[1023].getName())).toBe(newer[1023]);
+        });
+
+        it("doesn't resolve names it never generated", () => {
+            anonymous();
+            expect(resolveAnonymousCallable("$anon_999999999")).toBeUndefined();
+            expect(resolveAnonymousCallable("$anon_")).toBeUndefined();
+            expect(resolveAnonymousCallable("myFunction")).toBeUndefined();
+        });
+    });
 });

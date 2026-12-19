@@ -187,6 +187,9 @@ export class ContentNode extends Node {
         let success = false;
         let added = false;
         let appendedIndex: number | null = null;
+        if (child instanceof Node && child.isSelfOrAncestorOf(this)) {
+            return false;
+        }
         if (child instanceof ContentNode) {
             success = true;
             const existingIndex = this.children.indexOf(child);

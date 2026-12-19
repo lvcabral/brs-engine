@@ -384,4 +384,21 @@ describe("SceneGraph node tests", () => {
             "nested (lit.arr): type: roInt, type3: roInt",
         ]);
     });
+
+    test("invalid-scalar-field.brs", async () => {
+        await execute([resourceFile("scenegraph", "invalid-scalar-field.brs")], outputStreams);
+
+        expect(allArgs(outputStreams.stdout.write).map((arg) => arg.trimEnd())).toEqual([
+            " 0", // integer
+            " 0", // float
+            "[]", // string
+            "false", // boolean
+            "true", // assocarray field: still invalid
+            "false", // setField: rejected
+            "true", // setFields
+            " 3 4 0", // translation kept, opacity reset by update()
+            "false", // visible, reset by setFields()
+            "true", // setField: reset
+        ]);
+    });
 });

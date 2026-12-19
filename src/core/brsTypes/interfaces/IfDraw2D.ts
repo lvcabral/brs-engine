@@ -17,6 +17,7 @@ import { numberToHex } from "../../common";
 import { Interpreter } from "../../interpreter";
 import { BrsComponent } from "../components/BrsComponent";
 import { RoCompositor } from "../components/RoCompositor";
+import type { TintCache } from "../components/TintCache";
 import { Int32 } from "../Int32";
 import { Canvas, CanvasRenderingContext2D, createCanvas, ImageData as NodeImageData } from "canvas";
 import UPNG from "@lvcabral/upng";
@@ -1146,7 +1147,12 @@ const USE_IMAGE_DATA_WHEN_ALPHA_DISABLED = true;
  * and "alpha 0" to the alpha path, which made a NaN blend color an invisible draw.
  */
 function blitAlphaOf(rgba?: number): number {
-    return rgba === undefined || Number.isNaN(rgba) ? 1 : (rgba & 0xff) / 255;
+    return hasTint(rgba) ? (rgba & 0xff) / 255 : 1;
+}
+
+/** Whether `rgba` is a blend color: `undefined` and `NaN` both mean "no color". */
+function hasTint(rgba?: number): rgba is number {
+    return rgba !== undefined && !Number.isNaN(rgba);
 }
 
 /** Writes `globalAlpha` when the blit is not fully opaque, and reports whether it wrote. */
@@ -1180,9 +1186,15 @@ function applyScaleModeSmoothing(ctx: BrsCanvasContext2D, scaleMode: number) {
     }
 }
 
+/** The smallest scale a draw with `scaleX`/`scaleY` lands at, through the context's transform (e.g. a rotation). */
+function drawnScale(ctx: BrsCanvasContext2D, scaleX: number, scaleY: number): number {
+    const m = ctx.getTransform();
+    return Math.min(Math.hypot(m.a, m.b) * Math.abs(scaleX), Math.hypot(m.c, m.d) * Math.abs(scaleY));
+}
+
 function getCanvasFromDraw2d(object: BrsDraw2D, rgba?: number): BrsCanvas {
     let cvs: BrsCanvas;
-    if (rgba !== undefined && !Number.isNaN(rgba) && !(object instanceof RoScreen)) {
+    if (hasTint(rgba) && !(object instanceof RoScreen)) {
         cvs = object.getRgbaCanvas(rgba);
     } else {
         cvs = object.getCanvas();
@@ -1393,7 +1405,16 @@ export function drawObjectToComponent(
     if (blitAlpha === 0) {
         return isCanvasValid(object.getCanvas()) || loadedWithoutFrame(object);
     }
-    const image = getCanvasFromDraw2d(object, rgba);
+    const smoothing = scaleMode ?? object.scaleMode;
+    // A region is tinted with just the area around it, so its chunks are shifted from the bitmap to that area.
+    let areaTint: TintCache | undefined;
+    let image: BrsCanvas | undefined;
+    if (hasTint(rgba) && object instanceof RoRegion) {
+        const smoothScale = smoothing === 1 ? () => drawnScale(ctx, scaleX, scaleY) : undefined;
+        areaTint = object.getAreaTint(rgba, smoothScale);
+        image = areaTint?.get(rgba);
+    }
+    image ??= getCanvasFromDraw2d(object, rgba);
     if (!isCanvasValid(image)) {
         return loadedWithoutFrame(object);
     }
@@ -1408,7 +1429,7 @@ export function drawObjectToComponent(
     // copies the whole drawing state on every single blit, and shares its stack with `pushClip`.
     const alphaSet = setContextGlobalAlpha(ctx, blitAlpha);
     try {
-        applyScaleModeSmoothing(ctx, scaleMode ?? object.scaleMode);
+        applyScaleModeSmoothing(ctx, smoothing);
 
         const destOffset = getDrawOffset(component);
 
@@ -1416,7 +1437,11 @@ export function drawObjectToComponent(
         const allowWrap = component instanceof RoCompositor || object instanceof RoRegion;
 
         const chunks = getDrawChunks(destOffset, allowWrap, object, x, y, scaleX, scaleY);
+        const areaX = areaTint?.x ?? 0;
+        const areaY = areaTint?.y ?? 0;
         for (const chunk of chunks) {
+            chunk.sx -= areaX;
+            chunk.sy -= areaY;
             if (!alphaEnable) {
                 // Use the chunk's own (already-signed) dw/dh, not sw/sh * scaleX/scaleY: a wrap
                 // sub-chunk's sw/sh (eg. missingHorizontal) aren't the same value its dw/dh are
@@ -1760,7 +1785,6 @@ type BlitStyle = {
  * `.claude/docs/scenegraph-invariants.md` records as an unmeasured divergence and leaves alone.
  */
 function resolveBlitStyle(rgba?: number, opacity?: number): BlitStyle {
-    const hasColor = rgba !== undefined && !Number.isNaN(rgba);
     const factor = opacity === undefined || opacity < 0 || opacity >= 1 ? 1 : opacity;
-    return { rgba: hasColor ? rgba : undefined, alpha: Math.max(0, blitAlphaOf(rgba) * factor) };
+    return { rgba: hasTint(rgba) ? rgba : undefined, alpha: Math.max(0, blitAlphaOf(rgba) * factor) };
 }

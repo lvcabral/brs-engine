@@ -24,7 +24,7 @@ export class ComponentLibrary extends Node {
     readonly defaultFields: FieldModel[] = [
         { name: "loadStatus", type: "string", value: "none" },
         { name: "id", type: "string" },
-        { name: "uri", type: "string" },
+        { name: "uri", type: "uri" },
     ];
     /** Guards against triggering the load / queuing the deferred notification more than once. */
     private loadTriggered = false;

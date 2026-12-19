@@ -147,9 +147,9 @@ All SceneGraph nodes inherit from **RoSGNode** (`src/extensions/scenegraph/compo
 - **Transform fields**: `translation` [x,y], `rotation` (degrees), `scale` [x,y], `scaleRotateCenter` [x,y], `opacity` (0-1), `visible` (boolean)
 - **Layout fields**: `width`, `height`, `clippingRect` for cropping child rendering
 - **Child rendering**: `renderChildren()` recursively renders child nodes with inherited transforms
-- **Drawing utilities**: Helper methods for text (drawText, drawTextWrap, breakTextIntoLines, ellipsizeLine) and images (drawImage, loadBitmap)
+- **Drawing utilities**: Helper methods for text (drawText, withTextBox, breakTextIntoLines) and images (drawImage, loadBitmap)
 - **Coordinate transforms**: `inheritParentTransform` and `inheritParentOpacity` apply parent values to children
-- **Caching**: `isDirty` flag tracks when text measurements need recalculation, `cachedLines` stores text layout
+- **Caching**: `isDirty` flag tracks when text measurements need recalculation, `cachedLines` stores the text `drawText` measured (`Label` caches its own layout by value)
 
 ### Node Type Categories
 
@@ -405,7 +405,7 @@ renderNode(...) {
 
 ### Performance and Caching
 
-- **Text measurement caching**: Group.isDirty + cachedLines avoid re-measuring text on every frame
+- **Text measurement caching**: Group.isDirty + cachedLines (`drawText`) and the `Label` layout cache avoid re-measuring text on every frame
 - **Bitmap texture management**: `TextureManager` (global singleton) caches loaded images by URI; a separate global registry in `src/core/device/Graphics.ts` (gated by `BrsDevice.tracking`) tracks all live bitmaps/fonts for the `r2d2-bitmaps` debug query
 - **Lazy bounding rect updates**: Only recalculated during render pass when transforms change
 - **Conditional rendering**: Nodes check `visible` field early to skip invisible subtrees

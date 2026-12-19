@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="GridItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" />
+        <field id="width" type="float" />
+        <field id="height" type="float" />
+    </interface>
+    <children>
+        <Rectangle width="90" height="30" color="0x336699FF" />
+    </children>
+</component>

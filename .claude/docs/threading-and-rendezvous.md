@@ -208,6 +208,11 @@ A node's authoritative copy lives on its owner thread, so reading/writing a node
     ever consume the snapshot; cheap to skip for the common fields-only worker/background Task shape.
     Unit tests exercising the snapshot directly must populate `funcNames` on their bare `Task`
     instances or this guard makes `captureCallFuncSnapshot()` a no-op.
+-   **An added field keeps its declared type on every thread.** The value doesn't always tell it: a color is an integer,
+    a `vector2d` an array, and a float holding 3 arrives as an integer (a Task writing 0.5 to it then stored 0). So
+    `fromSGNode` sends `_fieldtypes_` for those kinds (`KindsSeenInValue` lists the ones that don't need it), and
+    `setValueSilent` takes the declared `kind` over the inferred one. **An override of `setValueSilent` must pass `hidden`
+    and `kind` on.** Regression: `task-added-field-types-app` in `test/cli/`, `NodeSerialization.test.js`.
 -   **Function values cross threads via AST rebuild** — `jsValueOf` serializes a user-defined `Callable` as
     name + source location; `restoreCallable` (`factory/Serializer.ts`) resolves it from the per-worker anon
     registry (location-verified — `$anon_N` ids collide across workers) or rebuilds it with `toCallable`
@@ -269,9 +274,17 @@ A node's authoritative copy lives on its owner thread, so reading/writing a node
     >     its target tasks), but each port is detached so those notifications are dropped instead of
     >     queued: the task's real port receives via fan-out, and every queued write leaked a full
     >     `roSGNodeEvent` (~9KB). Pre-launch events are swept into the launch payload first. The Task
-    >     keeps the ports its latest launch handed over (`launchedPorts`), and `Field.isPortObserved`
+    >     keeps the ports its latest launch handed over (`threadPorts`), and `Field.isPortObserved`
     >     counts a detached port only when its Task holds it — so a **re-run**, which gets no port,
     >     stops being a fan-out target instead of being sent every write.
+    > -   **The port rebuilt for a task's own `observeField(field, port)` is detached the same way**
+    >     (`Task.trackRemotePortObserver`) and joins `threadPorts`, so it still marks the field as waited on. An
+    >     attached one queues every event, with its value, for as long as the render copy of the node lives
+    >     (5000 small associative arrays: about 650MB).
+    > -   **`Field.remotePortObservers` is per run, not just per thread id** (`Task.runNumber`). A Task keeps its
+    >     thread id when it is run again, but the ports of its earlier runs are gone. Every `observeField*`
+    >     variant must be recorded there: when a component other than the Task
+    >     makes the call, `isPortObserved` can't answer for the Task, and its `wait()` never wakes.
     >
     > Regression: `task-port-burst-app` in `test/cli/` (5 pre-launch + 20000 post-launch writes, each
     > received exactly once, bounded wall time); `DirectRendezvous.test.js` pins the batching, slot,
@@ -340,16 +353,28 @@ Timing out on wall clock therefore crashed the app for being slow, and after the
 escalate a dead task thread it killed the whole app.
 
 The render thread publishes a monotonic counter into `DataType.RHB` from `BrsDevice.checkBreakCommand`
-(the per-statement poll; **thread 0 only** — a waiter must not keep its own wait alive). Every blocking
-loop in `nodes/Task.ts` gets its deadline from **`rendezvousDeadline(timeoutMs, label)`**, which
-**restarts the countdown whenever that counter advances** and warns once when a wait outlives the base
-timeout. The timeout then fires only when the render thread stops executing BrightScript entirely — the
-deadlock it exists to report — while an idle render thread (parked in `wait()`, publishing nothing) still
-trips it, so a genuinely dropped update is still caught. Regression:
+(the statement poll; **thread 0 only** — a waiter must not keep its own wait alive). Every blocking loop
+in `nodes/Task.ts` gets its deadline from **`rendezvousDeadline(timeoutMs, label)`**, which **restarts the
+countdown whenever that counter advances** and warns once when a wait outlives the base timeout. The
+timeout then fires only when the render thread stops executing BrightScript entirely — the deadlock it
+exists to report — while an idle render thread (parked in `wait()`, publishing nothing) still trips it, so
+a genuinely dropped update is still caught. Regression:
 `test/extensions/scenegraph/RendezvousHeartbeat.test.js`.
 
 > `DataBufferIndex` is derived from `DataType.RID` (the first key slot), so status slots can be appended
 > above the key buffer without shifting it.
+
+### The statement poll is throttled by count _and_ by time
+
+`Interpreter.checkDebugger` polls every statement in a debug session, otherwise every `POLL_STATEMENTS`
+(64) statements **or** `POLL_INTERVAL_MS` (5 ms), whichever comes first. The time bound is required: one
+statement can block (`Sleep`, a synchronous transfer, a heavy draw), and 64 of those would delay
+break/exit/pause and stall the heartbeat long enough for a false rendezvous timeout. Only native code can
+block, so the clock is read only after a native call or a node field write (`nativeRan`). A Task's remote
+field _read_ also blocks but isn't flagged: it would put a node check on every `m.x`, and the rendezvous
+wait already checks `pauseIfDebugging()`. `runDebugger` polls **unconditionally** before opening a session,
+or a second thread opens its own over the one in `DBT`, and a pending `EXIT` is swallowed by the prompt.
+Regression: `test/interpreter/DebuggerPoll.test.js`.
 
 ## Debugger halts every thread (`DataType.DBT`)
 

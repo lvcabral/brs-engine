@@ -74,6 +74,7 @@ export enum FieldKind {
     BoolArray = "boolarray",
     String = "string",
     StringArray = "stringarray",
+    Uri = "uri",
     Function = "function",
     Object = "object",
     Color = "color",
@@ -136,6 +137,7 @@ export namespace FieldKind {
             case "double":
                 return FieldKind.Double;
             case "uri":
+                return FieldKind.Uri;
             case "str":
             case "string":
                 return FieldKind.String;
@@ -154,6 +156,11 @@ export namespace FieldKind {
             default:
                 return undefined;
         }
+    }
+
+    /** Whether the field holds a string: a `uri` differs from a `string` only in how it takes `invalid`. */
+    export function holdsString(kind: FieldKind | undefined): boolean {
+        return kind === FieldKind.String || kind === FieldKind.Uri;
     }
 
     /**

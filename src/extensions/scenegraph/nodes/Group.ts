@@ -30,12 +30,14 @@ import { SGNodeType } from ".";
 import {
     composeSceneScale,
     convertHexColor,
+    drawTranslationOf,
     IDENTITY_SCENE_MAP,
     mapRectToScene,
     invertSceneMap,
     normalizeBlendColor,
     pivotAnchor,
     rectContainsRect,
+    rotateRect,
     rotateTranslation,
     sameSceneMap,
     SceneMap,
@@ -60,12 +62,6 @@ function rectOrEmpty(rect: Rect): Rect {
     return Number.isFinite(rect.x) ? rect : EMPTY_RECT;
 }
 
-/** `origin + R(angle) * translation`: where a node at `translation` sits under `origin`. */
-function drawTranslationOf(translation: number[], origin: number[], angle: number): number[] {
-    const turned = angle === 0 ? translation : rotateTranslation(translation, angle);
-    return [origin[0] + turned[0], origin[1] + turned[1]];
-}
-
 export class Group extends Node {
     readonly defaultFields: FieldModel[] = [
         { name: "visible", type: "boolean", value: "true" },
@@ -86,7 +82,6 @@ export class Group extends Node {
     protected readonly sceneRect: Rect;
     protected resolution: string;
     private cachedLines: MeasuredText[] = [];
-    private cachedHeight: number = 0;
     private _isDirty: boolean = true;
     /**
      * The (origin, angle, opacity, scene map) context of this node's last completed layout pass. A
@@ -224,9 +219,9 @@ export class Group extends Node {
         }
     }
 
-    setValueSilent(fieldName: string, value: BrsType): void {
+    setValueSilent(fieldName: string, value: BrsType, hidden?: boolean, kind?: FieldKind): void {
         this.isDirty = true;
-        super.setValueSilent(fieldName, value);
+        super.setValueSilent(fieldName, value, hidden, kind);
     }
 
     getDimensions() {
@@ -425,10 +420,9 @@ export class Group extends Node {
     }
 
     /**
-     * The scale this node's own draw helpers (`drawImage`, `drawText`, `drawTextWrap`) apply when the
-     * caller passes none: the node's `scale` field. A node that draws its content inside a scale
-     * frame (`withScaleFrame`, the ArrayGrid family) overrides this with `[1, 1]` so the scale is not
-     * applied twice.
+     * The scale `drawText` applies, and `drawImage` when the caller passes none: the node's `scale`
+     * field. A node that draws its content inside a scale frame (`withScaleFrame`, the ArrayGrid
+     * family) overrides this with `[1, 1]` so the scale is not applied twice.
      */
     protected contentScale(): number[] {
         return this.getValueJS("scale") as number[];
@@ -463,7 +457,7 @@ export class Group extends Node {
     /**
      * Brackets `draw` with `IfDraw2D.pushScale`/`popScale` around the pivot `(x, y)` when `scale`
      * isn't the default `[1,1]` — the shared shape behind `drawText`'s single draw call and
-     * `drawTextWrap`'s per-line loop (pushed once for the whole block, not per line). Takes raw
+     * the labels' per-line loops (pushed once for the whole block, not per line). Takes raw
      * coordinates rather than a `Rect` since only the pivot position is ever needed: a caller whose
      * own rect gets mutated before drawing (SimpleLabel's horizOrigin/vertOrigin alignment) can pass
      * its captured pivot directly instead of packaging a throwaway `Rect` around it.
@@ -490,8 +484,7 @@ export class Group extends Node {
         rotation: number,
         draw2D?: IfDraw2D,
         ellipsis: string = "...",
-        index: number = 0,
-        scale?: number[]
+        index: number = 0
     ) {
         const drawFont = Font.drawFontOf(font);
         if (!(drawFont instanceof RoFont)) {
@@ -536,120 +529,51 @@ export class Group extends Node {
                 textY += rect.height - measured.height;
             }
         }
-        scale ??= this.contentScale();
-        this.withScale(draw2D, rect.x, rect.y, scale, () => {
+        this.withScale(draw2D, rect.x, rect.y, this.contentScale(), () => {
             draw2D?.doDrawRotatedText(text, textX, textY, color, opacity, drawFont, rotation);
         });
         return measured;
     }
 
-    protected drawTextWrap(
-        text: string,
-        font: BrsType,
-        color: number,
-        opacity: number,
-        rect: Rect,
-        horizAlign: string,
-        vertAlign: string,
+    /**
+     * Brackets `draw` with the node's scale and, for `displayPartialLines`, a clip to `box`: the `width`
+     * and `height` fields at the draw translation. A device clips a rotated label to its upright bounding
+     * box, and draws nothing when that is empty (no `width` or no `height`).
+     */
+    protected withTextBox(
+        draw2D: IfDraw2D,
+        box: Rect,
         rotation: number,
-        ellipsis: string = "...",
-        numLines: number = 0,
-        maxLines: number = 0,
-        lineSpacing: number = 0,
-        displayPartialLines: boolean = false,
-        draw2D?: IfDraw2D,
-        scale?: number[]
-    ): MeasuredText {
-        const drawFont = Font.drawFontOf(font);
-        if (!(drawFont instanceof RoFont)) {
-            return { text, width: rect.width, height: 0, ellipsized: false };
+        scale: number[],
+        displayPartialLines: boolean,
+        draw: () => void
+    ) {
+        const clip = displayPartialLines ? rotateRect(box, rotation) : undefined;
+        if (clip && (clip.width <= 0 || clip.height <= 0)) {
+            return;
         }
-        if (this.changed) {
-            this.refreshLines(text, drawFont, rect, ellipsis, numLines, maxLines, lineSpacing, displayPartialLines);
-        }
-        let y = rect.y;
-        if (rect.height > this.cachedHeight) {
-            if (vertAlign === "center") {
-                y += (rect.height - this.cachedHeight) / 2;
-            } else if (vertAlign === "bottom") {
-                y += rect.height - this.cachedHeight;
+        this.withScale(draw2D, box.x, box.y, scale, () => {
+            if (clip) {
+                draw2D.pushClip(clip);
             }
-        }
-        scale ??= this.contentScale();
-        let ellipsized = false;
-        this.withScale(draw2D, rect.x, rect.y, scale, () => {
-            for (const line of this.cachedLines) {
-                let x = rect.x;
-                if (horizAlign === "center") {
-                    x += (rect.width - line.width) / 2;
-                } else if (horizAlign === "right") {
-                    x += rect.width - line.width;
+            try {
+                draw();
+            } finally {
+                if (clip) {
+                    draw2D.popClip();
                 }
-                draw2D?.doDrawRotatedText(line.text, x, y, color, opacity, drawFont, rotation);
-                y += line.height + lineSpacing;
-                ellipsized = line.ellipsized;
             }
         });
-
-        return {
-            text,
-            width: rect.width,
-            height: this.cachedHeight,
-            ellipsized: ellipsized,
-        };
     }
 
-    private refreshLines(
-        text: string,
-        drawFont: RoFont,
-        rect: Rect,
-        ellipsis: string,
-        numLines: number,
-        maxLines: number,
-        lineSpacing: number,
-        displayPartialLines: boolean
-    ) {
-        const lines = this.breakTextIntoLines(text, drawFont, rect.width);
-        const lineHeight = drawFont.measureTextHeight();
-        let renderedLines = lines;
-        // Match the draw loop in drawTextWrap, which advances by lineHeight + lineSpacing
-        // between lines: the visible extent of N lines is N*lineHeight + (N-1)*lineSpacing.
-        let totalHeight = lines.length * lineHeight + (lines.length > 1 ? (lines.length - 1) * lineSpacing : 0);
-
-        if (rect.height > 0) {
-            const maxRenderedLines = Math.floor((rect.height + lineSpacing) / (lineHeight + lineSpacing));
-            renderedLines = this.checkEllipsis(lines, maxRenderedLines, drawFont, rect.width, ellipsis);
-            if (!displayPartialLines && renderedLines.length < lines.length) {
-                totalHeight =
-                    renderedLines.length * lineHeight +
-                    (renderedLines.length > 1 ? (renderedLines.length - 1) * lineSpacing : 0);
-            } else {
-                totalHeight = Math.min(totalHeight, rect.height);
-            }
-        } else if (numLines > 0 || maxLines > 0) {
-            const limit = numLines > 0 ? numLines : maxLines;
-            renderedLines = this.checkEllipsis(lines, limit, drawFont, rect.width, ellipsis);
-            totalHeight = Math.min(totalHeight, limit * lineHeight + (limit > 1 ? (limit - 1) * lineSpacing : 0));
-        }
-        this.cachedHeight = totalHeight;
-        this.cachedLines = renderedLines;
-    }
-
-    private checkEllipsis(lines: MeasuredText[], maxLines: number, drawFont: RoFont, width: number, ellipsis: string) {
-        if (lines.length > maxLines) {
-            const renderedLines = lines.slice(0, maxLines);
-            if (renderedLines.length > 0) {
-                const line = renderedLines.at(-1)!;
-                line.text = this.ellipsizeLine(line.text, drawFont, width, ellipsis);
-                line.ellipsized = true;
-            }
-            return renderedLines;
-        }
-        return lines;
-    }
-
+    /**
+     * Wraps `text` into lines no wider than `width`. A line that breaks at whitespace drops the one space
+     * it breaks at, and spaces that don't fit on it are not carried to the next line. Newlines and spaces
+     * at the end of the text add no lines.
+     */
     protected breakTextIntoLines(text: string, font: RoFont, width: number): MeasuredText[] {
         const lines: MeasuredText[] = [];
+        text = text.trimEnd();
         if (text.length === 0 || width <= 0) {
             return lines;
         }
@@ -661,66 +585,47 @@ export class Group extends Node {
         if (!text.includes("\n") && currentMeasure.width <= width) {
             return [currentMeasure];
         }
-        currentMeasure = { text: "", width: 0, height: 0, ellipsized: false };
+        const emptyLine: MeasuredText = { text: "", width: 0, height: 0, ellipsized: false };
+        currentMeasure = emptyLine;
+        let wrapped = false;
+        const breakLine = (next: MeasuredText) => {
+            const lineText = currentMeasure.text;
+            lines.push(/\s$/.test(lineText) ? font.measureText(lineText.slice(0, -1)) : currentMeasure);
+            currentMeasure = next;
+            wrapped = true;
+        };
         for (const word of words) {
             if (word === "\n") {
                 lines.push(currentMeasure);
-                currentMeasure = { text: "", width: 0, height: 0, ellipsized: false };
+                currentMeasure = emptyLine;
+                wrapped = false;
+            } else if (wrapped && currentMeasure.text === "" && word.trim() === "") {
+                continue;
             } else {
                 const testLine = currentMeasure.text + word;
                 const measure = font.measureText(testLine);
                 if (measure.width <= width) {
                     currentMeasure = measure;
+                } else if (word.trim() === "") {
+                    breakLine(emptyLine);
                 } else if (font.measureText(word).width > width) {
                     // Word is too long, break it
-                    const brokenWords = this.breakLongWord(word, font, width);
+                    const brokenWords = font.breakText(word, width);
                     for (const brokenWord of brokenWords) {
                         const brokenMeasure = font.measureText(currentMeasure.text + brokenWord);
                         if (brokenMeasure.width <= width) {
                             currentMeasure = brokenMeasure;
                         } else {
-                            lines.push(currentMeasure);
-                            currentMeasure = font.measureText(brokenWord);
+                            breakLine(font.measureText(brokenWord));
                         }
                     }
                 } else {
-                    lines.push(currentMeasure);
-                    currentMeasure = font.measureText(word);
+                    breakLine(font.measureText(word));
                 }
             }
         }
         lines.push(currentMeasure);
         return lines;
-    }
-
-    protected breakLongWord(word: string, font: RoFont, width: number): string[] {
-        const brokenWords: string[] = [];
-        let currentWord = "";
-        for (const char of word) {
-            if (font.measureTextWidth(currentWord + char).width <= width) {
-                currentWord += char;
-            } else {
-                brokenWords.push(currentWord);
-                currentWord = char;
-            }
-        }
-        brokenWords.push(currentWord);
-        return brokenWords;
-    }
-
-    protected ellipsizeLine(line: string, font: RoFont, width: number, ellipsis: string): string {
-        if (font.measureTextWidth(line + ellipsis).width <= width) {
-            return line + ellipsis;
-        }
-        let ellipsizedLine = "";
-        for (const char of line) {
-            if (font.measureTextWidth(ellipsizedLine + char + ellipsis).width <= width) {
-                ellipsizedLine += char;
-            } else {
-                return ellipsizedLine + ellipsis;
-            }
-        }
-        return ellipsizedLine + ellipsis;
     }
 
     /**

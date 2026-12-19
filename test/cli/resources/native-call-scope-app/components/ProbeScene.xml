@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ProbeScene" extends="Scene">
+    <interface>
+        <field id="go" type="boolean" alwaysNotify="true" onChange="onGo" />
+        <field id="finished" type="boolean" alwaysNotify="true" />
+        <field id="direct" type="integer" alwaysNotify="true" />
+        <field id="helper" type="integer" alwaysNotify="true" />
+        <field id="scoped" type="integer" alwaysNotify="true" />
+        <field id="nested" type="integer" alwaysNotify="true" />
+        <field id="locals" type="integer" alwaysNotify="true" />
+        <field id="holdLocal" type="integer" alwaysNotify="true" />
+        <field id="holdHelper" type="integer" alwaysNotify="true" />
+        <field id="holdRoot" type="integer" alwaysNotify="true" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/ProbeScene.brs" />
+</component>

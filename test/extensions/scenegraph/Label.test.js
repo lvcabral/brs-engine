@@ -3,8 +3,8 @@ const path = require("path");
 const scenegraph = require("../../../packages/scenegraph/lib/brs-sg.node.js");
 const core = require("../../../packages/node/bin/brs.node.js");
 
-const { SGNodeFactory, sgRoot } = scenegraph;
-const { BrsDevice, BrsString, BrsBoolean, Float, RoArray } = core;
+const { SGNodeFactory, sgRoot, brsValueOf } = scenegraph;
+const { BrsDevice, BrsString, BrsBoolean, Float, Int32, RoArray } = core;
 
 /** Minimal interpreter accepted by renderNode → renderChildren (never dereferenced when draw2D is absent). */
 const fakeInterpreter = {};
@@ -45,13 +45,13 @@ function captureLineTexts(label) {
 const LONG_TEXT =
     "The quick brown fox jumps over the lazy dog while the lazy dog sleeps soundly in the warm afternoon sun.";
 
-describe("Label node wrap/vertAlign", () => {
-    beforeAll(() => {
-        // Label resolves its font from the common: volume; mount it once.
-        const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
-        BrsDevice.fileSystem.setup(commonZip.buffer, new ArrayBuffer(1024 * 1024), new ArrayBuffer(1024 * 1024));
-    });
+beforeAll(() => {
+    // Label resolves its font from the common: volume; mount it once.
+    const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
+    BrsDevice.fileSystem.setup(commonZip.buffer, new ArrayBuffer(1024 * 1024), new ArrayBuffer(1024 * 1024));
+});
 
+describe("Label node wrap/vertAlign", () => {
     afterEach(() => {
         sgRoot.setFocused();
     });
@@ -97,6 +97,19 @@ describe("Label node wrap/vertAlign", () => {
 
         expect(topYs[0]).toBeCloseTo(0, 5);
         expect(bottomYs[0]).toBeGreaterThan(topYs[0]);
+    });
+
+    test("without wrap only the text before the first newline is drawn and ellipsized", () => {
+        const draw = (text) => {
+            const label = SGNodeFactory.createNode("Label");
+            label.setValue("width", new Float(200));
+            label.setValue("text", new BrsString(text));
+            return { texts: captureLineTexts(label), ellipsized: label.getValueJS("isTextEllipsized") };
+        };
+        const long = "A line that is far too long to fit the width";
+        expect(draw("One\nTwo")).toEqual({ texts: ["One"], ellipsized: false });
+        expect(draw(`One\n${long}`)).toEqual({ texts: ["One"], ellipsized: false });
+        expect(draw(`${long}\nTwo`).ellipsized).toBe(true);
     });
 
     /**
@@ -352,5 +365,166 @@ describe("LayoutGroup spacing reflects a button whose label is collapsed via sca
         // (160) plus the item spacing (20) — NOT pushed out by "Feedback"'s full text width,
         // which is comfortably wider than the 40px background alone.
         expect(collapsedButton.getValueJS("translation")[0]).toBeCloseTo(180, 5);
+    });
+});
+
+/** Label layout measured on a device with test/simulator/probes/label-newline-probe (#1400). */
+describe("Label layout", () => {
+    const LINE = 22; // SmallSystemFont in HD
+    const GAP = 8; // the default lineSpacing in HD
+    const LONG = "A line that is far too long to fit the width";
+
+    afterEach(() => {
+        sgRoot.setFocused();
+    });
+
+    function layout(text, fields = {}) {
+        const label = SGNodeFactory.createNode("Label");
+        label.setValue("font", new BrsString("font:SmallSystemFont"));
+        for (const [name, value] of Object.entries(fields)) {
+            label.setValue(name, brsValueOf(value));
+        }
+        label.setValue("text", new BrsString(text));
+        const drawn = [];
+        const clips = [];
+        label.renderNode(fakeInterpreter, [0, 0], 0, 1, {
+            doDrawRotatedText: (line, x, y) => line && drawn.push({ line, x, y }),
+            pushClip: (rect) => clips.push(rect),
+            popClip: () => clips.push("pop"),
+        });
+        const { width, height } = label.rectToParent;
+        return {
+            texts: drawn.map(({ line }) => line),
+            lefts: drawn.map(({ x }) => x),
+            tops: drawn.map(({ y }) => y),
+            ellipsized: label.getValueJS("isTextEllipsized"),
+            width,
+            height,
+            clips,
+        };
+    }
+
+    const stack = (lines, gap = GAP) => lines * LINE + (lines - 1) * gap;
+
+    test.each([
+        ["without wrap", "One", {}],
+        ["with the text after a newline not drawn", "One\nTwo", { width: 300 }],
+        ["with wrap", LONG, { width: 300, wrap: true }],
+        ["with a trailing newline", "One\n", { width: 300, wrap: true }],
+        ["with wrap and no width", "One", { wrap: true }],
+        ["without text", "", { width: 300 }],
+        ["with wrap and no text", "", { width: 300, wrap: true }],
+    ])("numLines reserves the height of its lines %s", (_name, text, fields) => {
+        expect(layout(text, { ...fields, numLines: 3 }).height).toBe(stack(3));
+        expect(layout(text, { ...fields, numLines: 3, maxLines: 1 }).height).toBe(stack(3));
+        expect(layout(text, { ...fields, numLines: 3, lineSpacing: 30 }).height).toBe(stack(3, 30));
+        expect(layout(text, { ...fields, numLines: 3, height: 50 }).height).toBe(50);
+    });
+
+    test("vertAlign works within the reserved height", () => {
+        expect(layout("One", { numLines: 3, vertAlign: "bottom" }).tops).toEqual([stack(3) - LINE]);
+        expect(layout("One", { numLines: 3, vertAlign: "center" }).tops).toEqual([(stack(3) - LINE) / 2]);
+        const wrapped = layout("One\nTwo", { width: 300, wrap: true, numLines: 3, vertAlign: "bottom" });
+        expect(wrapped.tops).toEqual([LINE + GAP, 2 * (LINE + GAP)]);
+    });
+
+    test("without a width the label is as wide as its whole text", () => {
+        const width = layout("One").width + layout("Two longer").width;
+        const { texts, width: measured, height } = layout("One\nTwo longer");
+        expect(texts).toEqual(["One"]);
+        expect(measured).toBe(width);
+        expect(height).toBe(LINE);
+        const wrapped = layout("One\nTwo longer", { wrap: true });
+        expect(wrapped).toMatchObject({ texts: [], width, height: LINE, ellipsized: false });
+        expect(layout("One    ").width).toBeGreaterThan(layout("One").width);
+    });
+
+    test("wrapped text drops newlines and spaces at its end", () => {
+        for (const text of ["One\n", "One\n\n", "One\n \n", "\n", ""]) {
+            expect(layout(text, { width: 300, wrap: true }).height).toBe(LINE);
+        }
+        expect(layout("One\n", { width: 300, wrap: true, maxLines: 1 }).ellipsized).toBe(false);
+        expect(layout("One\n\nThree", { width: 300, wrap: true }).height).toBe(stack(3));
+        expect(layout("\nTwo", { width: 300, wrap: true }).tops).toEqual([LINE + GAP]);
+    });
+
+    test("spaces at the end are ignored by the alignment and the ellipsis", () => {
+        const { width } = layout("One Two");
+        expect(layout("One Two    ", { width })).toMatchObject({ texts: ["One Two"], ellipsized: false });
+        const { lefts } = layout("One    \nTwo", { width: 300, horizAlign: "right" });
+        expect(lefts).toEqual([300 - layout("One").width]);
+    });
+
+    test("spaces before the ellipsis are dropped", () => {
+        const { width } = layout("One      ...");
+        expect(layout("One          Two", { width }).texts).toEqual(["One..."]);
+    });
+
+    test("a wrapped line drops the one space it breaks at, and the spaces that don't fit", () => {
+        const fields = { width: layout("Two").width + 1, wrap: true };
+        expect(layout("One Two", fields).texts).toEqual(["One", "Two"]);
+        expect(layout("One    Two", fields).texts).toEqual(["One", "Two"]);
+        expect(layout("One    \nTwo", fields).tops).toEqual([0, 2 * (LINE + GAP)]);
+        const wider = { width: layout("One    ").width + 1, wrap: true };
+        expect(layout("One    Two", wider).texts).toEqual(["One   ", "Two"]);
+        expect(layout("One\n    Two", { width: 300, wrap: true }).texts).toEqual(["One", "    Two"]);
+    });
+
+    test("a height smaller than a line is the height of the label, and the text is aligned in it", () => {
+        expect(layout("One", { width: 300, height: 10 })).toMatchObject({ height: 10, tops: [0], clips: [] });
+        expect(layout("One", { width: 300, height: 10, vertAlign: "bottom" }).tops).toEqual([10 - LINE]);
+        expect(layout("One", { width: 300, height: 10, vertAlign: "center" }).tops).toEqual([(10 - LINE) / 2]);
+    });
+
+    test("wrapped text with no line that fits is ellipsized only when it has more than one line", () => {
+        const fields = { width: 300, height: 10, wrap: true };
+        expect(layout("One\nTwo", fields)).toMatchObject({ texts: [], height: 10, ellipsized: true });
+        expect(layout("One", fields)).toMatchObject({ texts: [], height: 10, ellipsized: false });
+        expect(layout("One\n", fields).ellipsized).toBe(false);
+    });
+
+    test("displayPartialLines draws the line that doesn't fit, clipped to the box", () => {
+        const fields = { width: 300, height: LINE + GAP + 10, wrap: true, displayPartialLines: true };
+        const clips = [{ x: 0, y: 0, width: 300, height: fields.height }, "pop"];
+        const text = "One\nTwo\nThree";
+        expect(layout(text, fields)).toMatchObject({ texts: ["One", "Two"], clips, ellipsized: false });
+        const bottom = layout(text, { ...fields, vertAlign: "bottom" });
+        expect(bottom.texts).toEqual(["One", "Two"]);
+        expect(bottom.tops).toEqual([10 - LINE, 10 + GAP]);
+        expect(layout(text, { ...fields, height: LINE + GAP - 1 }).texts).toEqual(["One"]);
+        expect(layout("One", { ...fields, wrap: false }).clips).toEqual(clips);
+    });
+
+    test("displayPartialLines without a width or a height draws nothing, but measures the text", () => {
+        for (const fields of [{ width: 300 }, { width: 300, wrap: true }, { height: 50 }, {}]) {
+            const { texts, height } = layout("One", { ...fields, displayPartialLines: true });
+            expect(texts).toEqual([]);
+            expect(height).toBe(fields.height ?? LINE);
+        }
+    });
+
+    test("a rotated label turns its lines and its alignment around its origin as one block", () => {
+        const rotation = -Math.PI / 2; // clockwise: the next line goes to the left
+        const { lefts, tops } = layout("One\nTwo", { width: 300, wrap: true, horizAlign: "center", rotation });
+        expect(lefts[0]).toBeCloseTo(0);
+        expect(lefts[1]).toBeCloseTo(-LINE - GAP);
+        expect(tops[0]).toBeCloseTo((300 - layout("One").width) / 2);
+        const fields = { width: 300, height: 50, rotation, displayPartialLines: true };
+        const [clip] = layout("One", fields).clips;
+        expect(clip.x).toBeCloseTo(-50);
+        expect(clip.height).toBeCloseTo(300);
+    });
+
+    test("a layout field changed after a render applies to the next one", () => {
+        const label = SGNodeFactory.createNode("Label");
+        label.setValue("font", new BrsString("font:SmallSystemFont"));
+        label.setValue("wrap", BrsBoolean.True);
+        label.setValue("width", new Float(300));
+        label.setValue("text", new BrsString("One\nTwo"));
+        expect(captureLineTexts(label)).toEqual(["One", "Two"]);
+        label.setValueSilent("maxLines", new Int32(1));
+        expect(captureLineTexts(label)).toEqual(["One..."]);
+        label.setValueSilent("ellipsisText", new BrsString("!"));
+        expect(captureLineTexts(label)).toEqual(["One!"]);
     });
 });

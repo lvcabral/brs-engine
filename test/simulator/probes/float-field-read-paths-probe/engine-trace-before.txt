@@ -1,0 +1,48 @@
+PROBE|fn.getData|r|x=Float y=Float width=Float height=Float
+PROBE|fn.getData|v|roFloat roFloat
+PROBE|fn.getData|fa|roFloat roFloat
+PROBE|fn.getData|va|[roFloat roFloat]
+PROBE|fn.getData|translation|roFloat roFloat
+PROBE|fn.getData|scale|roFloat roFloat
+PROBE|fn.getData|clippingRect|x=Float y=Float width=Float height=Float
+PROBE|render.direct|r|x=roFloat y=roFloat width=roFloat height=roFloat
+PROBE|render.getField|r|x=roFloat y=roFloat width=roFloat height=roFloat
+PROBE|render.getFields|r|x=Float y=Float width=Float height=Float
+PROBE|render.direct|v|roFloat roFloat
+PROBE|render.getField|v|roFloat roFloat
+PROBE|render.getFields|v|roFloat roFloat
+PROBE|render.direct|fa|roFloat roFloat
+PROBE|render.getField|fa|roFloat roFloat
+PROBE|render.getFields|fa|roFloat roFloat
+PROBE|render.direct|va|[roFloat roFloat]
+PROBE|render.getField|va|[roFloat roFloat]
+PROBE|render.getFields|va|[roFloat roFloat]
+PROBE|render.direct|translation|roFloat roFloat
+PROBE|render.getField|translation|roFloat roFloat
+PROBE|render.getFields|translation|roFloat roFloat
+PROBE|render.direct|scale|roFloat roFloat
+PROBE|render.getField|scale|roFloat roFloat
+PROBE|render.getFields|scale|roFloat roFloat
+PROBE|render.direct|clippingRect|x=roFloat y=roFloat width=roFloat height=roFloat
+PROBE|render.getField|clippingRect|x=roFloat y=roFloat width=roFloat height=roFloat
+PROBE|render.getFields|clippingRect|x=Float y=Float width=Float height=Float
+PROBE|fn.getData|r|x=Float y=Float width=Float height=Float
+PROBE|render.direct|r(array)|x=roFloat y=roFloat width=roFloat height=roFloat
+PROBE|port.getData|r|x=Float y=Float width=Float height=Float
+PROBE|port.getData|v|roFloat roFloat
+PROBE|port.getData|fa|roFloat roFloat
+PROBE|port.getData|va|[roFloat roFloat]
+PROBE|task.direct|r|x=roInt y=roInt width=roInt height=roInt
+PROBE|task.getFields|r|x=roInteger y=roInteger width=roInteger height=roInteger
+PROBE|task.direct|v|roInt roInt
+PROBE|task.getFields|v|roInteger roInteger
+PROBE|task.direct|fa|roInt roInt
+PROBE|task.getFields|fa|roInteger roInteger
+PROBE|task.direct|va|[roInt roInt]
+PROBE|task.getFields|va|[roInteger roInteger]
+PROBE|task.direct|translation|roFloat roFloat
+PROBE|task.getFields|translation|roInteger roInteger
+PROBE|task.direct|scale|roFloat roFloat
+PROBE|task.getFields|scale|roInteger roInteger
+PROBE|task.direct|clippingRect|x=roFloat y=roFloat width=roFloat height=roFloat
+PROBE|task.getFields|clippingRect|x=roInteger y=roInteger width=roInteger height=roInteger

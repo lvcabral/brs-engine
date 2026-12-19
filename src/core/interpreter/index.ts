@@ -55,7 +55,7 @@ import { TypeMismatch } from "../error/TypeMismatch";
 import { generateArgumentMismatchError } from "../error/ArgumentMismatch";
 import * as StdLib from "../stdlib";
 import Long from "long";
-import { Scope, Environment, NotFound } from "./Environment";
+import { Scope, Environment } from "./Environment";
 import { toCallable } from "./BrsFunction";
 import { runDebugger } from "./MicroDebugger";
 import { DataType, DebugCommand, DefaultSounds, LogLevel, numberToHex, parseTextFile } from "../common";
@@ -105,6 +105,12 @@ export enum DebugMode {
 /** Reasons for terminating execution */
 export const TerminateReasons = ["debug-exit", "end-statement"];
 
+/** Statements between polls of the shared array for break/pause commands and the render heartbeat. */
+const POLL_STATEMENTS = 64;
+
+/** Longest gap (ms) between those polls once native code has run (see `isPollOverdue`). */
+const POLL_INTERVAL_MS = 5;
+
 /** The main environment that contains the scope for Main thread */
 const MainEnvironment: Environment = new Environment(new RoAssociativeArray([]));
 
@@ -125,6 +131,12 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
     private _activeCallee?: Expr.Expression;
     private _printed = false; // Prevent the warning when no entry point exists
     private _lastStmt: Stmt.Statement | null = null;
+    /** Statements left before the next poll of the shared array (see `checkDebugger`). */
+    private pollCountdown = 1;
+    /** When the shared array was last polled (`performance.now()`). */
+    private lastPoll = 0;
+    /** Native code ran since the clock was last checked, so the next poll may be overdue. */
+    private nativeRan = false;
 
     location: Location = {
         file: "",
@@ -308,11 +320,14 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
     }
 
     /**
-     * Temporarily sets an interpreter's environment to the provided one, then
+     * Temporarily sets an interpreter's environment to a new sub-environment, then
      * passes the sub-interpreter to the provided JavaScript function. Always
      * reverts the current interpreter's environment to its original value.
+     *
+     * The sub-environment is new on every call, even when `environment` is given: its variables are released
+     * at the end, and a nested call for the same component must not change this one's `m`.
      * @param func The JavaScript function to execute with the sub interpreter
-     * @param environment Optional environment to run the interpreter in
+     * @param environment Optional environment to create the sub-environment from (defaults to the current one)
      * @returns The result of executing the function in the sub-environment
      */
     inSubEnv<T extends BrsType | Stmt.ReturnValue = BrsType>(
@@ -320,7 +335,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         environment?: Environment
     ): T {
         let originalEnvironment = this._environment;
-        let newEnv = environment ?? this._environment.createSubEnvironment();
+        const newEnv = (environment ?? this._environment).createSubEnvironment();
         let retValue: BrsComponent | undefined = undefined;
         try {
             this._environment = newEnv;
@@ -1698,6 +1713,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         try {
             if (isSceneGraphNode(source)) {
                 source.location = this.formatLocation(statement.name.location);
+                this.nativeRan = true;
             }
             source.set(new BrsString(statement.name.text), value, false, "add");
         } catch (err: any) {
@@ -1736,6 +1752,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
             try {
                 if (isSceneGraphNode(source)) {
                     source.location = this.formatLocation(statement.closingSquare.location);
+                    this.nativeRan = true;
                 }
                 source.set(index, value, true, "add");
             } catch (err: any) {
@@ -1898,15 +1915,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
     }
 
     visitVariable(expression: Expr.Variable) {
-        try {
-            return this.environment.get(expression.name);
-        } catch (err: any) {
-            if (err instanceof NotFound) {
-                return Uninitialized.Instance;
-            }
-
-            throw err;
-        }
+        return this.environment.lookup(expression.name) ?? Uninitialized.Instance;
     }
 
     /**
@@ -2004,6 +2013,9 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
                             this.popFromStack();
                         }
                         throw err;
+                    } finally {
+                        // Set after the call: statements run inside it (e.g. observers) can clear the flag
+                        if (!callee.isUserDefined()) this.nativeRan = true;
                     }
                 });
                 if (result instanceof Stmt.ReturnValue) {
@@ -2089,6 +2101,12 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
             throw new Stmt.BlockEnd("debug-exit", statement.location);
         }
         const inDebugSession = this.debugMode !== DebugMode.NONE;
+        // The poll is atomics on the shared array, too costly for every statement
+        if (!inDebugSession && --this.pollCountdown > 0 && !this.isPollOverdue()) {
+            return;
+        }
+        this.pollCountdown = POLL_STATEMENTS;
+        this.lastPoll = performance.now();
         const cmd = BrsDevice.checkBreakCommand(inDebugSession);
         if (cmd === DebugCommand.BREAK) {
             if (!BrsDevice.tracking) {
@@ -2105,6 +2123,19 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
             this.debugMode = DebugMode.EXIT;
             throw new Stmt.BlockEnd("debug-exit", statement.location);
         }
+    }
+
+    /**
+     * Checks if the time since the last poll exceeds `POLL_INTERVAL_MS`. Only native code (e.g. `Sleep`) can
+     * make a few statements take that long, so the clock isn't read unless some ran.
+     * @returns True if the shared array should be polled before the statement countdown ends
+     */
+    private isPollOverdue(): boolean {
+        if (!this.nativeRan) {
+            return false;
+        }
+        this.nativeRan = false;
+        return performance.now() - this.lastPoll >= POLL_INTERVAL_MS;
     }
 
     /**

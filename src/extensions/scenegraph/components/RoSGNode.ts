@@ -7,6 +7,7 @@ import {
     BrsValue,
     Int32,
     isBrsString,
+    isInvalid,
     ISGNode,
     RoArray,
     RoAssociativeArray,
@@ -39,13 +40,29 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
     // The roHttpAgent (and its ~9 ifHttpAgent Callables) is built on first access. Most nodes never
     // touch it, so allocating it eagerly per node wasted memory on large content trees.
     private lazyHttpAgent?: RoHttpAgent;
-    m: RoAssociativeArray = new RoAssociativeArray([]);
+    private scriptM?: RoAssociativeArray;
     location: string = "";
 
     constructor(_: AAMember[], readonly nodeSubtype: string = "Node") {
         super("roSGNode");
         this.nodeType = getNodeType(this.nodeSubtype);
         BrsDevice.addNodeStat(this.nodeType);
+    }
+
+    /** The `m` of the component's scripts. A node without a component gets an empty one on the first access. */
+    get m(): RoAssociativeArray {
+        if (!this.scriptM) {
+            this.scriptM = new RoAssociativeArray([]);
+            this.scriptM.addReference();
+        }
+        return this.scriptM;
+    }
+
+    /** The node holds a reference on its `m`: without it, `m` would be disposed when the first call using it ends. */
+    set m(newM: RoAssociativeArray) {
+        newM.addReference();
+        this.scriptM?.removeReference();
+        this.scriptM = newM;
     }
 
     /**
@@ -181,8 +198,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
         if (!isBrsString(index)) {
             throw new Error("RoSGNode indexes must be strings");
         }
-        // delegates to setValue
-        this.setValue(index.getValue(), value);
+        this.assignValue(index.getValue(), value);
         return BrsInvalid.Instance;
     }
 
@@ -191,6 +207,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
     abstract getValue(fieldName: string): BrsType;
     abstract getValues(): BrsType[];
     abstract setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind, sync?: boolean): void;
+    abstract assignValue(fieldName: string, value: BrsType, alwaysNotify?: boolean): void;
     abstract setValueSilent(fieldName: string, value: BrsType, alwaysNotify?: boolean): void;
     abstract addNodeField(
         fieldName: string,
@@ -208,6 +225,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
     abstract getNodeParent(): RoSGNode | BrsInvalid;
     abstract findNodeById(node: RoSGNode, id: string): RoSGNode | BrsInvalid;
     abstract appendChildToParent(child: BrsType): boolean;
+    abstract isSelfOrAncestorOf(node: unknown): boolean;
     abstract addObserver(
         interpreter: Interpreter,
         scope: ObserverScope,
@@ -348,7 +366,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                     return remote;
                 }
                 this.location = interpreter.formatLocation();
-                this.setValue(key.getValue(), value);
+                this.assignValue(key.getValue(), value);
                 return Uninitialized.Instance;
             },
         });
@@ -1017,10 +1035,11 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                     BrsDevice.stderr.write(
                         `warning,BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: ${this.location}`
                     );
-                    // Roku always returns true if the field exists
-                    return BrsBoolean.True;
+                    // A rejected `invalid` returns false, as on a device (invalid-field-probe). Other mismatches
+                    // still return true, since strings a device converts are also rejected here.
+                    return BrsBoolean.from(!isInvalid(value));
                 }
-                this.setValue(name, value);
+                this.assignValue(name, value);
                 return BrsBoolean.True;
             },
         });
@@ -1531,7 +1550,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                 if (remote !== undefined) {
                     return remote;
                 }
-                if (newParent instanceof RoSGNode && newParent !== this) {
+                if (newParent instanceof RoSGNode && !this.isSelfOrAncestorOf(newParent)) {
                     // TODO: adjustTransform has to be implemented probably by traversing the
                     // entire parent tree to get to the top, calculate the absolute transform
                     // parameters and then use that to adjust the new transform properties.

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MainScene" extends="Scene">
+    <script type="text/brightscript" uri="MainScene.brs" />
+    <children>
+        <Rectangle width="1920" height="1080" color="0x202020FF" />
+        <Label id="xmlDefault" translation="[40,20]" text="Probe Text 123" color="0xFFFFFFFF" />
+        <Label id="xmlMedium" translation="[40,80]" text="Probe Text 123" color="0xFFFFFFFF" font="font:MediumSystemFont" />
+        <Label id="xmlFile40" translation="[40,140]" text="Probe Text 123" color="0xFFFFFFFF">
+            <Font role="font" uri="font:SystemFontFile" size="40" />
+        </Label>
+        <Label id="xmlBoldFile40" translation="[40,220]" text="Probe Text 123" color="0xFFFFFFFF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="40" />
+        </Label>
+        <Label id="xmlFileNoSize" translation="[40,300]" text="Probe Text 123" color="0xFFFFFFFF">
+            <Font role="font" uri="font:SystemFontFile" />
+        </Label>
+        <Label id="xmlFileLower" translation="[40,360]" text="Probe Text 123" color="0xFFFFFFFF">
+            <Font role="font" uri="font:systemfontfile" size="40" />
+        </Label>
+        <Label id="xmlFontAttr" translation="[40,440]" text="Probe Text 123" color="0xFFFFFFFF" font="font:SystemFontFile" />
+        <SimpleLabel id="slFile40" translation="[40,500]" text="Probe Text 123" color="0xFFFFFFFF" fontUri="font:SystemFontFile" fontSize="40" />
+        <SimpleLabel id="slFile20" translation="[40,580]" text="Probe Text 123" color="0xFFFFFFFF" fontUri="font:SystemFontFile" fontSize="20" />
+        <SimpleLabel id="slBoldFile40" translation="[40,640]" text="Probe Text 123" color="0xFFFFFFFF" fontUri="font:BoldSystemFontFile" fontSize="40" />
+        <SimpleLabel id="slFileNoSize" translation="[40,720]" text="Probe Text 123" color="0xFFFFFFFF" fontUri="font:SystemFontFile" />
+        <SimpleLabel id="slMedium40" translation="[40,780]" text="Probe Text 123" color="0xFFFFFFFF" fontUri="font:MediumSystemFont" fontSize="40" />
+        <SimpleLabel id="slMedium20" translation="[40,840]" text="Probe Text 123" color="0xFFFFFFFF" fontUri="font:MediumSystemFont" fontSize="20" />
+        <SimpleLabel id="slNoUri" translation="[500,720]" text="Probe Text 123" color="0xFFFFFFFF" />
+        <SimpleLabel id="slNoUri40" translation="[500,780]" text="Probe Text 123" color="0xFFFFFFFF" fontSize="40" />
+        <MultiStyleLabel id="msl" translation="[40,900]" width="1800" text="Probe &lt;big&gt;Text&lt;/big&gt; &lt;bold&gt;123&lt;/bold&gt;" color="0xFFFFFFFF" />
+        <Group id="dyn" translation="[960,0]" />
+    </children>
+</component>
