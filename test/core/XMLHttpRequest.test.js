@@ -13,7 +13,10 @@ describe("XMLHttpRequest polyfill", () => {
 
     beforeAll(async () => {
         server = http.createServer((req, res) => {
-            if (req.url === "/redirect") {
+            if (req.url === "/cookies") {
+                res.writeHead(200, { "Content-Type": "text/plain", "Set-Cookie": ["a=1; Path=/", "b=2; HttpOnly"] });
+                res.end(req.headers.cookie ?? "");
+            } else if (req.url === "/redirect") {
                 res.writeHead(302, { Location: "/text?x=1" });
                 res.end();
             } else {
@@ -32,13 +35,16 @@ describe("XMLHttpRequest polyfill", () => {
         await new Promise((resolve) => server.close(resolve));
     });
 
-    async function get(url) {
+    async function get(url, headers = {}) {
         const xhr = new XMLHttpRequest();
         let done = false;
         xhr.addEventListener("loadend", () => {
             done = true;
         });
         xhr.open("GET", url, true);
+        for (const [name, value] of Object.entries(headers)) {
+            xhr.setRequestHeader(name, value);
+        }
         xhr.send();
         expect(await pollUntil(() => done)).toBe(true);
         return xhr;
@@ -53,6 +59,20 @@ describe("XMLHttpRequest polyfill", () => {
     it("follows a redirect", async () => {
         const xhr = await get(`http://127.0.0.1:${port}/redirect`);
         expect(xhr.responseText).toBe(`127.0.0.1:${port} /text?x=1`);
+    });
+
+    // A Roku app keeps a session by reading Set-Cookie (roUrlEvent.GetResponseHeadersArray) and
+    // sending it back with ifHttpAgent.AddHeader("Cookie", ...), which a device sends as is.
+    it("sends a Cookie header the app sets", async () => {
+        const xhr = await get(`http://127.0.0.1:${port}/cookies`, { Cookie: "session=xyz" });
+        expect(xhr.responseText).toBe("session=xyz");
+    });
+
+    it("returns every Set-Cookie header, one line each", async () => {
+        const xhr = await get(`http://127.0.0.1:${port}/cookies`);
+        const lines = xhr.getAllResponseHeaders().split("\r\n");
+        expect(lines).toContain("set-cookie: a=1; Path=/");
+        expect(lines).toContain("set-cookie: b=2; HttpOnly");
     });
 
     it("rejects an unsupported protocol", () => {

@@ -334,6 +334,57 @@ describe.concurrent("cli", () => {
         }
     }, 30000);
 
+    it("sends an app-set Cookie and returns each Set-Cookie header", async () => {
+        const http = require("http");
+        const server = http.createServer((req, res) => {
+            res.writeHead(200, { "Content-Type": "text/plain", "Set-Cookie": ["sid=abc; Path=/", "lang=en"] });
+            res.end(`cookie=${req.headers.cookie ?? "none"}`);
+        });
+        await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+        const base = `http://127.0.0.1:${server.address().port}`;
+        const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "brs-cookies-"));
+        fs.writeFileSync(
+            path.join(tmpDir, "cookies.brs"),
+            [
+                "sub Main()",
+                '    port = CreateObject("roMessagePort")',
+                '    xfer = CreateObject("roUrlTransfer")',
+                "    xfer.SetMessagePort(port)",
+                `    xfer.SetUrl("${base}/login")`,
+                "    xfer.AsyncGetToString()",
+                "    msg = wait(0, port)",
+                "    cookies = []",
+                "    for each header in msg.GetResponseHeadersArray()",
+                "        for each name in header",
+                '            if LCase(name) = "set-cookie" then cookies.Push(header[name].Tokenize(";")[0])',
+                "        end for",
+                "    end for",
+                '    print "set-cookie: "; cookies.Join(", ")',
+                '    xfer.AddHeader("Cookie", cookies.Join("; "))',
+                "    xfer.AsyncGetToString()",
+                "    msg = wait(0, port)",
+                '    print "sent: "; msg.GetString()',
+                "end sub",
+                "",
+            ].join("\n")
+        );
+        try {
+            const command = ["node", brsCliPath, "cookies.brs", "-c 0"].join(" ");
+            const { stdout } = await exec(command, { cwd: tmpDir });
+            expect(stdout.split("\n").map((line) => line.trimEnd())).toEqual([
+                "set-cookie: sid=abc, lang=en",
+                "sent: cookie=sid=abc; lang=en",
+                "------ Finished 'cookies.brs' execution [EXIT_USER_NAV] ------",
+                "",
+                "",
+            ]);
+        } finally {
+            server.closeAllConnections();
+            await new Promise((resolve) => server.close(resolve));
+            fs.rmSync(tmpDir, { recursive: true, force: true });
+        }
+    });
+
     it("runs roUrlTransfer async transfers and texture downloads off the BrightScript thread", async () => {
         const http = require("http");
         const { createCanvas } = require("canvas");

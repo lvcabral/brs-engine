@@ -42,6 +42,7 @@ const defaultHeaders = {
 // These headers are not user setable.
 // The following are allowed but banned in the spec:
 // * user-agent
+// * cookie, cookie2: a Roku device sends a Cookie header set by the app (ifHttpAgent.AddHeader)
 const forbiddenRequestHeaders = new Set([
     "accept-charset",
     "accept-encoding",
@@ -50,8 +51,6 @@ const forbiddenRequestHeaders = new Set([
     "connection",
     "content-length",
     "content-transfer-encoding",
-    "cookie",
-    "cookie2",
     "date",
     "expect",
     "host",
@@ -77,8 +76,8 @@ export class XMLHttpRequest {
     private _opts: any;
 
     // Holds http.js objects
-    private _request: any;
-    private _response: any;
+    private _request: any = null;
+    private _response: any = null;
 
     // Request settings
     private _settings: any = {};
@@ -126,8 +125,6 @@ export class XMLHttpRequest {
     constructor(opts?: any) {
         this._opts = opts ?? {};
         this._headers = { ...defaultHeaders };
-        this._request = null;
-        this._response = null;
 
         // Event listeners
         this._listeners = {};
@@ -253,9 +250,9 @@ export class XMLHttpRequest {
         let result = "";
 
         for (let i in this._response.headers) {
-            // Cookie headers are excluded
-            if (i !== "set-cookie" && i !== "set-cookie2") {
-                result += `${i}: ${this._response.headers[i]}\r\n`;
+            // A Roku device returns Set-Cookie headers too, one entry per cookie.
+            for (const value of ([] as string[]).concat(this._response.headers[i] ?? [])) {
+                result += `${i}: ${value}\r\n`;
             }
         }
         return result.slice(0, -2);
