@@ -2284,7 +2284,9 @@ one of them draws nothing (`Group.withTextBox`). An empty wrapped `Label` is one
 `Label` caches its layout by the values it depends on (`TextSpec`), not by `isDirty`: that flag stays set through
 measure passes. Add any new layout input to `TextSpec`.
 
-`breakTextIntoLines` (also used by `ScrollableText` and `InfoPane`) drops the one space a line breaks at.
+`breakTextIntoLines` is shared by `Label` and `ScrollableText`. It drops the one space a line breaks at, and the blanks at
+the end of the text. Keep both rules there: a scrollable `StdDlgTextItem` sizes its `ScrollableText` with a `Label`, and
+scrolls when the two disagree.
 
 Regression: "Label layout" in `Label.test.js` and "MultiStyleLabel lines" in `MultiStyleLabel.test.js`. Evidence:
 `test/simulator/probes/label-newline-probe`.

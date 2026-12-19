@@ -45,13 +45,13 @@ function captureLineTexts(label) {
 const LONG_TEXT =
     "The quick brown fox jumps over the lazy dog while the lazy dog sleeps soundly in the warm afternoon sun.";
 
-describe("Label node wrap/vertAlign", () => {
-    beforeAll(() => {
-        // Label resolves its font from the common: volume; mount it once.
-        const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
-        BrsDevice.fileSystem.setup(commonZip.buffer, new ArrayBuffer(1024 * 1024), new ArrayBuffer(1024 * 1024));
-    });
+beforeAll(() => {
+    // Label resolves its font from the common: volume; mount it once.
+    const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
+    BrsDevice.fileSystem.setup(commonZip.buffer, new ArrayBuffer(1024 * 1024), new ArrayBuffer(1024 * 1024));
+});
 
+describe("Label node wrap/vertAlign", () => {
     afterEach(() => {
         sgRoot.setFocused();
     });
@@ -373,11 +373,6 @@ describe("Label layout", () => {
     const LINE = 22; // SmallSystemFont in HD
     const GAP = 8; // the default lineSpacing in HD
     const LONG = "A line that is far too long to fit the width";
-
-    beforeAll(() => {
-        const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
-        BrsDevice.fileSystem.setup(commonZip.buffer, new ArrayBuffer(1024 * 1024), new ArrayBuffer(1024 * 1024));
-    });
 
     afterEach(() => {
         sgRoot.setFocused();

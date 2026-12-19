@@ -4,7 +4,7 @@ import { type Font, createLabelFont, isSystemFontFileName } from "./Font";
 import { FieldKind, FieldModel } from "../SGTypes";
 import { SGNodeType } from ".";
 import { SGNodeFactory } from "../factory/NodeFactory";
-import { convertHexColor, drawTranslationOf } from "../SGUtil";
+import { alignOffset, convertHexColor, drawTranslationOf } from "../SGUtil";
 
 /** A resolved drawing style: a configured Font node (none when it draws no text) plus its text color. */
 interface DrawStyle {
@@ -32,6 +32,11 @@ interface Line {
     ellipsized: boolean;
     /** Whether the text continues on the next line because it was wrapped, not because of a newline. */
     wrapped: boolean;
+}
+
+/** Whether the token is only whitespace. */
+function isBlank(token?: Token) {
+    return token?.text.trim() === "";
 }
 
 /**
@@ -178,10 +183,7 @@ export class MultiStyleLabel extends Group {
     ): MeasuredText {
         this.buildStyles();
         const fullText = (this.getValueJS("text") as string) ?? "";
-        const horizAlign = (this.getValueJS("horizAlign") as string) || "left";
-        const vertAlign = (this.getValueJS("vertAlign") as string) || "top";
-        const ellipsis = (this.getValueJS("ellipsisText") as string) || "...";
-        const onBoundary = this.getValueJS("ellipsizeOnBoundary") as boolean;
+        const vertAlign = this.getValueJS("vertAlign") as string;
         const wrap = this.getValueJS("wrap") as boolean;
         const numLines = this.getValueJS("numLines") as number;
         const maxLines = this.getValueJS("maxLines") as number;
@@ -193,39 +195,29 @@ export class MultiStyleLabel extends Group {
             return { text: fullText, width: 0, height: 0, ellipsized: false };
         }
 
-        const allLines = this.breakLines(tokens, rect.width, wrap, ellipsis, onBoundary);
+        const allLines = this.breakLines(tokens, rect.width, wrap);
         const limit = numLines > 0 ? numLines : maxLines;
         let lines = allLines;
         if (rect.height <= 0) {
             lines = limit > 0 ? allLines.slice(0, limit) : allLines;
         } else if (!displayPartialLines) {
-            lines = this.cutParagraphs(allLines, rect.width, rect.height, ellipsis, onBoundary);
+            lines = this.cutParagraphs(allLines, rect.width, rect.height);
         }
 
-        const textHeight = this.stackHeight(lines);
-        // A newline at the end of the text adds a line without height, after the line gap.
-        const cut = rect.height <= 0 && limit > 0 && limit <= lines.length;
-        const endsInNewline = tokens.at(-1)!.newline && !cut;
-        const blockHeight = endsInNewline ? textHeight + this.lineGap() : textHeight;
+        const blockHeight = this.stackHeight(lines);
         let boxHeight = rect.height;
         if (boxHeight <= 0) {
             // numLines reserves its missing lines, each as tall as the last one.
-            const missing = Math.max(0, numLines - lines.length - (endsInNewline ? 1 : 0));
-            const lastHeight = endsInNewline ? 0 : lines.at(-1)!.height;
-            boxHeight = blockHeight + missing * (lastHeight + this.lineGap());
+            const missing = Math.max(0, numLines - lines.length);
+            boxHeight = blockHeight + missing * (lines.at(-1)!.height + this.lineGap());
         }
         const textWidth = lines.reduce((max, line) => Math.max(max, line.width), 0);
         const box: Rect = { ...rect, width: rect.width > 0 ? rect.width : textWidth, height: boxHeight };
-        let top = 0;
-        if (vertAlign === "center") {
-            top = (boxHeight - blockHeight) / 2;
-        } else if (vertAlign === "bottom") {
-            top = boxHeight - blockHeight;
-        }
+        const top = alignOffset(vertAlign, boxHeight - blockHeight);
         if (draw2D) {
             scale ??= this.getValueJS("scale") as number[];
             this.withTextBox(draw2D, rect, rotation, scale, displayPartialLines, () => {
-                this.drawLines(draw2D, lines, box, top, horizAlign, rotation, opacity, displayPartialLines);
+                this.drawLines(draw2D, lines, box, top, rotation, opacity);
             });
         }
         const ellipsized = lines.some((line) => line.ellipsized);
@@ -236,18 +228,11 @@ export class MultiStyleLabel extends Group {
     /**
      * Draws the lines stacked from `top`, with every span of a line on the line's baseline. Positions are
      * relative to the corner of `box`, and the block is rotated around it as a whole. Lines that end below
-     * the box are not drawn, except `partialLines`, which are clipped.
+     * the box are not drawn, except with `displayPartialLines`, which clips them.
      */
-    private drawLines(
-        draw2D: IfDraw2D,
-        lines: Line[],
-        box: Rect,
-        top: number,
-        horizAlign: string,
-        rotation: number,
-        opacity: number,
-        partialLines: boolean
-    ) {
+    private drawLines(draw2D: IfDraw2D, lines: Line[], box: Rect, top: number, rotation: number, opacity: number) {
+        const horizAlign = this.getValueJS("horizAlign") as string;
+        const partialLines = this.getValueJS("displayPartialLines") as boolean;
         const origin = [box.x, box.y];
         const gap = this.lineGap();
         for (const line of lines) {
@@ -261,12 +246,7 @@ export class MultiStyleLabel extends Group {
             if (visible) {
                 const baseline = top + line.ascent;
                 // Spaces at the end can make the line wider than the box, and then it starts left of it.
-                let x = 0;
-                if (horizAlign === "center") {
-                    x = (box.width - line.width) / 2;
-                } else if (horizAlign === "right") {
-                    x = box.width - line.width;
-                }
+                let x = alignOffset(horizAlign, box.width - line.width);
                 for (const { text, font, color, width } of line.tokens) {
                     if (text.length > 0) {
                         const local = [x, font.getBaselineDrawY(baseline)];
@@ -295,7 +275,7 @@ export class MultiStyleLabel extends Group {
      * Cuts each wrapped paragraph, with an ellipsis, at the line whose next one would end below `height`.
      * The paragraphs after it are kept: they count for the alignment, and are drawn when they fit.
      */
-    private cutParagraphs(lines: Line[], width: number, height: number, ellipsis: string, onBoundary: boolean) {
+    private cutParagraphs(lines: Line[], width: number, height: number) {
         const gap = this.lineGap();
         const kept: Line[] = [];
         let top = 0;
@@ -308,7 +288,7 @@ export class MultiStyleLabel extends Group {
             cutting = line.wrapped && top + line.height + gap + lines[index + 1].height > height;
             // A line left empty by the spaces that didn't fit is dropped without an ellipsis.
             const cutsText = cutting && this.inkWidth(lines[index + 1]) > 0;
-            const keptLine = cutsText ? this.ellipsizeTokenLine(line, width, ellipsis, onBoundary) : line;
+            const keptLine = cutsText ? this.ellipsizeTokenLine(line, width) : line;
             kept.push(keptLine);
             top += keptLine.height + gap;
         }
@@ -496,7 +476,7 @@ export class MultiStyleLabel extends Group {
      * `wrap` and a width, text wider than the label continues on more lines; otherwise each line that is
      * too wide is ellipsized.
      */
-    private breakLines(tokens: Token[], width: number, wrap: boolean, ellipsis: string, onBoundary: boolean): Line[] {
+    private breakLines(tokens: Token[], width: number, wrap: boolean): Line[] {
         const lines: Line[] = [];
         const addParagraph = (paragraph: Token[]) => {
             if (wrap && width > 0) {
@@ -504,8 +484,8 @@ export class MultiStyleLabel extends Group {
                 return;
             }
             const line = this.makeLine(paragraph);
-            const overflows = width > 0 && line.width > width && this.inkWidth(line) > width;
-            lines.push(overflows ? this.ellipsizeTokenLine(line, width, ellipsis, onBoundary) : line);
+            const overflows = width > 0 && this.inkWidth(line) > width;
+            lines.push(overflows ? this.ellipsizeTokenLine(line, width) : line);
         };
         let paragraph: Token[] = [];
         for (const token of tokens) {
@@ -519,6 +499,9 @@ export class MultiStyleLabel extends Group {
         }
         if (paragraph.length > 0) {
             addParagraph(paragraph);
+        } else {
+            // A newline at the end of the text adds a line without height.
+            lines.push(this.makeLine([]));
         }
         return lines;
     }
@@ -527,7 +510,7 @@ export class MultiStyleLabel extends Group {
     private inkWidth(line: Line) {
         const { tokens } = line;
         let { width } = line;
-        for (let i = tokens.length - 1; i >= 0 && tokens[i].text.trim() === ""; i--) {
+        for (let i = tokens.length - 1; i >= 0 && isBlank(tokens[i]); i--) {
             width -= tokens[i].width;
         }
         return width;
@@ -543,22 +526,19 @@ export class MultiStyleLabel extends Group {
         let current: Token[] = [];
         let currentWidth = 0;
         let dropped: Token | undefined;
-        const isBlank = (token?: Token) => token?.text.trim() === "";
         const breakLine = () => {
             if (current.length > 1 && isBlank(current.at(-1))) {
                 current.pop();
             }
             if (current.length > 0) {
-                lines.push(this.makeLine(current));
+                lines.push({ ...this.makeLine(current), wrapped: true });
             }
             current = [];
             currentWidth = 0;
         };
         for (const token of tokens) {
-            if (isBlank(token) && (dropped || currentWidth + token.width > width)) {
-                if (!dropped) {
-                    breakLine();
-                }
+            if ((dropped || currentWidth + token.width > width) && isBlank(token)) {
+                breakLine();
                 dropped = token;
                 continue;
             }
@@ -579,9 +559,6 @@ export class MultiStyleLabel extends Group {
             current = [{ ...dropped, text: "", width: 0 }];
         }
         lines.push(this.makeLine(current));
-        for (const line of lines.slice(0, -1)) {
-            line.wrapped = true;
-        }
         return lines;
     }
 
@@ -596,9 +573,11 @@ export class MultiStyleLabel extends Group {
     /**
      * Trims a line to fit `maxWidth` and appends the ellipsis. Used both for
      * width overflow and for wrapped text cut by the height, so it always ends with the
-     * ellipsis. `onBoundary` ellipsizes by whole words; otherwise by characters.
+     * ellipsis. `ellipsizeOnBoundary` cuts by whole words; otherwise by characters.
      */
-    private ellipsizeTokenLine(line: Line, maxWidth: number, ellipsis: string, onBoundary: boolean): Line {
+    private ellipsizeTokenLine(line: Line, maxWidth: number): Line {
+        const ellipsis = (this.getValueJS("ellipsisText") as string) || "...";
+        const onBoundary = this.getValueJS("ellipsizeOnBoundary") as boolean;
         const lastToken = line.tokens.at(-1)!;
         const budget = maxWidth - lastToken.font.measureTextWidth(ellipsis).width;
         const result: Token[] = [];
@@ -620,7 +599,7 @@ export class MultiStyleLabel extends Group {
             break;
         }
         // Spaces before the ellipsis are dropped.
-        while (result.length > 0 && result.at(-1)!.text.trim() === "") {
+        while (isBlank(result.at(-1))) {
             result.pop();
         }
         const ellipsisFont = result.length > 0 ? result.at(-1)!.font : lastToken.font;

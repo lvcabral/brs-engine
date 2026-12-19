@@ -2,7 +2,7 @@ import { AAMember, Interpreter, BrsBoolean, BrsType, Float, IfDraw2D, MeasuredTe
 import { Font } from "./Font";
 import { Group } from "./Group";
 import { FieldKind, FieldModel } from "../SGTypes";
-import { drawTranslationOf } from "../SGUtil";
+import { alignOffset, drawTranslationOf } from "../SGUtil";
 import { SGNodeType } from ".";
 
 /** Everything the layout of a label's text depends on. */
@@ -169,19 +169,9 @@ export class Label extends Group {
         const vertAlign = this.getValueJS("vertAlign") as string;
         const origin = [rect.x, rect.y];
         // Text taller than the box is aligned too, and starts above it.
-        let top = 0;
-        if (vertAlign === "center") {
-            top = (layout.height - layout.textHeight) / 2;
-        } else if (vertAlign === "bottom") {
-            top = layout.height - layout.textHeight;
-        }
+        let top = alignOffset(vertAlign, layout.height - layout.textHeight);
         for (const line of layout.lines) {
-            let left = 0;
-            if (horizAlign === "center") {
-                left = Math.max(0, (rect.width - line.width) / 2);
-            } else if (horizAlign === "right") {
-                left = Math.max(0, rect.width - line.width);
-            }
+            const left = Math.max(0, alignOffset(horizAlign, rect.width - line.width));
             const [x, y] = drawTranslationOf([left, top], origin, rotation);
             draw2D.doDrawRotatedText(line.text, x, y, color, opacity, font, rotation);
             top += font.measureTextHeight() + lineSpacing;
@@ -190,9 +180,9 @@ export class Label extends Group {
 
     /** Lays out the text, or returns the last layout when nothing it depends on changed. */
     private layoutText(spec: TextSpec): TextLayout {
-        const last = this.textLayout?.spec;
-        if (last && (Object.keys(spec) as (keyof TextSpec)[]).every((key) => spec[key] === last[key])) {
-            return this.textLayout!;
+        const last = this.textLayout;
+        if (last && (Object.keys(spec) as (keyof TextSpec)[]).every((key) => spec[key] === last.spec[key])) {
+            return last;
         }
         const { text, font, width, height, wrap, numLines, lineSpacing } = spec;
         const { lines, ellipsized } = wrap ? this.wrapLines(spec) : this.singleLine(spec);
@@ -218,14 +208,15 @@ export class Label extends Group {
 
     /** Without wrap only the text before the first newline is drawn. */
     private singleLine({ text, font, width, ellipsis }: TextSpec) {
-        const line = font.measureText(text.split("\n", 1)[0].trimEnd(), Math.max(0, width), ellipsis);
+        const drawn = text.split("\n", 1)[0].trimEnd();
+        const line = width > 0 ? font.measureText(drawn, width, ellipsis) : font.measureText(drawn);
         return { lines: [line], ellipsized: line.ellipsized };
     }
 
     /** Wraps the text and cuts the lines that `height`, or else `numLines` or `maxLines`, leaves out. */
     private wrapLines(spec: TextSpec) {
         const { font, width, height, numLines, maxLines, lineSpacing, displayPartialLines, ellipsis } = spec;
-        const allLines = this.breakTextIntoLines(spec.text.trimEnd(), font, width);
+        const allLines = this.breakTextIntoLines(spec.text, font, width);
         const advance = font.measureTextHeight() + lineSpacing;
         let limit = Number.POSITIVE_INFINITY;
         if (height > 0) {
@@ -242,7 +233,7 @@ export class Label extends Group {
         const last = lines.at(-1);
         if (ellipsized && last) {
             const cut = font.fitPrefix(last.text, width, ellipsis).trimEnd() + ellipsis;
-            lines[lines.length - 1] = { ...font.measureText(cut), ellipsized };
+            lines[lines.length - 1] = font.measureText(cut);
         }
         return { lines, ellipsized };
     }

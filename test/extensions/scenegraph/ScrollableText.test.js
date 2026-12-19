@@ -17,6 +17,12 @@ function vector(values) {
     return new RoArray(values.map((v) => new Float(v)));
 }
 
+beforeAll(() => {
+    // Fonts and the default scrollbar 9-patches are resolved from the common: volume.
+    const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
+    BrsDevice.fileSystem.setup(commonZip.buffer, new ArrayBuffer(1024 * 1024), new ArrayBuffer(1024 * 1024));
+});
+
 /**
  * Regression: `scale` used to be a no-op on ScrollableText (it extends Group directly with its
  * own renderNodeContent/renderContent, bypassing Group.drawText's scale bracket and never calling
@@ -27,12 +33,6 @@ function vector(values) {
  * dimensions; nesting that inside another canvas-transform bracket would double-apply it.
  */
 describe("ScrollableText node scale", () => {
-    beforeAll(() => {
-        // Fonts and the default scrollbar 9-patches are resolved from the common: volume.
-        const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
-        BrsDevice.fileSystem.setup(commonZip.buffer, new ArrayBuffer(1024 * 1024), new ArrayBuffer(1024 * 1024));
-    });
-
     afterEach(() => {
         sgRoot.setFocused();
     });
@@ -126,11 +126,6 @@ describe("ScrollableText node scale", () => {
 
 /** Measured on a device: newlines and spaces at the end of the text are not lines to scroll to. */
 describe("ScrollableText with blank lines at the end", () => {
-    beforeAll(() => {
-        const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
-        BrsDevice.fileSystem.setup(commonZip.buffer, new ArrayBuffer(1024 * 1024), new ArrayBuffer(1024 * 1024));
-    });
-
     const LINE = 22; // SmallSystemFont in HD
 
     /** Whether the node takes a down key. It finds out what fits only when it is drawn. */

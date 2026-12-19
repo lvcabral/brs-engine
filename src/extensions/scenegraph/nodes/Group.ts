@@ -420,10 +420,9 @@ export class Group extends Node {
     }
 
     /**
-     * The scale this node's own draw helpers (`drawImage`, `drawText`) apply when the
-     * caller passes none: the node's `scale` field. A node that draws its content inside a scale
-     * frame (`withScaleFrame`, the ArrayGrid family) overrides this with `[1, 1]` so the scale is not
-     * applied twice.
+     * The scale `drawText` applies, and `drawImage` when the caller passes none: the node's `scale`
+     * field. A node that draws its content inside a scale frame (`withScaleFrame`, the ArrayGrid
+     * family) overrides this with `[1, 1]` so the scale is not applied twice.
      */
     protected contentScale(): number[] {
         return this.getValueJS("scale") as number[];
@@ -485,8 +484,7 @@ export class Group extends Node {
         rotation: number,
         draw2D?: IfDraw2D,
         ellipsis: string = "...",
-        index: number = 0,
-        scale?: number[]
+        index: number = 0
     ) {
         const drawFont = Font.drawFontOf(font);
         if (!(drawFont instanceof RoFont)) {
@@ -531,8 +529,7 @@ export class Group extends Node {
                 textY += rect.height - measured.height;
             }
         }
-        scale ??= this.contentScale();
-        this.withScale(draw2D, rect.x, rect.y, scale, () => {
+        this.withScale(draw2D, rect.x, rect.y, this.contentScale(), () => {
             draw2D?.doDrawRotatedText(text, textX, textY, color, opacity, drawFont, rotation);
         });
         return measured;
@@ -571,10 +568,12 @@ export class Group extends Node {
 
     /**
      * Wraps `text` into lines no wider than `width`. A line that breaks at whitespace drops the one space
-     * it breaks at, and spaces that don't fit on it are not carried to the next line.
+     * it breaks at, and spaces that don't fit on it are not carried to the next line. Newlines and spaces
+     * at the end of the text add no lines.
      */
     protected breakTextIntoLines(text: string, font: RoFont, width: number): MeasuredText[] {
         const lines: MeasuredText[] = [];
+        text = text.trimEnd();
         if (text.length === 0 || width <= 0) {
             return lines;
         }
