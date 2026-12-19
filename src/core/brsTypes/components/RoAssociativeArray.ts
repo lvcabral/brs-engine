@@ -186,6 +186,17 @@ export class RoAssociativeArray extends BrsComponent implements BrsValue, BrsIte
         return this.findElement(index.value, isCaseSensitive) ?? BrsInvalid.Instance;
     }
 
+    /**
+     * Same as a case-insensitive `get`, for a member name the caller already has lowercased (a dotted
+     * read caches it on the name token), so a read doesn't build a key or lowercase it again.
+     * @param lowerName the member name, lowercased
+     * @returns the member's value, or invalid
+     */
+    getMember(lowerName: string) {
+        const realKey = this.keyMap.get(lowerName)?.values().next().value;
+        return (realKey === undefined ? undefined : this.elements.get(realKey)) ?? BrsInvalid.Instance;
+    }
+
     set(index: BrsType, value: BrsType, isCaseSensitive = false, store: MemberStore = "build") {
         if (isUnboxable(index)) {
             index = index.unbox();
