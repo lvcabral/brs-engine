@@ -291,187 +291,211 @@ export class RoAssociativeArray extends BrsComponent implements BrsValue, BrsIte
     }
 
     /** Removes all elements from the associative array */
-    private readonly clear = new Callable("clear", {
-        signature: {
-            args: [],
-            returns: ValueKind.Void,
-        },
-        impl: (_: Interpreter) => {
-            this.clearElements();
-            return BrsInvalid.Instance;
-        },
-    });
+    private get clear(): Callable {
+        return new Callable("clear", {
+            signature: {
+                args: [],
+                returns: ValueKind.Void,
+            },
+            impl: (_: Interpreter) => {
+                this.clearElements();
+                return BrsInvalid.Instance;
+            },
+        });
+    }
 
     /** Removes a given item from the associative array */
-    private readonly delete = new Callable("delete", {
-        signature: {
-            args: [new StdlibArgument("str", ValueKind.String)],
-            returns: ValueKind.Boolean,
-        },
-        impl: (_: Interpreter, str: BrsString) => {
-            let key = this.findElementKey(str.value, this.modeCaseSensitive);
-            if (key) {
-                this.removeChildRef(this.elements.get(key));
-            }
-            let deleted = key ? this.elements.delete(key) : false;
-
-            let lKey = str.value.toLowerCase();
-            if (this.modeCaseSensitive) {
-                let keySet = this.keyMap.get(lKey);
-                if (keySet && key) {
-                    keySet?.delete(key);
+    private get delete(): Callable {
+        return new Callable("delete", {
+            signature: {
+                args: [new StdlibArgument("str", ValueKind.String)],
+                returns: ValueKind.Boolean,
+            },
+            impl: (_: Interpreter, str: BrsString) => {
+                let key = this.findElementKey(str.value, this.modeCaseSensitive);
+                if (key) {
+                    this.removeChildRef(this.elements.get(key));
                 }
-                if (keySet?.size === 0) {
+                let deleted = key ? this.elements.delete(key) : false;
+
+                let lKey = str.value.toLowerCase();
+                if (this.modeCaseSensitive) {
+                    let keySet = this.keyMap.get(lKey);
+                    if (keySet && key) {
+                        keySet?.delete(key);
+                    }
+                    if (keySet?.size === 0) {
+                        this.keyMap.delete(lKey);
+                    }
+                } else {
                     this.keyMap.delete(lKey);
                 }
-            } else {
-                this.keyMap.delete(lKey);
-            }
-            this.updateNext();
-            return BrsBoolean.from(deleted);
-        },
-    });
+                this.updateNext();
+                return BrsBoolean.from(deleted);
+            },
+        });
+    }
 
     /** Given a key and value, adds an item to the associative array if it doesn't exist
      * Or replaces the value of a key that already exists in the associative array
      */
-    private readonly addReplace = new Callable("addReplace", {
-        signature: {
-            args: [new StdlibArgument("key", ValueKind.String), new StdlibArgument("value", ValueKind.Dynamic)],
-            returns: ValueKind.Void,
-        },
-        impl: (_: Interpreter, key: BrsString, value: BrsType) => {
-            this.set(key, value, /* isCaseSensitive */ true, "add");
-            this.updateNext();
-            return BrsInvalid.Instance;
-        },
-    });
+    private get addReplace(): Callable {
+        return new Callable("addReplace", {
+            signature: {
+                args: [new StdlibArgument("key", ValueKind.String), new StdlibArgument("value", ValueKind.Dynamic)],
+                returns: ValueKind.Void,
+            },
+            impl: (_: Interpreter, key: BrsString, value: BrsType) => {
+                this.set(key, value, /* isCaseSensitive */ true, "add");
+                this.updateNext();
+                return BrsInvalid.Instance;
+            },
+        });
+    }
 
     /** Returns the number of items in the associative array */
-    private readonly count = new Callable("count", {
-        signature: {
-            args: [],
-            returns: ValueKind.Int32,
-        },
-        impl: (_: Interpreter) => {
-            return new Int32(this.elements.size);
-        },
-    });
+    private get count(): Callable {
+        return new Callable("count", {
+            signature: {
+                args: [],
+                returns: ValueKind.Int32,
+            },
+            impl: (_: Interpreter) => {
+                return new Int32(this.elements.size);
+            },
+        });
+    }
 
     /** Returns a boolean indicating whether or not a given key exists in the associative array */
-    private readonly doesExist = new Callable("doesExist", {
-        signature: {
-            args: [new StdlibArgument("str", ValueKind.String)],
-            returns: ValueKind.Boolean,
-        },
-        impl: (_: Interpreter, str: BrsString) => {
-            let key = this.findElementKey(str.value, this.modeCaseSensitive);
-            return key && this.elements.has(key) ? BrsBoolean.True : BrsBoolean.False;
-        },
-    });
+    private get doesExist(): Callable {
+        return new Callable("doesExist", {
+            signature: {
+                args: [new StdlibArgument("str", ValueKind.String)],
+                returns: ValueKind.Boolean,
+            },
+            impl: (_: Interpreter, str: BrsString) => {
+                let key = this.findElementKey(str.value, this.modeCaseSensitive);
+                return key && this.elements.has(key) ? BrsBoolean.True : BrsBoolean.False;
+            },
+        });
+    }
 
     /** Appends a new associative array to another. If two keys are the same, the value of the original AA is replaced with the new one. */
-    private readonly append = new Callable("append", {
-        signature: {
-            args: [new StdlibArgument("obj", ValueKind.Object)],
-            returns: ValueKind.Void,
-        },
-        impl: (interpreter: Interpreter, obj: BrsComponent) => {
-            if (!(obj instanceof RoAssociativeArray)) {
-                BrsDevice.stderr.write(
-                    `warning,BRIGHTSCRIPT: ERROR: roAssociativeArray.Append: invalid parameter type ${obj.getComponentName()}: ${interpreter.formatLocation()}`
-                );
+    private get append(): Callable {
+        return new Callable("append", {
+            signature: {
+                args: [new StdlibArgument("obj", ValueKind.Object)],
+                returns: ValueKind.Void,
+            },
+            impl: (interpreter: Interpreter, obj: BrsComponent) => {
+                if (!(obj instanceof RoAssociativeArray)) {
+                    BrsDevice.stderr.write(
+                        `warning,BRIGHTSCRIPT: ERROR: roAssociativeArray.Append: invalid parameter type ${obj.getComponentName()}: ${interpreter.formatLocation()}`
+                    );
+                    return BrsInvalid.Instance;
+                }
+
+                for (const [key, value] of obj.elements) {
+                    this.set(new BrsString(key), value, true);
+                }
+                this.updateNext();
+
                 return BrsInvalid.Instance;
-            }
-
-            for (const [key, value] of obj.elements) {
-                this.set(new BrsString(key), value, true);
-            }
-            this.updateNext();
-
-            return BrsInvalid.Instance;
-        },
-    });
+            },
+        });
+    }
 
     /** Returns an array of keys from the associative array in lexicographical order */
-    private readonly keys = new Callable("keys", {
-        signature: {
-            args: [],
-            returns: ValueKind.Object,
-        },
-        impl: (_: Interpreter) => {
-            return new RoArray(this.getElements().map((key: BrsString) => key.box()));
-        },
-    });
+    private get keys(): Callable {
+        return new Callable("keys", {
+            signature: {
+                args: [],
+                returns: ValueKind.Object,
+            },
+            impl: (_: Interpreter) => {
+                return new RoArray(this.getElements().map((key: BrsString) => key.box()));
+            },
+        });
+    }
 
     /** Returns an array of the associative array's values, ordered by their keys. */
-    private readonly values = new Callable("values", {
-        signature: {
-            args: [],
-            returns: ValueKind.Object,
-        },
-        impl: (_: Interpreter) => {
-            return new RoArray(this.getElements().map((key: BrsString) => this.get(key)));
-        },
-    });
+    private get values(): Callable {
+        return new Callable("values", {
+            signature: {
+                args: [],
+                returns: ValueKind.Object,
+            },
+            impl: (_: Interpreter) => {
+                return new RoArray(this.getElements().map((key: BrsString) => this.get(key)));
+            },
+        });
+    }
 
     /** Returns an array of values from the associative array in lexicographical order */
-    private readonly items = new Callable("items", {
-        signature: {
-            args: [],
-            returns: ValueKind.Object,
-        },
-        impl: (_: Interpreter) => {
-            return new RoArray(
-                this.getElements().map((key: BrsString) => {
-                    return new RoAssociativeArray([
-                        {
-                            name: new BrsString("key"),
-                            value: key,
-                        },
-                        {
-                            name: new BrsString("value"),
-                            value: this.get(key),
-                        },
-                    ]);
-                })
-            );
-        },
-    });
+    private get items(): Callable {
+        return new Callable("items", {
+            signature: {
+                args: [],
+                returns: ValueKind.Object,
+            },
+            impl: (_: Interpreter) => {
+                return new RoArray(
+                    this.getElements().map((key: BrsString) => {
+                        return new RoAssociativeArray([
+                            {
+                                name: new BrsString("key"),
+                                value: key,
+                            },
+                            {
+                                name: new BrsString("value"),
+                                value: this.get(key),
+                            },
+                        ]);
+                    })
+                );
+            },
+        });
+    }
 
     /** Given a key, returns the value associated with that key.
      * This method is case insensitive either-or case sensitive, depends on whether `setModeCasesensitive` was called or not.
      */
-    private readonly lookup = new Callable("lookup", {
-        signature: {
-            args: [new StdlibArgument("key", ValueKind.String)],
-            returns: ValueKind.Dynamic,
-        },
-        impl: (_: Interpreter, key: BrsString) => {
-            return this.get(key, true);
-        },
-    });
+    private get lookup(): Callable {
+        return new Callable("lookup", {
+            signature: {
+                args: [new StdlibArgument("key", ValueKind.String)],
+                returns: ValueKind.Dynamic,
+            },
+            impl: (_: Interpreter, key: BrsString) => {
+                return this.get(key, true);
+            },
+        });
+    }
 
     /** Given a key, returns the value associated with that key. This method always is case insensitive. */
-    private readonly lookupCI = new Callable("lookupCI", {
-        signature: {
-            args: [new StdlibArgument("key", ValueKind.String)],
-            returns: ValueKind.Dynamic,
-        },
-        impl: (_: Interpreter, key: BrsString) => {
-            return this.get(key);
-        },
-    });
+    private get lookupCI(): Callable {
+        return new Callable("lookupCI", {
+            signature: {
+                args: [new StdlibArgument("key", ValueKind.String)],
+                returns: ValueKind.Dynamic,
+            },
+            impl: (_: Interpreter, key: BrsString) => {
+                return this.get(key);
+            },
+        });
+    }
 
     /** Changes the sensitive case method for lookups */
-    private readonly setModeCaseSensitive = new Callable("setModeCaseSensitive", {
-        signature: {
-            args: [],
-            returns: ValueKind.Void,
-        },
-        impl: (_: Interpreter) => {
-            this.modeCaseSensitive = true;
-            return BrsInvalid.Instance;
-        },
-    });
+    private get setModeCaseSensitive(): Callable {
+        return new Callable("setModeCaseSensitive", {
+            signature: {
+                args: [],
+                returns: ValueKind.Void,
+            },
+            impl: (_: Interpreter) => {
+                this.modeCaseSensitive = true;
+                return BrsInvalid.Instance;
+            },
+        });
+    }
 }

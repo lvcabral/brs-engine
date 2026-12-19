@@ -14,6 +14,10 @@ export class RoDouble extends BrsComponent implements BrsValue, Unboxable {
         super("roDouble");
 
         this.intrinsic = new Double(isBrsNumber(initialValue) ? initialValue.getValue() : 0);
+    }
+
+    /** Built on the first method access: boxing a value (e.g. an "object" argument) allocates one of these. */
+    protected buildMethods() {
         this.registerMethods({
             ifDouble: [this.getDouble, this.setDouble],
             ifToStr: [new IfToStr(this, "%g").toStr],
@@ -50,24 +54,28 @@ export class RoDouble extends BrsComponent implements BrsValue, Unboxable {
 
     // -------------- ifDouble --------------
 
-    private readonly getDouble = new Callable("getDouble", {
-        signature: {
-            args: [],
-            returns: ValueKind.Double,
-        },
-        impl: (_interpreter) => {
-            return this.intrinsic;
-        },
-    });
+    private get getDouble(): Callable {
+        return new Callable("getDouble", {
+            signature: {
+                args: [],
+                returns: ValueKind.Double,
+            },
+            impl: (_interpreter) => {
+                return this.intrinsic;
+            },
+        });
+    }
 
-    private readonly setDouble = new Callable("setDouble", {
-        signature: {
-            args: [new StdlibArgument("value", ValueKind.Double)],
-            returns: ValueKind.Void,
-        },
-        impl: (_interpreter, value: Double) => {
-            this.intrinsic = value;
-            return BrsInvalid.Instance;
-        },
-    });
+    private get setDouble(): Callable {
+        return new Callable("setDouble", {
+            signature: {
+                args: [new StdlibArgument("value", ValueKind.Double)],
+                returns: ValueKind.Void,
+            },
+            impl: (_interpreter, value: Double) => {
+                this.intrinsic = value;
+                return BrsInvalid.Instance;
+            },
+        });
+    }
 }
