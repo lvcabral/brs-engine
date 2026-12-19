@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="AliasHost" extends="Group">
+    <interface>
+        <field id="mode" alias="thumb.loadDisplayMode" />
+        <field id="modeDef" alias="thumb2.loadDisplayMode" value="ScaleToFit" />
+        <field id="modePad" alias="thumb3.loadDisplayMode" value=" scaleToFit" />
+        <field id="modeBogus" alias="thumb4.loadDisplayMode" value="Bogus" />
+        <field id="modeFill" alias="thumb5.loadDisplayMode" value="scaleToFill" />
+    </interface>
+    <children>
+        <Poster id="thumb" />
+        <Poster id="thumb2" />
+        <Poster id="thumb3" />
+        <Poster id="thumb4" />
+        <Poster id="thumb5" />
+    </children>
+</component>

@@ -1,13 +1,22 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!--
-    Redeclares "opacity", a system field inherited from the built-in Group base type,
-    then declares a brand-new "customField". Roku allows redeclaring an inherited
-    system field (it just re-applies the default), so addFields must NOT abort here:
-    both the redeclared opacity default (0.5) and the trailing customField must apply.
+    Redeclares "opacity" and "rotation", system fields inherited from the built-in Group base type,
+    then declares a brand-new "customField". A device ignores a redeclared system field (its type,
+    value and onChange) without an error, and still adds the fields declared after it: opacity stays 1,
+    the rotation onChange never runs, and customField is added.
 -->
 <component name="SystemFieldGroup" extends="Group">
     <interface>
         <field id="opacity" type="float" value="0.5" />
+        <field id="rotation" type="float" onChange="onRotation" />
+        <field id="rotationCalls" type="integer" />
         <field id="customField" type="string" value="hello" />
     </interface>
+    <script type="text/brightscript">
+        <![CDATA[
+        sub onRotation()
+            m.top.rotationCalls = m.top.rotationCalls + 1
+        end sub
+        ]]>
+    </script>
 </component>

@@ -1,0 +1,97 @@
+PROBE|rd|default|[noscale]
+PROBE|rd|0|[ScaleToFit]|[scaletofit]
+PROBE|rd|1|[scaleToFill]|[scaletofill]
+PROBE|rd|2|[SCALETOZOOM]|[scaletozoom]
+PROBE|rd|3|[limitSize]|[limitsize]
+PROBE|rd|4|[noScale]|[noscale]
+PROBE|rd|5|[NoScale]|[noscale]
+PROBE|rd|6|[scaletofit]|[scaletofit]
+PROBE|rd|7|[ scaleToFit]|[scaletofit]
+PROBE|rd|8|[scaleToFit ]|[scaletofit]
+PROBE|rd|9|[ scaleToFit ]|[scaletofit]
+PROBE|rd|10|[   scaleToFit]|[scaletofit]
+PROBE|rd|11|[scaleToFit\n]|[scaletofit]
+PROBE|rd|12|[scale to fit]|[scaletofit]
+PROBE|rd|13|[Bogus]|[]
+PROBE|rd|14|[]|[]
+PROBE|rd|15|[fill]|[]
+PROBE|rd|16|[zoom]|[]
+PROBE|rd|17|[stretch]|[]
+PROBE|rd|18|[scaleToFitX]|[]
+PROBE|rd|19|[scaleToFil]|[]
+PROBE|rd|clobber|[]
+PROBE|rd|boxed|[scaletofit]
+PROBE|path|setField|[scaletozoom]|getField=[scaletozoom]
+PROBE|path|setFields|[limitsize]|getFields=[limitsize]
+PROBE|path|update|[scaletofill]
+PROBE|path|updateBogus|[]
+PROBE|path|clone|[scaletofit]
+PROBE|xml|xmlDefault|[noscale]
+PROBE|xml|xmlFit|[scaletofit]
+PROBE|xml|xmlPad|[scaletofit]
+PROBE|xml|xmlFill|[scaletofill]
+PROBE|xml|xmlZoom|[scaletozoom]
+PROBE|xml|xmlBogus|[]
+PROBE|ob|0|[ScaleToFit]|n=1|seen=[scaletofit]|read=[scaletofit]
+PROBE|ob|1|[ScaleToFit]|n=0|seen=|read=[scaletofit]
+PROBE|ob|2|[scaletofit]|n=0|seen=|read=[scaletofit]
+PROBE|ob|3|[SCALETOFIT]|n=0|seen=|read=[scaletofit]
+PROBE|ob|4|[Bogus]|n=1|seen=[]|read=[]
+PROBE|ob|5|[Other]|n=0|seen=|read=[]
+PROBE|ob|6|[]|n=0|seen=|read=[]
+PROBE|ob|7|[noScale]|n=1|seen=[noscale]|read=[noscale]
+PROBE|ob|8|[ noScale]|n=0|seen=|read=[noscale]
+PROBE|al|default|mode|[noscale]
+PROBE|al|default|modeDef|[scaletofit]
+PROBE|al|default|modePad|[scaletofit]
+PROBE|al|default|modeBogus|[]
+PROBE|al|default|modeFill|[scaletofill]
+PROBE|al|child|thumb|[noscale]
+PROBE|al|child|thumb2|[scaletofit]
+PROBE|al|child|thumb3|[scaletofit]
+PROBE|al|child|thumb4|[]
+PROBE|al|child|thumb5|[scaletofill]
+PROBE|al|top|0|[ScaleToFit]|top n=1 seen=[scaletofit]|child n=1 seen=[scaletofit]|read top=[scaletofit] child=[scaletofit]
+PROBE|al|top|1|[ScaleToFit]|top n=0 seen=|child n=0 seen=|read top=[scaletofit] child=[scaletofit]
+PROBE|al|top|2|[scaletofit]|top n=0 seen=|child n=0 seen=|read top=[scaletofit] child=[scaletofit]
+PROBE|al|top|3|[Bogus]|top n=1 seen=[]|child n=1 seen=[]|read top=[] child=[]
+PROBE|al|top|4|[Other]|top n=0 seen=|child n=0 seen=|read top=[] child=[]
+PROBE|al|child|0|[ScaleToZoom]|top n=1 seen=[scaletozoom]|child n=1 seen=[scaletozoom]|read top=[scaletozoom] child=[scaletozoom]
+PROBE|al|setField|0|[LimitSize]|top n=1 seen=[limitsize]|child n=1 seen=[limitsize]|read top=[limitsize] child=[limitsize]
+PROBE|ext|MyPosterFit|[noscale]
+PROBE|ext|MyPosterPad|[noscale]
+PROBE|ext|MyPosterBogus|[noscale]
+PROBE|ext|MyPosterFill|[noscale]
+PROBE|ext|MyPosterMixed|mode=[noscale]|opacity=1|width=0|after=[yes]
+PROBE|ext|MyPosterInit|[scaletofit]
+PROBE|ext|MyLabelAlign|horizAlign=[left]|opacity=1
+PROBE|ext|MyGroupRedecl|opacity=1|visible=true|translation=0,0|inheritParentOpacity=roBoolean:true|custom=[hello]|rotationCalls=0|controlCalls=1
+PROBE|ai|default|[noscale]
+PROBE|ai|ScaleToFit|[scaletofit]
+PROBE|ai|Bogus|[]
+PROBE|task|[ScaleToFit]->[scaletofit];[ scaleToZoom]->[scaletozoom];[Bogus]->[];[LimitSize]->[limitsize];|render=[scaletofill]
+PROBE|ext|MyGroupRedecl|later|rotationCalls=0|controlCalls=1
+PROBE|ob|total|direct=3|top=4|child=4
+PROBE|vis|rt[noScale]|[noscale]|status=ready|bmp=160x40
+PROBE|vis|rt[scaleToFit]|[scaletofit]|status=ready|bmp=160x40
+PROBE|vis|rt[ scaleToFit]|[scaletofit]|status=ready|bmp=160x40
+PROBE|vis|rt[scaleToFill]|[scaletofill]|status=ready|bmp=160x40
+PROBE|vis|rt[scaleToZoom]|[scaletozoom]|status=ready|bmp=160x40
+PROBE|vis|rt[limitSize]|[limitsize]|status=ready|bmp=160x40
+PROBE|vis|rt[Bogus]|[]|status=ready|bmp=160x40
+PROBE|vis|rt[]|[]|status=ready|bmp=160x40
+PROBE|vis|xmlDefault|[noscale]|status=ready|bmp=160x40
+PROBE|vis|xmlFit|[scaletofit]|status=ready|bmp=160x40
+PROBE|vis|xmlPad|[scaletofit]|status=ready|bmp=160x40
+PROBE|vis|xmlFill|[scaletofill]|status=ready|bmp=160x40
+PROBE|vis|xmlZoom|[scaletozoom]|status=ready|bmp=160x40
+PROBE|vis|xmlBogus|[]|status=ready|bmp=160x40
+PROBE|vis|al.modeDef|[scaletofit]|status=ready|bmp=160x40
+PROBE|vis|al.modePad|[scaletofit]|status=ready|bmp=160x40
+PROBE|vis|al.modeBogus|[]|status=ready|bmp=160x40
+PROBE|vis|MyPosterFit|[noscale]|status=ready|bmp=160x40
+PROBE|vis|MyPosterPad|[noscale]|status=ready|bmp=160x40
+PROBE|vis|MyPosterBogus|[noscale]|status=ready|bmp=160x40
+PROBE|vis|MyPosterFill|[noscale]|status=ready|bmp=160x40
+PROBE|vis|task|[scaletofill]|status=ready|bmp=160x40
+PROBE|done

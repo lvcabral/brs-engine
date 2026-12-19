@@ -21,10 +21,12 @@ describe("SceneGraph Poster loadDisplayMode", () => {
 
         expect(allArgs(outputStreams.stdout.write).map((arg) => arg.trimEnd())).toEqual([
             "noscale", // default
-            "scaletofit",
-            "limitsize",
-            "noscale",
-            "[]", // unknown value
+            "[scaletofit]  1",
+            "[scaletofit]  0", // same option, other casing
+            "[limitsize]  1", // whitespace removed
+            "[scaletofill]  1",
+            "[]  1", // unknown value
+            "[]  0", // another unknown value
         ]);
     });
 });

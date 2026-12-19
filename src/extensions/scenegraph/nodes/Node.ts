@@ -2713,7 +2713,7 @@ export class Node extends RoSGNode implements BrsValue {
     /** Builds the system field a built-in default declares. */
     private fieldFromModel(model: FieldModel, kind: FieldKind): Field {
         const value = getBrsValueFromFieldType(model.type, model.value);
-        return new Field(model.name, value, kind, !!model.alwaysNotify, true, !!model.hidden);
+        return new Field(model.name, value, kind, !!model.alwaysNotify, true, !!model.hidden, false, model.normalize);
     }
 
     /**

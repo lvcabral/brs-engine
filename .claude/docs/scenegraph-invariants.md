@@ -508,18 +508,37 @@ Regression: `test/extensions/scenegraph/LayoutSpacing.test.js`.
 When `addFields` builds a custom component's fields, a `<field>` whose name already exists is handled by
 **who defined the existing field**:
 
--   Inherited from a **built-in base type** (`Group`, `Label`, …) → a **system** field (`field.isSystem()`,
-    set by `registerDefaultFields`). Roku lets a component **redeclare** it: the redeclaration re-applies
-    the XML default/type and `addFields` continues, so a field declared _after_ it is still added. Guard:
-    `else if (field && !field.isSystem())` — don't treat this as a duplicate.
+-   Inherited from a **built-in base type** (`Group`, `Poster`, `Label`, …) → a **system** field
+    (`field.isSystem()`, set by `registerDefaultFields`). DEVICE-MEASURED
+    (`test/simulator/probes/poster-displaymode-probe`): a device **ignores the whole `<field>`** without an
+    error. Its `value` is not applied (opacity stays 1, a redeclared `loadDisplayMode` reads `noscale`), its
+    `type` doesn't change the field, and its `onChange` is never attached. The fields declared after it are
+    still added, so `addFields` skips it with `continue`, not `return`.
 -   Defined in an **ancestor XML component's** `<interface>` → _not_ system (added via `addNodeField`,
     `system=false`). Redeclaring it **is** a genuine duplicate: `addFields` writes
     `Attempt to add duplicate field "…"` to `BrsDevice.stderr` and **returns early**, so trailing fields in
-    that component are never added (they read back `invalid`).
+    that component are never added (they read back `invalid`). A device goes further and fails to create
+    the component at all (`CreateObject` returns `invalid`); the engine doesn't reproduce that yet.
 
-`addNodeField` is a no-op when the field exists, so a redeclared system field keeps its `Field` instance;
-the XML default is applied by the subsequent `setValueSilent`. Regression:
-`duplicate-system-field-app` in `test/cli/cli-scenegraph.test.js`.
+A ContentNode's hidden metadata fields are system fields too, but a redeclaration of one goes through
+`replaceField` before this check. Regression: `duplicate-system-field-app` in `test/cli/cli-scenegraph.test.js`.
+
+## Option string fields normalize in the `Field` (`FieldModel.normalize`)
+
+A built-in option field that a device stores in a canonical spelling declares a `normalize` function in its
+`FieldModel`. The `Field` applies it in `convertValue`, so every write path stores the canonical value:
+`node.f = x`, `setField`/`setFields`/`update`, XML attributes, aliased defaults, cross-thread writes, and
+writes to an **alias**, which shares the child's `Field`. Observers compare the normalized values, so a
+write that normalizes to the stored value doesn't notify, and an alias write notifies once with the
+canonical value. A node's `setValue` override would see the raw value first: the alias would store and
+notify the raw spelling, then notify again when the child normalized it. `copy()` carries the normalizer.
+
+`Poster.loadDisplayMode` (DEVICE-MEASURED, `poster-displaymode-probe`) removes **every** whitespace character
+and lowercases (`" Scale To Fit"` → `scaletofit`). It stores anything else that isn't
+`noscale`/`scaletofit`/`scaletofill`/`scaletozoom`/`limitsize` as `""`, which draws like `noscale`, and a
+rejected write clobbers a valid one. `LayoutGroup`'s enums still canonicalize in its own `setValue`/
+`setValueSilent`/`registerInitializedFields` (see the `layoutDirection` section). Regressions: `PosterLoadDisplayMode.test.js`,
+`SceneGraphPosterLoadDisplayMode.test.js`, `poster-display-mode-app` in `test/cli/cli-scenegraph.test.js`.
 
 ## Assigning `invalid` to a field — resolved BEFORE the node's `setValue`
 

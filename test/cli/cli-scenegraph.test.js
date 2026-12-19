@@ -635,19 +635,18 @@ describe.concurrent("cli scenegraph", () => {
         ]);
     }, 30000);
 
-    it("Allows redeclaring an inherited system field but still blocks XML duplicate fields", async () => {
+    it("Ignores a redeclared inherited system field but still blocks XML duplicate fields", async () => {
         let command = ["node", brsCliPath, "-r duplicate-system-field-app", "source/main.brs", "-c 0"].join(" ");
 
         let { stdout, stderr } = await exec(command, {
             cwd: path.join(__dirname, "resources"),
         });
-        // A field inherited from a built-in base type (a "system" field) may be redeclared in
-        // XML: the redeclared default is re-applied (opacity -> 0.5) and any field declared after
-        // it (customField) is still added. Before the fix the duplicate-field guard fired on the
-        // inherited "opacity", aborting addFields so both were lost.
+        // A device ignores a <field> that redeclares a field inherited from a built-in base type: its
+        // value (opacity stays 1) and its onChange (never runs). A field declared after it is still added.
         expect(stdout.split("\n").map((line) => line.trimEnd())).toEqual([
             "=== Duplicate System Field Repro ===",
-            "opacity =  0.5",
+            "opacity =  1",
+            "rotationCalls =  0",
             "customField = hello",
             "sharedField = base",
             "afterField type = Invalid",
@@ -660,6 +659,32 @@ describe.concurrent("cli scenegraph", () => {
         expect(stderr).not.toContain('duplicate field "opacity"');
         // ...but redeclaring a field defined in an ancestor XML component still must.
         expect(stderr).toContain('Attempt to add duplicate field "sharedField" to RokuML component "XmlChildComp"');
+    }, 30000);
+
+    it("Normalizes Poster loadDisplayMode on alias, XML and redeclared paths like a device", async () => {
+        let command = ["node", brsCliPath, "-r poster-display-mode-app", "source/main.brs", "-c 0"].join(" ");
+
+        let { stdout } = await exec(command, {
+            cwd: path.join(__dirname, "resources"),
+        });
+        // DEVICE-MEASURED: the same app printed these lines on a Roku (OS 16.1).
+        expect(stdout.split("\n").map((line) => line.trimEnd())).toEqual([
+            "=== Poster Display Mode ===",
+            "modeFit = scaletofit thumbFit = scaletofit",
+            "modeBogus = [] thumbBogus = []",
+            "xmlFill = scaletofill",
+            "redeclared = noscale",
+            "ScaleToFit -> mode=[scaletofit] loadDisplayMode=[scaletofit]",
+            "SCALETOFIT ->",
+            "scale to fit ->",
+            "Bogus -> mode=[] loadDisplayMode=[]",
+            "Other ->",
+            "noScale -> mode=[noscale] loadDisplayMode=[noscale]",
+            "=== Poster Display Mode Complete ===",
+            "------ Finished 'main.brs' execution [EXIT_USER_NAV] ------",
+            "",
+            "",
+        ]);
     }, 30000);
 
     it("Restores the m context on a rebuilt custom component so callFunc sees m.top/m.global", async () => {

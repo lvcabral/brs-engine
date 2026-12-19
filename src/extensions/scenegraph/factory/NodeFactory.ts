@@ -890,7 +890,11 @@ function addFields(interpreter: Interpreter, node: Node, typeDef: ComponentDefin
                     ? getBrsValueFromFieldType(fieldValue.type, fieldValue.value)
                     : undefined;
                 node.replaceField(fieldName, fieldValue.type, defaultValue, fieldValue.alwaysNotify === "true");
-            } else if (field && !field.isSystem()) {
+            } else if (field?.isSystem()) {
+                // A device ignores a <field> that redeclares a built-in one: its type, value and
+                // onChange (DEVICE-MEASURED, `poster-displaymode-probe`). Later fields are still added.
+                continue;
+            } else if (field) {
                 let msg = `warning,Error creating XML component ${node.nodeSubtype}\n`;
                 msg += `-- Attempt to add duplicate field "${fieldName}" to RokuML component "${node.nodeSubtype}"\n`;
                 msg += `---- Extends node type "${typeDef.extends}" already has a field named ${fieldName}\n`;

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MyLabelAlign" extends="Label">
+    <interface>
+        <field id="horizAlign" type="string" value="Center" />
+        <field id="opacity" type="float" value="0.5" />
+    </interface>
+</component>
