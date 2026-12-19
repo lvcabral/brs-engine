@@ -221,6 +221,32 @@ describe.concurrent("cli scenegraph", () => {
         expect(stderr).toContain('-- Interface field alias failed: Node "label1" has no field named "nosuchfield"');
     }, 30000);
 
+    test("A ContentNode subclass keeps the type of a built-in field it redeclares", async () => {
+        // `length` (integer) and `directors` (array) are built-in ContentNode meta-data fields. A
+        // component that declares them as strings gets strings on a device: Len(item.length) works
+        // there. The engine used to keep the built-in type, so the app crashed with a Type Mismatch.
+        let command = ["node", brsCliPath, "-r redeclared-content-field-app", "source/main.brs", "-c 0"].join(" ");
+
+        let { stdout } = await exec(command, {
+            cwd: path.join(__dirname, "resources"),
+        });
+
+        expect(stdout.split("\n").map((line) => line.trimEnd())).toEqual([
+            "=== Redeclared ContentNode Fields ===",
+            "default length: roString 0:00",
+            "default directors: roString []",
+            "length: roString 1:05:00 len  7",
+            "directors: roString A, B",
+            "field types: string string",
+            "title: roString Kept",
+            "plain length: roInt  3900",
+            "=== Test Complete ===",
+            "------ Finished 'main.brs' execution [EXIT_USER_NAV] ------",
+            "",
+            "",
+        ]);
+    }, 30000);
+
     it("SceneGraph Observers Test", async () => {
         let command = ["node", brsCliPath, "-r observer-app", "source/main.brs", "-c 0"].join(" ");
 

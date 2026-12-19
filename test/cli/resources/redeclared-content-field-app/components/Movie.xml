@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A ContentNode subclass redeclaring built-in content meta-data fields with other types:
+     `length` is an integer and `directors` an array on a plain ContentNode. -->
+<component name="Movie" extends="ContentNode">
+    <interface>
+        <field id="length" type="string" value="0:00" />
+        <field id="directors" type="string" />
+        <field id="rating" type="float" />
+    </interface>
+</component>

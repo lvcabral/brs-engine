@@ -16,6 +16,7 @@ import { FieldKind, FieldModel } from "../SGTypes";
 import { SGNodeType } from ".";
 import { sgRoot } from "../SGRoot";
 import { toAssociativeArray } from "../factory/Serializer";
+import { getBrsValueFromFieldType } from "../factory/NodeFactory";
 
 export class ContentNode extends Node {
     readonly defaultFields: FieldModel[] = [
@@ -287,14 +288,17 @@ export class ContentNode extends Node {
     }
 
     replaceField(fieldName: string, type: string, defaultValue?: BrsType, alwaysNotify: boolean = false) {
-        if (this.fields.has(fieldName.toLowerCase())) {
-            this.fields.delete(fieldName.toLowerCase());
-            this.addNodeField(fieldName, type, alwaysNotify, false);
-            // set default value if it was specified in xml
-            if (defaultValue) {
-                this.setValueSilent(fieldName, defaultValue);
-            }
+        const mapKey = fieldName.toLowerCase();
+        const fieldKind = FieldKind.fromString(type);
+        if (!this.fields.has(mapKey) || !fieldKind) {
+            return;
         }
+        // Create the declared field in place. Deleting the hidden default and calling addNodeField()
+        // does not work: hasNodeField() re-materializes the default from the class spec, so the
+        // component's declared type (e.g. <field id="length" type="string"/>) was silently lost.
+        const value = defaultValue ?? getBrsValueFromFieldType(type);
+        this.fields.set(mapKey, new Field(fieldName, value, fieldKind, alwaysNotify, false, false));
+        this.makeDirty();
     }
 
     /** @override */
