@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Sideloads the probe on a dev-mode Roku, screenshots its seven pages and captures the console.
-# Usage: ROKU_IP=<ip> ROKU_PASS=<password> ./drive.sh   (writes device-page{1..7}.jpg and device-console.txt)
+# Sideloads the probe on a dev-mode Roku, screenshots its sixteen pages and captures the console.
+# Usage: ROKU_IP=<ip> ROKU_PASS=<password> ./drive.sh   (writes device-page{1..16}.jpg and device-console.txt)
 set -euo pipefail
 cd "$(dirname "$0")"
 : "${ROKU_IP:?set ROKU_IP}" "${ROKU_PASS:?set ROKU_PASS}"
@@ -14,10 +14,10 @@ curl -s --digest -u "rokudev:$ROKU_PASS" -F mysubmit=Install -F archive=@label-n
 pkill -f "nc $ROKU_IP 8085" || true
 curl -s -d '' "http://$ROKU_IP:8060/keypress/Home" > /dev/null; pause 2
 curl -s -d '' "http://$ROKU_IP:8060/launch/dev" > /dev/null; pause 3
-( sleep 90 | nc "$ROKU_IP" 8085 > device-console.txt ) &
+( sleep 180 | nc "$ROKU_IP" 8085 > device-console.txt ) &
 CONSOLE=$!
 pause 4; shot device-page1.jpg
-for page in 2 3 4 5 6 7; do
+for page in 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16; do
     curl -s -d '' "http://$ROKU_IP:8060/keypress/Play" > /dev/null; pause 3; shot "device-page$page.jpg"
 done
 pause 1

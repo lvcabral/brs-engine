@@ -217,6 +217,14 @@ export function rotateTranslation(translation: number[], rotation: number) {
     return [translation[0] * cos - translation[1] * sin, translation[0] * sin + translation[1] * cos];
 }
 
+/** The offset of content aligned in a box that is `space` larger than it, which is negative when it doesn't fit. */
+export function alignOffset(align: string, space: number): number {
+    if (align === "center") {
+        return space / 2;
+    }
+    return align === "right" || align === "bottom" ? space : 0;
+}
+
 /** `origin + R(angle) * translation`: where `translation` lands under `origin`. */
 export function drawTranslationOf(translation: number[], origin: number[], angle: number): number[] {
     const turned = angle === 0 ? translation : rotateTranslation(translation, angle);

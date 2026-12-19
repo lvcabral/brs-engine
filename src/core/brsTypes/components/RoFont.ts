@@ -175,8 +175,10 @@ export class RoFont extends BrsComponent implements BrsValue {
 
         if (ellipsis && maxWidth && width > maxWidth) {
             const fit = longestPrefix(text, maxWidth, (prefix) => ctx.measureText(prefix + ellipsis).width);
-            ellipsizedText = fit.prefix + ellipsis;
-            width = fit.width;
+            // Spaces before the ellipsis are dropped.
+            const prefix = fit.prefix.trimEnd();
+            ellipsizedText = prefix + ellipsis;
+            width = prefix === fit.prefix ? fit.width : ctx.measureText(ellipsizedText).width;
             ellipsized = true;
         }
         // Text wider than the box, an ellipsis that does not fit on its own included, reports the box width.

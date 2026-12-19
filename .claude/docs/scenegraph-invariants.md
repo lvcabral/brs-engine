@@ -2260,16 +2260,33 @@ Regression: `focus-steal-app`, `container-redirect-focus-app` and `dialog-button
 `test/cli/`, and `Focus.test.js` (port observers stand in for BrightScript ones; the tests set
 `sgRoot.setLastFocusTarget` where a BrightScript `setFocus` would).
 
-## `MultiStyleLabel` lines are not `Label` lines
+## `Label` and `MultiStyleLabel` lay out lines differently
 
-The `LabelBase` reference describes one layout for both nodes. A device has two, so do not merge them or "fix"
-`MultiStyleLabel` to the reference:
+The `LabelBase` reference describes one layout for both nodes. A device has two, so do not merge them or "fix" either to
+the reference:
 
 -   **Newlines.** `MultiStyleLabel` starts a line at every newline whatever `wrap` is, and without `wrap` ellipsizes each
-    line on its own. `Label` without `wrap` draws only the text before the first newline.
+    line on its own. `Label` without `wrap` draws only the text before the first newline, but without a `width` it
+    measures the whole text.
 -   **Line height.** Each `MultiStyleLabel` line is as tall as its own tallest span, plus a fixed 12 FHD / 8 HD gap.
--   **Cut lines.** `numLines`/`maxLines` never add an ellipsis to a `MultiStyleLabel`; `height` adds one only when it cuts
-    a wrapped paragraph in the middle. `Label` always adds one.
--   **Baseline.** Lines are placed with `RoFont.getBaselineOffset()`, so the text sits at the same height as in a `Label`.
+-   **Newline at the end.** `Label` drops it. `MultiStyleLabel` adds a line without height, after the gap.
+-   **Cut lines.** `Label` cuts the lines first, adds an ellipsis, and aligns what is left. `MultiStyleLabel` aligns all
+    the lines as one block and skips those that end below `height`; only a wrapped paragraph that is cut gets an
+    ellipsis, never `numLines`/`maxLines`.
+-   **Baseline.** `MultiStyleLabel` lines are placed with `RoFont.getBaselineOffset()`, so the text sits at the same
+    height as in a `Label`.
 
-Regression: "MultiStyleLabel lines" in `MultiStyleLabel.test.js`. Evidence: `test/simulator/probes/label-newline-probe`.
+Shared by both: `numLines` reserves height, a `height` below one line is the label's height, and text taller than the box
+is still aligned and starts above it. `displayPartialLines` clips to the `width`/`height` **fields**, so a label without
+one of them draws nothing (`Group.withTextBox`). An empty wrapped `Label` is one line tall, which is also what an empty
+`StdDlgTextItem` measures on a device.
+
+`Label` caches its layout by the values it depends on (`TextSpec`), not by `isDirty`: that flag stays set through
+measure passes. Add any new layout input to `TextSpec`.
+
+`breakTextIntoLines` is shared by `Label` and `ScrollableText`. It drops the one space a line breaks at, and the blanks at
+the end of the text. Keep both rules there: a scrollable `StdDlgTextItem` sizes its `ScrollableText` with a `Label`, and
+scrolls when the two disagree.
+
+Regression: "Label layout" in `Label.test.js` and "MultiStyleLabel lines" in `MultiStyleLabel.test.js`. Evidence:
+`test/simulator/probes/label-newline-probe`.

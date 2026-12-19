@@ -190,8 +190,8 @@ export class ScrollableText extends Group {
         if (this.linesDirty) {
             this.lineHeight = drawFont.measureTextHeight();
             const narrowWidth = nodeWidth - this.scrollbarWidth;
-            this.cachedNarrowLines = this.computeLines(text, drawFont, narrowWidth);
-            this.cachedWideLines = this.computeLines(text, drawFont, nodeWidth);
+            this.cachedNarrowLines = this.breakTextIntoLines(text, drawFont, narrowWidth);
+            this.cachedWideLines = this.breakTextIntoLines(text, drawFont, nodeWidth);
             this.linesDirty = false;
         }
         const effectiveLine = this.lineHeight + lineSpacing;
@@ -253,27 +253,6 @@ export class ScrollableText extends Group {
         if (showScrollbar) {
             this.renderScrollbar(draw2D, rect, nodeWidth, nodeHeight, rotation, opacity, maxScroll, scale);
         }
-    }
-
-    private computeLines(text: string, drawFont: RoFont, width: number) {
-        if (!text || width <= 0) {
-            return [];
-        }
-        // Split on newlines first (paragraph breaks), then wrap each paragraph
-        const paragraphs = text.split("\n");
-        const allLines: { text: string; width: number; height: number; ellipsized: boolean }[] = [];
-        for (const paragraph of paragraphs) {
-            if (paragraph === "") {
-                // Empty paragraph = blank line
-                allLines.push({ text: "", width: 0, height: this.lineHeight, ellipsized: false });
-                continue;
-            }
-            const paraLines = this.breakTextIntoLines(paragraph, drawFont, width);
-            for (const line of paraLines) {
-                allLines.push(line);
-            }
-        }
-        return allLines;
     }
 
     private renderScrollbar(
