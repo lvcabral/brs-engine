@@ -239,6 +239,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         BrsDevice.singleKeyEvents = true;
         BrsDevice.useCORSProxy = true;
         BrsDevice.multiControllers = false;
+        BrsDevice.mouseControls = false;
         BrsDevice.perRemoteState.clear();
         // Load manifest entries
         for (const [key, value] of manifest.entries()) {
@@ -250,12 +251,18 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
                 BrsDevice.useCORSProxy = value.trim() !== "0";
             } else if (key.toLowerCase() === "multi_controllers") {
                 BrsDevice.multiControllers = value.trim() === "1";
+            } else if (key.toLowerCase() === "mouse_controls") {
+                BrsDevice.mouseControls = value.trim() === "1";
             }
         }
         // Mirror the flag to the shared array so the browser/API thread (a separate JS realm
         // with no access to BrsDevice statics) can gate gamepad button/axis remapping.
         if (BrsDevice.sharedArray.length > DataType.GPX) {
             Atomics.store(BrsDevice.sharedArray, DataType.GPX, BrsDevice.multiControllers ? 1 : 0);
+        }
+        // Same for mouse capture: the main thread only grabs the pointer for apps that opt in.
+        if (BrsDevice.sharedArray.length > DataType.MSE) {
+            Atomics.store(BrsDevice.sharedArray, DataType.MSE, BrsDevice.mouseControls ? 1 : 0);
         }
         // Reset sound effects
         BrsDevice.sfx.length = 0;
