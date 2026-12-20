@@ -20,8 +20,7 @@
 import * as fs from "node:fs";
 import * as http from "node:http";
 import * as https from "node:https";
-import * as crypto from "node:crypto";
-import { spawn } from "node:child_process";
+import { execFileSync } from "node:child_process";
 
 /**
  * `XMLHttpRequest` constructor.
@@ -66,6 +65,24 @@ const forbiddenRequestHeaders = new Set([
 
 // These request methods are not allowed
 const forbiddenRequestMethods = new Set(["TRACE", "TRACK", "CONNECT"]);
+
+/**
+ * The headers for the next hop of a redirect. Like browsers and curl, credentials are never
+ * forwarded to another origin. Self-contained: the synchronous request's child process runs its source.
+ */
+function redirectHeaders(headers: Record<string, any>, from: URL, to: URL) {
+    const credentialHeaders = new Set(["authorization", "cookie", "proxy-authorization"]);
+    const next: Record<string, any> = Object.assign({}, headers);
+    if (from.origin !== to.origin) {
+        for (const name of Object.keys(next)) {
+            if (credentialHeaders.has(name.toLowerCase())) {
+                delete next[name];
+            }
+        }
+    }
+    next["Host"] = to.host;
+    return next;
+}
 
 export class XMLHttpRequest {
     /**
@@ -249,10 +266,10 @@ export class XMLHttpRequest {
         }
         let result = "";
 
-        for (let i in this._response.headers) {
+        for (const [name, values] of Object.entries(this._response.headers)) {
             // A Roku device returns Set-Cookie headers too, one entry per cookie.
-            for (const value of ([] as string[]).concat(this._response.headers[i] ?? [])) {
-                result += `${i}: ${value}\r\n`;
+            for (const value of [values].flat()) {
+                result += `${name}: ${value}\r\n`;
             }
         }
         return result.slice(0, -2);
@@ -412,6 +429,8 @@ export class XMLHttpRequest {
 
             // Handler for the response
             let redirectCount = 0;
+            // Each hop starts from the previous hop's headers, so credentials stay dropped
+            let hopHeaders = this._headers;
             const responseHandler = (resp: any) => {
                 // Set response property to the response we got back
                 // This is so it remains accessible outside this scope
@@ -424,16 +443,16 @@ export class XMLHttpRequest {
                         redirectCount++;
                         resp.resume();
                         // Resolve the (possibly relative) location against the current URL
-                        const redirectUrl = new URL(location, this._settings.url);
+                        const currentUrl = new URL(this._settings.url, "http://localhost");
+                        const redirectUrl = new URL(location, currentUrl);
                         this._settings.url = redirectUrl.href;
                         // Set host variable in case it's used later
                         host = redirectUrl.hostname;
                         const newSsl = redirectUrl.protocol === "https:";
-                        const newHeaders = { ...this._headers };
-                        newHeaders["Host"] = redirectUrl.host;
+                        hopHeaders = redirectHeaders(hopHeaders, currentUrl, redirectUrl);
                         const isGet = sc === 303;
                         if (isGet) {
-                            delete newHeaders["Content-Length"];
+                            delete hopHeaders["Content-Length"];
                         }
                         // Options for the new request
                         const newOptions: any = {
@@ -441,7 +460,7 @@ export class XMLHttpRequest {
                             port: redirectUrl.port || (newSsl ? 443 : 80),
                             path: redirectUrl.pathname + redirectUrl.search,
                             method: isGet ? "GET" : this._settings.method,
-                            headers: newHeaders,
+                            headers: hopHeaders,
                         };
 
                         if (newSsl) {
@@ -521,36 +540,22 @@ export class XMLHttpRequest {
 
             this.dispatchEvent("loadstart");
         } else {
-            // Synchronous
-            // Create a temporary file for communication with the other Node process
-            const contentFile = `.node-xhr-content-${crypto.randomUUID()}`;
-            const syncFile = `.node-xhr-sync-${crypto.randomUUID()}`;
-            fs.writeFileSync(syncFile, "", "utf8");
-            // The request body (if any) embedded as a single-quoted JS string literal.
-            const bodyLiteral = data
-                ? "'" +
-                  JSON.stringify(data)
-                      .slice(1, -1)
-                      .replaceAll("'", String.raw`\'`) +
-                  "'"
-                : "null";
+            // Synchronous: another Node process makes the request while this one waits. The request
+            // goes on its stdin, never its command line, where any local user could read its
+            // headers (cookies, credentials), URL and body.
+            const request = { options, ssl, url: url.href, body: data ? Buffer.from(data).toString("base64") : null };
             // The async request the other Node process executes. It follows HTTP
             // redirects (301/302/303/307/308) — switching protocol (http<->https),
             // updating the Host header, and demoting 303 to GET — because this
             // synchronous path backs download() for images and many CDNs 302-redirect.
-            const execString = `
-                const http = require('http'), https = require('https'), fs = require('fs');
-                const contentFile = ${JSON.stringify(contentFile)};
-                const syncFile = ${JSON.stringify(syncFile)};
-                const initialOptions = ${JSON.stringify(options)};
-                const initialSsl = ${ssl ? "true" : "false"};
-                const initialUrl = ${JSON.stringify(this._settings.url)};
+            const script = `
+                const http = require('http'), https = require('https');
+                const redirectHeaders = ${redirectHeaders.toString()};
                 const tlsKeys = ['pfx','key','passphrase','cert','ca','ciphers','rejectUnauthorized'];
                 const maxRedirects = 10;
-                let responseText = '';
-                let responseData = Buffer.alloc(0);
-                function finish(payload) { fs.writeFileSync(contentFile, payload, 'utf8'); fs.unlinkSync(syncFile); }
-                function fail(error) { finish('NODE-XMLHTTPREQUEST-ERROR:' + JSON.stringify(error)); }
+                let initialOptions;
+                function finish(result) { process.stdout.write(JSON.stringify(result)); }
+                function fail(error) { finish({ err: error }); }
                 function send(options, ssl, currentUrl, redirectsLeft, body) {
                     const doRequest = ssl ? https.request : http.request;
                     const req = doRequest(options, function(response) {
@@ -561,8 +566,7 @@ export class XMLHttpRequest {
                             if (redirectsLeft <= 0) { fail({ message: 'Too many redirects' }); return; }
                             const u = new URL(loc, currentUrl);
                             const nextSsl = u.protocol === 'https:';
-                            const headers = Object.assign({}, options.headers);
-                            headers.Host = u.host;
+                            const headers = redirectHeaders(options.headers, new URL(currentUrl), u);
                             const isGet = sc === 303;
                             if (isGet) { delete headers['Content-Length']; delete headers['content-length']; }
                             const nextOptions = {
@@ -576,45 +580,51 @@ export class XMLHttpRequest {
                             send(nextOptions, nextSsl, u.href, redirectsLeft - 1, isGet ? null : body);
                             return;
                         }
-                        response.on('data', function(chunk) {
-                            const d = Buffer.from(chunk);
-                            responseText += d.toString('utf8');
-                            responseData = Buffer.concat([responseData, d]);
-                        });
+                        const chunks = [];
+                        response.on('data', function(chunk) { chunks.push(Buffer.from(chunk)); });
                         response.on('end', function() {
-                            finish(JSON.stringify({ err: null, data: { statusCode: response.statusCode, headers: response.headers, text: responseText, data: responseData.toString('base64') } }));
+                            const data = Buffer.concat(chunks).toString('base64');
+                            finish({ err: null, data: { statusCode: sc, headers: response.headers, data: data } });
                         });
-                        response.on('error', function(error) { fail(error); });
-                    }).on('error', function(error) { fail(error); });
+                        response.on('error', fail);
+                    }).on('error', fail);
                     if (body) { req.write(body); }
                     req.end();
                 }
-                send(initialOptions, initialSsl, initialUrl, maxRedirects, ${bodyLiteral});
+                let input = '';
+                process.stdin.setEncoding('utf8');
+                process.stdin.on('data', function(chunk) { input += chunk; });
+                process.stdin.on('end', function() {
+                    const request = JSON.parse(input);
+                    initialOptions = request.options;
+                    const body = request.body === null ? null : Buffer.from(request.body, 'base64');
+                    send(request.options, request.ssl, request.url, maxRedirects, body);
+                });
             `;
-            // Start the other Node Process, executing this string
-            const syncProc = spawn(process.argv[0], ["-e", execString]);
-            while (fs.existsSync(syncFile)) {
-                // Wait while the sync file is empty
+            let output: string;
+            try {
+                output = execFileSync(process.argv[0], ["-e", script], {
+                    input: JSON.stringify(request),
+                    encoding: "utf8",
+                    maxBuffer: Infinity,
+                    stdio: "pipe",
+                });
+            } catch {
+                // The other process could not start, or ended without a result
+                this.handleError({ message: "Synchronous request failed" }, 503);
+                return;
             }
-            this.responseText = fs.readFileSync(contentFile, "utf8");
-            // Kill the child process once the file has data
-            syncProc.stdin.end();
-            // Remove the temporary file
-            fs.unlinkSync(contentFile);
-            if (/^NODE-XMLHTTPREQUEST-ERROR:/.exec(this.responseText)) {
-                // If the file returned an error, handle it
-                const errorObj = JSON.parse(this.responseText.replace(/^NODE-XMLHTTPREQUEST-ERROR:/, ""));
-                this.handleError(errorObj, 503);
+            const result = JSON.parse(output);
+            if (result.err) {
+                this.handleError(result.err, 503);
             } else {
-                // If the file returned okay, parse its data and move to the DONE state
-                const resp = JSON.parse(this.responseText.replace(/^NODE-XMLHTTPREQUEST-STATUS:[0-9]*,(.*)/, "$1"));
-                this.status = resp.data.statusCode;
+                this.status = result.data.statusCode;
                 this._response = {
                     statusCode: this.status,
-                    headers: resp.data.headers,
+                    headers: result.data.headers,
                 };
-                this.responseText = resp.data.text;
-                this.response = Buffer.from(resp.data.data, "base64");
+                this.response = Buffer.from(result.data.data, "base64");
+                this.responseText = this.response.toString("utf8");
                 this.setState(this.DONE);
             }
         }
