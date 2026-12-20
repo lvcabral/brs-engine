@@ -111,7 +111,7 @@
     "lint-staged": "^12.5.0",
     "prettier": "2",
     "process": "^0.11.10",
-    "rimraf": "^2.6.2",
+    "rimraf": "^6.1.6",
     "ts-loader": "^9.5.1",
     "typescript": "^5.9.3",
     "webpack": "^5.105.0",
