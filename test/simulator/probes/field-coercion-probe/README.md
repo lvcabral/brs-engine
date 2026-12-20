@@ -61,10 +61,11 @@ again, nothing happens and `loadStatus` stays. `uri = " "` also goes to "failed"
 ## What still differs in `engine-trace.txt`
 
 - Writing a value equal to the one held doesn't notify on a device for typed arrays (`boolarray`, `floatarray`, `intarray`,
-  `stringarray`, `vector2d`), but does for `array`. The engine notifies for every array.
+  `stringarray`, `vector2d`), but does for `array`. The engine notifies for every array. See #1412.
 - `update({ f: x })` on a `node` field: anything but a node or an AA clears it to `invalid` on a device. The engine keeps
   the node.
-- A `color` field takes an AA or array on a device (`{}` and `[]` are 255, `[1, 2]` is 0x010200FF). The engine rejects them.
+- A `color` field takes an AA or array on a device (`{}` and `[]` are 255, `[1, 2]` is 0x010200FF). The engine rejects
+  them. See #1413.
 - An `array` field takes `"{}"` as `[{}]` on a device.
 - A negative integer written to a `time` field wraps to an unsigned millisecond count (`-2` reads 1.84467e+16), and a
   huge number saturates. The engine stores the number.
