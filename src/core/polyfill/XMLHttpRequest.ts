@@ -72,7 +72,7 @@ const forbiddenRequestMethods = new Set(["TRACE", "TRACK", "CONNECT"]);
  */
 function redirectHeaders(headers: Record<string, any>, from: URL, to: URL) {
     const credentialHeaders = new Set(["authorization", "cookie", "proxy-authorization"]);
-    const next: Record<string, any> = Object.assign({}, headers);
+    const next: Record<string, any> = { ...headers };
     if (from.origin !== to.origin) {
         for (const name of Object.keys(next)) {
             if (credentialHeaders.has(name.toLowerCase())) {
