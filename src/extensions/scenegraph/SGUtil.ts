@@ -288,6 +288,35 @@ export function convertNumber(strNumber: string): number {
     return value;
 }
 
+/** Hex prefix and digits a device reads at the start of a string written to a numeric field. */
+const leadingHex = /^(?:0x|&h|#)([\da-f]+)/i;
+/** Decimal number a device reads at the start of a string written to a numeric field. */
+const leadingDecimal = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i;
+
+/**
+ * Reads a string an app writes to a numeric or boolean field, as a device does: the number at the start of
+ * the string (`"12abc"` is 12, `"1e2"` is 100), in hex after `0x`, `&h` or `#`, or `true`/`false` in any case,
+ * also at the start (`"trueabc"` is true).
+ * DEVICE-MEASURED, `field-coercion-probe`.
+ * @param text String the app wrote.
+ * @returns The number or boolean read, or undefined when the string doesn't start with one (`""`, `" 1"`,
+ *   `"abc"`), which a device rejects as a type mismatch.
+ */
+export function parseFieldString(text: string): number | boolean | undefined {
+    const lower = text.slice(0, 5).toLowerCase();
+    if (lower.startsWith("true")) {
+        return true;
+    } else if (lower === "false") {
+        return false;
+    }
+    const hex = leadingHex.exec(text);
+    if (hex) {
+        return Number.parseInt(hex[1], 16);
+    }
+    const decimal = leadingDecimal.exec(text);
+    return decimal ? Number.parseFloat(decimal[0]) : undefined;
+}
+
 /**
  * Converts a string representation of a number to a Long value.
  * @param strNumber String representation of the number

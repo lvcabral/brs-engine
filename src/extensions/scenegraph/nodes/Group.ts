@@ -7,7 +7,6 @@ import {
     Float,
     Int32,
     isAnyNumber,
-    isBrsString,
     RoAnimatedImage,
     RoArray,
     RoAssociativeArray,
@@ -29,7 +28,6 @@ import { FieldKind, FieldModel, isFont } from "../SGTypes";
 import { SGNodeType } from ".";
 import {
     composeSceneScale,
-    convertHexColor,
     drawTranslationOf,
     IDENTITY_SCENE_MAP,
     mapRectToScene,
@@ -167,15 +165,6 @@ export class Group extends Node {
     setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind, sync?: boolean) {
         const mapKey = index.toLowerCase();
         if (!sgRoot.inTaskThread()) {
-            const field = this.fields.get(mapKey);
-            if (field?.getType() === FieldKind.Color && isBrsString(value)) {
-                let strColor = value.getValue();
-                if (strColor.length) {
-                    value = new Int32(convertHexColor(strColor));
-                } else {
-                    return;
-                }
-            }
             this.isDirty = true;
         }
         if (mapKey !== "enablerendertracking") {
