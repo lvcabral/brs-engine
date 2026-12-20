@@ -334,6 +334,131 @@ describe.concurrent("cli", () => {
         }
     }, 30000);
 
+    it("sends an app-set Cookie and returns each Set-Cookie header", async () => {
+        const http = require("http");
+        const server = http.createServer((req, res) => {
+            res.writeHead(200, { "Content-Type": "text/plain", "Set-Cookie": ["sid=abc; Path=/", "lang=en"] });
+            res.end(`cookie=${req.headers.cookie ?? "none"}`);
+        });
+        await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+        const base = `http://127.0.0.1:${server.address().port}`;
+        const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "brs-cookies-"));
+        fs.writeFileSync(
+            path.join(tmpDir, "cookies.brs"),
+            [
+                "sub Main()",
+                '    port = CreateObject("roMessagePort")',
+                '    xfer = CreateObject("roUrlTransfer")',
+                "    xfer.SetMessagePort(port)",
+                `    xfer.SetUrl("${base}/login")`,
+                "    xfer.AsyncGetToString()",
+                "    msg = wait(0, port)",
+                "    cookies = []",
+                "    for each header in msg.GetResponseHeadersArray()",
+                "        for each name in header",
+                '            if LCase(name) = "set-cookie" then cookies.Push(header[name].Tokenize(";")[0])',
+                "        end for",
+                "    end for",
+                '    print "set-cookie: "; cookies.Join(", ")',
+                '    xfer.AddHeader("Cookie", cookies.Join("; "))',
+                "    xfer.AsyncGetToString()",
+                "    msg = wait(0, port)",
+                '    print "sent: "; msg.GetString()',
+                "end sub",
+                "",
+            ].join("\n")
+        );
+        try {
+            const command = ["node", brsCliPath, "cookies.brs", "-c 0"].join(" ");
+            const { stdout } = await exec(command, { cwd: tmpDir });
+            expect(stdout.split("\n").map((line) => line.trimEnd())).toEqual([
+                "set-cookie: sid=abc, lang=en",
+                "sent: cookie=sid=abc; lang=en",
+                "------ Finished 'cookies.brs' execution [EXIT_USER_NAV] ------",
+                "",
+                "",
+            ]);
+        } finally {
+            server.closeAllConnections();
+            await new Promise((resolve) => server.close(resolve));
+            fs.rmSync(tmpDir, { recursive: true, force: true });
+        }
+    });
+
+    it("runs synchronous transfers: redirects, request bodies and cookies", async () => {
+        const http = require("http");
+        const received = [];
+        const record = (name) => (req, res) => {
+            const chunks = [];
+            req.on("data", (chunk) => chunks.push(chunk));
+            req.on("end", () => {
+                if (req.url === "/same") {
+                    res.writeHead(302, { Location: "/echo" });
+                    res.end();
+                    return;
+                }
+                if (req.url === "/cross") {
+                    res.writeHead(302, { Location: `http://127.0.0.1:${other.address().port}/echo` });
+                    res.end();
+                    return;
+                }
+                const body = Buffer.concat(chunks).toString("utf8");
+                received.push(`${name} ${req.method} ${req.url} cookie=${req.headers.cookie ?? "none"} body=${body}`);
+                res.writeHead(200, { "Content-Type": "text/plain" });
+                res.end(`ok ${req.method}`);
+            });
+        };
+        const server = http.createServer(record("main"));
+        const other = http.createServer(record("other"));
+        await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+        await new Promise((resolve) => other.listen(0, "127.0.0.1", resolve));
+        const base = `http://127.0.0.1:${server.address().port}`;
+        const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "brs-sync-xfer-"));
+        fs.writeFileSync(
+            path.join(tmpDir, "sync.brs"),
+            [
+                "sub Main()",
+                '    xfer = CreateObject("roUrlTransfer")',
+                '    xfer.AddHeader("Cookie", "sid=abc")',
+                `    xfer.SetUrl("${base}/same")`,
+                '    print "same: "; xfer.GetToString()',
+                `    xfer.SetUrl("${base}/cross")`,
+                '    print "cross: "; xfer.GetToString()',
+                `    xfer.SetUrl("${base}/echo")`,
+                String.raw`    print "string: "; xfer.PostFromString("it's ""quoted"" \ ünï")`,
+                '    WriteAsciiFile("tmp:/body.txt", "from a file")',
+                '    print "file: "; xfer.PostFromFile("tmp:/body.txt")',
+                "end sub",
+                "",
+            ].join("\n")
+        );
+        try {
+            const command = ["node", brsCliPath, "sync.brs", "-c 0"].join(" ");
+            const { stdout } = await exec(command, { cwd: tmpDir });
+            expect(stdout.split("\n").map((line) => line.trimEnd())).toEqual([
+                "same: ok GET",
+                "cross: ok GET",
+                "string:  200",
+                "file:  200",
+                "------ Finished 'sync.brs' execution [EXIT_USER_NAV] ------",
+                "",
+                "",
+            ]);
+            expect(received).toEqual([
+                "main GET /echo cookie=sid=abc body=",
+                "other GET /echo cookie=none body=",
+                String.raw`main POST /echo cookie=sid=abc body=it's "quoted" \ ünï`,
+                "main POST /echo cookie=sid=abc body=from a file",
+            ]);
+        } finally {
+            for (const each of [server, other]) {
+                each.closeAllConnections();
+                await new Promise((resolve) => each.close(resolve));
+            }
+            fs.rmSync(tmpDir, { recursive: true, force: true });
+        }
+    });
+
     it("runs roUrlTransfer async transfers and texture downloads off the BrightScript thread", async () => {
         const http = require("http");
         const { createCanvas } = require("canvas");
