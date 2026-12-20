@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="DisplayModeScene" extends="Scene">
+  <interface>
+    <!-- Aliased defaults are normalized like any other write to the child's field. -->
+    <field id="mode" alias="thumb.loadDisplayMode" />
+    <field id="modeFit" alias="thumbFit.loadDisplayMode" value=" Scale To Fit" />
+    <field id="modeBogus" alias="thumbBogus.loadDisplayMode" value="Bogus" />
+  </interface>
+  <children>
+    <Poster id="thumb" />
+    <Poster id="thumbFit" />
+    <Poster id="thumbBogus" />
+    <Poster id="xmlFill" loadDisplayMode="ScaleToFill " />
+    <RedeclaredPoster id="redeclared" />
+  </children>
+</component>

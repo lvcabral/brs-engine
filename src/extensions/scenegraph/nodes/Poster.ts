@@ -16,10 +16,20 @@ import { DeferredFieldWrites } from "./Field";
 import { Group } from "./Group";
 import { sgRoot } from "../SGRoot";
 import { brsValueOf, jsValueOf } from "../factory/Serializer";
-import { normalizeBlendColor } from "../SGUtil";
+import { normalizeBlendColor, optionNormalizer } from "../SGUtil";
 import { applyNodeEffect } from "./Effect";
 
 export class Poster extends Group {
+    /**
+     * A device stores `loadDisplayMode` lowercase with every whitespace character removed
+     * (`" Scale To Fit"` reads `"scaletofit"`), and anything that is then not an option as `""`,
+     * which draws like `noscale`. DEVICE-MEASURED, `poster-displaymode-probe`.
+     */
+    private static readonly normalizeDisplayMode = optionNormalizer(
+        ["noscale", "scaletofit", "scaletofill", "scaletozoom", "limitsize"],
+        true
+    );
+
     readonly defaultFields: FieldModel[] = [
         { name: "uri", type: "uri" },
         { name: "width", type: "float", value: "0.0" },
@@ -27,7 +37,7 @@ export class Poster extends Group {
         { name: "loadSync", type: "boolean", value: "false" },
         { name: "loadWidth", type: "float", value: "0.0" },
         { name: "loadHeight", type: "float", value: "0.0" },
-        { name: "loadDisplayMode", type: "string", value: "noScale" },
+        { name: "loadDisplayMode", type: "string", value: "noscale", normalize: Poster.normalizeDisplayMode },
         { name: "loadStatus", type: "string", value: "none" },
         { name: "bitmapWidth", type: "float", value: "0.0" },
         { name: "bitmapHeight", type: "float", value: "0.0" },
@@ -164,7 +174,6 @@ export class Poster extends Group {
         }
         const rotation = angle + this.getRotation();
         const center = this.getScaleRotateCenter();
-        const displayMode = this.getValueJS("loadDisplayMode") as string;
         opacity = opacity * this.getOpacity();
         if (this.bitmap instanceof RoBitmap && this.bitmap.isValid()) {
             const bitmap = this.bitmap;
@@ -175,7 +184,7 @@ export class Poster extends Group {
             // height of the rect — the app-assigned width is simply lost — and cropping it
             // (scaleToZoom) slices through the markers. Same rationale as loadUri skipping
             // loadWidth/loadHeight for 9-patches: the bitmap must reach drawNinePatch intact.
-            const mode = bitmap.ninePatch ? "noscale" : displayMode.trim().toLowerCase();
+            const mode = bitmap.ninePatch ? "noscale" : (this.getValueJS("loadDisplayMode") as string);
             this.resolveDrawSize(bitmap, mode, rect, size);
             applyNodeEffect(
                 this,
@@ -249,8 +258,7 @@ export class Poster extends Group {
                 const loadWidth = this.getValueJS("loadWidth") as number;
                 const loadHeight = this.getValueJS("loadHeight") as number;
                 if (loadWidth > 0 && loadHeight > 0) {
-                    const mode = (this.getValueJS("loadDisplayMode") as string).trim().toLowerCase();
-                    if (mode === "limitsize") {
+                    if (this.getValueJS("loadDisplayMode") === "limitsize") {
                         const size = this.clampLoadSize(this.bitmap.width, this.bitmap.height, loadWidth, loadHeight);
                         this.bitmap = getTextureManager().resizeTexture(this.bitmap, size.width, size.height);
                     } else {

@@ -1,19 +1,9 @@
-import {
-    AAMember,
-    Interpreter,
-    BrsBoolean,
-    BrsString,
-    BrsType,
-    RoArray,
-    IfDraw2D,
-    Rect,
-    isBrsString,
-} from "brs-engine";
+import { AAMember, Interpreter, BrsBoolean, BrsType, RoArray, IfDraw2D, Rect } from "brs-engine";
 import { FieldKind, FieldModel } from "../SGTypes";
 import { SGNodeType } from ".";
 import { jsValueOf } from "../factory/Serializer";
 import { sgRoot } from "../SGRoot";
-import { scaledExtent } from "../SGUtil";
+import { optionNormalizer, scaledExtent } from "../SGUtil";
 import { Group } from "./Group";
 import { ChangeOperation, Node } from "./Node";
 
@@ -36,10 +26,31 @@ interface NodeSize {
 }
 
 export class LayoutGroup extends Group {
+    /**
+     * `layoutDirection`, `horizAlignment` and `vertAlignment` are ENUM fields on Roku, not free
+     * text. Device-measured (probe channels `Samples/layoutgroup-probe` and
+     * `Samples/layoutalign-probe`; every spelling tried on XML-attribute and runtime-write paths,
+     * three passes, all agreeing):
+     *
+     * - A documented value matches **case-insensitively** and is stored in **canonical lowercase**,
+     *   so writing `"HORIZ"` or `"LEFT"` reads back `"horiz"` / `"left"`.
+     * - Anything else is **REJECTED** rather than stored-and-ignored: the field reads back `""`.
+     *   Near-misses get no leniency — `horz`, `horizontal`, `centre`, `middle` and `bogus` all land
+     *   here, as does a value belonging to the *sibling* field (`horizAlignment = "top"`), so the
+     *   two alignment fields do not share one value table.
+     * - A rejected write **clobbers** a previously valid one (`center` then `bogus` reads back `""`).
+     *
+     * The layout consequences of the rejected state differ per field and live in
+     * `getLayoutDirection` (horizontal) and `applyLayout` (cross-axis collapse).
+     */
+    private static readonly normalizeDirection = optionNormalizer(["horiz", "vert"]);
+    private static readonly normalizeHorizAlignment = optionNormalizer(["left", "center", "right", "custom"]);
+    private static readonly normalizeVertAlignment = optionNormalizer(["top", "center", "bottom", "custom"]);
+
     readonly defaultFields: FieldModel[] = [
-        { name: "layoutDirection", type: "string", value: "vert" },
-        { name: "horizAlignment", type: "string", value: "left" },
-        { name: "vertAlignment", type: "string", value: "top" },
+        { name: "layoutDirection", type: "string", value: "vert", normalize: LayoutGroup.normalizeDirection },
+        { name: "horizAlignment", type: "string", value: "left", normalize: LayoutGroup.normalizeHorizAlignment },
+        { name: "vertAlignment", type: "string", value: "top", normalize: LayoutGroup.normalizeVertAlignment },
         { name: "itemSpacings", type: "floatarray" },
         { name: "addItemSpacingAfterChild", type: "boolean", value: "true" },
     ];
@@ -77,87 +88,17 @@ export class LayoutGroup extends Group {
 
     setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind) {
         const fieldName = index.toLowerCase();
-        super.setValue(index, this.canonicalizeEnumField(fieldName, value), alwaysNotify, kind);
+        super.setValue(index, value, alwaysNotify, kind);
         if (this.isLayoutField(fieldName)) {
             this.layoutDirty = true;
         }
     }
 
     setValueSilent(fieldName: string, value: BrsType, hidden?: boolean, kind?: FieldKind) {
-        super.setValueSilent(fieldName, this.canonicalizeEnumField(fieldName.toLowerCase(), value), hidden, kind);
+        super.setValueSilent(fieldName, value, hidden, kind);
         if (this.isLayoutField(fieldName)) {
             this.layoutDirty = true;
         }
-    }
-
-    /**
-     * XML attributes are written straight into the field map by `registerInitializedFields`, never
-     * through `setValue`, so canonicalize once more after they land. The device applies the same
-     * enum normalization to both paths — `<LayoutGroup layoutDirection="Horiz" />` reads back
-     * `"horiz"` exactly as a runtime write does.
-     */
-    protected registerInitializedFields(fields: AAMember[]) {
-        super.registerInitializedFields(fields);
-        for (const [mapKey, fieldName] of LayoutGroup.enumFieldNames) {
-            // Read the primitive: getValue hands back a boxed RoString for string fields.
-            const current = this.getValueJS(fieldName);
-            if (typeof current !== "string") {
-                continue;
-            }
-            const canonical = LayoutGroup.canonicalEnumValue(mapKey, current);
-            if (canonical !== current) {
-                this.setValueSilent(fieldName, new BrsString(canonical));
-            }
-        }
-    }
-
-    /**
-     * `layoutDirection`, `horizAlignment` and `vertAlignment` are ENUM fields on Roku, not free
-     * text. Device-measured (probe channels `Samples/layoutgroup-probe` and
-     * `Samples/layoutalign-probe`; every spelling tried on XML-attribute and runtime-write paths,
-     * three passes, all agreeing):
-     *
-     * - A documented value matches **case-insensitively** and is stored in **canonical lowercase**,
-     *   so writing `"HORIZ"` or `"LEFT"` reads back `"horiz"` / `"left"`.
-     * - Anything else is **REJECTED** rather than stored-and-ignored: the field reads back `""`.
-     *   Near-misses get no leniency — `horz`, `horizontal`, `centre`, `middle` and `bogus` all land
-     *   here, as does a value belonging to the *sibling* field (`horizAlignment = "top"`), so the
-     *   two alignment fields do not share one value table.
-     * - A rejected write **clobbers** a previously valid one (`center` then `bogus` reads back `""`).
-     *
-     * The layout consequences of the rejected state differ per field and live in
-     * `getLayoutDirection` (horizontal) and `applyLayout` (cross-axis collapse).
-     */
-    private static readonly enumFieldValues = new Map<string, ReadonlySet<string>>([
-        ["layoutdirection", new Set(["horiz", "vert"])],
-        ["horizalignment", new Set(["left", "center", "right", "custom"])],
-        ["vertalignment", new Set(["top", "center", "bottom", "custom"])],
-    ]);
-
-    /** Lowercase map key → the field's declared (camelCase) name. */
-    private static readonly enumFieldNames = new Map<string, string>([
-        ["layoutdirection", "layoutDirection"],
-        ["horizalignment", "horizAlignment"],
-        ["vertalignment", "vertAlignment"],
-    ]);
-
-    private canonicalizeEnumField(fieldName: string, value: BrsType): BrsType {
-        // isBrsString (not instanceof) so a boxed roString assignment normalizes like a literal.
-        if (!LayoutGroup.enumFieldValues.has(fieldName) || !isBrsString(value)) {
-            return value;
-        }
-        const raw = jsValueOf(value);
-        if (typeof raw !== "string") {
-            return value;
-        }
-        const canonical = LayoutGroup.canonicalEnumValue(fieldName, raw);
-        return canonical === raw ? value : new BrsString(canonical);
-    }
-
-    /** Documented values match case-insensitively; everything else becomes the rejected state. */
-    private static canonicalEnumValue(fieldName: string, value: string): string {
-        const normalized = value.toLowerCase();
-        return LayoutGroup.enumFieldValues.get(fieldName)?.has(normalized) ? normalized : "";
     }
 
     /** @override Every child-list mutation re-lays out, including a replace or reorder (same count). */
@@ -693,7 +634,7 @@ export class LayoutGroup extends Group {
 
     /**
      * Only a stored `"vert"` lays out vertically. Every other state — `"horiz"`, or the `""` that
-     * `canonicalizeDirection` leaves after a rejected write — lays out HORIZONTALLY on the device.
+     * the field stores after a rejected write — lays out HORIZONTALLY on the device.
      *
      * That asymmetry is the counter-intuitive part, so spell it out: an untouched field keeps its
      * `"vert"` default and stacks vertically, but a field written with an unrecognized value ends
@@ -705,7 +646,7 @@ export class LayoutGroup extends Group {
     }
 
     /**
-     * The stored value is already canonical (`canonicalizeEnumField`), so this only resolves the two
+     * The stored value is already canonical (`FieldModel.normalize`), so this only resolves the two
      * documented context rules, both device-confirmed:
      *
      * - `custom` is a CROSS-axis-only setting. On the primary axis it falls back to `left`/`top`,

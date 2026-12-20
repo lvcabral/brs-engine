@@ -427,11 +427,9 @@ Two counter-intuitive consequences, both easy to "simplify" away:
    apps' menu bars (this is exactly the bug that prompted the probe).
 
 `horizontal`/`vertical` are **not** aliases, despite reading like the obvious long forms; the engine
-used to accept them and mapped `vertical` → vert, the opposite of hardware. Canonicalization happens on
-write (`canonicalizeEnumField`, applied in `setValue`, `setValueSilent`, and `registerInitializedFields`
-— the last because XML/deserialized fields are written straight into the field map, bypassing
-`setValue`); `getLayoutDirection` then only has to ask whether the stored value is `"vert"`. Use
-`isBrsString`, not `instanceof BrsString`, so a boxed `roString` normalizes too. `ButtonGroup` extends
+used to accept them and mapped `vertical` → vert, the opposite of hardware. The field canonicalizes on
+every write path through `FieldModel.normalize` (see "Option string fields normalize in the `Field`"), so
+`getLayoutDirection` only has to ask whether the stored value is `"vert"`. `ButtonGroup` extends
 `LayoutGroup` and inherits all of this while keeping its `vert` default. Regression:
 `test/extensions/scenegraph/LayoutDirection.test.js`.
 
@@ -440,7 +438,7 @@ write (`canonicalizeEnumField`, applied in `setValue`, `setValueSilent`, and `re
 **Device-measured** (probe channel: `Samples/layoutalign-probe`, 48 cases — 12 spellings × the four
 `layoutDirection`/field combinations × 3 passes; the engine now reproduces all 48 rows exactly).
 
-Storage works exactly like `layoutDirection` and shares `canonicalizeEnumField`: documented values
+Storage works exactly like `layoutDirection` (an `optionNormalizer` per field): documented values
 (`left`/`center`/`right`/`custom`, `top`/`center`/`bottom`/`custom`) match case-insensitively and store
 lowercase; anything else is rejected to `""`; a rejected write clobbers a valid one. A value belonging
 to the **sibling** field is rejected too (`horizAlignment = "top"` → `""`), so the two fields do **not**
@@ -508,18 +506,38 @@ Regression: `test/extensions/scenegraph/LayoutSpacing.test.js`.
 When `addFields` builds a custom component's fields, a `<field>` whose name already exists is handled by
 **who defined the existing field**:
 
--   Inherited from a **built-in base type** (`Group`, `Label`, …) → a **system** field (`field.isSystem()`,
-    set by `registerDefaultFields`). Roku lets a component **redeclare** it: the redeclaration re-applies
-    the XML default/type and `addFields` continues, so a field declared _after_ it is still added. Guard:
-    `else if (field && !field.isSystem())` — don't treat this as a duplicate.
+-   Inherited from a **built-in base type** (`Group`, `Poster`, `Label`, …) → a **system** field
+    (`field.isSystem()`, set by `registerDefaultFields`). DEVICE-MEASURED
+    (`test/simulator/probes/poster-displaymode-probe`): a device **ignores the whole `<field>`** without an
+    error. Its `value` is not applied (opacity stays 1, a redeclared `loadDisplayMode` reads `noscale`), its
+    `type` doesn't change the field, and its `onChange` is never attached. The fields declared after it are
+    still added, so `addFields` skips it with `continue`, not `return`.
 -   Defined in an **ancestor XML component's** `<interface>` → _not_ system (added via `addNodeField`,
     `system=false`). Redeclaring it **is** a genuine duplicate: `addFields` writes
     `Attempt to add duplicate field "…"` to `BrsDevice.stderr` and **returns early**, so trailing fields in
-    that component are never added (they read back `invalid`).
+    that component are never added (they read back `invalid`). A device goes further and fails to create
+    the component at all (`CreateObject` returns `invalid`); the engine doesn't reproduce that yet.
 
-`addNodeField` is a no-op when the field exists, so a redeclared system field keeps its `Field` instance;
-the XML default is applied by the subsequent `setValueSilent`. Regression:
-`duplicate-system-field-app` in `test/cli/cli-scenegraph.test.js`.
+A ContentNode's hidden metadata fields are system fields too, but a redeclaration of one goes through
+`replaceField` before this check. Regression: `duplicate-system-field-app` in `test/cli/cli-scenegraph.test.js`.
+
+## Option string fields normalize in the `Field` (`FieldModel.normalize`)
+
+A built-in option field that a device stores in a canonical spelling declares `normalize` in its
+`FieldModel`, usually built by `optionNormalizer` (`SGUtil.ts`). `Field.convertValue` applies it, so every
+write path stores the canonical value, including an **alias**, which shares the child's `Field`. Observers
+compare normalized values: a write that normalizes to the stored value doesn't notify, and an alias write
+notifies once with the canonical value. Don't canonicalize in a node's `setValue` instead: the alias would
+store and notify the raw spelling first, then notify again when the child normalized it.
+
+- `Poster.loadDisplayMode` (DEVICE-MEASURED, `test/simulator/probes/poster-displaymode-probe`) removes
+  **every** whitespace character before matching (`" Scale To Fit"` → `scaletofit`). Options:
+  `noscale`/`scaletofit`/`scaletofill`/`scaletozoom`/`limitsize`; `""` draws like `noscale`.
+- `LayoutGroup`'s `layoutDirection`/`horizAlignment`/`vertAlignment` (sections above) match without
+  stripping whitespace, which wasn't probed.
+
+Regressions: `PosterLoadDisplayMode.test.js`, `LayoutDirection.test.js`, `poster-display-mode-app` in
+`test/cli/cli-scenegraph.test.js`.
 
 ## Assigning `invalid` to a field — resolved BEFORE the node's `setValue`
 

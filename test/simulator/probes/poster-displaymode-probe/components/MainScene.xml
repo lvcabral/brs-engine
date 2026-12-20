@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MainScene" extends="Scene">
+    <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+    <children>
+        <Rectangle id="bg" width="1280" height="720" color="0x202020FF" />
+        <Group id="row1" translation="[20, 40]" />
+        <Group id="row2" translation="[20, 270]" />
+        <Group id="row3" translation="[20, 500]" />
+        <Poster id="xmlDefault" />
+        <Poster id="xmlFit" loadDisplayMode="ScaleToFit" />
+        <Poster id="xmlPad" loadDisplayMode="scaleToFit " />
+        <Poster id="xmlFill" loadDisplayMode="ScaleToFill" />
+        <Poster id="xmlZoom" loadDisplayMode="SCALETOZOOM" />
+        <Poster id="xmlBogus" loadDisplayMode="Bogus" />
+        <Timer id="report" duration="6" />
+    </children>
+</component>

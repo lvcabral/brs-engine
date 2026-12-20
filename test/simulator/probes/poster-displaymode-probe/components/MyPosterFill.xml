@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MyPosterFill" extends="Poster">
+    <interface>
+        <field id="loadDisplayMode" type="string" value="scaleToFill" />
+    </interface>
+</component>

@@ -480,3 +480,18 @@ export function applyEase(t: number, ease: string): number {
 export function positiveMod(value: number, count: number): number {
     return ((value % count) + count) % count;
 }
+
+/**
+ * Builds the `FieldModel.normalize` of an option string field: a value that matches an option
+ * case-insensitively is stored lowercase, anything else as `""`.
+ * @param options The field's options, lowercase.
+ * @param stripWhitespace Removes every whitespace character before matching.
+ * @returns The normalizer.
+ */
+export function optionNormalizer(options: readonly string[], stripWhitespace = false): (value: string) => string {
+    const valid: ReadonlySet<string> = new Set(options);
+    return (value) => {
+        const option = (stripWhitespace ? value.replaceAll(/\s/g, "") : value).toLowerCase();
+        return valid.has(option) ? option : "";
+    };
+}

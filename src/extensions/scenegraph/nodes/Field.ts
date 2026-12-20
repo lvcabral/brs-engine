@@ -339,8 +339,13 @@ export class Field {
         private readonly alwaysNotify: boolean = false,
         private readonly system: boolean = false,
         private hidden: boolean = false,
-        private valueRef: boolean = false
+        private valueRef: boolean = false,
+        normalize?: (value: string) => string
     ) {
+        // Assigned only when given, so the many fields without one don't carry the slot.
+        if (normalize) {
+            this.normalize = normalize;
+        }
         this.value = this.convertValue(value);
         this.noteTransformDetach();
     }
@@ -406,7 +411,16 @@ export class Field {
             this.value instanceof RoAssociativeArray || this.value instanceof RoArray
                 ? this.value.deepCopy()
                 : this.value;
-        return new Field(this.name, owned, this.type, this.alwaysNotify, this.system, this.hidden, this.valueRef);
+        return new Field(
+            this.name,
+            owned,
+            this.type,
+            this.alwaysNotify,
+            this.system,
+            this.hidden,
+            this.valueRef,
+            this.normalize
+        );
     }
 
     /**
@@ -419,6 +433,7 @@ export class Field {
      * than from a node.
      */
     private container?: Node;
+    private readonly normalize?: (value: string) => string;
 
     /**
      * Records the node that holds this field. First writer wins, so a field shared through an
@@ -780,6 +795,14 @@ export class Field {
         } else if (this.type === FieldKind.Font && value instanceof Node && !isFont(value)) {
             // A device stores invalid for a node that is not a Font, without a type mismatch warning.
             value = BrsInvalid.Instance;
+        }
+        // Normalized here so every write stores the same value and observers compare against it,
+        // including writes to an alias, which share this Field.
+        if (this.normalize && value instanceof BrsString) {
+            const normalized = this.normalize(value.getValue());
+            if (normalized !== value.getValue()) {
+                value = new BrsString(normalized);
+            }
         }
         if (isBoxable(value)) {
             value = value.box();
