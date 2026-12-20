@@ -757,11 +757,6 @@ export class PosterGrid extends ArrayGrid {
         return undefined;
     }
 
-    getPosterDisplayMode() {
-        const mode = (this.getValueJS("posterDisplayMode") as string) ?? "noScale";
-        return mode.trim().toLowerCase();
-    }
-
     getCaptionHorizAlign() {
         const align = ((this.getValueJS("captionHorizAlignment") as string) ?? "center").toLowerCase();
         return HorizAlignments.has(align) ? align : "center";
@@ -1278,7 +1273,7 @@ class PosterGridItem extends Group {
         poster.setTranslation([posterRect.x, posterRect.y]);
         poster.setValueSilent("width", new Float(posterRect.width));
         poster.setValueSilent("height", new Float(posterRect.height));
-        poster.setValue("loadDisplayMode", new BrsString(this.grid.getPosterDisplayMode()));
+        poster.setValue("loadDisplayMode", this.grid.getValue("posterDisplayMode"));
         poster.setValue("loadingBitmapUri", new BrsString((this.grid.getValueJS("loadingBitmapUri") as string) ?? ""));
         poster.setValue("loadingBitmapOpacity", new Float(Number(this.grid.getValueJS("loadingBitmapOpacity")) || 1));
         poster.setValue("failedBitmapUri", new BrsString((this.grid.getValueJS("failedBitmapUri") as string) ?? ""));

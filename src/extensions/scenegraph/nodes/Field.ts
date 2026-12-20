@@ -34,7 +34,7 @@ import { Node } from "./Node";
 import { RoSGNodeEvent } from "../events/RoSGNodeEvent";
 import { getBrsValueFromFieldType, getValueKindFromFieldType } from "../factory/NodeFactory";
 import { fromAssociativeArray, toAssociativeArray, jsValueOf } from "../factory/Serializer";
-import { BrsCallback, FieldKind, isContentNode, isFont, StringNormalizer } from "../SGTypes";
+import { BrsCallback, FieldKind, isContentNode, isFont } from "../SGTypes";
 import { convertHexColor } from "../SGUtil";
 
 /** A number that becomes an roFloat element of a float field. */
@@ -340,8 +340,12 @@ export class Field {
         private readonly system: boolean = false,
         private hidden: boolean = false,
         private valueRef: boolean = false,
-        private readonly normalize?: StringNormalizer
+        normalize?: (value: string) => string
     ) {
+        // Assigned only when given, so the many fields without one don't carry the slot.
+        if (normalize) {
+            this.normalize = normalize;
+        }
         this.value = this.convertValue(value);
         this.noteTransformDetach();
     }
@@ -429,6 +433,7 @@ export class Field {
      * than from a node.
      */
     private container?: Node;
+    private readonly normalize?: (value: string) => string;
 
     /**
      * Records the node that holds this field. First writer wins, so a field shared through an
@@ -794,7 +799,10 @@ export class Field {
         // Normalized here so every write stores the same value and observers compare against it,
         // including writes to an alias, which share this Field.
         if (this.normalize && value instanceof BrsString) {
-            value = new BrsString(this.normalize(value.getValue()));
+            const normalized = this.normalize(value.getValue());
+            if (normalized !== value.getValue()) {
+                value = new BrsString(normalized);
+            }
         }
         if (isBoxable(value)) {
             value = value.box();

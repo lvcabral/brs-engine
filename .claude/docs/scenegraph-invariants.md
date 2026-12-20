@@ -427,11 +427,9 @@ Two counter-intuitive consequences, both easy to "simplify" away:
    apps' menu bars (this is exactly the bug that prompted the probe).
 
 `horizontal`/`vertical` are **not** aliases, despite reading like the obvious long forms; the engine
-used to accept them and mapped `vertical` → vert, the opposite of hardware. Canonicalization happens on
-write (`canonicalizeEnumField`, applied in `setValue`, `setValueSilent`, and `registerInitializedFields`
-— the last because XML/deserialized fields are written straight into the field map, bypassing
-`setValue`); `getLayoutDirection` then only has to ask whether the stored value is `"vert"`. Use
-`isBrsString`, not `instanceof BrsString`, so a boxed `roString` normalizes too. `ButtonGroup` extends
+used to accept them and mapped `vertical` → vert, the opposite of hardware. The field canonicalizes on
+every write path through `FieldModel.normalize` (see "Option string fields normalize in the `Field`"), so
+`getLayoutDirection` only has to ask whether the stored value is `"vert"`. `ButtonGroup` extends
 `LayoutGroup` and inherits all of this while keeping its `vert` default. Regression:
 `test/extensions/scenegraph/LayoutDirection.test.js`.
 
@@ -440,7 +438,7 @@ write (`canonicalizeEnumField`, applied in `setValue`, `setValueSilent`, and `re
 **Device-measured** (probe channel: `Samples/layoutalign-probe`, 48 cases — 12 spellings × the four
 `layoutDirection`/field combinations × 3 passes; the engine now reproduces all 48 rows exactly).
 
-Storage works exactly like `layoutDirection` and shares `canonicalizeEnumField`: documented values
+Storage works exactly like `layoutDirection` (an `optionNormalizer` per field): documented values
 (`left`/`center`/`right`/`custom`, `top`/`center`/`bottom`/`custom`) match case-insensitively and store
 lowercase; anything else is rejected to `""`; a rejected write clobbers a valid one. A value belonging
 to the **sibling** field is rejected too (`horizAlignment = "top"` → `""`), so the two fields do **not**
@@ -525,20 +523,21 @@ A ContentNode's hidden metadata fields are system fields too, but a redeclaratio
 
 ## Option string fields normalize in the `Field` (`FieldModel.normalize`)
 
-A built-in option field that a device stores in a canonical spelling declares a `normalize` function in its
-`FieldModel`. The `Field` applies it in `convertValue`, so every write path stores the canonical value:
-`node.f = x`, `setField`/`setFields`/`update`, XML attributes, aliased defaults, cross-thread writes, and
-writes to an **alias**, which shares the child's `Field`. Observers compare the normalized values, so a
-write that normalizes to the stored value doesn't notify, and an alias write notifies once with the
-canonical value. A node's `setValue` override would see the raw value first: the alias would store and
-notify the raw spelling, then notify again when the child normalized it. `copy()` carries the normalizer.
+A built-in option field that a device stores in a canonical spelling declares `normalize` in its
+`FieldModel`, usually built by `optionNormalizer` (`SGUtil.ts`). `Field.convertValue` applies it, so every
+write path stores the canonical value, including an **alias**, which shares the child's `Field`. Observers
+compare normalized values: a write that normalizes to the stored value doesn't notify, and an alias write
+notifies once with the canonical value. Don't canonicalize in a node's `setValue` instead: the alias would
+store and notify the raw spelling first, then notify again when the child normalized it.
 
-`Poster.loadDisplayMode` (DEVICE-MEASURED, `poster-displaymode-probe`) removes **every** whitespace character
-and lowercases (`" Scale To Fit"` → `scaletofit`). It stores anything else that isn't
-`noscale`/`scaletofit`/`scaletofill`/`scaletozoom`/`limitsize` as `""`, which draws like `noscale`, and a
-rejected write clobbers a valid one. `LayoutGroup`'s enums still canonicalize in its own `setValue`/
-`setValueSilent`/`registerInitializedFields` (see the `layoutDirection` section). Regressions: `PosterLoadDisplayMode.test.js`,
-`SceneGraphPosterLoadDisplayMode.test.js`, `poster-display-mode-app` in `test/cli/cli-scenegraph.test.js`.
+- `Poster.loadDisplayMode` (DEVICE-MEASURED, `test/simulator/probes/poster-displaymode-probe`) removes
+  **every** whitespace character before matching (`" Scale To Fit"` → `scaletofit`). Options:
+  `noscale`/`scaletofit`/`scaletofill`/`scaletozoom`/`limitsize`; `""` draws like `noscale`.
+- `LayoutGroup`'s `layoutDirection`/`horizAlignment`/`vertAlignment` (sections above) match without
+  stripping whitespace, which wasn't probed.
+
+Regressions: `PosterLoadDisplayMode.test.js`, `LayoutDirection.test.js`, `poster-display-mode-app` in
+`test/cli/cli-scenegraph.test.js`.
 
 ## Assigning `invalid` to a field — resolved BEFORE the node's `setValue`
 

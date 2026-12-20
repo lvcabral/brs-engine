@@ -139,9 +139,7 @@ describe("LayoutGroup layoutDirection matches device enum behavior", () => {
     });
 
     test("fields supplied at construction are canonicalized too", () => {
-        // The constructor's initializedFields path bypasses setValue (Node writes those straight
-        // into the field map), and it is how cross-thread deserialization and createFlatNode
-        // rebuild a node — so a Task-side copy must report the same value as the render thread.
+        // The constructor's initializedFields path bypasses setValue but writes the same Field.
         const layout = new LayoutGroup([member("layoutDirection", "Horiz")]);
         expect(layout.getValueJS("layoutDirection")).toBe("horiz");
 

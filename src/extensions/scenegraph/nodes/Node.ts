@@ -2728,7 +2728,13 @@ export class Node extends RoSGNode implements BrsValue {
             const fieldType = FieldKind.fromBrsType(field.value);
             if (fieldType) {
                 const fieldName = field.name.value;
-                this.fields.set(fieldName.toLowerCase(), new Field(fieldName, field.value, fieldType, false));
+                // A built-in field keeps its Field, with its flags and normalizer.
+                const existing = this.resolveField(fieldName.toLowerCase());
+                if (existing?.canAcceptValue(field.value)) {
+                    existing.setValue(field.value, false);
+                } else {
+                    this.fields.set(fieldName.toLowerCase(), new Field(fieldName, field.value, fieldType, false));
+                }
             }
         }
     }
