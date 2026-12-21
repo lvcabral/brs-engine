@@ -318,6 +318,21 @@ export function parseFieldString(text: string): number | boolean | undefined {
 }
 
 /**
+ * The whole number a string written to a longinteger field starts with, spelled for `Int64.fromString`, which
+ * keeps all 64 bits: a hex number wraps, as for an integer field.
+ * @param text String the app wrote.
+ * @returns Undefined when the string doesn't start with a whole number (`parseFieldString` reads it then).
+ */
+export function parseFieldLong(text: string): string | undefined {
+    const hex = leadingHex.exec(text);
+    if (hex) {
+        return `&h${hex[1]}`;
+    }
+    const decimal = leadingDecimal.exec(text);
+    return decimal && /^[+-]?\d+$/.test(decimal[0]) ? decimal[0].replace(/^\+/, "") : undefined;
+}
+
+/**
  * Converts a string representation of a number to a Long value.
  * @param strNumber String representation of the number
  * @returns Long value or undefined if conversion fails

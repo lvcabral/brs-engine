@@ -91,10 +91,10 @@ export class ScrollableText extends Group {
         if (fieldName === "focusedchild") {
             // Track focus state: focusedChild is set to `this` when focused, BrsInvalid when unfocused
             this.focused = !isInvalid(value) && value !== null && value !== undefined;
-        } else if (fieldName === "scrollbartrackbitmapuri") {
+        } else if (fieldName === "scrollbartrackbitmapuri" && this.canAcceptValue(fieldName, value)) {
             const uri = isBrsString(value) ? value.getValue() : "";
             this.customTrackBitmap = uri ? this.loadBitmap(uri) : undefined;
-        } else if (fieldName === "scrollbarthumbbitmapuri") {
+        } else if (fieldName === "scrollbarthumbbitmapuri" && this.canAcceptValue(fieldName, value)) {
             const uri = isBrsString(value) ? value.getValue() : "";
             this.customThumbBitmap = uri ? this.loadBitmap(uri) : undefined;
         }

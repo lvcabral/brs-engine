@@ -9,6 +9,8 @@ import {
     FlexObject,
     getTextureManager,
     isBoxable,
+    isAnyNumber,
+    isBrsBoolean,
     isBrsString,
     isInvalid,
     isUnboxable,
@@ -364,6 +366,19 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
+     * The value a `setValue` override acts on: for a number or boolean field, what the write stores, converted
+     * from the type the app wrote; otherwise `value` itself.
+     * @param fieldName Name of the field written.
+     * @param value Value the app wrote.
+     */
+    protected scalarValueOf(fieldName: string, value: BrsType): BrsType {
+        if (!isBrsString(value) && !isBrsBoolean(value) && !isAnyNumber(value)) {
+            return value;
+        }
+        return this.resolveField(fieldName.toLowerCase())?.scalarValueFor(value) ?? value;
+    }
+
+    /**
      * Reads a string written to a field whose type has a literal form (`"[1, 2]"` for a `vector2d`, `"{}"` for an
      * `assocarray`, `"font:..."` for a `font`). Any other value, or a string that is not such a literal, comes back
      * as it is, so a string is rejected as a type mismatch. The types that read a number from a string do that in
@@ -377,10 +392,10 @@ export class Node extends RoSGNode implements BrsValue {
         if (!isBrsString(value) || Field.readsStrings(type) || FieldKind.holdsString(type)) {
             return value;
         }
-        const current = field.getValue();
-        const parsed = getBrsValueFromFieldType(type, value.getValue(), current);
-        // A literal that doesn't parse gives back the current value, or invalid for an `assocarray`.
-        const failed = parsed === current || (isInvalid(parsed) && type !== FieldKind.Font);
+        // A literal that doesn't parse gives back the fallback, or invalid for an `assocarray`.
+        const unread = new RoArray([]);
+        const parsed = getBrsValueFromFieldType(type, value.getValue(), unread);
+        const failed = parsed === unread || (isInvalid(parsed) && type !== FieldKind.Font);
         return failed ? value : parsed;
     }
 

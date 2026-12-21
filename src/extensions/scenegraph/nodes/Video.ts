@@ -254,6 +254,7 @@ export class Video extends Group {
 
     setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind) {
         const fieldName = index.toLowerCase();
+        value = this.scalarValueOf(fieldName, value);
 
         if (fieldName === "control" && isBrsString(value)) {
             const validControl = ["play", "pause", "resume", "stop", "replay", "prebuffer", "skipcontent"];

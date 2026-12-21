@@ -65,6 +65,7 @@ export class TargetGroup extends Group {
 
     setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind) {
         const fieldName = index.toLowerCase();
+        value = this.scalarValueOf(fieldName, value);
         if (fieldName === "content" && value instanceof ContentNode) {
             super.setValue(index, value, alwaysNotify, kind);
             this.itemComps.length = 0;

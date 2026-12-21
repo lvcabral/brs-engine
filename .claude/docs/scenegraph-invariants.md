@@ -580,8 +580,16 @@ same value; what differs is the report:
   to the current value, which hides the mismatch.
 - Numbers and booleans convert by the field's **declared type** (`Field.acceptsScalar`), not by the type of the value
   it holds: `time` and `color` reject longinteger and boolean, `uri` rejects both.
-- A node that reacts to a field before `super.setValue` validates it (`Poster.uri`) must check `canAcceptValue` first,
-  or a rejected write still changes the node.
+- A node that reacts to a field before `super.setValue` validates it (`Poster.uri`, `SoundEffect.uri`, `Font.uri`,
+  `ScrollableText`'s scrollbar uris) must check `canAcceptValue` first, or a rejected write still changes the node.
+- A `setValue` override that acts on a number or boolean field (`Video.mute`, `ArrayGrid.jumpToItem`,
+  `TargetGroup.wrap`, …) first takes `this.scalarValueOf(fieldName, value)`, the value the field will store. Testing
+  the raw value's type (`isBrsBoolean`) misses a converted write: `mute = 1` stores true but never mutes.
+- A string that reaches `convertValue` without validation (`append`) and doesn't parse keeps the field's value; it
+  must never be stored as a string in a typed field. A `longinteger` string is built with `Int64.fromString` (all 64
+  bits): an `Int64` made from this bundle's `Long` fails the engine's `instanceof Long` and loses precision.
+- Detect a literal that doesn't parse with a fresh fallback passed to `getBrsValueFromFieldType`, never by comparing
+  with the current value: a field holding `invalid` gets back `[]`, which looks like a parse.
 
 Regression: `test/extensions/scenegraph/FieldCoercion.test.js`.
 

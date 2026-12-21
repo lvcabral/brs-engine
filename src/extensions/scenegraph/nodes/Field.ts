@@ -16,6 +16,7 @@ import {
     isBrsBoolean,
     isBrsString,
     isInvalid,
+    isUnboxable,
     RoArray,
     RoAssociativeArray,
     RoFloat,
@@ -36,7 +37,7 @@ import { RoSGNodeEvent } from "../events/RoSGNodeEvent";
 import { getBrsValueFromFieldType, getValueKindFromFieldType } from "../factory/NodeFactory";
 import { fromAssociativeArray, toAssociativeArray, jsValueOf } from "../factory/Serializer";
 import { BrsCallback, FieldKind, isContentNode, isFont } from "../SGTypes";
-import { convertHexColor, parseFieldString } from "../SGUtil";
+import { convertHexColor, parseFieldLong, parseFieldString } from "../SGUtil";
 
 /** A number that becomes an roFloat element of a float field. */
 type FloatSource = BrsNumber | BoxedNumber | number;
@@ -171,6 +172,16 @@ const ScalarKinds: ReadonlySet<FieldKind> = new Set([
     FieldKind.FloatArray,
     FieldKind.BoolArray,
     FieldKind.StringArray,
+]);
+
+/** The number and boolean types, whose value a node acts on (see `Field.scalarValueFor`). */
+const NumberBooleanKinds: ReadonlySet<FieldKind> = new Set([
+    FieldKind.Int32,
+    FieldKind.Int64,
+    FieldKind.Float,
+    FieldKind.Double,
+    FieldKind.Time,
+    FieldKind.Boolean,
 ]);
 
 /** A hex number in a string written to an integer field, which wraps to 32 bits instead of clamping. */
@@ -690,6 +701,19 @@ export class Field {
     }
 
     /**
+     * The value a write of `value` stores in a field of a number or boolean type, unboxed: what a node acts on,
+     * so a write of another type it converts (`mute = 1`) works as the typed one.
+     * @returns Undefined for a field of another type, or a value it rejects.
+     */
+    scalarValueFor(value: BrsType): BrsType | undefined {
+        if (!NumberBooleanKinds.has(this.type) || isInvalid(value) || !this.canAcceptValue(value)) {
+            return undefined;
+        }
+        const stored = this.convertValue(value);
+        return isUnboxable(stored) ? stored.unbox() : stored;
+    }
+
+    /**
      * Whether this field takes a number or boolean, by its declared type. DEVICE-MEASURED, `field-coercion-probe`:
      * numbers and booleans convert to each other, `time` and `color` take no longinteger or boolean, and `uri`
      * takes neither.
@@ -716,8 +740,10 @@ export class Field {
      */
     private fromString(text: string): BrsType | undefined {
         if (ArrayKinds.has(this.type) && text.startsWith("[")) {
-            const array = getBrsValueFromFieldType(this.type, text, this.value);
-            return array instanceof RoArray && array !== this.value ? array : undefined;
+            // The parser hands back the fallback it was given for a literal it can't read.
+            const unread = new RoArray([]);
+            const array = getBrsValueFromFieldType(this.type, text, unread);
+            return array instanceof RoArray && array !== unread ? array : undefined;
         }
         const parsed = parseFieldString(text);
         if (this.type === FieldKind.Uri) {
@@ -731,8 +757,10 @@ export class Field {
         switch (this.type) {
             case FieldKind.Int32:
                 return new Int32(hexStart.test(text) ? Math.trunc(number) | 0 : number);
-            case FieldKind.Int64:
-                return new Int64(number);
+            case FieldKind.Int64: {
+                const whole = parseFieldLong(text);
+                return whole === undefined ? new Int64(number) : Int64.fromString(whole);
+            }
             case FieldKind.Float:
                 return new Float(number);
             case FieldKind.Double:
@@ -926,7 +954,10 @@ export class Field {
             }
         }
         if (isBrsString(value) && StringReadingKinds.has(this.type)) {
-            value = this.fromString(value.getValue()) ?? value;
+            // A string it can't read keeps the field's value (a new field takes its type's default): only
+            // writes that skip `canAcceptValue` get here with one.
+            const read = this.fromString(value.getValue());
+            value = read ?? (value === this.value ? getBrsValueFromFieldType(this.type) : this.value);
         } else if (this.type === FieldKind.Time && isAnyNumber(value)) {
             // A negative float or double is 0 (an integer wraps on a device: not replicated).
             const unboxed = isBoxedNumber(value) ? value.unbox() : value;

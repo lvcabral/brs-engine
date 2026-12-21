@@ -272,6 +272,36 @@ describe("a value of another type written to a SceneGraph field", () => {
         });
     });
 
+    describe("all 64 bits of a longinteger string", () => {
+        test.each([
+            ["9007199254740993", "9007199254740993"],
+            ["-9223372036854775808", "-9223372036854775808"],
+            ["0xFFFFFFFFFFFFFFFF", "-1"],
+            ["-12abc", "-12"],
+            ["1.5", "1"],
+            ["true", "1"],
+        ])("reads %j as %s", (text, expected) => {
+            const node = nodeWith("longinteger", new Int64(0));
+            expect(call(node, "setfield", str("f"), str(text)).toBoolean()).toBe(true);
+            expect(node.getValue("f").unbox().getValue().toString()).toBe(expected);
+        });
+    });
+
+    test.each(["[abc]", "[1,", "[1]]"])("a field holding invalid rejects the malformed literal %j", (text) => {
+        const node = nodeWith("array", core.BrsInvalid.Instance);
+        expect(core.isInvalid(node.getValue("f"))).toBe(true);
+        expect(call(node, "setfield", str("f"), str(text)).toBoolean()).toBe(false);
+        expect(core.isInvalid(node.getValue("f"))).toBe(true);
+    });
+
+    test("a write that skips validation keeps the value for a string the field can't read", () => {
+        const node = nodeWith("boolean", BrsBoolean.True);
+        call(node, "append", new RoAssociativeArray([{ name: str("f"), value: str("no") }]));
+        expect(node.getValueJS("f")).toBe(true);
+        call(node, "append", new RoAssociativeArray([{ name: str("f"), value: str("false") }]));
+        expect(node.getValueJS("f")).toBe(false);
+    });
+
     describe("type mismatch reporting by write path", () => {
         test("node.f = x and setField log it; setFields and update don't, and setFields returns true", () => {
             const node = nodeWith("integer", new Int32(5));
@@ -373,5 +403,82 @@ describe("Poster.uri cleared", () => {
         expect(poster.getValueJS("uri")).toBe(image);
         expect(poster.getValueJS("loadStatus")).toBe("ready");
         expect(poster.getValueJS("bitmapWidth")).toBe(width);
+    });
+});
+
+describe("a node acts on the value its field stores", () => {
+    beforeAll(() => {
+        const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
+        BrsDevice.fileSystem.setup(commonZip.buffer, new ArrayBuffer(1024 * 1024), new ArrayBuffer(1024 * 1024));
+    });
+
+    test.each([
+        [str("2"), 2],
+        [BrsBoolean.True, 1],
+        [new Float(3.7), 3],
+    ])("a list jumps to the item a %s write stores", (value, expected) => {
+        const content = SGNodeFactory.createNode("ContentNode");
+        for (let i = 0; i < 8; i++) {
+            content.appendChildToParent(SGNodeFactory.createNode("ContentNode"));
+        }
+        const list = SGNodeFactory.createNode("LabelList");
+        list.set(str("content"), content);
+        list.set(str("jumpToItem"), value);
+        expect(list.getValueJS("jumpToItem")).toBe(expected);
+        expect(list.getValueJS("itemFocused")).toBe(expected);
+    });
+
+    test("a TargetGroup wraps on a wrap write of a number or string", () => {
+        const group = SGNodeFactory.createNode("TargetGroup");
+        group.set(str("wrap"), new Int32(1));
+        expect(group.wrap).toBe(true);
+        group.set(str("wrap"), str("false"));
+        expect(group.wrap).toBe(false);
+    });
+
+    test("a Poster notifies bitmapWidth and bitmapHeight when a cleared uri fails", () => {
+        const poster = SGNodeFactory.createNode("Poster");
+        poster.set(str("uri"), str("common:/images/icon_options.png"));
+        expect(poster.getValueJS("bitmapWidth")).toBeGreaterThan(0);
+        const port = new RoMessagePort();
+        const sizes = [];
+        port.pushMessage = (event) => sizes.push(event.fieldValue.getValue());
+        const fakeInterpreter = { environment: {}, inSubEnv: () => {} };
+        poster.addObserver(fakeInterpreter, "unscoped", str("bitmapWidth"), port);
+        poster.addObserver(fakeInterpreter, "unscoped", str("bitmapHeight"), port);
+        poster.set(str("uri"), str(""));
+        expect(sizes).toEqual([0, 0]);
+        // A Poster without a size before doesn't notify one.
+        poster.set(str("uri"), str("common:/images/missing.png"));
+        expect(sizes).toEqual([0, 0]);
+    });
+
+    describe("a uri the field rejects changes nothing", () => {
+        test("SoundEffect", () => {
+            const sfx = SGNodeFactory.createNode("SoundEffect");
+            const setUri = vi.spyOn(sfx, "setUri");
+            sfx.set(str("uri"), str("1.wav"));
+            expect(setUri).not.toHaveBeenCalled();
+            sfx.set(str("uri"), str("pkg:/sounds/a.wav"));
+            expect(setUri).toHaveBeenCalledTimes(1);
+        });
+
+        test("Font", () => {
+            const font = SGNodeFactory.createNode("Font");
+            const register = vi.spyOn(font.fontRegistry, "registerFont").mockImplementation(() => {});
+            font.set(str("uri"), str("1.ttf"));
+            expect(register).not.toHaveBeenCalled();
+            expect(font.getValueJS("uri")).toBe("");
+        });
+
+        test("ScrollableText", () => {
+            const text = SGNodeFactory.createNode("ScrollableText");
+            text.set(str("scrollbarTrackBitmapUri"), str("common:/images/icon_options.png"));
+            const track = text.customTrackBitmap;
+            expect(track?.isValid()).toBe(true);
+            text.set(str("scrollbarTrackBitmapUri"), str("1.png"));
+            text.set(str("scrollbarTrackBitmapUri"), core.BrsInvalid.Instance);
+            expect(text.customTrackBitmap).toBe(track);
+        });
     });
 });
