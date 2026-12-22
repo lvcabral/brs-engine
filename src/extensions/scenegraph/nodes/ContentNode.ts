@@ -164,7 +164,7 @@ export class ContentNode extends Node {
     /** @override — registers the base node methods, then overrides the AA-style introspection ones. */
     protected buildMethods() {
         super.buildMethods();
-        this.overrideMethods([this.count, this.keys, this.items, this.hasField]);
+        this.overrideMethods([this.count, this.keys, this.items, this.hasField, this.doesExist]);
     }
 
     private getVisibleFields() {
@@ -395,17 +395,39 @@ export class ContentNode extends Node {
                 if (remote !== undefined) {
                     return remote;
                 }
-                // resolveField materializes a not-yet-touched hidden default from the class spec, so a
-                // ContentNode metadata field (e.g. "title") reports as present and becomes visible.
-                const field = this.resolveField(fieldname.value.toLowerCase());
-                if (field) {
-                    field.setHidden(false);
-                    return BrsBoolean.True;
-                } else {
-                    return BrsBoolean.False;
-                }
+                return BrsBoolean.from(this.exposeField(fieldname.getValue()));
             },
         });
+    }
+
+    /**
+     * @override
+     * Returns true if the field exists. Marks the field as not hidden.
+     */
+    protected get doesExist(): Callable {
+        return new Callable("doesExist", {
+            signature: {
+                args: [new StdlibArgument("str", ValueKind.String)],
+                returns: ValueKind.Boolean,
+            },
+            impl: (interpreter: Interpreter, str: BrsString) => {
+                const remote = this.rendezvousCall(interpreter, "doesExist", [str]);
+                if (remote !== undefined) {
+                    return remote;
+                }
+                return BrsBoolean.from(this.exposeField(str.getValue()));
+            },
+        });
+    }
+
+    /**
+     * Whether the node has the field. resolveField materializes a not-yet-touched hidden default from the class
+     * spec, so a metadata field (e.g. "title") reports as present and becomes visible.
+     */
+    private exposeField(fieldName: string): boolean {
+        const field = this.resolveField(fieldName.toLowerCase());
+        field?.setHidden(false);
+        return field !== undefined;
     }
 
     /**

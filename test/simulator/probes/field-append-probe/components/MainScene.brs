@@ -2,6 +2,11 @@
 ' values of every kind on a field of every type. Starts after 6s so the console can reconnect after the launch.
 '   PROBE|po|<case>|event|<field>=<value> now=<bitmapWidth>x<bitmapHeight> <loadStatus>
 '   PROBE|ad|<append or addFields>|<argument>|<field>|<value> <type>|<field type>
+'   PROBE|bi|<append or addFields>|<node>.<field>|<before>|<value written>|ret=<returned>|<value after>|n=<observer calls>
+'   PROBE|un|<append or addFields>|<node>.<field>|<value written>|<value after>
+'   PROBE|to|<append or addFields>|<access before>|<title after writing "new">
+'   PROBE|ot|<append or addFields>|<field>|<value written>|<value after> <type after>|<field type>
+'   PROBE|li|<list>|<field of a drawn item>|<value after addFields>
 '   PROBE|ap|<field type>|<way>|<value written>|<value after> <type after>|n=<observer calls>
 sub init()
     m.stage = m.top.findNode("stage")
@@ -51,7 +56,11 @@ sub onTick()
             sweep(m.types[p])
         else if p = m.types.count()
             extras()
-        else if p > m.types.count()
+        else if p = m.types.count() + 1
+            showLists()
+        else if p = m.types.count() + 10
+            addToLists()
+        else if p > m.types.count() + 10
             m.ticker.control = "stop"
             print "PROBE|done"
         end if
@@ -131,6 +140,10 @@ sub extras()
     for each way in ["append", "addFields"]
         added(way, "AA")
         added(way, "node")
+        existing(way)
+        untouched(way)
+        touched(way)
+        otherTypes(way)
     end for
 end sub
 
@@ -185,6 +198,166 @@ sub added(way as string, from as string)
         if from = "node" then source.F2 = 9
         print "PROBE|ad|"; way; "|"; from; "|equal write n="; equal; "|after source write "; show(node.F2)
     end if
+end sub
+
+' `append` and `addFields` on fields a node has by its type: a ContentNode's metadata (never written, or written
+' before), other built-in nodes, a component's interface, and `m.global`.
+sub existing(way as string)
+    cases = [["ContentNode", "title", "new", invalid], ["ContentNode", "title", "new", "old"], ["ContentNode", "TITLE", "new", invalid], ["ContentNode", "HDPosterUrl", "pkg:/new.png", invalid], ["ContentNode", "url", "http://new", invalid], ["ContentNode", "url", "http://new", "http://old"], ["ContentNode", "length", 7, invalid], ["ContentNode", "length", "abc", invalid], ["ContentNode", "actors", ["a"], invalid], ["ContentNode", "live", true, invalid], ["ContentNode", "code", "c", invalid], ["ContentNode", "id", "new", invalid], ["ContentNode", "id", "new", "old"], ["Label", "text", "new", invalid], ["Label", "text", "new", "old"], ["Label", "visible", false, invalid], ["Poster", "uri", "pkg:/images/poster.png", invalid], ["Timer", "duration", 5, invalid], ["Declared", "plain", "new", invalid], ["Declared", "plain", "new", "old"], ["Declared", "count", 7, invalid], ["DeclaredContent", "title", "new", invalid], ["DeclaredContent", "extra", "new", invalid], ["global", "g1", "new", invalid], ["global", "g1", "newer", invalid]]
+    for each c in cases
+        name = c[1]
+        if c[0] = "global"
+            node = m.global
+            name += way
+        else
+            node = CreateObject("roSGNode", c[0])
+        end if
+        if c[3] <> invalid then node[name] = c[3]
+        had = node.hasField(name)
+        listed = node.keys()
+        inKeys = false
+        for each k in listed
+            if LCase(k) = LCase(name) then inKeys = true
+        end for
+        before = node[name]
+        m.fires = 0
+        node.observeField(name, "onFire")
+        fields = {}
+        fields[name] = c[2]
+        ret = "-"
+        if way = "append"
+            node.append(fields)
+        else
+            ret = show(node.addFields(fields))
+        end if
+        print "PROBE|bi|"; way; "|"; c[0]; "."; name; "|before "; show(before); " hasField="; had; " inKeys="; inKeys; "|"; show(c[2]); "|ret="; ret; "|"; show(node[name]); "|n="; m.fires
+    end for
+end sub
+
+' The same on nodes whose fields nothing read or wrote before.
+sub untouched(way as string)
+    for each c in [["ContentNode", { title: "new", HDPosterUrl: "pkg:/new.png", url: "http://new", length: 7, live: true, actors: ["a"], id: "new", code: "c" }], ["DeclaredContent", { title: "new", extra: "new", code: "c" }], ["Declared", { plain: "new", count: 7, visible: false }], ["Label", { text: "new", visible: false }]]
+        node = CreateObject("roSGNode", c[0])
+        if way = "append"
+            node.append(c[1])
+        else
+            node.addFields(c[1])
+        end if
+        for each item in c[1].items()
+            print "PROBE|un|"; way; "|"; c[0]; "."; item.key; "|"; show(item.value); "|"; show(node[item.key])
+        end for
+    end for
+end sub
+
+' What makes a ContentNode's metadata field count as one the node has: does the same write after each access.
+sub touched(way as string)
+    for each touch in ["none", "hasField", "hasField other", "keys", "count", "items", "doesExist", "getFields", "getFieldTypes", "getField", "read", "read other", "observeField", "write", "write same", "setField", "setFields", "update", "addField", "threadInfo", "appendChild", "clone", "second add"]
+        node = CreateObject("roSGNode", "ContentNode")
+        err = ""
+        try
+            if touch = "hasField"
+                x = node.hasField("title")
+            else if touch = "hasField other"
+                x = node.hasField("url")
+            else if touch = "keys"
+                x = node.keys()
+            else if touch = "count"
+                x = node.count()
+            else if touch = "items"
+                x = node.items()
+            else if touch = "doesExist"
+                x = node.doesExist("title")
+                y = node.doesExist("title")
+                z = CreateObject("roSGNode", "ContentNode").doesExist("noSuchField")
+                err = "|returned " + show(x) + ", then " + show(y) + ", unknown " + show(z)
+            else if touch = "getFields"
+                x = node.getFields()
+            else if touch = "getFieldTypes"
+                x = node.getFieldTypes()
+            else if touch = "getField"
+                x = node.getField("title")
+            else if touch = "read"
+                x = node.title
+            else if touch = "read other"
+                x = node.url
+            else if touch = "observeField"
+                node.observeField("title", "onFire")
+            else if touch = "write"
+                node.title = "old"
+            else if touch = "write same"
+                node.title = ""
+            else if touch = "setField"
+                node.setField("title", "old")
+            else if touch = "setFields"
+                node.setFields({ title: "old" })
+            else if touch = "update"
+                node.update({ title: "old" })
+            else if touch = "addField"
+                node.addField("title", "string", false)
+            else if touch = "threadInfo"
+                x = node.threadInfo()
+            else if touch = "appendChild"
+                CreateObject("roSGNode", "ContentNode").appendChild(node)
+            else if touch = "clone"
+                node = node.clone(true)
+            else if touch = "second add"
+                node.addFields({ title: "old" })
+            end if
+        catch e
+            err = "|error=" + e.message
+        end try
+        if way = "append"
+            node.append({ title: "new" })
+        else
+            node.addFields({ title: "new" })
+        end if
+        print "PROBE|to|"; way; "|"; touch; "|"; show(node.title); err
+    end for
+end sub
+
+' Values of another type written to metadata fields nothing accessed before.
+sub otherTypes(way as string)
+    for each c in [["title", 5], ["title", true], ["title", ["a"]], ["title", { a: 1 }], ["length", "abc"], ["length", "7"], ["length", 7.5], ["live", "true"], ["live", 1], ["actors", "x"], ["id", 5], ["title", invalid]]
+        node = CreateObject("roSGNode", "ContentNode")
+        fields = {}
+        fields[c[0]] = c[1]
+        if way = "append"
+            node.append(fields)
+        else
+            node.addFields(fields)
+        end if
+        print "PROBE|ot|"; way; "|"; c[0]; "|"; show(c[1]); "|"; show(node[c[0]]); " "; type(node[c[0]]); "|"; show(node.getFieldTypes()[c[0]])
+    end for
+end sub
+
+' Whether the nodes that draw a ContentNode make its unset metadata count as fields it has.
+sub showLists()
+    m.lists = {}
+    for each kind in ["LabelList", "PosterGrid", "MarkupGrid", "RowList"]
+        list = m.stage.createChild(kind)
+        list.itemSize = [200, 60]
+        if kind = "MarkupGrid" or kind = "RowList" then list.itemComponentName = "Item"
+        if kind = "RowList"
+            list.numRows = 1
+            list.rowItemSize = [[100, 60]]
+        end if
+        content = CreateObject("roSGNode", "ContentNode")
+        item = content.createChild("ContentNode")
+        if kind = "RowList" then item = item.createChild("ContentNode")
+        list.content = content
+        m.lists[kind] = item
+    end for
+end sub
+
+sub addToLists()
+    for each kind in ["LabelList", "PosterGrid", "MarkupGrid", "RowList"]
+        item = m.lists[kind]
+        values = { title: "new", hdPosterUrl: "pkg:/images/poster.png", hdGridPosterUrl: "pkg:/images/poster.png", shortDescriptionLine1: "new", hdListItemIconUrl: "pkg:/images/poster.png", description: "new" }
+        item.addFields(values)
+        for each v in values.items()
+            print "PROBE|li|"; kind; "|"; v.key; "|"; show(item[v.key])
+        end for
+    end for
 end sub
 
 function show(value as dynamic) as string

@@ -361,6 +361,16 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
+     * Whether `addFields` and `append` find the field on the node, and so leave it alone. A `hidden` default (a
+     * ContentNode's metadata) doesn't count until the app names it: reads, writes, observes or asks for it.
+     * DEVICE-MEASURED, `field-append-probe`.
+     * @param fieldName Name of the field to test.
+     */
+    private hasExposedField(fieldName: string): boolean {
+        return this.fields.get(fieldName.toLowerCase())?.isHidden() === false;
+    }
+
+    /**
      * Validates whether the specified field can accept the supplied value.
      * @param fieldName Field to validate against.
      * @param value BrightScript value candidate.
@@ -528,7 +538,8 @@ export class Node extends RoSGNode implements BrsValue {
      */
     getValue(fieldName: string) {
         const field = this.resolveField(fieldName.toLowerCase());
-        return field ? field.getValue() : BrsInvalid.Instance;
+        // The engine's own read, so it doesn't un-hide the field: only an app's access does (see `get`).
+        return field ? field.getValue(false) : BrsInvalid.Instance;
     }
 
     /**
@@ -538,7 +549,7 @@ export class Node extends RoSGNode implements BrsValue {
      */
     getValueJS(fieldName: string) {
         const field = this.resolveField(fieldName.toLowerCase());
-        const value = field?.getValue();
+        const value = field?.getValue(false);
         return field && value ? jsValueOf(value) : undefined;
     }
 
@@ -801,7 +812,10 @@ export class Node extends RoSGNode implements BrsValue {
         let defaultValue = getBrsValueFromFieldType(type);
         let fieldKind = FieldKind.fromString(type);
 
-        if (defaultValue !== Uninitialized.Instance && !this.hasNodeField(fieldName.toLowerCase())) {
+        if (this.hasNodeField(fieldName)) {
+            // Asking for a hidden default makes it one the node has (field-append-probe).
+            this.resolveField(fieldName.toLowerCase())?.setHidden(false);
+        } else if (defaultValue !== Uninitialized.Instance) {
             if (silent) {
                 this.setValueSilent(fieldName, defaultValue, undefined, fieldKind);
             } else {
@@ -826,14 +840,14 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
-     * Adds the fields of an associative array the node doesn't have. The ones it has keep their value, and a
-     * node adds nothing. DEVICE-MEASURED, `field-append-probe`.
+     * Adds the fields of an associative array the node doesn't have (see `hasExposedField`). The ones it has keep
+     * their value, and a node adds nothing. DEVICE-MEASURED, `field-append-probe`.
      * @param fieldsToAppend Data source.
      */
     protected appendNodeFields(fieldsToAppend: BrsType) {
         if (fieldsToAppend instanceof RoAssociativeArray) {
             for (const [key, value] of fieldsToAppend.elements) {
-                if (!this.hasNodeField(key)) {
+                if (!this.hasExposedField(key)) {
                     this.setValueSilent(key, value);
                 }
             }
@@ -843,13 +857,14 @@ export class Node extends RoSGNode implements BrsValue {
     /**
      * Sets one or more fields from an associative array.
      * @param fieldsToSet Data source.
-     * @param addFields If true, missing fields are created.
+     * @param addFields If true, only adds the fields the node doesn't have (see `hasExposedField`); otherwise only
+     *        writes the ones it has.
      * @param silent When true the fields are set without notifying observers or rendezvousing
      *        (used to mirror fields already added authoritatively on the owning thread).
      */
     protected setNodeFields(fieldsToSet: RoAssociativeArray, addFields: boolean, silent = false) {
         for (const [key, value] of fieldsToSet.elements) {
-            if (addFields || (!addFields && this.hasNodeField(key.toLowerCase()))) {
+            if (addFields ? !this.hasExposedField(key) : this.hasNodeField(key)) {
                 if (silent) {
                     this.setValueSilent(key, value);
                 } else {

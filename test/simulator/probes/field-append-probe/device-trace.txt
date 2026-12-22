@@ -67,7 +67,7 @@ PROBE|po|failed-empty|event|uri="" now= 0 x 0  "failed"
 PROBE|po|failed-empty|same step|"" "failed" bitmap= 0 x 0 
 PROBE|po|failed-empty|later|"" "failed" bitmap= 0 x 0 
 PROBE|po|loaded-rejected|write|"1.png"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/MainScene.brs(43)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/MainScene.brs(48)
 PROBE|po|loaded-rejected|same step|"pkg:/images/poster.png" "ready" bitmap= 66.6667 x 40 
 PROBE|po|loaded-rejected|later|"pkg:/images/poster.png" "ready" bitmap= 66.6667 x 40 
 PROBE|ap|integer|append|"1"|5 roInt|n= 0
@@ -1381,6 +1381,82 @@ PROBE|ad|append|node|map|not added
 PROBE|ad|append|node|child|not added
 PROBE|ad|append|node|none|not added
 PROBE|ad|append|node|color|not added
+PROBE|bi|append|ContentNode.title|before "" hasField=true inKeys=true|"new"|ret=-|""|n= 0
+PROBE|bi|append|ContentNode.title|before "old" hasField=true inKeys=true|"new"|ret=-|"old"|n= 0
+PROBE|bi|append|ContentNode.TITLE|before "" hasField=true inKeys=true|"new"|ret=-|""|n= 0
+PROBE|bi|append|ContentNode.HDPosterUrl|before "" hasField=true inKeys=true|"pkg:/new.png"|ret=-|""|n= 0
+PROBE|bi|append|ContentNode.url|before "" hasField=true inKeys=true|"http://new"|ret=-|""|n= 0
+PROBE|bi|append|ContentNode.url|before "http://old" hasField=true inKeys=true|"http://new"|ret=-|"http://old"|n= 0
+PROBE|bi|append|ContentNode.length|before 0 hasField=true inKeys=true|7|ret=-|0|n= 0
+PROBE|bi|append|ContentNode.length|before 0 hasField=true inKeys=true|"abc"|ret=-|0|n= 0
+PROBE|bi|append|ContentNode.actors|before [] hasField=true inKeys=true|["a"]|ret=-|[]|n= 0
+PROBE|bi|append|ContentNode.live|before false hasField=true inKeys=true|true|ret=-|false|n= 0
+PROBE|bi|append|ContentNode.code|before invalid hasField=false inKeys=false|"c"|ret=-|"c"|n= 0
+PROBE|bi|append|ContentNode.id|before "" hasField=true inKeys=true|"new"|ret=-|""|n= 0
+PROBE|bi|append|ContentNode.id|before "old" hasField=true inKeys=true|"new"|ret=-|"old"|n= 0
+PROBE|bi|append|Label.text|before "" hasField=true inKeys=true|"new"|ret=-|""|n= 0
+PROBE|bi|append|Label.text|before "old" hasField=true inKeys=true|"new"|ret=-|"old"|n= 0
+PROBE|bi|append|Label.visible|before true hasField=true inKeys=true|false|ret=-|true|n= 0
+PROBE|bi|append|Poster.uri|before "" hasField=true inKeys=true|"pkg:/images/poster.png"|ret=-|""|n= 0
+PROBE|bi|append|Timer.duration|before 1 hasField=true inKeys=true|5|ret=-|1|n= 0
+PROBE|bi|append|Declared.plain|before "" hasField=true inKeys=true|"new"|ret=-|""|n= 0
+PROBE|bi|append|Declared.plain|before "old" hasField=true inKeys=true|"new"|ret=-|"old"|n= 0
+PROBE|bi|append|Declared.count|before 3 hasField=true inKeys=true|7|ret=-|3|n= 0
+PROBE|bi|append|DeclaredContent.title|before "" hasField=true inKeys=true|"new"|ret=-|""|n= 0
+PROBE|bi|append|DeclaredContent.extra|before "" hasField=true inKeys=true|"new"|ret=-|""|n= 0
+PROBE|bi|append|global.g1append|before invalid hasField=false inKeys=false|"new"|ret=-|"new"|n= 0
+PROBE|bi|append|global.g1append|before "new" hasField=true inKeys=true|"newer"|ret=-|"new"|n= 0
+PROBE|un|append|ContentNode.actors|["a"]|["a"]
+PROBE|un|append|ContentNode.code|"c"|"c"
+PROBE|un|append|ContentNode.hdposterurl|"pkg:/new.png"|"pkg:/new.png"
+PROBE|un|append|ContentNode.id|"new"|""
+PROBE|un|append|ContentNode.length|7|7
+PROBE|un|append|ContentNode.live|true|true
+PROBE|un|append|ContentNode.title|"new"|"new"
+PROBE|un|append|ContentNode.url|"http://new"|"http://new"
+PROBE|un|append|DeclaredContent.code|"c"|"c"
+PROBE|un|append|DeclaredContent.extra|"new"|""
+PROBE|un|append|DeclaredContent.title|"new"|"new"
+PROBE|un|append|Declared.count|7|3
+PROBE|un|append|Declared.plain|"new"|""
+PROBE|un|append|Declared.visible|false|true
+PROBE|un|append|Label.text|"new"|""
+PROBE|un|append|Label.visible|false|true
+PROBE|to|append|none|"new"
+PROBE|to|append|hasField|""
+PROBE|to|append|hasField other|"new"
+PROBE|to|append|keys|"new"
+PROBE|to|append|count|"new"
+PROBE|to|append|items|"new"
+PROBE|to|append|doesExist|""|returned true, then true, unknown false
+PROBE|to|append|getFields|"new"
+PROBE|to|append|getFieldTypes|"new"
+PROBE|to|append|getField|""
+PROBE|to|append|read|""
+PROBE|to|append|read other|"new"
+PROBE|to|append|observeField|""
+PROBE|to|append|write|"old"
+PROBE|to|append|write same|""
+PROBE|to|append|setField|"old"
+PROBE|to|append|setFields|"old"
+PROBE|to|append|update|"old"
+PROBE|to|append|addField|""
+PROBE|to|append|threadInfo|"new"
+PROBE|to|append|appendChild|"new"
+PROBE|to|append|clone|"new"
+PROBE|to|append|second add|"old"
+PROBE|ot|append|title|5|5 roInt|"integer"
+PROBE|ot|append|title|true|true roBoolean|"boolean"
+PROBE|ot|append|title|["a"]|["a"] roArray|"array"
+PROBE|ot|append|title|{a=1}|{a=1} roAssociativeArray|"associativearray"
+PROBE|ot|append|length|"abc"|"abc" roString|"string"
+PROBE|ot|append|length|"7"|"7" roString|"string"
+PROBE|ot|append|length|7.5|7.5 roFloat|"float"
+PROBE|ot|append|live|"true"|"true" roString|"string"
+PROBE|ot|append|live|1|1 roInt|"integer"
+PROBE|ot|append|actors|"x"|"x" roString|"string"
+PROBE|ot|append|id|5|"" roString|"string"
+PROBE|ot|append|title|invalid|"" roString|"string"
 PROBE|ad|addFields|AA|ret=true|f=true|id=""|n= 0
 PROBE|ad|addFields|AA|F2|7 roInt|"integer"
 PROBE|ad|addFields|AA|text|"x" roString|"string"
@@ -1400,4 +1476,104 @@ PROBE|ad|addFields|node|map|not added
 PROBE|ad|addFields|node|child|not added
 PROBE|ad|addFields|node|none|not added
 PROBE|ad|addFields|node|color|not added
+PROBE|bi|addFields|ContentNode.title|before "" hasField=true inKeys=true|"new"|ret=true|""|n= 0
+PROBE|bi|addFields|ContentNode.title|before "old" hasField=true inKeys=true|"new"|ret=true|"old"|n= 0
+PROBE|bi|addFields|ContentNode.TITLE|before "" hasField=true inKeys=true|"new"|ret=true|""|n= 0
+PROBE|bi|addFields|ContentNode.HDPosterUrl|before "" hasField=true inKeys=true|"pkg:/new.png"|ret=true|""|n= 0
+PROBE|bi|addFields|ContentNode.url|before "" hasField=true inKeys=true|"http://new"|ret=true|""|n= 0
+PROBE|bi|addFields|ContentNode.url|before "http://old" hasField=true inKeys=true|"http://new"|ret=true|"http://old"|n= 0
+PROBE|bi|addFields|ContentNode.length|before 0 hasField=true inKeys=true|7|ret=true|0|n= 0
+PROBE|bi|addFields|ContentNode.length|before 0 hasField=true inKeys=true|"abc"|ret=true|0|n= 0
+PROBE|bi|addFields|ContentNode.actors|before [] hasField=true inKeys=true|["a"]|ret=true|[]|n= 0
+PROBE|bi|addFields|ContentNode.live|before false hasField=true inKeys=true|true|ret=true|false|n= 0
+PROBE|bi|addFields|ContentNode.code|before invalid hasField=false inKeys=false|"c"|ret=true|"c"|n= 0
+PROBE|bi|addFields|ContentNode.id|before "" hasField=true inKeys=true|"new"|ret=true|""|n= 0
+PROBE|bi|addFields|ContentNode.id|before "old" hasField=true inKeys=true|"new"|ret=true|"old"|n= 0
+PROBE|bi|addFields|Label.text|before "" hasField=true inKeys=true|"new"|ret=true|""|n= 0
+PROBE|bi|addFields|Label.text|before "old" hasField=true inKeys=true|"new"|ret=true|"old"|n= 0
+PROBE|bi|addFields|Label.visible|before true hasField=true inKeys=true|false|ret=true|true|n= 0
+PROBE|bi|addFields|Poster.uri|before "" hasField=true inKeys=true|"pkg:/images/poster.png"|ret=true|""|n= 0
+PROBE|bi|addFields|Timer.duration|before 1 hasField=true inKeys=true|5|ret=true|1|n= 0
+PROBE|bi|addFields|Declared.plain|before "" hasField=true inKeys=true|"new"|ret=true|""|n= 0
+PROBE|bi|addFields|Declared.plain|before "old" hasField=true inKeys=true|"new"|ret=true|"old"|n= 0
+PROBE|bi|addFields|Declared.count|before 3 hasField=true inKeys=true|7|ret=true|3|n= 0
+PROBE|bi|addFields|DeclaredContent.title|before "" hasField=true inKeys=true|"new"|ret=true|""|n= 0
+PROBE|bi|addFields|DeclaredContent.extra|before "" hasField=true inKeys=true|"new"|ret=true|""|n= 0
+PROBE|bi|addFields|global.g1addFields|before invalid hasField=false inKeys=false|"new"|ret=true|"new"|n= 0
+PROBE|bi|addFields|global.g1addFields|before "new" hasField=true inKeys=true|"newer"|ret=true|"new"|n= 0
+PROBE|un|addFields|ContentNode.actors|["a"]|["a"]
+PROBE|un|addFields|ContentNode.code|"c"|"c"
+PROBE|un|addFields|ContentNode.hdposterurl|"pkg:/new.png"|"pkg:/new.png"
+PROBE|un|addFields|ContentNode.id|"new"|""
+PROBE|un|addFields|ContentNode.length|7|7
+PROBE|un|addFields|ContentNode.live|true|true
+PROBE|un|addFields|ContentNode.title|"new"|"new"
+PROBE|un|addFields|ContentNode.url|"http://new"|"http://new"
+PROBE|un|addFields|DeclaredContent.code|"c"|"c"
+PROBE|un|addFields|DeclaredContent.extra|"new"|""
+PROBE|un|addFields|DeclaredContent.title|"new"|"new"
+PROBE|un|addFields|Declared.count|7|3
+PROBE|un|addFields|Declared.plain|"new"|""
+PROBE|un|addFields|Declared.visible|false|true
+PROBE|un|addFields|Label.text|"new"|""
+PROBE|un|addFields|Label.visible|false|true
+PROBE|to|addFields|none|"new"
+PROBE|to|addFields|hasField|""
+PROBE|to|addFields|hasField other|"new"
+PROBE|to|addFields|keys|"new"
+PROBE|to|addFields|count|"new"
+PROBE|to|addFields|items|"new"
+PROBE|to|addFields|doesExist|""|returned true, then true, unknown false
+PROBE|to|addFields|getFields|"new"
+PROBE|to|addFields|getFieldTypes|"new"
+PROBE|to|addFields|getField|""
+PROBE|to|addFields|read|""
+PROBE|to|addFields|read other|"new"
+PROBE|to|addFields|observeField|""
+PROBE|to|addFields|write|"old"
+PROBE|to|addFields|write same|""
+PROBE|to|addFields|setField|"old"
+PROBE|to|addFields|setFields|"old"
+PROBE|to|addFields|update|"old"
+PROBE|to|addFields|addField|""
+PROBE|to|addFields|threadInfo|"new"
+PROBE|to|addFields|appendChild|"new"
+PROBE|to|addFields|clone|"new"
+PROBE|to|addFields|second add|"old"
+PROBE|ot|addFields|title|5|5 roInt|"integer"
+PROBE|ot|addFields|title|true|true roBoolean|"boolean"
+PROBE|ot|addFields|title|["a"]|["a"] roArray|"array"
+PROBE|ot|addFields|title|{a=1}|{a=1} roAssociativeArray|"associativearray"
+PROBE|ot|addFields|length|"abc"|"abc" roString|"string"
+PROBE|ot|addFields|length|"7"|"7" roString|"string"
+PROBE|ot|addFields|length|7.5|7.5 roFloat|"float"
+PROBE|ot|addFields|live|"true"|"true" roString|"string"
+PROBE|ot|addFields|live|1|1 roInt|"integer"
+PROBE|ot|addFields|actors|"x"|"x" roString|"string"
+PROBE|ot|addFields|id|5|"" roString|"string"
+PROBE|ot|addFields|title|invalid|"" roString|"string"
+PROBE|li|LabelList|description|"new"
+PROBE|li|LabelList|hdgridposterurl|"pkg:/images/poster.png"
+PROBE|li|LabelList|hdlistitemiconurl|"pkg:/images/poster.png"
+PROBE|li|LabelList|hdposterurl|"pkg:/images/poster.png"
+PROBE|li|LabelList|shortdescriptionline1|"new"
+PROBE|li|LabelList|title|"new"
+PROBE|li|PosterGrid|description|"new"
+PROBE|li|PosterGrid|hdgridposterurl|"pkg:/images/poster.png"
+PROBE|li|PosterGrid|hdlistitemiconurl|"pkg:/images/poster.png"
+PROBE|li|PosterGrid|hdposterurl|"pkg:/images/poster.png"
+PROBE|li|PosterGrid|shortdescriptionline1|"new"
+PROBE|li|PosterGrid|title|"new"
+PROBE|li|MarkupGrid|description|"new"
+PROBE|li|MarkupGrid|hdgridposterurl|"pkg:/images/poster.png"
+PROBE|li|MarkupGrid|hdlistitemiconurl|"pkg:/images/poster.png"
+PROBE|li|MarkupGrid|hdposterurl|"pkg:/images/poster.png"
+PROBE|li|MarkupGrid|shortdescriptionline1|"new"
+PROBE|li|MarkupGrid|title|"new"
+PROBE|li|RowList|description|"new"
+PROBE|li|RowList|hdgridposterurl|"pkg:/images/poster.png"
+PROBE|li|RowList|hdlistitemiconurl|"pkg:/images/poster.png"
+PROBE|li|RowList|hdposterurl|"pkg:/images/poster.png"
+PROBE|li|RowList|shortdescriptionline1|"new"
+PROBE|li|RowList|title|"new"
 PROBE|done

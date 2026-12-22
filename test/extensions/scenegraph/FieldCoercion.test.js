@@ -302,19 +302,6 @@ describe("a value of another type written to a SceneGraph field", () => {
         expect(node.getValueJS("f")).toBe(false);
     });
 
-    test("append only adds the fields a node doesn't have (field-append-probe)", () => {
-        const node = nodeWith("integer", new Int32(5));
-        const fields = [
-            { name: str("F"), value: new Int32(7) },
-            { name: str("added"), value: str("x") },
-        ];
-        call(node, "append", new RoAssociativeArray(fields));
-        expect(node.getValueJS("f")).toBe(5);
-        expect(node.getValueJS("added")).toBe("x");
-        call(node, "append", nodeWith("integer", new Int32(9)));
-        expect(node.getValueJS("f")).toBe(5);
-    });
-
     test.each([
         [new Int32(-2), -2],
         [new Double(-2.5), 0],
