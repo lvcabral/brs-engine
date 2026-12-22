@@ -226,7 +226,6 @@ export class TimeGrid extends ArrayGrid {
 
     setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind) {
         const fieldName = index.toLowerCase();
-        value = this.scalarValueOf(fieldName, value);
         if ((fieldName === "jumptochannel" || fieldName === "animatetochannel") && isNumberComp(value)) {
             super.setValue(index, value, alwaysNotify, kind);
             this.jumpToChannel(jsValueOf(value) as number);

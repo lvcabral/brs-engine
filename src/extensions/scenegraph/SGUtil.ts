@@ -293,6 +293,9 @@ const leadingHex = /^(?:0x|&h|#)([\da-f]+)/i;
 /** Decimal number a device reads at the start of a string written to a numeric field. */
 const leadingDecimal = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i;
 
+/** First character of any string `parseFieldString` reads: spares the usual uri the parsing. */
+const readableStart = /^[\d.+\-#&tf]/i;
+
 /**
  * Reads a string an app writes to a numeric or boolean field, as a device does: the number at the start of
  * the string (`"12abc"` is 12, `"1e2"` is 100), in hex after `0x`, `&h` or `#`, or `true`/`false` in any case,
@@ -303,6 +306,9 @@ const leadingDecimal = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i;
  *   `"abc"`), which a device rejects as a type mismatch.
  */
 export function parseFieldString(text: string): number | boolean | undefined {
+    if (!readableStart.test(text)) {
+        return undefined;
+    }
     const lower = text.slice(0, 5).toLowerCase();
     if (lower.startsWith("true")) {
         return true;
@@ -318,8 +324,8 @@ export function parseFieldString(text: string): number | boolean | undefined {
 }
 
 /**
- * The whole number a string written to a longinteger field starts with, spelled for `Int64.fromString`, which
- * keeps all 64 bits: a hex number wraps, as for an integer field.
+ * The whole number a string written to an integer or longinteger field starts with, spelled for
+ * `Int32.fromString` and `Int64.fromString`: they wrap a hex number, and the latter keeps all 64 bits.
  * @param text String the app wrote.
  * @returns Undefined when the string doesn't start with a whole number (`parseFieldString` reads it then).
  */

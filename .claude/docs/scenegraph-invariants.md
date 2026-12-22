@@ -582,13 +582,13 @@ same value; what differs is the report:
   it holds: `time` and `color` reject longinteger and boolean, `uri` rejects both.
 - A node that reacts to a field before `super.setValue` validates it (`Poster.uri`, `SoundEffect.uri`, `Font.uri`,
   `ScrollableText`'s scrollbar uris) must check `canAcceptValue` first, or a rejected write still changes the node.
-- A `setValue` override that acts on a number or boolean field (`Video.mute`, `ArrayGrid.jumpToItem`,
-  `TargetGroup.wrap`, …) first takes `this.scalarValueOf(fieldName, value)`, the value the field will store. Testing
-  the raw value's type (`isBrsBoolean`) misses a converted write: `mute = 1` stores true but never mutes.
+- `Node.assignValue`, the funnel of every app write, hands a number or boolean field's `setValue` the converted value
+  (`Field.scalarValueFor`), as it does for `invalid`. An override (`Video.mute`, `ArrayGrid.jumpToItem`, …) can then
+  test the value's type; don't convert again in the override.
 - A string that reaches `convertValue` without validation (`append`) and doesn't parse keeps the field's value; it
   must never be stored as a string in a typed field. A `longinteger` string is built with `Int64.fromString` (all 64
   bits): an `Int64` made from this bundle's `Long` fails the engine's `instanceof Long` and loses precision.
-- Detect a literal that doesn't parse with a fresh fallback passed to `getBrsValueFromFieldType`, never by comparing
+- Parse a literal with `readFieldLiteral` (`NodeFactory.ts`), never by comparing `getBrsValueFromFieldType`'s result
   with the current value: a field holding `invalid` gets back `[]`, which looks like a parse.
 
 Regression: `test/extensions/scenegraph/FieldCoercion.test.js`.

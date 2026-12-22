@@ -302,6 +302,25 @@ describe("a value of another type written to a SceneGraph field", () => {
         expect(node.getValueJS("f")).toBe(false);
     });
 
+    test.each([
+        [new Int32(-2), -2],
+        [new Double(-2.5), 0],
+        [str("-2"), 0],
+    ])("a time field stores a negative %s as %s on every write path", (value, expected) => {
+        const fields = new RoAssociativeArray([{ name: str("f"), value }]);
+        const writes = [
+            (node) => node.set(str("f"), value),
+            (node) => call(node, "setfield", str("f"), value),
+            (node) => call(node, "setfields", fields),
+            (node) => call(node, "update", fields, BrsBoolean.False),
+        ];
+        for (const write of writes) {
+            const node = nodeWith("time", new Double(5));
+            write(node);
+            expect(node.getValueJS("f")).toBe(expected);
+        }
+    });
+
     describe("type mismatch reporting by write path", () => {
         test("node.f = x and setField log it; setFields and update don't, and setFields returns true", () => {
             const node = nodeWith("integer", new Int32(5));

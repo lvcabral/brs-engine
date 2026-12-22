@@ -155,7 +155,6 @@ export class ZoomRowList extends ArrayGrid {
 
     setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind) {
         const fieldName = index.toLowerCase();
-        value = this.scalarValueOf(fieldName, value);
         if (fieldName === "content") {
             super.setValue(index, value, alwaysNotify, kind);
             this.rowItemComps.length = 0;

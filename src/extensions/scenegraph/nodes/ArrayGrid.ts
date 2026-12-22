@@ -324,7 +324,6 @@ export class ArrayGrid extends Group implements UITransition {
 
     setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind) {
         const fieldName = index.toLowerCase();
-        value = this.scalarValueOf(fieldName, value);
         if (fieldName === "drawfocusfeedbackontop") {
             this.focusOnTopWritten = true;
         }

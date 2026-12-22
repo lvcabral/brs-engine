@@ -45,7 +45,13 @@ import {
     MethodCallPayload,
 } from "../SGTypes";
 import { RoSGNode, SubRectSpace } from "../components/RoSGNode";
-import { createFlatNode, createNode, getBrsValueFromFieldType, subtypeHierarchy } from "../factory/NodeFactory";
+import {
+    createFlatNode,
+    createNode,
+    getBrsValueFromFieldType,
+    readFieldLiteral,
+    subtypeHierarchy,
+} from "../factory/NodeFactory";
 import { Field } from "../nodes/Field";
 import { toAssociativeArray, jsValueOf, fromSGNode } from "../factory/Serializer";
 import { sgRoot } from "../SGRoot";
@@ -362,20 +368,11 @@ export class Node extends RoSGNode implements BrsValue {
      */
     protected canAcceptValue(fieldName: string, value: BrsType): boolean {
         const field = this.resolveField(fieldName.toLowerCase());
-        return field?.canAcceptValue(Node.fromLiteral(field, value)) ?? false;
-    }
-
-    /**
-     * The value a `setValue` override acts on: for a number or boolean field, what the write stores, converted
-     * from the type the app wrote; otherwise `value` itself.
-     * @param fieldName Name of the field written.
-     * @param value Value the app wrote.
-     */
-    protected scalarValueOf(fieldName: string, value: BrsType): BrsType {
-        if (!isBrsString(value) && !isBrsBoolean(value) && !isAnyNumber(value)) {
-            return value;
+        if (!field) {
+            return false;
         }
-        return this.resolveField(fieldName.toLowerCase())?.scalarValueFor(value) ?? value;
+        // A font field takes any string, so the Font isn't built just to check it.
+        return field.canAcceptValue(field.getType() === FieldKind.Font ? value : Node.fromLiteral(field, value));
     }
 
     /**
@@ -392,11 +389,7 @@ export class Node extends RoSGNode implements BrsValue {
         if (!isBrsString(value) || Field.readsStrings(type) || FieldKind.holdsString(type)) {
             return value;
         }
-        // A literal that doesn't parse gives back the fallback, or invalid for an `assocarray`.
-        const unread = new RoArray([]);
-        const parsed = getBrsValueFromFieldType(type, value.getValue(), unread);
-        const failed = parsed === unread || (isInvalid(parsed) && type !== FieldKind.Font);
-        return failed ? value : parsed;
+        return readFieldLiteral(type, value.getValue()) ?? value;
     }
 
     /**
@@ -409,8 +402,9 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
-     * Writes a field on behalf of the app. `invalid` is replaced here with the value it stands for, so each
-     * node's `setValue` reacts to what the field ends up holding, or rejected if the field doesn't take it.
+     * Writes a field on behalf of the app. `invalid` is replaced here with the value it stands for, or rejected
+     * if the field doesn't take it, and a value of another type written to a number or boolean field with the
+     * converted one, so each node's `setValue` reacts to what the field ends up holding.
      * @param fieldName Field to write.
      * @param value Value the app assigned.
      * @param alwaysNotify When defined, a missing field is created (see `setValue`).
@@ -427,6 +421,8 @@ export class Node extends RoSGNode implements BrsValue {
                 return;
             }
             value = stored;
+        } else if (isBrsString(value) || isBrsBoolean(value) || isAnyNumber(value)) {
+            value = this.resolveField(fieldName.toLowerCase())?.scalarValueFor(value) ?? value;
         }
         if (!quiet) {
             this.setValue(fieldName, value, alwaysNotify);

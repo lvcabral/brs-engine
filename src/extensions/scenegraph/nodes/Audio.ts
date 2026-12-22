@@ -65,7 +65,6 @@ export class Audio extends Node {
 
     setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind) {
         const fieldName = index.toLowerCase();
-        value = this.scalarValueOf(fieldName, value);
         if (fieldName === "control" && isBrsString(value)) {
             const validControl = ["start", "play", "pause", "resume", "stop"];
             const control = value.getValue().toLowerCase();

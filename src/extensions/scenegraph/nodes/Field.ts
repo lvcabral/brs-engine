@@ -30,11 +30,10 @@ import {
     DebugMode,
     Uninitialized,
     BrsDevice,
-    ValueKind,
 } from "brs-engine";
 import { Node } from "./Node";
 import { RoSGNodeEvent } from "../events/RoSGNodeEvent";
-import { getBrsValueFromFieldType, getValueKindFromFieldType } from "../factory/NodeFactory";
+import { getBrsValueFromFieldType, getValueKindFromFieldType, readFieldLiteral } from "../factory/NodeFactory";
 import { fromAssociativeArray, toAssociativeArray, jsValueOf } from "../factory/Serializer";
 import { BrsCallback, FieldKind, isContentNode, isFont } from "../SGTypes";
 import { convertHexColor, parseFieldLong, parseFieldString } from "../SGUtil";
@@ -143,21 +142,31 @@ const KeptOnInvalid: ReadonlySet<string> = new Set([
 
 const GridCounts: ReadonlySet<string> = new Set(["numrows", "numcolumns"]);
 
-/** Field types that read a string written to them by the number at its start (`parseFieldString`). */
-const StringReadingKinds: ReadonlySet<FieldKind> = new Set([
+/** The number and boolean types, whose value a node acts on (see `Field.scalarValueFor`). */
+const NumberBooleanKinds: ReadonlySet<FieldKind> = new Set([
     FieldKind.Int32,
     FieldKind.Int64,
     FieldKind.Float,
     FieldKind.Double,
     FieldKind.Time,
     FieldKind.Boolean,
-    FieldKind.Color,
-    FieldKind.Uri,
+]);
+
+/** Array types, which read a string starting with "[" as an array literal. */
+const ArrayKinds: ReadonlySet<FieldKind> = new Set([
     FieldKind.IntArray,
     FieldKind.FloatArray,
     FieldKind.BoolArray,
     FieldKind.StringArray,
     FieldKind.Array,
+]);
+
+/** Field types that read a string written to them by the number at its start (`parseFieldString`). */
+const StringReadingKinds: ReadonlySet<FieldKind> = new Set([
+    ...NumberBooleanKinds,
+    ...ArrayKinds,
+    FieldKind.Color,
+    FieldKind.Uri,
 ]);
 
 /** Field types that take a number or a boolean, converting it to their own type. */
@@ -174,44 +183,11 @@ const ScalarKinds: ReadonlySet<FieldKind> = new Set([
     FieldKind.StringArray,
 ]);
 
-/** The number and boolean types, whose value a node acts on (see `Field.scalarValueFor`). */
-const NumberBooleanKinds: ReadonlySet<FieldKind> = new Set([
-    FieldKind.Int32,
-    FieldKind.Int64,
-    FieldKind.Float,
-    FieldKind.Double,
-    FieldKind.Time,
-    FieldKind.Boolean,
-]);
-
-/** A hex number in a string written to an integer field, which wraps to 32 bits instead of clamping. */
-const hexStart = /^(?:0x|&h|#)/i;
 /** The hex color in a string written to a color field: `0x` and `&h` may have no digits (read as 0), `#` may not. */
 const colorHex = /^(?:(?:0x|&h)[\da-f]*|#[\da-f]+)/i;
 
-/** Array types, which read a string starting with "[" as an array literal. */
-const ArrayKinds: ReadonlySet<FieldKind> = new Set([
-    FieldKind.IntArray,
-    FieldKind.FloatArray,
-    FieldKind.BoolArray,
-    FieldKind.StringArray,
-    FieldKind.Array,
-]);
-
-/** The value of a number or boolean as a JS number (a boolean is 1 or 0). */
-function scalarNumber(value: BrsType): number {
-    if (isBrsBoolean(value)) {
-        return Number(value.toBoolean());
-    }
-    const number = ((isBoxedNumber(value) ? value.unbox() : value) as BrsNumber).getValue();
-    return typeof number === "number" ? number : number.toNumber();
-}
-
-/** A string element of a `stringarray` field: a number as printed, a boolean as "1" or "0". */
-function scalarString(value: number | boolean): BrsString {
-    if (typeof value === "boolean") {
-        return new BrsString(value ? "1" : "0");
-    }
+/** A string element of a `stringarray` field: the number as printed. */
+function scalarString(value: number): BrsString {
     return new BrsString(Number.isInteger(value) ? String(value) : new Float(value).toString());
 }
 
@@ -693,7 +669,7 @@ export class Field {
             (isAnyNumber(value) || value instanceof RoArray)
         ) {
             return true;
-        } else if (this.type === FieldKind.BoolArray && (isBrsBoolean(value) || value instanceof RoArray)) {
+        } else if (this.type === FieldKind.BoolArray && value instanceof RoArray) {
             return true;
         }
         const result = this.type === FieldKind.fromBrsType(value);
@@ -703,10 +679,19 @@ export class Field {
     /**
      * The value a write of `value` stores in a field of a number or boolean type, unboxed: what a node acts on,
      * so a write of another type it converts (`mute = 1`) works as the typed one.
-     * @returns Undefined for a field of another type, or a value it rejects.
+     * @returns Undefined for a field of another type, a value it rejects, or one to write as it is.
      */
     scalarValueFor(value: BrsType): BrsType | undefined {
-        if (!NumberBooleanKinds.has(this.type) || isInvalid(value) || !this.canAcceptValue(value)) {
+        if (!NumberBooleanKinds.has(this.type)) {
+            return undefined;
+        }
+        // `setValue` converts the result again. A `time` keeps a negative integer but not a negative double, so its
+        // integers are left to that conversion.
+        const settled =
+            this.type === FieldKind.Time
+                ? FieldKind.fromBrsType(value) === FieldKind.Int32
+                : value.kind === getValueKindFromFieldType(this.type);
+        if (settled || !this.canAcceptValue(value)) {
             return undefined;
         }
         const stored = this.convertValue(value);
@@ -726,7 +711,7 @@ export class Field {
         } else if (ScalarKinds.has(this.type)) {
             return true;
         } else if (this.type === FieldKind.Time || this.type === FieldKind.Color) {
-            return isNumber && !((isBoxedNumber(value) ? value.unbox() : value) instanceof Int64);
+            return isNumber && FieldKind.fromBrsType(value) !== FieldKind.Int64;
         }
         return this.type === FieldKind.Uri ? false : undefined;
     }
@@ -740,10 +725,7 @@ export class Field {
      */
     private fromString(text: string): BrsType | undefined {
         if (ArrayKinds.has(this.type) && text.startsWith("[")) {
-            // The parser hands back the fallback it was given for a literal it can't read.
-            const unread = new RoArray([]);
-            const array = getBrsValueFromFieldType(this.type, text, unread);
-            return array instanceof RoArray && array !== unread ? array : undefined;
+            return readFieldLiteral(this.type, text);
         }
         const parsed = parseFieldString(text);
         if (this.type === FieldKind.Uri) {
@@ -755,20 +737,16 @@ export class Field {
         }
         const number = Number(parsed);
         switch (this.type) {
-            case FieldKind.Int32:
-                return new Int32(hexStart.test(text) ? Math.trunc(number) | 0 : number);
+            case FieldKind.Int32: {
+                const whole = parseFieldLong(text);
+                return whole === undefined ? new Int32(number) : Int32.fromString(whole);
+            }
             case FieldKind.Int64: {
                 const whole = parseFieldLong(text);
                 return whole === undefined ? new Int64(number) : Int64.fromString(whole);
             }
-            case FieldKind.Float:
-                return new Float(number);
-            case FieldKind.Double:
-                return new Double(number);
             case FieldKind.Time:
                 return new Double(Math.max(0, number));
-            case FieldKind.Boolean:
-                return BrsBoolean.from(number !== 0);
             case FieldKind.Color: {
                 if (typeof parsed === "boolean") {
                     return undefined;
@@ -777,14 +755,6 @@ export class Field {
                 const hex = colorHex.exec(text);
                 return new Int32(hex ? convertHexColor(hex[0]) : number);
             }
-            case FieldKind.IntArray:
-                return new RoArray([new Int32(number).box()]);
-            case FieldKind.FloatArray:
-                return new RoArray([toRoFloat(number)]);
-            case FieldKind.BoolArray:
-                return new RoArray([BrsBoolean.from(number !== 0)]);
-            case FieldKind.StringArray:
-                return new RoArray([scalarString(parsed)]);
             case FieldKind.Array:
                 // Holds what the string reads as.
                 if (typeof parsed === "boolean") {
@@ -792,7 +762,7 @@ export class Field {
                 }
                 return new RoArray([Number.isInteger(parsed) ? new Int32(parsed) : new Float(parsed)]);
             default:
-                return undefined;
+                return this.convertNumber(new Double(number));
         }
     }
 
@@ -960,8 +930,7 @@ export class Field {
             value = read ?? (value === this.value ? getBrsValueFromFieldType(this.type) : this.value);
         } else if (this.type === FieldKind.Time && isAnyNumber(value)) {
             // A negative float or double is 0 (an integer wraps on a device: not replicated).
-            const unboxed = isBoxedNumber(value) ? value.unbox() : value;
-            if (unboxed.kind !== ValueKind.Int32 && scalarNumber(unboxed) < 0) {
+            if (FieldKind.fromBrsType(value) !== FieldKind.Int32 && jsValueOf(value) < 0) {
                 value = new Double(0);
             }
         }
@@ -975,13 +944,17 @@ export class Field {
         } else if (isBrsBoolean(value) && this.type === FieldKind.BoolArray) {
             value = new RoArray([value]);
         } else if (isBrsBoolean(value) && ScalarKinds.has(this.type) && this.type !== FieldKind.Boolean) {
-            value = this.convertNumber(new Int32(scalarNumber(value)));
+            value = this.convertNumber(new Int32(Number(jsValueOf(value))));
         } else if (this.type === FieldKind.StringArray && value instanceof RoArray) {
-            value = this.convertElements(value, (element) => isBrsString(element), scalarString);
+            value = this.convertElements(
+                value,
+                (element) => isAnyNumber(element) || isBrsBoolean(element),
+                scalarString
+            );
         } else if (this.type === FieldKind.BoolArray && value instanceof RoArray) {
             value = this.convertElements(
                 value,
-                (element) => isBrsBoolean(element),
+                (element) => isAnyNumber(element),
                 (item) => BrsBoolean.from(!!item)
             );
         } else if (this.type === FieldKind.FloatArray && value instanceof RoArray) {
@@ -1059,11 +1032,11 @@ export class Field {
         } else if (this.type === FieldKind.Double || this.type === FieldKind.Time) {
             newValue = new Double(value.getValue());
         } else if (this.type === FieldKind.Boolean) {
-            newValue = BrsBoolean.from(scalarNumber(value) !== 0);
+            newValue = BrsBoolean.from(jsValueOf(value) !== 0);
         } else if (this.type === FieldKind.BoolArray) {
-            newValue = new RoArray([BrsBoolean.from(scalarNumber(value) !== 0)]);
+            newValue = new RoArray([BrsBoolean.from(jsValueOf(value) !== 0)]);
         } else if (this.type === FieldKind.StringArray) {
-            newValue = new RoArray([scalarString(scalarNumber(value))]);
+            newValue = new RoArray([scalarString(jsValueOf(value))]);
         } else if (FieldKind.holdsString(this.type)) {
             newValue = new BrsString(value.toString());
         } else if (this.type === FieldKind.IntArray || this.type === FieldKind.ColorArray) {
@@ -1077,25 +1050,19 @@ export class Field {
     }
 
     /**
-     * Converts the number and boolean elements of an array that `keep` doesn't take, copying the array only
-     * when one changes.
+     * Converts the `convertible` elements of an array, which are numbers or booleans (1 or 0), copying the array
+     * only when there is one.
      */
     private convertElements(
         value: RoArray,
-        keep: (element: BrsType) => boolean,
-        convert: (item: number | boolean) => BrsType
+        convertible: (element: BrsType) => boolean,
+        convert: (item: number) => BrsType
     ): RoArray {
-        const convertible = (element: BrsType) => !keep(element) && (isAnyNumber(element) || isBrsBoolean(element));
         if (!value.elements.some(convertible)) {
             return value;
         }
         return new RoArray(
-            value.elements.map((element) => {
-                if (!convertible(element)) {
-                    return element;
-                }
-                return convert(isBrsBoolean(element) ? element.toBoolean() : scalarNumber(element));
-            })
+            value.elements.map((element) => (convertible(element) ? convert(Number(jsValueOf(element))) : element))
         );
     }
 
