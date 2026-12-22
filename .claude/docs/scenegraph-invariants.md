@@ -1360,6 +1360,16 @@ Row lists (RowList, ZoomRowList; `rowlist-focus-motion-probe`) reuse the same en
     clip. `ZoomRowList.renderRow` pushes that clip whenever the row's items start left of the row.
     Regression: "a row sliding under the fixed focus is cut at the row's left edge" in
     `RowListFocusMotion.test.js`.
+-   **ZoomRowList row decorations** (`rowDecorationComponentName`; `zoomrowlist-decoration-probe`):
+    -   An on-top focus ring is drawn after every row and decoration, at rest (`settledIndicator`) as in motion.
+        Drawing it with its item puts it under the decoration at rest and over it while moving.
+    -   `rowContent` is written after the other fields, and `rowFocused`/`rowCounterText` are clamped to the
+        row's items.
+    -   Every path that moves the focus or the motion calls `publishDecorationZoom`: a row that scrolls off the
+        list stops being drawn before the motion lands.
+    -   Drop instances through `discardRowDecorations`, which releases their `rowContent`. Clearing the cache
+        alone leaves them observing the row.
+    -   Regression: `ZoomRowListDecoration.test.js`.
 -   A device ZoomRowList is not an ArrayGrid: it has no `vertFocusDirection`, `horizFocusDirection`,
     `skipFocusAnimations` or `numRows`. The engine keeps them, but doesn't emit the direction fields.
     `animateToRow` takes ~265 ms per row against ~330 ms for key steps.

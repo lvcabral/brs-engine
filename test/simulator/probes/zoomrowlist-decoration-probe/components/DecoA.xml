@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="DecoA" extends="Group">
+    <interface>
+        <field id="width" type="float" onChange="onWidth" />
+        <field id="height" type="float" onChange="onHeight" />
+        <field id="rowFocused" type="integer" value="-9" onChange="onFocused" />
+        <field id="rowCounterText" type="string" onChange="onCounter" />
+        <field id="rowContent" type="node" onChange="onContent" />
+        <field id="rowFocusPercent" type="float" value="-1" onChange="onFocusPercent" />
+        <field id="rowHeightPercent" type="float" value="-1" onChange="onHeightPercent" />
+    </interface>
+    <children>
+        <Rectangle id="cover" translation="[100,-10]" width="400" height="120" color="0xC02020FF" />
+    </children>
+    <script type="text/brightscript" uri="pkg:/components/Deco.brs" />
+</component>

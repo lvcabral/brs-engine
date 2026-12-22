@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ProbeScene" extends="Scene">
+    <interface>
+        <field id="probeExit" type="boolean" value="false" />
+    </interface>
+    <children>
+        <Rectangle width="1920" height="1080" color="0x201828FF" />
+        <ZoomRowList id="rows" itemComponentName="RowItem" translation="[100,100]" rowWidth="1720" rowHeight="[200]"
+            rowZoomHeight="[320]" rowItemHeight="[140]" rowItemZoomHeight="[240]" rowItemAspectRatio="[1.5]"
+            spacingAfterRow="20" spacingAfterRowItem="[20]" showRowTitle="[false]" wrap="false"
+            drawFocusFeedbackOnTop="true" rowDecorationComponentName="[&quot;DecoA&quot;]" />
+        <Timer id="stepTimer" repeat="false" />
+    </children>
+    <script type="text/brightscript">
+    <![CDATA[
+    ' 6 rows of 12 items; the second content has 3 items per row.
+    sub init()
+        m.global.addFields({ seq: 0, decoCount: 0 })
+        m.rows = m.top.findNode("rows")
+        m.rows.content = makeContent("a", 12)
+        m.rows.setFocus(true)
+        m.steps = [
+            { op: "mark", phase: "rest" }, { op: "shot", name: "rest" }, { op: "hold", key: "Right" },
+            { op: "key", key: "Down" }, { op: "mark", phase: "down1" }, { op: "shot", name: "down1" },
+            { op: "jump", to: [1, 7] }, { op: "wait" }, { op: "mark", phase: "jump17" },
+            { op: "content" }, { op: "wait" }, { op: "mark", phase: "content" },
+            { op: "title", title: "nested-go" }, { op: "wait" }, { op: "mark", phase: "nested" },
+            { op: "swap" }, { op: "wait" }, { op: "mark", phase: "swapped" },
+            { op: "title", title: "after-swap" }, { op: "wait" }, { op: "mark", phase: "retitled" },
+            { op: "jump", to: [3, 0] }, { op: "wait" }, { op: "mark", phase: "jump30" },
+            { op: "done" }
+        ]
+        m.timer = m.top.findNode("stepTimer")
+        m.timer.observeField("fire", "runSteps")
+        m.timer.duration = 2
+        m.timer.control = "start"
+    end sub
+
+    function makeContent(prefix as string, cols as integer) as object
+        root = CreateObject("roSGNode", "ContentNode")
+        for r = 0 to 5
+            row = root.createChild("ContentNode")
+            row.title = prefix + r.toStr()
+            for c = 0 to cols - 1
+                row.createChild("ContentNode").title = "R" + r.toStr() + "C" + c.toStr()
+            end for
+        end for
+        return root
+    end function
+
+    sub rec(phase as string, kase as string, body as string)
+        m.global.seq = m.global.seq + 1
+        s = m.global.seq.toStr()
+        while len(s) < 3
+            s = "0" + s
+        end while
+        print "PROBE|" + s + "|" + phase + "|" + kase + "|" + body
+    end sub
+
+    function pair(v as object) as string
+        if v = invalid or v.count() < 2 then return "[]"
+        return "[" + v[0].toStr() + "," + v[1].toStr() + "]"
+    end function
+
+    sub pause(seconds as float)
+        m.timer.duration = seconds
+        m.timer.control = "start"
+    end sub
+
+    sub runSteps()
+        while m.steps.count() > 0
+            s = m.steps.shift()
+            if s.op = "mark"
+                rec(s.phase, "state", "rowItemFocused=" + pair(m.rows.rowItemFocused))
+            else if s.op = "jump"
+                rec("jump", "to", "value=" + pair(s.to))
+                m.rows.jumpToRowItem = s.to
+            else if s.op = "content"
+                rec("content", "assign", "")
+                m.rows.content = makeContent("b", 3)
+            else if s.op = "title"
+                rec("title", "row1", "value=" + s.title)
+                m.rows.content.getChild(1).title = s.title
+            else if s.op = "swap"
+                rec("swap", "DecoB", "")
+                m.rows.rowDecorationComponentName = ["DecoB"]
+            else if s.op = "wait"
+                pause(1.5)
+                return
+            else if s.op = "shot"
+                rec("await", "shot", "name=" + s.name)
+                pause(4)
+                return
+            else if s.op = "hold"
+                rec("await", "hold", "key=" + s.key)
+                pause(6)
+                return
+            else if s.op = "key"
+                rec("await", s.key, "")
+                pause(2.5)
+                return
+            else if s.op = "done"
+                rec("done", "end", "")
+                m.top.probeExit = true
+                return
+            end if
+        end while
+    end sub
+    ]]>
+    </script>
+</component>
