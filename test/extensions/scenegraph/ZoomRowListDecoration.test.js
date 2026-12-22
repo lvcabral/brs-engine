@@ -161,6 +161,44 @@ describe("ZoomRowList row decorations", () => {
         expect(list.rowDecorations[1].getValueJS("rowFocused")).toBe(2);
     });
 
+    test("a row that loses its focused item in place goes back to its first item", () => {
+        const list = makeList();
+        list.setValue("showRowCounter", getBrsValueFromFieldType("boolarray", "[true]"));
+        list.setValue("jumpToRowItem", new RoArray([new Int32(1), new Int32(6)]));
+        paint(list);
+        const counter = () => {
+            const drawText = vi.spyOn(list, "drawText");
+            paint(list);
+            const texts = drawText.mock.calls.map(([text]) => text).filter((text) => / of /.test(text));
+            drawText.mockRestore();
+            return texts;
+        };
+        const row = list.content[1];
+        const removeLast = () => row.removeChildrenAtIndex(row.getNodeChildren().length - 1, 1);
+        expect(counter()).toEqual(["7 of 8"]);
+
+        removeLast();
+        expect(counter()).toEqual(["7 of 7"]);
+
+        const seen = [];
+        const port = new RoMessagePort();
+        port.pushMessage = (event) => seen.push(event);
+        list.addObserver({ environment: {}, inSubEnv: () => {} }, "unscoped", new BrsString("rowItemFocused"), port);
+        removeLast();
+        expect(counter()).toEqual(["1 of 6"]);
+        expect(list.rowDecorations[1].getValueJS("rowCounterText")).toBe("1 of 6");
+        expect(seen).toHaveLength(0);
+        press(list, "OK");
+        expect(list.getValueJS("rowItemSelected")).toEqual([1, 0]);
+
+        press(list, "right");
+        advance(16);
+        advance(1000);
+        // The motion arrives on one tick and settles on the next.
+        advance(16);
+        expect(list.getValueJS("rowItemFocused")).toEqual([1, 1]);
+    });
+
     test("a row change made while the row is notifying reaches the decoration once", () => {
         const list = makeList();
         paint(list);

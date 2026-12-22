@@ -30,6 +30,18 @@
             { op: "jump", to: [3, 0] }, { op: "wait" }, { op: "mark", phase: "jump30" },
             { op: "done" }
         ]
+        #if resizeSteps
+            ' Items added to and removed from row 1 in place.
+            m.steps = [
+                { op: "jump", to: [1, 7] }, { op: "wait" },
+                { op: "resize", count: 10 }, { op: "wait" }, { op: "mark", phase: "keep10" },
+                { op: "resize", count: 8 }, { op: "wait" }, { op: "mark", phase: "keep8" },
+                { op: "resize", count: 7 }, { op: "wait" }, { op: "mark", phase: "drop7" },
+                { op: "shot", name: "drop7" }, { op: "key", key: "Select" }, { op: "done" }
+            ]
+            m.rows.observeField("rowItemFocused", "onListField")
+            m.rows.observeField("rowItemSelected", "onListField")
+        #end if
         m.timer = m.top.findNode("stepTimer")
         m.timer.observeField("fire", "runSteps")
         m.timer.duration = 2
@@ -62,6 +74,10 @@
         return "[" + v[0].toStr() + "," + v[1].toStr() + "]"
     end function
 
+    sub onListField(event as object)
+        rec("list", event.getField(), "value=" + pair(event.getData()))
+    end sub
+
     sub pause(seconds as float)
         m.timer.duration = seconds
         m.timer.control = "start"
@@ -75,6 +91,16 @@
             else if s.op = "jump"
                 rec("jump", "to", "value=" + pair(s.to))
                 m.rows.jumpToRowItem = s.to
+            else if s.op = "resize"
+                rec("resize", "row1", "count=" + s.count.toStr())
+                row = m.rows.content.getChild(1)
+                if s.count < row.getChildCount()
+                    row.removeChildrenIndex(row.getChildCount() - s.count, s.count)
+                else
+                    for c = row.getChildCount() to s.count - 1
+                        row.createChild("ContentNode").title = "R1C" + c.toStr()
+                    end for
+                end if
             else if s.op = "content"
                 rec("content", "assign", "")
                 m.rows.content = makeContent("b", 3)

@@ -111,6 +111,8 @@ export class ZoomRowList extends ArrayGrid {
     /** This paint draws the in-transit indicator under the focused row's items, at the list top `y`. */
     private indicatorUnder?: { listTop: number; opacity: number; draw2D?: IfDraw2D };
     protected readonly rowFocus: number[] = [];
+    /** The `content` node the rows were last read from. */
+    private viewedContent?: ContentNode;
     private readonly defaultAspectRatio = 16 / 9;
     private readonly defaultRowHeight: number;
     private readonly defaultRowZoomHeight: number;
@@ -705,9 +707,11 @@ export class ZoomRowList extends ArrayGrid {
         // A row with no items is still a row: it takes its slot, shows its title and can hold the focus
         // (DEVICE-MEASURED, zoomrowlist-empty-row-probe), so row indexes are the content's own.
         const rows = this.getContentChildren(content);
+        const freshContent = content !== this.viewedContent;
+        this.viewedContent = content;
         for (const [index, row] of rows.entries()) {
-            this.rowFocus[index] ??= 0;
             this.content.push(row);
+            this.rowFocus[index] = this.columnAfterRefresh(index, freshContent);
         }
 
         if (this.content.length === 0) {
@@ -720,8 +724,26 @@ export class ZoomRowList extends ArrayGrid {
             this.focusIndex = this.content.length - 1;
         }
 
+        if (!this.motion) {
+            this.motionCol = this.rowFocus[this.focusIndex];
+        }
+
         const canWrap = this.canWrapRows(this.content.length);
         this.currRow = canWrap ? this.normalizeRowIndex(this.focusIndex) : this.clampRowIndex(this.focusIndex);
+    }
+
+    /**
+     * The column a row keeps when its items change (DEVICE-MEASURED, zoomrowlist-decoration-probe). If its
+     * column is gone, new content lands on the last item and an in-place removal goes back to the first,
+     * without publishing `rowItemFocused`.
+     */
+    private columnAfterRefresh(rowIndex: number, freshContent: boolean): number {
+        const column = this.rowFocus[rowIndex] ?? 0;
+        const items = this.rowItemCount(rowIndex);
+        if (column < items) {
+            return column;
+        }
+        return freshContent ? Math.max(0, items - 1) : 0;
     }
 
     private renderRow(
@@ -1056,8 +1078,7 @@ export class ZoomRowList extends ArrayGrid {
         }
         const row = this.content[rowIndex];
         const items = this.rowItemCount(rowIndex);
-        // The remembered column can be past the end of a row that lost items; focusing the row clamps it too.
-        const focused = Math.max(0, Math.min(this.rowFocus[rowIndex] ?? 0, items - 1));
+        const focused = this.rowFocus[rowIndex] ?? 0;
         this.setDecorationField(decoration, "width", new Float(this.rowWidth));
         this.setDecorationZoom(decoration, rowIndex, metrics);
         this.setDecorationField(decoration, "rowFocused", new Int32(focused));
