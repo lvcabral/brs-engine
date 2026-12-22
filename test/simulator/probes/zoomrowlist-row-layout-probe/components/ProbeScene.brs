@@ -57,6 +57,19 @@ sub init()
             ["list", "editFirst", {}], ["jump", 0, 3], ["remove", 0, 1], ["jump", 3, 2], ["remove", 1, 3],
             ["list", "editMotionTop", {}], ["goRemove", 3, 1], ["go", 0], ["goInsert", 3, 1],
             ["list", "editMotionEnd", {}], ["goRemove", 4, 4], ["go", 0], ["goRemove", 2, 0],
+            ["list", "bandUnzoomed", { rowItemHeight: [200] }], ["go", 1],
+            ["list", "bandZoomed", { rowItemZoomHeight: [320] }], ["go", 1],
+            ["list", "bandBoth", { rowItemHeight: [200], rowItemZoomHeight: [320] }], ["go", 1],
+            ["list", "bandZero", { rowItemYOffset: [0], rowItemZoomYOffset: [0] }], ["go", 1],
+            ["list", "hookGainAnimate", { nofocus: true }], ["hook", "rowItemFocused", "animateToRow", 3], ["focus"], ["idle"],
+            ["list", "hookGainJump", { nofocus: true }], ["hook", "rowItemFocused", "jumpToRow", 3], ["focus"],
+            ["list", "hookEditAnimate", {}], ["hook", "rowFocused", "animateToRow", 4], ["goInsert", 3, 0], ["idle"],
+            ["list", "hookEditJump", {}], ["hook", "rowFocused", "jumpToRow", 4], ["goInsert", 3, 0],
+            ["list", "hookRestAnimate", {}], ["hook", "rowFocused", "animateToRow", 4], ["insert", 0, 1], ["idle"],
+            ["list", "hookRestJump", {}], ["hook", "rowFocused", "jumpToRow", 4], ["insert", 0, 1],
+            ["list", "hookUnfocusedJump", {}], ["hook", "rowUnfocused", "jumpToRow", 4], ["insert", 0, 1],
+            ["list", "hookContentJump", {}], ["hook", "rowFocused", "jumpToRow", 4], ["content", 5, 8],
+            ["list", "hookContentAnimate", {}], ["hook", "rowFocused", "animateToRow", 4], ["content", 5, 8], ["idle"],
             ["done"]
         ]
     #end if
@@ -178,6 +191,14 @@ sub onField(event as object)
     data = event.getData()
     if type(data) = "roArray" then data = formatJson(data) else data = data.toStr()
     rec("event", event.getField() + "=" + data)
+    if m.hook <> invalid and m.hook[1] = event.getField()
+        hook = m.hook
+        m.hook = invalid
+        m.trace = true
+        rec("hook", formatJson(hook))
+        m.list.setField(hook[2], hook[3])
+        rec("hooked", "")
+    end if
 end sub
 
 function makeContent(rows as integer, cols as integer) as object
@@ -296,6 +317,11 @@ sub runSteps()
             m.list.content.getChild(s[1]).getChild(0).title = "changed"
         else if op = "addItem"
             m.list.content.getChild(s[1]).createChild("ContentNode").title = "added"
+        else if op = "hook"
+            ' The next event of this field writes a row into another field of the list, once.
+            m.hook = s
+        else if op = "idle"
+            wait = 1.5
         else if op = "jumpRow"
             m.list.jumpToRow = s[1]
         else if op = "insert"

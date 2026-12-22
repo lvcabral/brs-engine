@@ -18,7 +18,7 @@ Set `bs_const=motionShots=true` in the manifest to take screenshots during long 
 shows the `currFocusRow` of the frame.
 
 Committed: `device-trace-os16.1.txt` (Roku Express 4K+, OS 16.1.4), `device-trace-edits-os16.1.txt` (the `edit*` cases, from two runs),
-`engine-trace.txt`, and the mid-motion shots
+`device-trace-observers-os16.1.txt` (the `band*` and `hook*` cases), `engine-trace.txt`, and the mid-motion shots
 `device-fade.jpg` (`remainZoomedAboveFocus="never"`, row 3.18) and `device-fade-never.jpg` (row 6.9).
 
 ## Findings (device, OS 16.1.4)
@@ -46,6 +46,12 @@ Committed: `device-trace-os16.1.txt` (Roku Express 4K+, OS 16.1.4), `device-trac
   - An unfocused list publishes the same, without `rowItemFocused` until it gains the focus.
   - During a scroll the row followed is the one at the top. If an edit shifts it, the scroll lands on its target
     (`rowUnfocused=-1`, `rowFocused`, `rowItemFocused`), then `rowFocused` and `rowItemFocused` report the followed row.
+- **The row title never moves the items (`band*` cases).** They sit at the offset even when it is 0 and they overlap it.
+- **Moves made by an observer of the focus fields (`hook*` cases):**
+  - During a focus gain they work as usual: `animateToRow` scrolls, and both publish `rowUnfocused`.
+  - When an edit shifts the focus at rest, a move made on `rowFocused` stands, and one made on `rowUnfocused` is dropped.
+  - When an edit interrupts a scroll, a move made on the landing is dropped: the focus ends on the followed row.
+  - After new content, `jumpToRow` on `rowFocused` stands.
 - A decoration's parents are `Group`, then the ZoomRowList. An item has a `Row` in between.
 
 The engine matches these, except for the parents of the items and the differences below.
@@ -55,6 +61,10 @@ The engine matches these, except for the parents of the items and the difference
 - A write to a row's title makes the device create a second decoration for the row. The first one stays alive and both
   get every later change. The engine keeps one instance per row.
 - The device creates a decoration for one row below the visible ones. The engine creates it when the row is drawn.
+- `animateToRow` on the `rowFocused` of new content: the device lands at once and then returns to row 0. The engine
+  scrolls to the row.
+- A move made while `rowFocused` is being published reports `rowUnfocused=-1` on the device and the row left in the
+  engine.
 - When an edit removes the row a scroll is heading to, the device publishes the landing on the next frame. The engine
   publishes it at the edit.
 - `insertChild` with a node that is already an earlier child: the device puts it at the given index, the engine one

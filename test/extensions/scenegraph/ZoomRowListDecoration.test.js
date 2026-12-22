@@ -428,6 +428,129 @@ describe("ZoomRowList row decorations", () => {
         });
     });
 
+    describe("moves made by an observer of the focus fields (zoomrowlist-row-layout-probe)", () => {
+        /** Logs the focus fields; the next event of `field` runs `act` on the list, once. */
+        function hook(list, field, act) {
+            const log = [];
+            let pending = act;
+            const port = new RoMessagePort();
+            port.pushMessage = (event) => {
+                const name = event.fieldName.getValue();
+                log.push(`${name}=${JSON.stringify(list.getValueJS(name))}`);
+                if (name === field && pending) {
+                    const run = pending;
+                    pending = undefined;
+                    run();
+                }
+            };
+            for (const name of ["rowUnfocused", "rowFocused", "rowItemFocused"]) {
+                list.addObserver({ environment: {}, inSubEnv: () => {} }, "unscoped", new BrsString(name), port);
+            }
+            return log;
+        }
+        const newRow = () => {
+            const row = makeContent(8, 1).getNodeChildren()[0];
+            row.removeParent();
+            return row;
+        };
+        const insertFirst = (list) => list.getValue("content").insertChildAtIndex(newRow(), 0);
+        const focusOf = (list) => [list.getValueJS("rowFocused"), ...list.getValueJS("rowItemFocused")];
+        const settle = () => {
+            for (let i = 0; i < 5; i++) {
+                advance(1000);
+            }
+        };
+
+        function unfocusedList() {
+            const list = makeList();
+            list.setNodeFocus(false);
+            sgRoot.setFocused();
+            return list;
+        }
+
+        test("animateToRow during a focus gain scrolls", () => {
+            const list = unfocusedList();
+            const log = hook(list, "rowItemFocused", () => list.setValue("animateToRow", new Int32(3)));
+            list.setNodeFocus(true);
+            expect(log).toEqual(["rowItemFocused=[0,0]", "rowUnfocused=0"]);
+            advance(100);
+            expect(list.getValueJS("currFocusRow")).toBeGreaterThan(0);
+            expect(list.getValueJS("currFocusRow")).toBeLessThan(3);
+            settle();
+            expect(focusOf(list)).toEqual([3, 3, 0]);
+        });
+
+        test("jumpToRow during a focus gain publishes the row left", () => {
+            const list = unfocusedList();
+            const log = hook(list, "rowItemFocused", () => list.setValue("jumpToRow", new Int32(3)));
+            list.setNodeFocus(true);
+            expect(log).toEqual(["rowItemFocused=[0,0]", "rowUnfocused=0", "rowFocused=3"]);
+            expect(focusOf(list)).toEqual([3, 3, 0]);
+        });
+
+        test.each(["animateToRow", "jumpToRow"])("%s on the landing of an edited scroll is dropped", (field) => {
+            const list = makeList();
+            list.setValue("animateToRow", new Int32(3));
+            while (list.getValueJS("currFocusRow") < 1.2) {
+                advance(16);
+            }
+            hook(list, "rowFocused", () => list.setValue(field, new Int32(1)));
+            insertFirst(list);
+            expect(focusOf(list)).toEqual([2, 2, 0]);
+            // No motion is left running.
+            advance(100);
+            expect(list.getValueJS("currFocusRow")).toBe(2);
+            expect(list.getValueJS("scrollingStatus")).toBe(false);
+            settle();
+            expect(focusOf(list)).toEqual([2, 2, 0]);
+            expect(list.focusIndex).toBe(2);
+            expect(list.getValueJS("currFocusRow")).toBe(2);
+            expect(list.getValueJS("scrollingStatus")).toBe(false);
+        });
+
+        test.each(["animateToRow", "jumpToRow"])("%s on the rowFocused of an edit at rest stands", (field) => {
+            const list = makeList();
+            const log = hook(list, "rowFocused", () => list.setValue(field, new Int32(4)));
+            insertFirst(list);
+            expect(log.slice(0, 2)).toEqual(["rowUnfocused=0", "rowFocused=1"]);
+            expect(list.getValueJS("rowItemFocused")).toEqual([4, 0]);
+            settle();
+            expect(focusOf(list)).toEqual([4, 4, 0]);
+        });
+
+        test("jumpToRow on the rowUnfocused of an edit is dropped", () => {
+            const list = makeList();
+            hook(list, "rowUnfocused", () => list.setValue("jumpToRow", new Int32(3)));
+            insertFirst(list);
+            expect(focusOf(list)).toEqual([1, 1, 0]);
+        });
+
+        test("jumpToRow on the rowFocused of new content stands", () => {
+            const list = makeList();
+            hook(list, "rowFocused", () => list.setValue("jumpToRow", new Int32(3)));
+            list.setValue("content", makeContent(8));
+            expect(focusOf(list)).toEqual([3, 3, 0]);
+        });
+    });
+
+    test("removing the row a queued press was going to keeps the focus on the row being slid along", () => {
+        const list = makeList();
+        list.setValue("wrap", getBrsValueFromFieldType("boolean", "true"));
+        paint(list);
+        press(list, "right");
+        advance(50);
+        press(list, "up");
+        expect(list.focusIndex).toBe(3);
+        list.getValue("content").removeChildrenAtIndex(3, 1);
+        advance(1000);
+        advance(16);
+        paint(list);
+        expect(list.focusIndex).toBe(0);
+        expect(list.getValueJS("rowFocused")).toBe(0);
+        expect(list.getValueJS("rowItemFocused")).toEqual([0, 1]);
+        expect(list.rowItemComps[0][1].getValueJS("rowHasFocus")).toBe(true);
+    });
+
     test("animateToRow goes straight to its row on a wrapping list", () => {
         const list = makeList();
         list.setValue("wrap", getBrsValueFromFieldType("boolean", "true"));
@@ -464,7 +587,7 @@ describe("ZoomRowList row decorations", () => {
         expect(tops()).toEqual([80, 60]);
         list.setValue("rowItemYOffset", getBrsValueFromFieldType("floatarray", "[0]"));
         list.setValue("rowItemZoomYOffset", getBrsValueFromFieldType("floatarray", "[30]"));
-        list.setValue("showRowTitle", getBrsValueFromFieldType("boolarray", "[false]"));
+        // Row 1's title overlaps its items: it reserves no space.
         expect(tops()).toEqual([30, 0]);
     });
 

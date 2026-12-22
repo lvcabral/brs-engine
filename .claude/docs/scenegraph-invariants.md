@@ -1452,6 +1452,10 @@ Row lists (RowList, ZoomRowList; `rowlist-focus-motion-probe`) reuse the same en
         row is a removal plus an insertion. The remembered columns stay with the row INDEX. In a row change the
         row followed is the one at the top (`topMotionRow`), and a shift lands the motion on its target first.
         An emptied list and its first new row publish nothing.
+    -   Observers can move the focus while these paths publish. `rowItemFocused` is written from the live focus
+        (`publishRowItemFocused`), so a move made on `rowFocused` stands. A move made before an edit has placed
+        the focus is dropped along with its motion, and `gainingFocus` covers only the gain's own call.
+    -   The row title reserves no space: items sit at the offset even when they overlap it.
     -   With the row offsets unset, items sit at the bottom of the row. The counter shows by default and
         reserves no space, or the focused row's items would move.
     -   `animateToRow` never wraps; a key does.
