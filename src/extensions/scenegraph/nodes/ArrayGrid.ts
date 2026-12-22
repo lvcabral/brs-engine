@@ -2162,10 +2162,21 @@ export class ArrayGrid extends Group implements UITransition {
      * ContentNode, shows up as a different node in the slot.
      */
     protected refreshItemContent(itemComp: Node, content: ContentNode) {
-        if (content.holdersBehind || itemComp.getValue("itemContent") !== content) {
-            itemComp.setValue("itemContent", content, true);
-        }
+        this.giveContent(itemComp, "itemContent", content);
         content.changed = false;
+    }
+
+    /**
+     * Writes `content` to the component's `field` if it missed a change or holds another node.
+     * Clear `content.changed` only after this: the field notifies for the same node only while it is set.
+     * @returns Whether it wrote the field.
+     */
+    protected giveContent(comp: Node, field: string, content: ContentNode): boolean {
+        if (!content.holdersBehind && comp.getValue(field) === content) {
+            return false;
+        }
+        comp.setValue(field, content, true);
+        return true;
     }
 
     protected renderItemComponent(
