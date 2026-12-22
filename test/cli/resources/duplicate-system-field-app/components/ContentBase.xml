@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ContentBase" extends="ContentNode">
+    <interface>
+        <field id="title" type="string" value="base" onChange="onTitle" />
+        <field id="length" type="string" value="long" />
+        <field id="changedBy" type="string" />
+    </interface>
+    <script type="text/brightscript">
+        <![CDATA[
+        sub onTitle()
+            m.top.changedBy = m.top.title
+        end sub
+        ]]>
+    </script>
+</component>

@@ -466,7 +466,7 @@ function createNodeByTypeDef(typeDef: ComponentDefinition, subtype: string): Nod
                 if (!(fieldValue instanceof Object)) {
                     continue;
                 }
-                node.addNodeField(fieldName, fieldValue.type, fieldValue.alwaysNotify === "true", false);
+                declareField(node, fieldName, fieldValue.type, fieldValue.alwaysNotify === "true");
             }
             // Flat/deserialized nodes skip initializeNode(), so establish the `m` context here
             // (top/global) that a custom component's script functions expect. Without it, invoking
@@ -854,6 +854,21 @@ function restoreNodeObservers(interpreter: Interpreter, source: any, node: Node,
 }
 
 /**
+ * Adds a field an XML interface declares, in place of a ContentNode's metadata field of that name.
+ * @param node Node to add the field to
+ * @param fieldName Name of the field
+ * @param type Declared type
+ * @param alwaysNotify Whether every write notifies
+ */
+function declareField(node: Node, fieldName: string, type: string, alwaysNotify: boolean) {
+    if (node instanceof ContentNode && node.resolveField(fieldName.toLowerCase())?.isHidden()) {
+        node.replaceField(fieldName, type, alwaysNotify);
+    } else {
+        node.addNodeField(fieldName, type, alwaysNotify, false);
+    }
+}
+
+/**
  * Adds fields to a node based on its component definition.
  * Handles field aliases, default values, and onChange callbacks.
  * Validates that aliased fields and duplicate fields are handled correctly.
@@ -885,16 +900,11 @@ function addFields(interpreter: Interpreter, node: Node, typeDef: ComponentDefin
             // resolveField materializes a ContentNode hidden metadata default so a component that
             // redeclares one (e.g. "title") is still detected and routed through replaceField.
             const field = node.resolveField(fieldName.toLowerCase());
-            if (node instanceof ContentNode && field?.isHidden()) {
-                const defaultValue = fieldValue.value
-                    ? getBrsValueFromFieldType(fieldValue.type, fieldValue.value)
-                    : undefined;
-                node.replaceField(fieldName, fieldValue.type, defaultValue, fieldValue.alwaysNotify === "true");
-            } else if (field?.isSystem()) {
+            if (field?.isSystem() && !field.isHidden()) {
                 // A device ignores a <field> that redeclares a built-in one: its type, value and
                 // onChange (DEVICE-MEASURED, `poster-displaymode-probe`). Later fields are still added.
                 continue;
-            } else if (field) {
+            } else if (field && !field.isHidden()) {
                 let msg = `warning,Error creating XML component ${node.nodeSubtype}\n`;
                 msg += `-- Attempt to add duplicate field "${fieldName}" to RokuML component "${node.nodeSubtype}"\n`;
                 msg += `---- Extends node type "${typeDef.extends}" already has a field named ${fieldName}\n`;
@@ -902,7 +912,7 @@ function addFields(interpreter: Interpreter, node: Node, typeDef: ComponentDefin
                 BrsDevice.stderr.write(msg);
                 return;
             }
-            node.addNodeField(fieldName, fieldValue.type, fieldValue.alwaysNotify === "true", false);
+            declareField(node, fieldName, fieldValue.type, fieldValue.alwaysNotify === "true");
             // set default value if it was specified in xml
             if (fieldValue.value) {
                 node.setValueSilent(fieldName, getBrsValueFromFieldType(fieldValue.type, fieldValue.value));
@@ -960,6 +970,8 @@ function addAliases(fieldName: string, fieldAlias: string, node: Node, typeDef: 
                     // Invalid field type, stop processing aliases
                     break;
                 }
+                // Naming a ContentNode's metadata makes it a field the node has (field-append-probe).
+                sharedField.setHidden(false);
                 targets.push({ nodeId: childName, fieldName: childField });
             } else {
                 let msg = `warning,Error creating XML component ${node.nodeSubtype}\n`;

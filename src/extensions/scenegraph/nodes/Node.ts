@@ -840,36 +840,41 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
-     * Adds the fields of an associative array the node doesn't have (see `hasExposedField`). The ones it has keep
-     * their value, and a node adds nothing. DEVICE-MEASURED, `field-append-probe`.
-     * @param fieldsToAppend Data source.
+     * Adds the fields of an associative array the node doesn't have (see `hasExposedField`), as `addFields` and
+     * `append` do. The ones it has keep their value. DEVICE-MEASURED, `field-append-probe`.
+     * @param fields Data source.
      */
-    protected appendNodeFields(fieldsToAppend: BrsType) {
-        if (fieldsToAppend instanceof RoAssociativeArray) {
-            for (const [key, value] of fieldsToAppend.elements) {
-                if (!this.hasExposedField(key)) {
-                    this.setValueSilent(key, value);
-                }
+    protected addMissingFields(fields: RoAssociativeArray) {
+        for (const [key, value] of fields.elements) {
+            if (!this.hasExposedField(key)) {
+                this.assignValue(key, value, false);
             }
         }
     }
 
     /**
-     * Sets one or more fields from an associative array.
-     * @param fieldsToSet Data source.
-     * @param addFields If true, only adds the fields the node doesn't have (see `hasExposedField`); otherwise only
-     *        writes the ones it has.
-     * @param silent When true the fields are set without notifying observers or rendezvousing
-     *        (used to mirror fields already added authoritatively on the owning thread).
+     * Mirrors on this thread's copy the fields the owning thread added, without notifying or rendezvousing. The
+     * copy may lack a field the owner has, whose value it kept, so the next read still asks the owner.
+     * @param fields Fields sent to the owner.
      */
-    protected setNodeFields(fieldsToSet: RoAssociativeArray, addFields: boolean, silent = false) {
+    protected mirrorMissingFields(fields: RoAssociativeArray) {
+        for (const [key, value] of fields.elements) {
+            if (this.hasExposedField(key) || (this.hasNodeField(key) && !this.canAcceptValue(key, value))) {
+                continue;
+            }
+            this.setValueSilent(key, value, false);
+            this.freshFields.delete(key.toLowerCase());
+        }
+    }
+
+    /**
+     * Writes the fields of an associative array the node has.
+     * @param fieldsToSet Data source.
+     */
+    protected setNodeFields(fieldsToSet: RoAssociativeArray) {
         for (const [key, value] of fieldsToSet.elements) {
-            if (addFields ? !this.hasExposedField(key) : this.hasNodeField(key)) {
-                if (silent) {
-                    this.setValueSilent(key, value);
-                } else {
-                    this.assignValue(key, value, false, !addFields);
-                }
+            if (this.hasNodeField(key)) {
+                this.assignValue(key, value, false, true);
             }
         }
     }

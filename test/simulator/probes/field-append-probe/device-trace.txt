@@ -67,7 +67,7 @@ PROBE|po|failed-empty|event|uri="" now= 0 x 0  "failed"
 PROBE|po|failed-empty|same step|"" "failed" bitmap= 0 x 0 
 PROBE|po|failed-empty|later|"" "failed" bitmap= 0 x 0 
 PROBE|po|loaded-rejected|write|"1.png"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/MainScene.brs(48)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/MainScene.brs(52)
 PROBE|po|loaded-rejected|same step|"pkg:/images/poster.png" "ready" bitmap= 66.6667 x 40 
 PROBE|po|loaded-rejected|later|"pkg:/images/poster.png" "ready" bitmap= 66.6667 x 40 
 PROBE|ap|integer|append|"1"|5 roInt|n= 0
@@ -1552,6 +1552,78 @@ PROBE|ot|addFields|live|1|1 roInt|"integer"
 PROBE|ot|addFields|actors|"x"|"x" roString|"string"
 PROBE|ot|addFields|id|5|"" roString|"string"
 PROBE|ot|addFields|title|invalid|"" roString|"string"
+PROBE|rd|append|Redeclared|keys|["id","focusable","focusedChild","change","afterBase","length","title","url"]
+PROBE|rd|append|Redeclared|untouched|"base"|""|"long"
+PROBE|rd|append|Redeclared|types|"string"|"string"|"string"
+PROBE|rd|append|Redeclared|defaults|"base"|""|"long"|"yes"|invalid
+PROBE|rd|onChange|base|Redeclared|written
+PROBE|rd|append|Redeclared|written|"written"
+BRIGHTSCRIPT: ERROR: roSGNode: Failed to create roSGNode with type RedeclaredAgain: pkg:/components/MainScene.brs(359)
+PROBE|rd|append|RedeclaredAgain|not created
+PROBE|rd|append|RedeclaredOnce|keys|["id","focusable","focusedChild","change","afterDerived","extra","title"]
+PROBE|rd|append|RedeclaredOnce|untouched|"derived"|"new"|"new"
+PROBE|rd|append|RedeclaredOnce|types|"string"|invalid|invalid
+PROBE|rd|append|RedeclaredOnce|defaults|"derived"|""|0|invalid|"yes"
+PROBE|rd|onChange|derived|RedeclaredOnce|written
+PROBE|rd|append|RedeclaredOnce|written|"written"
+PROBE|ho|append|{added=1}|n= 1
+PROBE|ho|append|{added=1,other=2}|n= 2
+PROBE|ho|append|{title="new"}|n= 1
+PROBE|ho|append|{title="new",url="new"}|n= 2
+PROBE|ho|append|{id="new"}|n= 1
+PROBE|al|append|none|aliasTitle|""|""
+PROBE|al|append|none|aliasText|""|""
+PROBE|al|append|read alias|aliasTitle|""|""
+PROBE|al|append|read alias|aliasText|""|""
+PROBE|al|append|hasField alias|aliasTitle|""|""
+PROBE|al|append|hasField alias|aliasText|""|""
+PROBE|al|append|read child|aliasTitle|""|""
+PROBE|al|append|read child|aliasText|""|""
+PROBE|al|append|write child|aliasTitle|"old"|"old"
+PROBE|al|append|write child|aliasText|""|""
+PROBE|al|append|from child|keys ["id","focusable","focusedChild","change","title"]
+PROBE|al|append|from child|aliasTitle|""|""
+PROBE|al|append|from child|aliasText|""|""
+PROBE|rd|addFields|Redeclared|keys|["id","focusable","focusedChild","change","afterBase","length","title","url"]
+PROBE|rd|addFields|Redeclared|untouched|"base"|""|"long"
+PROBE|rd|addFields|Redeclared|types|"string"|"string"|"string"
+PROBE|rd|addFields|Redeclared|defaults|"base"|""|"long"|"yes"|invalid
+PROBE|rd|onChange|base|Redeclared|written
+PROBE|rd|addFields|Redeclared|written|"written"
+BRIGHTSCRIPT: ERROR: roSGNode: Failed to create roSGNode with type RedeclaredAgain: pkg:/components/MainScene.brs(359)
+PROBE|rd|addFields|RedeclaredAgain|not created
+PROBE|rd|addFields|RedeclaredOnce|keys|["id","focusable","focusedChild","change","afterDerived","extra","title"]
+PROBE|rd|addFields|RedeclaredOnce|untouched|"derived"|"new"|"new"
+PROBE|rd|addFields|RedeclaredOnce|types|"string"|invalid|invalid
+PROBE|rd|addFields|RedeclaredOnce|defaults|"derived"|""|0|invalid|"yes"
+PROBE|rd|onChange|derived|RedeclaredOnce|written
+PROBE|rd|addFields|RedeclaredOnce|written|"written"
+PROBE|ho|addFields|{added=1}|n= 1
+PROBE|ho|addFields|{added=1,other=2}|n= 2
+PROBE|ho|addFields|{title="new"}|n= 1
+PROBE|ho|addFields|{title="new",url="new"}|n= 2
+PROBE|ho|addFields|{id="new"}|n= 1
+PROBE|al|addFields|none|aliasTitle|""|""
+PROBE|al|addFields|none|aliasText|""|""
+PROBE|al|addFields|read alias|aliasTitle|""|""
+PROBE|al|addFields|read alias|aliasText|""|""
+PROBE|al|addFields|hasField alias|aliasTitle|""|""
+PROBE|al|addFields|hasField alias|aliasText|""|""
+PROBE|al|addFields|read child|aliasTitle|""|""
+PROBE|al|addFields|read child|aliasText|""|""
+PROBE|al|addFields|write child|aliasTitle|"old"|"old"
+PROBE|al|addFields|write child|aliasText|""|""
+PROBE|al|addFields|from child|keys ["id","focusable","focusedChild","change","title"]
+PROBE|al|addFields|from child|aliasTitle|""|""
+PROBE|al|addFields|from child|aliasText|""|""
+PROBE|rm|["a","b","c"]|ret=true|["id","focusable","focusedChild","change","title"]| 2 2 2 "old"
+PROBE|rm|["a","none","b"]|ret=true|["id","focusable","focusedChild","change","c","title"]| 2 2 1 "old"
+PROBE|rm|["none","a"]|ret=true|["id","focusable","focusedChild","change","b","c","title"]| 2 1 1 "old"
+PROBE|rm|["none"]|ret=true|["id","focusable","focusedChild","change","a","b","c","title"]| 1 1 1 "old"
+PROBE|rm|["visible","a"]|ret=true|["id","focusable","focusedChild","change","b","c","title"]| 2 1 1 "old"
+PROBE|rm|["a",5,"b"]|ret=true|["id","focusable","focusedChild","change","c","title"]| 2 2 1 "old"
+PROBE|rm|["title","a"]|ret=true|["id","focusable","focusedChild","change","b","c"]| 2 1 1 "new"
+PROBE|rm|[]|ret=true|["id","focusable","focusedChild","change","a","b","c","title"]| 1 1 1 "old"
 PROBE|li|LabelList|description|"new"
 PROBE|li|LabelList|hdgridposterurl|"pkg:/images/poster.png"
 PROBE|li|LabelList|hdlistitemiconurl|"pkg:/images/poster.png"

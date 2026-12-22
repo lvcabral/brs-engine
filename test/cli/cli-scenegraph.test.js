@@ -650,6 +650,11 @@ describe.concurrent("cli scenegraph", () => {
             "customField = hello",
             "sharedField = base",
             "afterField type = Invalid",
+            "types = string string",
+            "title = base, length = long",
+            "changedBy = written",
+            "derived title = base",
+            "aliasTitle = []",
             "=== Duplicate System Field Repro Complete ===",
             "------ Finished 'main.brs' execution [EXIT_USER_NAV] ------",
             "",
@@ -659,6 +664,9 @@ describe.concurrent("cli scenegraph", () => {
         expect(stderr).not.toContain('duplicate field "opacity"');
         // ...but redeclaring a field defined in an ancestor XML component still must.
         expect(stderr).toContain('Attempt to add duplicate field "sharedField" to RokuML component "XmlChildComp"');
+        // The same goes for a ContentNode's metadata an ancestor redeclared.
+        expect(stderr).toContain('Attempt to add duplicate field "title" to RokuML component "ContentDerived"');
+        expect(stderr).not.toContain('to RokuML component "ContentBase"');
     }, 30000);
 
     it("Normalizes Poster loadDisplayMode on alias, XML and redeclared paths like a device", async () => {

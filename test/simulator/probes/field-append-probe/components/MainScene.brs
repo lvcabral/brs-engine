@@ -7,6 +7,10 @@
 '   PROBE|to|<append or addFields>|<access before>|<title after writing "new">
 '   PROBE|ot|<append or addFields>|<field>|<value written>|<value after> <type after>|<field type>
 '   PROBE|li|<list>|<field of a drawn item>|<value after addFields>
+'   PROBE|rd|<append or addFields>|<component>|...: metadata an XML interface redeclares, once or at two levels
+'   PROBE|al|<append or addFields>|<access before>|<alias>|<value after>|<value of the child's field>
+'   PROBE|ho|<append or addFields>|<fields written>|n=<times a field holding the ContentNode notified>
+'   PROBE|rm|<fields removed>|ret=<returned>|<fields left>|<values after addFields>
 '   PROBE|ap|<field type>|<way>|<value written>|<value after> <type after>|n=<observer calls>
 sub init()
     m.stage = m.top.findNode("stage")
@@ -58,6 +62,8 @@ sub onTick()
             extras()
         else if p = m.types.count() + 1
             showLists()
+        else if p = m.types.count() + 2
+            declared()
         else if p = m.types.count() + 10
             addToLists()
         else if p > m.types.count() + 10
@@ -330,6 +336,92 @@ sub otherTypes(way as string)
     end for
 end sub
 
+' Metadata that XML interfaces redeclare, aliases to metadata, and `removeFields`.
+sub declared()
+    for each way in ["append", "addFields"]
+        for each kind in ["Redeclared", "RedeclaredAgain", "RedeclaredOnce"]
+            redeclared(way, kind)
+        end for
+        for each fields in [{ added: 1 }, { added: 1, other: 2 }, { title: "new" }, { title: "new", url: "new" }, { id: "new" }]
+            held(way, fields)
+        end for
+        for each touch in ["none", "read alias", "hasField alias", "read child", "write child", "from child"]
+            aliased(way, touch)
+        end for
+    end for
+    for each names in [["a", "b", "c"], ["a", "none", "b"], ["none", "a"], ["none"], ["visible", "a"], ["a", 5, "b"], ["title", "a"], []]
+        removed(names)
+    end for
+end sub
+
+sub redeclared(way as string, kind as string)
+    prefix = "PROBE|rd|" + way + "|" + kind + "|"
+    node = CreateObject("roSGNode", kind)
+    if node = invalid
+        print prefix; "not created"
+        return
+    end if
+    print prefix; "keys|"; show(node.keys())
+    addTo(node, way, { title: "new", url: "new", length: "new" })
+    print prefix; "untouched|"; show(node.title); "|"; show(node.url); "|"; show(node.length)
+    node = CreateObject("roSGNode", kind)
+    types = node.getFieldTypes()
+    print prefix; "types|"; show(types.title); "|"; show(types.url); "|"; show(types.length)
+    print prefix; "defaults|"; show(node.title); "|"; show(node.url); "|"; show(node.length); "|"; show(node.afterBase); "|"; show(node.afterDerived)
+    node.title = "written"
+    print prefix; "written|"; show(node.title)
+end sub
+
+sub aliased(way as string, touch as string)
+    node = CreateObject("roSGNode", "Aliased")
+    content = node.findNode("content")
+    if touch = "read alias"
+        x = node.aliasTitle
+    else if touch = "hasField alias"
+        x = node.hasField("aliasTitle")
+    else if touch = "read child"
+        x = content.title
+    else if touch = "write child"
+        content.title = "old"
+    end if
+    if touch = "from child"
+        print "PROBE|al|"; way; "|"; touch; "|keys "; show(content.keys())
+        addTo(content, way, { title: "new" })
+    else
+        addTo(node, way, { aliasTitle: "new", aliasText: "new" })
+    end if
+    print "PROBE|al|"; way; "|"; touch; "|aliasTitle|"; show(node.aliasTitle); "|"; show(content.title)
+    print "PROBE|al|"; way; "|"; touch; "|aliasText|"; show(node.aliasText); "|"; show(node.findNode("label").text)
+end sub
+
+sub held(way as string, fields as object)
+    holder = CreateObject("roSGNode", "Node")
+    holder.addField("content", "node", false)
+    content = CreateObject("roSGNode", "ContentNode")
+    holder.content = content
+    m.fires = 0
+    holder.observeField("content", "onFire")
+    addTo(content, way, fields)
+    print "PROBE|ho|"; way; "|"; show(fields); "|n="; m.fires
+end sub
+
+sub removed(names as object)
+    node = CreateObject("roSGNode", "ContentNode")
+    node.addFields({ a: 1, b: 1, c: 1, title: "old" })
+    ret = show(node.removeFields(names))
+    left = show(node.keys())
+    node.addFields({ a: 2, b: 2, c: 2, title: "new" })
+    print "PROBE|rm|"; show(names); "|ret="; ret; "|"; left; "|"; node.a; node.b; node.c; " "; show(node.title)
+end sub
+
+sub addTo(node as object, way as string, fields as object)
+    if way = "append"
+        node.append(fields)
+    else
+        node.addFields(fields)
+    end if
+end sub
+
 ' Whether the nodes that draw a ContentNode make its unset metadata count as fields it has.
 sub showLists()
     m.lists = {}
@@ -364,7 +456,7 @@ function show(value as dynamic) as string
     kind = LCase(type(value))
     if value = invalid then return "invalid"
     if kind = "rostring" or kind = "string" then return Chr(34) + value + Chr(34)
-    if kind = "roarray"
+    if kind = "roarray" or kind = "rolist"
         text = ""
         for each item in value
             text += "," + show(item)

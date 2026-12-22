@@ -518,8 +518,10 @@ When `addFields` builds a custom component's fields, a `<field>` whose name alre
     that component are never added (they read back `invalid`). A device goes further and fails to create
     the component at all (`CreateObject` returns `invalid`); the engine doesn't reproduce that yet.
 
-A ContentNode's hidden metadata fields are system fields too, but a redeclaration of one goes through
-`replaceField` before this check. Regression: `duplicate-system-field-app` in `test/cli/cli-scenegraph.test.js`.
+A ContentNode's hidden metadata fields are system fields too, but `ContentNode.replaceField` swaps one an XML
+interface declares for a non-system field with the XML's type, value and onChange. So redeclaring it again in a
+derived component is a duplicate, as on a device (`field-append-probe`). An alias to a child's metadata un-hides
+it (`addAliases`), so both nodes have the field. Regression: `duplicate-system-field-app` in `test/cli/cli-scenegraph.test.js`.
 
 ## Option string fields normalize in the `Field` (`FieldModel.normalize`)
 
@@ -588,8 +590,9 @@ same value; what differs is the report:
 - `node.addFields(aa)` and `node.append(aa)` only add the fields the node lacks (`Node.hasExposedField`,
   `field-append-probe`): they never write an existing one, not even a built-in nothing has written, and ignore a node
   argument. A ContentNode's `hidden` metadata is lacking until the app names it (reads, writes, observes, `hasField`,
-  `doesExist`, `addField`), so `addFields({ title: ... })` on a new ContentNode does set it. Never test this with
-  `hasNodeField`, which counts hidden defaults. Regression: `AddFields.test.js`.
+  `doesExist`, `addField`, an XML declaration or alias), so `addFields({ title: ... })` on a new ContentNode does set it. Never test this with
+  `hasNodeField`, which counts hidden defaults. A Task mirrors the added fields on its copy
+  (`mirrorMissingFields`) but never marks them fresh: the owner may have kept another value. Regression: `AddFields.test.js`.
 - Every new `Poster.uri` first notifies `bitmapWidth`, `bitmapHeight` and `bitmapMargins` as 0, whether the load then
   works or not (`field-append-probe`).
 - A string that reaches `convertValue` without validation (`setValueSilent`) and doesn't parse keeps the field's value; it

@@ -2,7 +2,7 @@ const scenegraph = require("../../../packages/scenegraph/lib/brs-sg.node.js");
 const core = require("../../../packages/node/bin/brs.node.js");
 
 const { SGNodeFactory } = scenegraph;
-const { BrsBoolean, BrsString, Int32, Interpreter, RoAssociativeArray, RoMessagePort } = core;
+const { BrsBoolean, BrsString, Int32, Interpreter, RoArray, RoAssociativeArray, RoMessagePort } = core;
 
 const str = (text) => new BrsString(text);
 const aa = (fields) =>
@@ -47,6 +47,26 @@ describe.each(["addFields", "append"])("node.%s", (method) => {
         expect(group.getValueJS("visible")).toBe(true);
     });
 
+    test("doesn't store a value of a type a ContentNode's metadata rejects", () => {
+        const content = SGNodeFactory.createNode("ContentNode");
+        call(content, method, aa({ title: new RoArray([str("a")]), length: str("7") }));
+        expect(content.getValueJS("title")).toBe("");
+        expect(content.getValueJS("length")).toBe(7);
+    });
+
+    test("notifies a field holding the ContentNode once for each field added", () => {
+        const holder = SGNodeFactory.createNode("Node");
+        const content = SGNodeFactory.createNode("ContentNode");
+        holder.addNodeField("content", "node", false);
+        holder.set(str("content"), content);
+        const port = new RoMessagePort();
+        const events = [];
+        port.pushMessage = (event) => events.push(event);
+        holder.addObserver({ environment: {}, inSubEnv: () => {} }, "unscoped", str("content"), port);
+        call(content, method, aa({ title: str("new"), added: new Int32(1) }));
+        expect(events).toHaveLength(2);
+    });
+
     test("a node argument adds nothing", () => {
         const source = SGNodeFactory.createNode("Node");
         source.addNodeField("added", "string", false);
@@ -84,6 +104,29 @@ describe.each(["addFields", "append"])("node.%s", (method) => {
         ["the same method", "old", (node) => call(node, method, aa({ title: str("old") }))],
     ])("keeps a ContentNode's metadata after %s", (_, expected, access) => {
         expect(titleAfter(access)).toBe(expected);
+    });
+});
+
+describe("removeFields", () => {
+    const removeFields = (node, ...names) => {
+        const interpreter = new Interpreter();
+        const list = new RoArray(names);
+        return interpreter.call(node.getMethod("removeFields"), [list], node.m, interpreter.location).toBoolean();
+    };
+
+    test("removes every field named, skipping the ones it can't", () => {
+        const node = SGNodeFactory.createNode("Node");
+        for (const name of ["a", "b", "c"]) {
+            node.addNodeField(name, "integer", false);
+        }
+        expect(removeFields(node, str("none"), str("a"), new Int32(5), str("b"))).toBe(true);
+        expect(["a", "b", "c"].map((name) => node.hasNodeField(name))).toEqual([false, false, true]);
+    });
+
+    test("returns true when it removes none", () => {
+        const node = SGNodeFactory.createNode("Node");
+        expect(removeFields(node)).toBe(true);
+        expect(removeFields(node, str("none"))).toBe(true);
     });
 });
 

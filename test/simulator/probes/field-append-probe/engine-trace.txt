@@ -67,7 +67,7 @@ PROBE|po|failed-empty|event|loadStatus="failed" now= 0x 0 "failed"
 PROBE|po|failed-empty|same step|"" "failed" bitmap= 0x 0
 PROBE|po|failed-empty|later|"" "failed" bitmap= 0x 0
 PROBE|po|loaded-rejected|write|"1.png"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/MainScene.brs(48)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/MainScene.brs(52)
 PROBE|po|loaded-rejected|same step|"pkg:/images/poster.png" "ready" bitmap= 100x 60
 PROBE|po|loaded-rejected|later|"pkg:/images/poster.png" "ready" bitmap= 100x 60
 PROBE|ap|integer|append|"1"|5 roInt|n= 0
@@ -615,7 +615,7 @@ PROBE|ap|uri|update|[]|"pkg:/a.png" roString|n= 0
 PROBE|ap|uri|append|<Node>|"pkg:/a.png" roString|n= 0
 PROBE|ap|uri|update|<Node>|"pkg:/a.png" roString|n= 0
 PROBE|ap|uri|append|invalid|"pkg:/a.png" roString|n= 0
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(116)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(122)
 PROBE|ap|uri|update|invalid|"pkg:/a.png" roString|n= 0
 PROBE|ap|uri|append|"no"|"pkg:/a.png" roString|n= 0
 PROBE|ap|uri|update|"no"|"no" roString|n= 1
@@ -966,7 +966,7 @@ PROBE|ap|vector2d|update|[]|[1,2] roArray|n= 0
 PROBE|ap|vector2d|append|<Node>|[1,2] roArray|n= 0
 PROBE|ap|vector2d|update|<Node>|[1,2] roArray|n= 0
 PROBE|ap|vector2d|append|invalid|[1,2] roArray|n= 0
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(116)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(122)
 PROBE|ap|vector2d|update|invalid|[1,2] roArray|n= 0
 PROBE|ap|vector2d|append|"no"|[1,2] roArray|n= 0
 PROBE|ap|vector2d|update|"no"|[1,2] roArray|n= 0
@@ -1037,7 +1037,7 @@ PROBE|ap|rect2d|update|[]|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
 PROBE|ap|rect2d|append|<Node>|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
 PROBE|ap|rect2d|update|<Node>|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
 PROBE|ap|rect2d|append|invalid|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(116)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(122)
 PROBE|ap|rect2d|update|invalid|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
 PROBE|ap|rect2d|append|"no"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
 PROBE|ap|rect2d|update|"no"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
@@ -1450,13 +1450,17 @@ PROBE|to|append|clone|"new"
 PROBE|to|append|second add|"old"
 PROBE|ot|append|title|5|"5" roString|"string"
 PROBE|ot|append|title|true|"1" roString|"string"
-PROBE|ot|append|title|["a"]|["a"] roArray|"string"
-PROBE|ot|append|title|{a=1}|{a=1} roAssociativeArray|"string"
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "title": Type mismatch: pkg:/components/MainScene.brs(331)
+PROBE|ot|append|title|["a"]|"" roString|"string"
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "title": Type mismatch: pkg:/components/MainScene.brs(331)
+PROBE|ot|append|title|{a=1}|"" roString|"string"
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "length": Type mismatch: pkg:/components/MainScene.brs(331)
 PROBE|ot|append|length|"abc"|0 roInt|"integer"
 PROBE|ot|append|length|"7"|7 roInt|"integer"
 PROBE|ot|append|length|7.5|7 roInt|"integer"
 PROBE|ot|append|live|"true"|true roBoolean|"boolean"
 PROBE|ot|append|live|1|true roBoolean|"boolean"
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "actors": Type mismatch: pkg:/components/MainScene.brs(331)
 PROBE|ot|append|actors|"x"|[] roArray|"stringarray"
 PROBE|ot|append|id|5|"" roString|"string"
 PROBE|ot|append|title|invalid|"" roString|"string"
@@ -1545,20 +1549,102 @@ PROBE|to|addFields|clone|"new"
 PROBE|to|addFields|second add|"old"
 PROBE|ot|addFields|title|5|"5" roString|"string"
 PROBE|ot|addFields|title|true|"1" roString|"string"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "title": Type mismatch: pkg:/components/MainScene.brs(327)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "title": Type mismatch: pkg:/components/MainScene.brs(333)
 PROBE|ot|addFields|title|["a"]|"" roString|"string"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "title": Type mismatch: pkg:/components/MainScene.brs(327)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "title": Type mismatch: pkg:/components/MainScene.brs(333)
 PROBE|ot|addFields|title|{a=1}|"" roString|"string"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "length": Type mismatch: pkg:/components/MainScene.brs(327)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "length": Type mismatch: pkg:/components/MainScene.brs(333)
 PROBE|ot|addFields|length|"abc"|0 roInt|"integer"
 PROBE|ot|addFields|length|"7"|7 roInt|"integer"
 PROBE|ot|addFields|length|7.5|7 roInt|"integer"
 PROBE|ot|addFields|live|"true"|true roBoolean|"boolean"
 PROBE|ot|addFields|live|1|true roBoolean|"boolean"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "actors": Type mismatch: pkg:/components/MainScene.brs(327)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "actors": Type mismatch: pkg:/components/MainScene.brs(333)
 PROBE|ot|addFields|actors|"x"|[] roArray|"stringarray"
 PROBE|ot|addFields|id|5|"" roString|"string"
 PROBE|ot|addFields|title|invalid|"" roString|"string"
+PROBE|rd|append|Redeclared|keys|["afterbase","change","focusable","focusedchild","id","length","title","url"]
+PROBE|rd|append|Redeclared|untouched|"base"|""|"long"
+PROBE|rd|append|Redeclared|types|"string"|"string"|"string"
+PROBE|rd|append|Redeclared|defaults|"base"|""|"long"|"yes"|invalid
+PROBE|rd|onChange|base|Redeclared|written
+PROBE|rd|append|Redeclared|written|"written"
+PROBE|rd|append|RedeclaredAgain|keys|["afterbase","change","focusable","focusedchild","id","length","title","url"]
+PROBE|rd|append|RedeclaredAgain|untouched|"base"|""|"long"
+PROBE|rd|append|RedeclaredAgain|types|"string"|"string"|"string"
+PROBE|rd|append|RedeclaredAgain|defaults|"base"|""|"long"|"yes"|invalid
+PROBE|rd|onChange|base|RedeclaredAgain|written
+PROBE|rd|append|RedeclaredAgain|written|"written"
+PROBE|rd|append|RedeclaredOnce|keys|["afterderived","change","extra","focusable","focusedchild","id","title"]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "length": Type mismatch: pkg:/components/MainScene.brs(419)
+PROBE|rd|append|RedeclaredOnce|untouched|"derived"|"new"|0
+PROBE|rd|append|RedeclaredOnce|types|"string"|invalid|invalid
+PROBE|rd|append|RedeclaredOnce|defaults|"derived"|""|0|invalid|"yes"
+PROBE|rd|onChange|derived|RedeclaredOnce|written
+PROBE|rd|append|RedeclaredOnce|written|"written"
+PROBE|ho|append|{added=1}|n= 1
+PROBE|ho|append|{added=1,other=2}|n= 2
+PROBE|ho|append|{title="new"}|n= 1
+PROBE|ho|append|{title="new",url="new"}|n= 2
+PROBE|ho|append|{id="new"}|n= 0
+PROBE|al|append|none|aliasTitle|""|""
+PROBE|al|append|none|aliasText|""|""
+PROBE|al|append|read alias|aliasTitle|""|""
+PROBE|al|append|read alias|aliasText|""|""
+PROBE|al|append|hasField alias|aliasTitle|""|""
+PROBE|al|append|hasField alias|aliasText|""|""
+PROBE|al|append|read child|aliasTitle|""|""
+PROBE|al|append|read child|aliasText|""|""
+PROBE|al|append|write child|aliasTitle|"old"|"old"
+PROBE|al|append|write child|aliasText|""|""
+PROBE|al|append|from child|keys ["change","focusable","focusedchild","id","title"]
+PROBE|al|append|from child|aliasTitle|""|""
+PROBE|al|append|from child|aliasText|""|""
+PROBE|rd|addFields|Redeclared|keys|["afterbase","change","focusable","focusedchild","id","length","title","url"]
+PROBE|rd|addFields|Redeclared|untouched|"base"|""|"long"
+PROBE|rd|addFields|Redeclared|types|"string"|"string"|"string"
+PROBE|rd|addFields|Redeclared|defaults|"base"|""|"long"|"yes"|invalid
+PROBE|rd|onChange|base|Redeclared|written
+PROBE|rd|addFields|Redeclared|written|"written"
+PROBE|rd|addFields|RedeclaredAgain|keys|["afterbase","change","focusable","focusedchild","id","length","title","url"]
+PROBE|rd|addFields|RedeclaredAgain|untouched|"base"|""|"long"
+PROBE|rd|addFields|RedeclaredAgain|types|"string"|"string"|"string"
+PROBE|rd|addFields|RedeclaredAgain|defaults|"base"|""|"long"|"yes"|invalid
+PROBE|rd|onChange|base|RedeclaredAgain|written
+PROBE|rd|addFields|RedeclaredAgain|written|"written"
+PROBE|rd|addFields|RedeclaredOnce|keys|["afterderived","change","extra","focusable","focusedchild","id","title"]
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "length": Type mismatch: pkg:/components/MainScene.brs(421)
+PROBE|rd|addFields|RedeclaredOnce|untouched|"derived"|"new"|0
+PROBE|rd|addFields|RedeclaredOnce|types|"string"|invalid|invalid
+PROBE|rd|addFields|RedeclaredOnce|defaults|"derived"|""|0|invalid|"yes"
+PROBE|rd|onChange|derived|RedeclaredOnce|written
+PROBE|rd|addFields|RedeclaredOnce|written|"written"
+PROBE|ho|addFields|{added=1}|n= 1
+PROBE|ho|addFields|{added=1,other=2}|n= 2
+PROBE|ho|addFields|{title="new"}|n= 1
+PROBE|ho|addFields|{title="new",url="new"}|n= 2
+PROBE|ho|addFields|{id="new"}|n= 0
+PROBE|al|addFields|none|aliasTitle|""|""
+PROBE|al|addFields|none|aliasText|""|""
+PROBE|al|addFields|read alias|aliasTitle|""|""
+PROBE|al|addFields|read alias|aliasText|""|""
+PROBE|al|addFields|hasField alias|aliasTitle|""|""
+PROBE|al|addFields|hasField alias|aliasText|""|""
+PROBE|al|addFields|read child|aliasTitle|""|""
+PROBE|al|addFields|read child|aliasText|""|""
+PROBE|al|addFields|write child|aliasTitle|"old"|"old"
+PROBE|al|addFields|write child|aliasText|""|""
+PROBE|al|addFields|from child|keys ["change","focusable","focusedchild","id","title"]
+PROBE|al|addFields|from child|aliasTitle|""|""
+PROBE|al|addFields|from child|aliasText|""|""
+PROBE|rm|["a","b","c"]|ret=true|["change","focusable","focusedchild","id","title"]| 2 2 2 "old"
+PROBE|rm|["a","none","b"]|ret=true|["c","change","focusable","focusedchild","id","title"]| 2 2 1 "old"
+PROBE|rm|["none","a"]|ret=true|["b","c","change","focusable","focusedchild","id","title"]| 2 1 1 "old"
+PROBE|rm|["none"]|ret=true|["a","b","c","change","focusable","focusedchild","id","title"]| 1 1 1 "old"
+PROBE|rm|["visible","a"]|ret=true|["b","c","change","focusable","focusedchild","id","title"]| 2 1 1 "old"
+PROBE|rm|["a",5,"b"]|ret=true|["c","change","focusable","focusedchild","id","title"]| 2 2 1 "old"
+PROBE|rm|["title","a"]|ret=true|["b","c","change","focusable","focusedchild","id","title"]| 2 1 1 "old"
+PROBE|rm|[]|ret=true|["a","b","c","change","focusable","focusedchild","id","title"]| 1 1 1 "old"
 PROBE|li|LabelList|description|"new"
 PROBE|li|LabelList|hdGridPosterUrl|"pkg:/images/poster.png"
 PROBE|li|LabelList|hdListItemIconUrl|"pkg:/images/poster.png"

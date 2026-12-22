@@ -249,8 +249,9 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
     protected abstract canGetFieldByRef(fieldName: string): boolean;
     protected abstract getFieldByRef(fieldName: string): RoAssociativeArray | string;
     protected abstract updateFields(interpreter: Interpreter, content: BrsType, createFields: boolean): void;
-    protected abstract appendNodeFields(fieldsToAppend: BrsType): void;
-    protected abstract setNodeFields(fieldsToAppend: BrsType, addFields?: boolean, silent?: boolean): void;
+    protected abstract addMissingFields(fields: RoAssociativeArray): void;
+    protected abstract mirrorMissingFields(fields: RoAssociativeArray): void;
+    protected abstract setNodeFields(fieldsToSet: RoAssociativeArray): void;
     protected abstract removeFieldEntry(fieldName: string): boolean;
     protected abstract getNodeFieldsAsAA(): RoAssociativeArray;
     protected abstract getNodeFieldTypes(): RoAssociativeArray;
@@ -417,9 +418,16 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
             impl: (interpreter: Interpreter, obj: BrsType) => {
                 const remote = this.rendezvousCall(interpreter, "append", [obj]);
                 if (remote !== undefined) {
+                    // Mirror the fields on this thread's copy (see addField).
+                    if (obj instanceof RoAssociativeArray) {
+                        this.mirrorMissingFields(obj);
+                    }
                     return remote;
                 }
-                this.appendNodeFields(obj);
+                if (obj instanceof RoAssociativeArray) {
+                    this.location = interpreter.formatLocation();
+                    this.addMissingFields(obj);
+                }
                 return Uninitialized.Instance;
             },
         });
@@ -528,7 +536,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                     // Mirror the fields on this thread's copy (see addField) — silently, so the local
                     // copy is visible without re-notifying observers already notified by the owner.
                     if (fields instanceof RoAssociativeArray) {
-                        this.setNodeFields(fields, true, true);
+                        this.mirrorMissingFields(fields);
                     }
                     return remote;
                 }
@@ -536,7 +544,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                     return BrsBoolean.False;
                 }
                 this.location = interpreter.formatLocation();
-                this.setNodeFields(fields, true);
+                this.addMissingFields(fields);
                 return BrsBoolean.True;
             },
         });
@@ -989,18 +997,13 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                 if (!(fieldNames instanceof RoArray)) {
                     return BrsBoolean.False;
                 }
-                const elements = fieldNames.getElements();
-                if (elements.length === 0) {
-                    return BrsBoolean.False;
-                }
-                let removedAny = false;
-                for (const fieldName of elements) {
-                    if (!isBrsString(fieldName)) {
-                        continue;
+                for (const fieldName of fieldNames.getElements()) {
+                    if (isBrsString(fieldName)) {
+                        this.removeFieldEntry(fieldName.getValue());
                     }
-                    removedAny ||= this.removeFieldEntry(fieldName.getValue());
                 }
-                return BrsBoolean.from(removedAny);
+                // Even when it removed none (DEVICE-MEASURED, `field-append-probe`).
+                return BrsBoolean.True;
             },
         });
     }
@@ -1058,7 +1061,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                     return BrsBoolean.False;
                 }
                 this.location = interpreter.formatLocation();
-                this.setNodeFields(fields, false);
+                this.setNodeFields(fields);
                 return BrsBoolean.True;
             },
         });

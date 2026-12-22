@@ -15,6 +15,7 @@ import { Field } from "./Field";
 import { FieldKind, FieldModel } from "../SGTypes";
 import { SGNodeType } from ".";
 import { sgRoot } from "../SGRoot";
+import { getBrsValueFromFieldType } from "../factory/NodeFactory";
 import { toAssociativeArray } from "../factory/Serializer";
 
 export class ContentNode extends Node {
@@ -286,14 +287,16 @@ export class ContentNode extends Node {
         this.parentFields.delete(parentField);
     }
 
-    replaceField(fieldName: string, type: string, defaultValue?: BrsType, alwaysNotify: boolean = false) {
-        if (this.fields.has(fieldName.toLowerCase())) {
-            this.fields.delete(fieldName.toLowerCase());
-            this.addNodeField(fieldName, type, alwaysNotify, false);
-            // set default value if it was specified in xml
-            if (defaultValue) {
-                this.setValueSilent(fieldName, defaultValue);
-            }
+    /**
+     * Replaces a metadata field with the one an XML interface declares under its name, as a device does: with the
+     * declared type, and no longer a built-in field, so declaring it again in a derived component is a duplicate.
+     */
+    replaceField(fieldName: string, type: string, alwaysNotify: boolean) {
+        const kind = FieldKind.fromString(type);
+        if (kind) {
+            const field = new Field(fieldName, getBrsValueFromFieldType(type), kind, alwaysNotify);
+            field.setContainer(this);
+            this.fields.set(fieldName.toLowerCase(), field);
         }
     }
 
