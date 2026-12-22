@@ -1,0 +1,264 @@
+PROBE|000|boot|start|
+PROBE|000|boot|device|model=Roku Express 4K+ os=16.1
+PROBE|001|deco|DecoA#1|init= row=
+PROBE|002|deco|DecoA#1|rowFocusPercent=1 row=
+PROBE|003|deco|DecoA#1|rowHeightPercent=1 row=
+PROBE|004|deco|DecoA#1|height=320 row=
+PROBE|005|deco|DecoA#1|width=1720 row=
+PROBE|006|deco|DecoA#1|rowCounterText=1 of 12 row=
+PROBE|007|deco|DecoA#1|rowFocused=0 row=
+PROBE|008|deco|DecoA#1|rowContent=a0 parent=Group row=a0
+PROBE|009|deco|DecoA#2|init= row=
+PROBE|010|deco|DecoA#2|rowFocusPercent=0 row=
+PROBE|011|deco|DecoA#2|rowHeightPercent=0 row=
+PROBE|012|deco|DecoA#2|height=200 row=
+PROBE|013|deco|DecoA#2|width=1720 row=
+PROBE|014|deco|DecoA#2|rowCounterText=1 of 12 row=
+PROBE|015|deco|DecoA#2|rowFocused=0 row=
+PROBE|016|deco|DecoA#2|rowContent=a1 parent=Group row=a1
+PROBE|017|deco|DecoA#3|init= row=
+PROBE|018|deco|DecoA#3|rowFocusPercent=0 row=
+PROBE|019|deco|DecoA#3|rowHeightPercent=0 row=
+PROBE|020|deco|DecoA#3|height=200 row=
+PROBE|021|deco|DecoA#3|width=1720 row=
+PROBE|022|deco|DecoA#3|rowCounterText=1 of 12 row=
+PROBE|023|deco|DecoA#3|rowFocused=0 row=
+PROBE|024|deco|DecoA#3|rowContent=a2 parent=Group row=a2
+PROBE|025|deco|DecoA#4|init= row=
+PROBE|026|deco|DecoA#4|rowFocusPercent=0 row=
+PROBE|027|deco|DecoA#4|rowHeightPercent=0 row=
+PROBE|028|deco|DecoA#4|height=200 row=
+PROBE|029|deco|DecoA#4|width=1720 row=
+PROBE|030|deco|DecoA#4|rowCounterText=1 of 12 row=
+PROBE|031|deco|DecoA#4|rowFocused=0 row=
+PROBE|032|deco|DecoA#4|rowContent=a3 parent=Group row=a3
+PROBE|033|deco|DecoA#5|init= row=
+PROBE|034|rest|state|rowItemFocused=[0,0]
+PROBE|035|await|shot|name=rest
+PROBE|036|await|hold|key=Right
+PROBE|037|deco|DecoA#1|rowCounterText=7 of 12 row=a0
+PROBE|038|deco|DecoA#1|rowFocused=6 row=a0
+PROBE|039|await|Down|
+PROBE|040|deco|DecoA#1|rowFocusPercent=0.955672 row=a0
+PROBE|041|deco|DecoA#2|rowFocusPercent=0.0443283 row=a1
+PROBE|042|deco|DecoA#2|rowHeightPercent=0.0443283 row=a1
+PROBE|043|deco|DecoA#2|height=205.319 row=a1
+PROBE|044|deco|DecoA#1|rowFocusPercent=0.904231 row=a0
+PROBE|045|deco|DecoA#2|rowFocusPercent=0.0957689 row=a1
+PROBE|046|deco|DecoA#2|rowHeightPercent=0.0957689 row=a1
+PROBE|047|deco|DecoA#2|height=211.492 row=a1
+PROBE|048|deco|DecoA#5|rowFocusPercent=0 row=
+PROBE|049|deco|DecoA#5|rowHeightPercent=0 row=
+PROBE|050|deco|DecoA#5|height=200 row=
+PROBE|051|deco|DecoA#5|width=1720 row=
+PROBE|052|deco|DecoA#5|rowCounterText=1 of 12 row=
+PROBE|053|deco|DecoA#5|rowFocused=0 row=
+PROBE|054|deco|DecoA#5|rowContent=a4 parent=Group row=a4
+PROBE|055|deco|DecoA#1|rowFocusPercent=0.84659 row=a0
+PROBE|056|deco|DecoA#2|rowFocusPercent=0.15341 row=a1
+PROBE|057|deco|DecoA#2|rowHeightPercent=0.15341 row=a1
+PROBE|058|deco|DecoA#2|height=218.409 row=a1
+PROBE|059|deco|DecoA#1|rowFocusPercent=0.716917 row=a0
+PROBE|060|deco|DecoA#2|rowFocusPercent=0.283083 row=a1
+PROBE|061|deco|DecoA#2|rowHeightPercent=0.283083 row=a1
+PROBE|062|deco|DecoA#2|height=233.97 row=a1
+PROBE|063|deco|DecoA#1|rowFocusPercent=0.601212 row=a0
+PROBE|064|deco|DecoA#2|rowFocusPercent=0.398788 row=a1
+PROBE|065|deco|DecoA#2|rowHeightPercent=0.398788 row=a1
+PROBE|066|deco|DecoA#2|height=247.855 row=a1
+PROBE|067|deco|DecoA#1|rowFocusPercent=0.498677 row=a0
+PROBE|068|deco|DecoA#2|rowFocusPercent=0.501323 row=a1
+PROBE|069|deco|DecoA#2|rowHeightPercent=0.501323 row=a1
+PROBE|070|deco|DecoA#2|height=260.159 row=a1
+PROBE|071|deco|DecoA#1|rowFocusPercent=0.408518 row=a0
+PROBE|072|deco|DecoA#2|rowFocusPercent=0.591482 row=a1
+PROBE|073|deco|DecoA#2|rowHeightPercent=0.591482 row=a1
+PROBE|074|deco|DecoA#2|height=270.978 row=a1
+PROBE|075|deco|DecoA#1|rowFocusPercent=0.334255 row=a0
+PROBE|076|deco|DecoA#2|rowFocusPercent=0.665745 row=a1
+PROBE|077|deco|DecoA#2|rowHeightPercent=0.665745 row=a1
+PROBE|078|deco|DecoA#2|height=279.889 row=a1
+PROBE|079|deco|DecoA#1|rowFocusPercent=0.265848 row=a0
+PROBE|080|deco|DecoA#2|rowFocusPercent=0.734152 row=a1
+PROBE|081|deco|DecoA#2|rowHeightPercent=0.734152 row=a1
+PROBE|082|deco|DecoA#2|height=288.098 row=a1
+PROBE|083|deco|DecoA#1|rowFocusPercent=0.207475 row=a0
+PROBE|084|deco|DecoA#2|rowFocusPercent=0.792525 row=a1
+PROBE|085|deco|DecoA#2|rowHeightPercent=0.792525 row=a1
+PROBE|086|deco|DecoA#2|height=295.103 row=a1
+PROBE|087|deco|DecoA#1|rowFocusPercent=0.160989 row=a0
+PROBE|088|deco|DecoA#2|rowFocusPercent=0.839011 row=a1
+PROBE|089|deco|DecoA#2|rowHeightPercent=0.839011 row=a1
+PROBE|090|deco|DecoA#2|height=300.681 row=a1
+PROBE|091|deco|DecoA#1|rowFocusPercent=0.119823 row=a0
+PROBE|092|deco|DecoA#2|rowFocusPercent=0.880177 row=a1
+PROBE|093|deco|DecoA#2|rowHeightPercent=0.880177 row=a1
+PROBE|094|deco|DecoA#2|height=305.621 row=a1
+PROBE|095|deco|DecoA#1|rowFocusPercent=0.0863509 row=a0
+PROBE|096|deco|DecoA#2|rowFocusPercent=0.913649 row=a1
+PROBE|097|deco|DecoA#2|rowHeightPercent=0.913649 row=a1
+PROBE|098|deco|DecoA#2|height=309.638 row=a1
+PROBE|099|deco|DecoA#1|rowFocusPercent=0.0611629 row=a0
+PROBE|100|deco|DecoA#2|rowFocusPercent=0.938837 row=a1
+PROBE|101|deco|DecoA#2|rowHeightPercent=0.938837 row=a1
+PROBE|102|deco|DecoA#2|height=312.66 row=a1
+PROBE|103|deco|DecoA#1|rowFocusPercent=0.0403536 row=a0
+PROBE|104|deco|DecoA#2|rowFocusPercent=0.959646 row=a1
+PROBE|105|deco|DecoA#2|rowHeightPercent=0.959646 row=a1
+PROBE|106|deco|DecoA#2|height=315.158 row=a1
+PROBE|107|deco|DecoA#1|rowFocusPercent=0.0248971 row=a0
+PROBE|108|deco|DecoA#2|rowFocusPercent=0.975103 row=a1
+PROBE|109|deco|DecoA#2|rowHeightPercent=0.975103 row=a1
+PROBE|110|deco|DecoA#2|height=317.012 row=a1
+PROBE|111|deco|DecoA#1|rowFocusPercent=0.0145268 row=a0
+PROBE|112|deco|DecoA#2|rowFocusPercent=0.985473 row=a1
+PROBE|113|deco|DecoA#2|rowHeightPercent=0.985473 row=a1
+PROBE|114|deco|DecoA#2|height=318.257 row=a1
+PROBE|115|deco|DecoA#1|rowFocusPercent=0.00718904 row=a0
+PROBE|116|deco|DecoA#2|rowFocusPercent=0.992811 row=a1
+PROBE|117|deco|DecoA#2|rowHeightPercent=0.992811 row=a1
+PROBE|118|deco|DecoA#2|height=319.137 row=a1
+PROBE|119|deco|DecoA#1|rowFocusPercent=0.00286329 row=a0
+PROBE|120|deco|DecoA#2|rowFocusPercent=0.997137 row=a1
+PROBE|121|deco|DecoA#2|rowHeightPercent=0.997137 row=a1
+PROBE|122|deco|DecoA#2|height=319.656 row=a1
+PROBE|123|deco|DecoA#1|rowFocusPercent=0.000830591 row=a0
+PROBE|124|deco|DecoA#2|rowFocusPercent=0.999169 row=a1
+PROBE|125|deco|DecoA#2|rowHeightPercent=0.999169 row=a1
+PROBE|126|deco|DecoA#2|height=319.9 row=a1
+PROBE|127|deco|DecoA#1|rowFocusPercent=7.95126e-05 row=a0
+PROBE|128|deco|DecoA#2|rowFocusPercent=0.99992 row=a1
+PROBE|129|deco|DecoA#2|rowHeightPercent=0.99992 row=a1
+PROBE|130|deco|DecoA#2|height=319.99 row=a1
+PROBE|131|deco|DecoA#2|rowFocusPercent=1 row=a1
+PROBE|132|deco|DecoA#2|rowHeightPercent=1 row=a1
+PROBE|133|deco|DecoA#2|height=320 row=a1
+PROBE|134|deco|DecoA#6|init= row=
+PROBE|135|down1|state|rowItemFocused=[1,0]
+PROBE|136|await|shot|name=down1
+PROBE|137|jump|to|value=[1,7]
+PROBE|138|deco|DecoA#2|rowFocused=7 row=a1
+PROBE|139|jump17|state|rowItemFocused=[1,7]
+PROBE|140|content|assign|
+PROBE|141|deco|DecoA#1|height=200 row=a0
+PROBE|142|deco|DecoA#1|rowContent=b0 parent=Group row=b0
+PROBE|143|deco|DecoA#1|rowFocused=2 row=b0
+PROBE|144|deco|DecoA#1|rowCounterText=3 of 3 row=b0
+PROBE|145|deco|DecoA#7|init= row=
+PROBE|146|deco|DecoA#2|height=200 row=a1
+PROBE|147|deco|DecoA#2|rowContent=b1 parent=Group row=b1
+PROBE|148|deco|DecoA#2|rowFocused=2 row=b1
+PROBE|149|deco|DecoA#2|rowCounterText=3 of 3 row=b1
+PROBE|150|deco|DecoA#8|init= row=
+PROBE|151|deco|DecoA#3|rowContent=b2 parent=Group row=b2
+PROBE|152|deco|DecoA#3|rowCounterText=1 of 3 row=b2
+PROBE|153|deco|DecoA#9|init= row=
+PROBE|154|deco|DecoA#4|rowContent=b3 parent=Group row=b3
+PROBE|155|deco|DecoA#4|rowCounterText=1 of 3 row=b3
+PROBE|156|deco|DecoA#10|init= row=
+PROBE|157|deco|DecoA#5|rowContent=b4 parent=Group row=b4
+PROBE|158|deco|DecoA#5|rowCounterText=1 of 3 row=b4
+PROBE|159|deco|DecoA#11|init= row=
+PROBE|160|deco|DecoA#6|height=200 row=
+PROBE|161|deco|DecoA#6|width=1720 row=
+PROBE|162|deco|DecoA#6|rowFocusPercent=0 row=
+PROBE|163|deco|DecoA#6|rowHeightPercent=0 row=
+PROBE|164|deco|DecoA#6|rowCounterText=1 of 12 row=
+PROBE|165|deco|DecoA#6|rowFocused=0 row=
+PROBE|166|deco|DecoA#6|rowContent=b5 parent=Group row=b5
+PROBE|167|deco|DecoA#6|rowCounterText=1 of 3 row=b5
+PROBE|168|deco|DecoA#12|init= row=
+PROBE|169|deco|DecoA#8|rowFocusPercent=1 row=
+PROBE|170|deco|DecoA#8|rowHeightPercent=1 row=
+PROBE|171|deco|DecoA#8|height=320 row=
+PROBE|172|deco|DecoA#8|width=1720 row=
+PROBE|173|deco|DecoA#8|rowCounterText=3 of 3 row=
+PROBE|174|deco|DecoA#8|rowFocused=2 row=
+PROBE|175|deco|DecoA#8|rowContent=b1 parent=Group row=b1
+PROBE|176|deco|DecoA#9|rowFocusPercent=0 row=
+PROBE|177|deco|DecoA#9|rowHeightPercent=0 row=
+PROBE|178|deco|DecoA#9|height=200 row=
+PROBE|179|deco|DecoA#9|width=1720 row=
+PROBE|180|deco|DecoA#9|rowCounterText=1 of 3 row=
+PROBE|181|deco|DecoA#9|rowFocused=0 row=
+PROBE|182|deco|DecoA#9|rowContent=b2 parent=Group row=b2
+PROBE|183|deco|DecoA#10|rowFocusPercent=0 row=
+PROBE|184|deco|DecoA#10|rowHeightPercent=0 row=
+PROBE|185|deco|DecoA#10|height=200 row=
+PROBE|186|deco|DecoA#10|width=1720 row=
+PROBE|187|deco|DecoA#10|rowCounterText=1 of 3 row=
+PROBE|188|deco|DecoA#10|rowFocused=0 row=
+PROBE|189|deco|DecoA#10|rowContent=b3 parent=Group row=b3
+PROBE|190|deco|DecoA#11|rowFocusPercent=0 row=
+PROBE|191|deco|DecoA#11|rowHeightPercent=0 row=
+PROBE|192|deco|DecoA#11|height=200 row=
+PROBE|193|deco|DecoA#11|width=1720 row=
+PROBE|194|deco|DecoA#11|rowCounterText=1 of 3 row=
+PROBE|195|deco|DecoA#11|rowFocused=0 row=
+PROBE|196|deco|DecoA#11|rowContent=b4 parent=Group row=b4
+PROBE|197|content|state|rowItemFocused=[1,2]
+PROBE|198|title|row1|value=nested-go
+PROBE|199|deco|DecoA#8|height=200 row=nested-go
+PROBE|200|deco|DecoA#13|init= row=
+PROBE|201|deco|DecoA#13|height=200 row=
+PROBE|202|deco|DecoA#13|width=1720 row=
+PROBE|203|deco|DecoA#13|rowFocusPercent=1 row=
+PROBE|204|deco|DecoA#13|rowHeightPercent=1 row=
+PROBE|205|deco|DecoA#13|rowCounterText=3 of 3 row=
+PROBE|206|deco|DecoA#13|rowFocused=2 row=
+PROBE|207|deco|DecoA#13|rowContent=nested-go parent=Group row=nested-go
+PROBE|208|deco|DecoA#14|init= row=
+PROBE|209|deco|DecoA#14|rowFocused=2 row=
+PROBE|210|deco|DecoA#14|rowCounterText=3 of 3 row=
+PROBE|211|deco|DecoA#14|rowFocusPercent=1 row=
+PROBE|212|deco|DecoA#14|rowHeightPercent=1 row=
+PROBE|213|deco|DecoA#14|height=320 row=
+PROBE|214|deco|DecoA#14|width=1720 row=
+PROBE|215|deco|DecoA#14|rowContent=nested-done parent=Group row=nested-done
+PROBE|216|nested|state|rowItemFocused=[1,2]
+PROBE|217|swap|DecoB|
+PROBE|218|deco|DecoB#15|init= row=
+PROBE|219|deco|DecoB#16|init= row=
+PROBE|220|deco|DecoB#17|init= row=
+PROBE|221|deco|DecoB#18|init= row=
+PROBE|222|deco|DecoB#19|init= row=
+PROBE|223|deco|DecoB#20|init= row=
+PROBE|224|deco|DecoB#16|rowFocusPercent=1 row=
+PROBE|225|deco|DecoB#16|rowHeightPercent=1 row=
+PROBE|226|deco|DecoB#16|height=320 row=
+PROBE|227|deco|DecoB#16|width=1720 row=
+PROBE|228|deco|DecoB#16|rowCounterText=3 of 3 row=
+PROBE|229|deco|DecoB#16|rowFocused=2 row=
+PROBE|230|deco|DecoB#16|rowContent=nested-done parent=Group row=nested-done
+PROBE|231|deco|DecoB#17|rowFocusPercent=0 row=
+PROBE|232|deco|DecoB#17|rowHeightPercent=0 row=
+PROBE|233|deco|DecoB#17|height=200 row=
+PROBE|234|deco|DecoB#17|width=1720 row=
+PROBE|235|deco|DecoB#17|rowCounterText=1 of 3 row=
+PROBE|236|deco|DecoB#17|rowFocused=0 row=
+PROBE|237|deco|DecoB#17|rowContent=b2 parent=Group row=b2
+PROBE|238|deco|DecoB#18|rowFocusPercent=0 row=
+PROBE|239|deco|DecoB#18|rowHeightPercent=0 row=
+PROBE|240|deco|DecoB#18|height=200 row=
+PROBE|241|deco|DecoB#18|width=1720 row=
+PROBE|242|deco|DecoB#18|rowCounterText=1 of 3 row=
+PROBE|243|deco|DecoB#18|rowFocused=0 row=
+PROBE|244|deco|DecoB#18|rowContent=b3 parent=Group row=b3
+PROBE|245|deco|DecoB#19|rowFocusPercent=0 row=
+PROBE|246|deco|DecoB#19|rowHeightPercent=0 row=
+PROBE|247|deco|DecoB#19|height=200 row=
+PROBE|248|deco|DecoB#19|width=1720 row=
+PROBE|249|deco|DecoB#19|rowCounterText=1 of 3 row=
+PROBE|250|deco|DecoB#19|rowFocused=0 row=
+PROBE|251|deco|DecoB#19|rowContent=b4 parent=Group row=b4
+PROBE|252|swapped|state|rowItemFocused=[1,2]
+PROBE|253|title|row1|value=after-swap
+PROBE|254|deco|DecoB#16|height=200 row=after-swap
+PROBE|255|deco|DecoB#21|init= row=
+PROBE|256|deco|DecoB#21|height=200 row=
+PROBE|257|deco|DecoB#21|width=1720 row=
+PROBE|258|deco|DecoB#21|rowFocusPercent=1 row=
+PROBE|259|deco|DecoB#21|rowHeightPercent=1 row=
+PROBE|260|deco|DecoB#21|rowCounterText=3 of 3 row=
+PROBE|261|deco|DecoB#21|rowFocused=2 row=
+PROBE|262|deco|DecoB#21|rowContent=after-swap parent=Group row=after-swap

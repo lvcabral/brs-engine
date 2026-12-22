@@ -3,6 +3,7 @@ import {
     Interpreter,
     BrsBoolean,
     BrsDevice,
+    BrsInvalid,
     BrsString,
     BrsType,
     Float,
@@ -16,7 +17,7 @@ import {
 } from "brs-engine";
 import { sgRoot } from "../SGRoot";
 import { ContentNode } from "./ContentNode";
-import { customNodeExists } from "../factory/NodeFactory";
+import { createNode, customNodeExists } from "../factory/NodeFactory";
 import { brsValueOf, jsValueOf } from "../factory/Serializer";
 import { Font } from "./Font";
 import { Group } from "./Group";
@@ -92,6 +93,12 @@ export class ZoomRowList extends ArrayGrid {
     protected readonly marginY: number;
     protected readonly gap: number;
     protected readonly rowItemComps: Group[][] = [[]];
+    /** One `rowDecorationComponentName` instance per row, created when the row is first drawn. */
+    private readonly rowDecorations: (Group | undefined)[] = [];
+    /** The row weight each decoration's zoom fields were last written for. */
+    private readonly decorationWeights: number[] = [];
+    /** Decoration components that can't be drawn, so they are neither created nor reported again. */
+    private readonly failedDecorations = new Set<string>();
     /** The row whose items report `rowHasFocus`: it changes only when a motion settles (DEVICE-MEASURED). */
     private flaggedRow = 0;
     /** Each row drawn in the last frame, from the list's origin. */
@@ -99,9 +106,13 @@ export class ZoomRowList extends ArrayGrid {
     /** The in-transit indicator for this paint, recorded while the focused row is drawn. */
     private motionIndicator?: Rect;
     private indicatorRowTop = 0;
+    /** The focused item's slot in this paint, when the settled indicator goes over the rows. */
+    private settledIndicator?: Rect;
     /** This paint draws the in-transit indicator under the focused row's items, at the list top `y`. */
     private indicatorUnder?: { listTop: number; opacity: number; draw2D?: IfDraw2D };
     protected readonly rowFocus: number[] = [];
+    /** The `content` node the rows were last read from. */
+    private viewedContent?: ContentNode;
     private readonly defaultAspectRatio = 16 / 9;
     private readonly defaultRowHeight: number;
     private readonly defaultRowZoomHeight: number;
@@ -155,7 +166,12 @@ export class ZoomRowList extends ArrayGrid {
 
     setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind) {
         const fieldName = index.toLowerCase();
+        if (fieldName === "rowdecorationcomponentname") {
+            this.discardRowDecorations();
+            this.failedDecorations.clear();
+        }
         if (fieldName === "content") {
+            this.discardRowDecorations();
             super.setValue(index, value, alwaysNotify, kind);
             this.rowItemComps.length = 0;
             this.rowItemComps.push([]);
@@ -241,6 +257,7 @@ export class ZoomRowList extends ArrayGrid {
         this.flaggedRow = rowIndex;
         this.motionPos = rowIndex;
         this.motionCol = colIndex;
+        this.publishDecorationZoom();
         super.setValue("currFocusRow", new Float(rowIndex));
         this.closeScrollPulse();
         super.setValue("rowFocused", new Int32(rowIndex));
@@ -365,6 +382,7 @@ export class ZoomRowList extends ArrayGrid {
             super.setValue("currFocusRow", new Float(positiveMod(this.motionPos, rows)));
         }
         this.emitRowMotionFrame(this.rowItemComps, this.rowFocus, (row) => this.rowColumnCount(row), ZoomRowFields);
+        this.publishDecorationZoom();
     }
 
     /**
@@ -379,6 +397,7 @@ export class ZoomRowList extends ArrayGrid {
         this.motionCol = colIndex;
         const nodeFocus = sgRoot.focused === this;
         this.settleRowMotionPercents(this.rowItemComps, rowIndex, colIndex, ZoomRowFields);
+        this.publishDecorationZoom();
         const focusedComp = this.rowItemComps[rowIndex]?.[colIndex];
         const rowItem = new RoArray([new Int32(rowIndex), new Int32(colIndex)]);
         super.setValue("currFocusRow", new Float(rowIndex));
@@ -532,6 +551,7 @@ export class ZoomRowList extends ArrayGrid {
         const motion = this.motion;
         let firstRow = startRow;
         this.motionIndicator = undefined;
+        this.settledIndicator = undefined;
         const focusOnTop = this.focusFeedbackOnTop();
         this.indicatorUnder =
             motion && !focusOnTop && this.getValueJS("drawFocusFeedback")
@@ -566,6 +586,7 @@ export class ZoomRowList extends ArrayGrid {
         if (motion && indicator && focusOnTop && this.getValueJS("drawFocusFeedback")) {
             this.renderFocus(this.motionIndicatorAt(indicator, rect.y), opacity, sgRoot.focused === this, draw2D);
         }
+        this.renderSettledIndicator(opacity, draw2D);
 
         if (firstRenderedRow !== -1) {
             const rowsRendered = new RoArray([new Int32(firstRenderedRow), new Int32(lastRenderedRow)]);
@@ -573,6 +594,13 @@ export class ZoomRowList extends ArrayGrid {
         }
         if (rowItemsRendered.length) {
             this.setValueSilent("rowItemsRendered", new RoArray(rowItemsRendered));
+        }
+    }
+
+    /** Draws the settled indicator over every row and decoration (DEVICE-MEASURED, zoomrowlist-decoration-probe). */
+    private renderSettledIndicator(opacity: number, draw2D?: IfDraw2D) {
+        if (this.settledIndicator) {
+            this.renderFocus(this.settledIndicator, opacity, sgRoot.focused === this, draw2D);
         }
     }
 
@@ -626,7 +654,15 @@ export class ZoomRowList extends ArrayGrid {
             };
 
             this.renderedRowRects.set(rowIndex, { ...rowRect, x: 0, y: rowTop - rect.y });
+            const decoration = this.updateRowDecoration(interpreter, rowIndex, metrics);
+            const decorationFirst = decoration?.getValueJS("drawBeforeItems") === true;
+            if (decoration && decorationFirst) {
+                decoration.renderNode(interpreter, [rowRect.x, rowRect.y], rotation, opacity, draw2D);
+            }
             const triple = this.renderRow(interpreter, rowIndex, rowRect, metrics, rotation, opacity, draw2D);
+            if (decoration && !decorationFirst) {
+                decoration.renderNode(interpreter, [rowRect.x, rowRect.y], rotation, opacity, draw2D);
+            }
 
             if (triple) {
                 rowItemsRendered.push(new Int32(triple[0]), new Int32(triple[1]), new Int32(triple[2]));
@@ -671,9 +707,11 @@ export class ZoomRowList extends ArrayGrid {
         // A row with no items is still a row: it takes its slot, shows its title and can hold the focus
         // (DEVICE-MEASURED, zoomrowlist-empty-row-probe), so row indexes are the content's own.
         const rows = this.getContentChildren(content);
+        const freshContent = content !== this.viewedContent;
+        this.viewedContent = content;
         for (const [index, row] of rows.entries()) {
-            this.rowFocus[index] ??= 0;
             this.content.push(row);
+            this.rowFocus[index] = this.columnAfterRefresh(index, freshContent);
         }
 
         if (this.content.length === 0) {
@@ -686,8 +724,26 @@ export class ZoomRowList extends ArrayGrid {
             this.focusIndex = this.content.length - 1;
         }
 
+        if (!this.motion) {
+            this.motionCol = this.rowFocus[this.focusIndex];
+        }
+
         const canWrap = this.canWrapRows(this.content.length);
         this.currRow = canWrap ? this.normalizeRowIndex(this.focusIndex) : this.clampRowIndex(this.focusIndex);
+    }
+
+    /**
+     * The column a row keeps when its items change (DEVICE-MEASURED, zoomrowlist-decoration-probe). If its
+     * column is gone, new content lands on the last item and an in-place removal goes back to the first,
+     * without publishing `rowItemFocused`.
+     */
+    private columnAfterRefresh(rowIndex: number, freshContent: boolean): number {
+        const column = this.rowFocus[rowIndex] ?? 0;
+        const items = this.rowItemCount(rowIndex);
+        if (column < items) {
+            return column;
+        }
+        return freshContent ? Math.max(0, items - 1) : 0;
     }
 
     private renderRow(
@@ -717,7 +773,9 @@ export class ZoomRowList extends ArrayGrid {
         };
 
         if (rowContent.length === 0) {
-            this.renderEmptyRowFocus(rowIndex, itemRect, opacity, draw2D);
+            if (rowIndex === this.focusIndex) {
+                this.placeSettledIndicator(itemRect, opacity, draw2D);
+            }
             return undefined;
         }
 
@@ -984,17 +1042,109 @@ export class ZoomRowList extends ArrayGrid {
             itemComp.setValue("rowHeightPercent", new Float(rowPercent), false);
         }
 
-        // While the focus moves, the indicator is drawn once at its in-transit rect instead (renderContent).
-        const drawFocus = this.getValueJS("drawFocusFeedback") && !this.motion;
-        const drawFocusOnTop = this.focusFeedbackOnTop();
-        if (focused && drawFocus && !drawFocusOnTop) {
-            this.renderFocus(itemRect, opacity, nodeFocus, draw2D);
+        if (focused) {
+            this.placeSettledIndicator(itemRect, opacity, draw2D);
         }
         const itemOrigin = [itemRect.x, itemRect.y];
         this.rowItemComps[rowIndex][colIndex].renderNode(interpreter, itemOrigin, rotation, opacity, draw2D);
-        if (focused && drawFocus && drawFocusOnTop) {
-            this.renderFocus(itemRect, opacity, nodeFocus, draw2D);
+    }
+
+    /**
+     * Draws the settled indicator now, under the focused item, or records it to go over every row. While the
+     * focus moves, the indicator is drawn once at its in-transit rect instead (renderContent).
+     */
+    private placeSettledIndicator(slot: Rect, opacity: number, draw2D?: IfDraw2D) {
+        if (this.motion || !this.getValueJS("drawFocusFeedback")) {
+            return;
         }
+        if (this.focusFeedbackOnTop()) {
+            this.settledIndicator = { ...slot };
+        } else {
+            this.renderFocus(slot, opacity, sgRoot.focused === this, draw2D);
+        }
+    }
+
+    /**
+     * Creates (on first draw) and updates the row's `rowDecorationComponentName` instance. Its origin is the
+     * row's top-left and its size is the row width and the ZoomRowItem height. Only the fields the component
+     * declares are set. `rowContent` goes last, so its observers see the other fields already valid
+     * (DEVICE-MEASURED, zoomrowlist-decoration-probe).
+     */
+    private updateRowDecoration(interpreter: Interpreter, rowIndex: number, metrics: RowMetrics) {
+        this.rowDecorations[rowIndex] ??= this.createRowDecoration(interpreter, rowIndex);
+        const decoration = this.rowDecorations[rowIndex];
+        if (!decoration) {
+            return undefined;
+        }
+        const row = this.content[rowIndex];
+        const items = this.rowItemCount(rowIndex);
+        const focused = this.rowFocus[rowIndex] ?? 0;
+        this.setDecorationField(decoration, "width", new Float(this.rowWidth));
+        this.setDecorationZoom(decoration, rowIndex, metrics);
+        this.setDecorationField(decoration, "rowFocused", new Int32(focused));
+        this.setDecorationField(decoration, "rowCounterText", new BrsString(items ? `${focused + 1} of ${items}` : ""));
+        if (decoration.hasNodeField("rowContent") && this.giveContent(decoration, "rowContent", row)) {
+            row.changed = false;
+        }
+        return decoration;
+    }
+
+    private createRowDecoration(interpreter: Interpreter, rowIndex: number): Group | undefined {
+        const names = this.getValueJS("rowDecorationComponentName");
+        const name =
+            Array.isArray(names) && names.length ? String(names[Math.min(rowIndex, names.length - 1)] ?? "") : "";
+        const key = name.toLowerCase();
+        if (this.failedDecorations.has(key) || !customNodeExists(name)) {
+            return undefined;
+        }
+        const node = createNode(name, interpreter, this);
+        if (!(node instanceof Group)) {
+            this.failedDecorations.add(key);
+            BrsDevice.stderr.write(`error,[sg.zoomrowlist.create.fail] Failed to create row decoration: ${name}`);
+            return undefined;
+        }
+        node.setNodeParent(this);
+        return node;
+    }
+
+    private setDecorationField(decoration: Group, field: string, value: BrsType) {
+        if (decoration.hasNodeField(field)) {
+            decoration.setValue(field, value, false);
+        }
+    }
+
+    /** Writes the fields that follow the row's zoom. */
+    private setDecorationZoom(decoration: Group, rowIndex: number, metrics: RowMetrics) {
+        this.decorationWeights[rowIndex] = metrics.focusPercent;
+        const percent = new Float(this.publishedPercent(metrics.focusPercent));
+        this.setDecorationField(decoration, "height", new Float(metrics.rowHeight));
+        this.setDecorationField(decoration, "rowFocusPercent", percent);
+        this.setDecorationField(decoration, "rowHeightPercent", percent);
+    }
+
+    /**
+     * Writes the zoom fields of every decoration whose row weight changed, drawn or not: a row that scrolls
+     * off the list stops being drawn before the motion lands, and would keep its in-transit values.
+     */
+    private publishDecorationZoom() {
+        for (const [rowIndex, decoration] of this.rowDecorations.entries()) {
+            // The unrounded weight: `height` follows it below the published percent's precision.
+            if (decoration && this.motionRowWeight(rowIndex) !== this.decorationWeights[rowIndex]) {
+                this.setDecorationZoom(decoration, rowIndex, this.getRowMetrics(rowIndex));
+            }
+        }
+    }
+
+    /** Drops the decorations and releases their rows, which would otherwise keep notifying them. */
+    private discardRowDecorations() {
+        for (const decoration of this.rowDecorations) {
+            if (decoration?.hasNodeField("rowContent")) {
+                decoration.setValueSilent("rowContent", BrsInvalid.Instance);
+            }
+            decoration?.removeParent();
+        }
+        this.rowDecorations.length = 0;
+        this.decorationWeights.length = 0;
     }
 
     private renderRowTitle(rowIndex: number, rect: Rect, interiorWidth: number, opacity: number, draw2D?: IfDraw2D) {

@@ -1,0 +1,271 @@
+PROBE|000|boot|start|
+PROBE|000|boot|device|model=Roku TV os=16.0
+PROBE|001|deco|DecoA#1|init= row=
+PROBE|002|deco|DecoA#1|width=1720 row=
+PROBE|003|deco|DecoA#1|height=320 row=
+PROBE|004|deco|DecoA#1|rowFocusPercent=1 row=
+PROBE|005|deco|DecoA#1|rowHeightPercent=1 row=
+PROBE|006|deco|DecoA#1|rowFocused=0 row=
+PROBE|007|deco|DecoA#1|rowCounterText=1 of 12 row=
+PROBE|008|deco|DecoA#1|rowContent=a0 parent=ZoomRowList row=a0
+PROBE|009|deco|DecoA#2|init= row=
+PROBE|010|deco|DecoA#2|width=1720 row=
+PROBE|011|deco|DecoA#2|height=200 row=
+PROBE|012|deco|DecoA#2|rowFocusPercent=0 row=
+PROBE|013|deco|DecoA#2|rowHeightPercent=0 row=
+PROBE|014|deco|DecoA#2|rowFocused=0 row=
+PROBE|015|deco|DecoA#2|rowCounterText=1 of 12 row=
+PROBE|016|deco|DecoA#2|rowContent=a1 parent=ZoomRowList row=a1
+PROBE|017|deco|DecoA#3|init= row=
+PROBE|018|deco|DecoA#3|width=1720 row=
+PROBE|019|deco|DecoA#3|height=200 row=
+PROBE|020|deco|DecoA#3|rowFocusPercent=0 row=
+PROBE|021|deco|DecoA#3|rowHeightPercent=0 row=
+PROBE|022|deco|DecoA#3|rowFocused=0 row=
+PROBE|023|deco|DecoA#3|rowCounterText=1 of 12 row=
+PROBE|024|deco|DecoA#3|rowContent=a2 parent=ZoomRowList row=a2
+PROBE|025|deco|DecoA#4|init= row=
+PROBE|026|deco|DecoA#4|width=1720 row=
+PROBE|027|deco|DecoA#4|height=200 row=
+PROBE|028|deco|DecoA#4|rowFocusPercent=0 row=
+PROBE|029|deco|DecoA#4|rowHeightPercent=0 row=
+PROBE|030|deco|DecoA#4|rowFocused=0 row=
+PROBE|031|deco|DecoA#4|rowCounterText=1 of 12 row=
+PROBE|032|deco|DecoA#4|rowContent=a3 parent=ZoomRowList row=a3
+PROBE|033|rest|state|rowItemFocused=[0,0]
+PROBE|034|await|shot|name=rest
+PROBE|035|await|hold|key=Right
+PROBE|036|deco|DecoA#1|rowFocused=1 row=a0
+PROBE|037|deco|DecoA#1|rowCounterText=2 of 12 row=a0
+PROBE|038|deco|DecoA#1|rowFocused=2 row=a0
+PROBE|039|deco|DecoA#1|rowCounterText=3 of 12 row=a0
+PROBE|040|await|Down|
+PROBE|041|deco|DecoA#1|height=319.873 row=a0
+PROBE|042|deco|DecoA#1|rowFocusPercent=0.999 row=a0
+PROBE|043|deco|DecoA#1|rowHeightPercent=0.999 row=a0
+PROBE|044|deco|DecoA#2|height=200.127 row=a1
+PROBE|045|deco|DecoA#1|height=304.017 row=a0
+PROBE|046|deco|DecoA#1|rowFocusPercent=0.867 row=a0
+PROBE|047|deco|DecoA#1|rowHeightPercent=0.867 row=a0
+PROBE|048|deco|DecoA#2|height=215.983 row=a1
+PROBE|049|deco|DecoA#2|rowFocusPercent=0.133 row=a1
+PROBE|050|deco|DecoA#2|rowHeightPercent=0.133 row=a1
+PROBE|051|deco|DecoA#5|init= row=
+PROBE|052|deco|DecoA#5|width=1720 row=
+PROBE|053|deco|DecoA#5|height=200 row=
+PROBE|054|deco|DecoA#5|rowFocusPercent=0 row=
+PROBE|055|deco|DecoA#5|rowHeightPercent=0 row=
+PROBE|056|deco|DecoA#5|rowFocused=0 row=
+PROBE|057|deco|DecoA#5|rowCounterText=1 of 12 row=
+PROBE|058|deco|DecoA#5|rowContent=a4 parent=ZoomRowList row=a4
+PROBE|059|deco|DecoA#1|height=288.917 row=a0
+PROBE|060|deco|DecoA#1|rowFocusPercent=0.741 row=a0
+PROBE|061|deco|DecoA#1|rowHeightPercent=0.741 row=a0
+PROBE|062|deco|DecoA#2|height=231.083 row=a1
+PROBE|063|deco|DecoA#2|rowFocusPercent=0.259 row=a1
+PROBE|064|deco|DecoA#2|rowHeightPercent=0.259 row=a1
+PROBE|065|deco|DecoA#1|height=275.379 row=a0
+PROBE|066|deco|DecoA#1|rowFocusPercent=0.628 row=a0
+PROBE|067|deco|DecoA#1|rowHeightPercent=0.628 row=a0
+PROBE|068|deco|DecoA#2|height=244.621 row=a1
+PROBE|069|deco|DecoA#2|rowFocusPercent=0.372 row=a1
+PROBE|070|deco|DecoA#2|rowHeightPercent=0.372 row=a1
+PROBE|071|deco|DecoA#1|height=263.281 row=a0
+PROBE|072|deco|DecoA#1|rowFocusPercent=0.527 row=a0
+PROBE|073|deco|DecoA#1|rowHeightPercent=0.527 row=a0
+PROBE|074|deco|DecoA#2|height=256.719 row=a1
+PROBE|075|deco|DecoA#2|rowFocusPercent=0.473 row=a1
+PROBE|076|deco|DecoA#2|rowHeightPercent=0.473 row=a1
+PROBE|077|deco|DecoA#1|height=252.568 row=a0
+PROBE|078|deco|DecoA#1|rowFocusPercent=0.438 row=a0
+PROBE|079|deco|DecoA#1|rowHeightPercent=0.438 row=a0
+PROBE|080|deco|DecoA#2|height=267.432 row=a1
+PROBE|081|deco|DecoA#2|rowFocusPercent=0.562 row=a1
+PROBE|082|deco|DecoA#2|rowHeightPercent=0.562 row=a1
+PROBE|083|deco|DecoA#1|height=243.139 row=a0
+PROBE|084|deco|DecoA#1|rowFocusPercent=0.359 row=a0
+PROBE|085|deco|DecoA#1|rowHeightPercent=0.359 row=a0
+PROBE|086|deco|DecoA#2|height=276.861 row=a1
+PROBE|087|deco|DecoA#2|rowFocusPercent=0.641 row=a1
+PROBE|088|deco|DecoA#2|rowHeightPercent=0.641 row=a1
+PROBE|089|deco|DecoA#1|height=234.866 row=a0
+PROBE|090|deco|DecoA#1|rowFocusPercent=0.291 row=a0
+PROBE|091|deco|DecoA#1|rowHeightPercent=0.291 row=a0
+PROBE|092|deco|DecoA#2|height=285.134 row=a1
+PROBE|093|deco|DecoA#2|rowFocusPercent=0.709 row=a1
+PROBE|094|deco|DecoA#2|rowHeightPercent=0.709 row=a1
+PROBE|095|deco|DecoA#1|height=227.779 row=a0
+PROBE|096|deco|DecoA#1|rowFocusPercent=0.231 row=a0
+PROBE|097|deco|DecoA#1|rowHeightPercent=0.231 row=a0
+PROBE|098|deco|DecoA#2|height=292.221 row=a1
+PROBE|099|deco|DecoA#2|rowFocusPercent=0.769 row=a1
+PROBE|100|deco|DecoA#2|rowHeightPercent=0.769 row=a1
+PROBE|101|deco|DecoA#1|height=221.699 row=a0
+PROBE|102|deco|DecoA#1|rowFocusPercent=0.181 row=a0
+PROBE|103|deco|DecoA#1|rowHeightPercent=0.181 row=a0
+PROBE|104|deco|DecoA#2|height=298.301 row=a1
+PROBE|105|deco|DecoA#2|rowFocusPercent=0.819 row=a1
+PROBE|106|deco|DecoA#2|rowHeightPercent=0.819 row=a1
+PROBE|107|deco|DecoA#1|height=216.59 row=a0
+PROBE|108|deco|DecoA#1|rowFocusPercent=0.138 row=a0
+PROBE|109|deco|DecoA#1|rowHeightPercent=0.138 row=a0
+PROBE|110|deco|DecoA#2|height=303.41 row=a1
+PROBE|111|deco|DecoA#2|rowFocusPercent=0.862 row=a1
+PROBE|112|deco|DecoA#2|rowHeightPercent=0.862 row=a1
+PROBE|113|deco|DecoA#1|height=212.342 row=a0
+PROBE|114|deco|DecoA#1|rowFocusPercent=0.103 row=a0
+PROBE|115|deco|DecoA#1|rowHeightPercent=0.103 row=a0
+PROBE|116|deco|DecoA#2|height=307.658 row=a1
+PROBE|117|deco|DecoA#2|rowFocusPercent=0.897 row=a1
+PROBE|118|deco|DecoA#2|rowHeightPercent=0.897 row=a1
+PROBE|119|deco|DecoA#1|height=208.876 row=a0
+PROBE|120|deco|DecoA#1|rowFocusPercent=0.074 row=a0
+PROBE|121|deco|DecoA#1|rowHeightPercent=0.074 row=a0
+PROBE|122|deco|DecoA#2|height=311.124 row=a1
+PROBE|123|deco|DecoA#2|rowFocusPercent=0.926 row=a1
+PROBE|124|deco|DecoA#2|rowHeightPercent=0.926 row=a1
+PROBE|125|deco|DecoA#1|height=206.144 row=a0
+PROBE|126|deco|DecoA#1|rowFocusPercent=0.051 row=a0
+PROBE|127|deco|DecoA#1|rowHeightPercent=0.051 row=a0
+PROBE|128|deco|DecoA#2|height=313.856 row=a1
+PROBE|129|deco|DecoA#2|rowFocusPercent=0.949 row=a1
+PROBE|130|deco|DecoA#2|rowHeightPercent=0.949 row=a1
+PROBE|131|deco|DecoA#1|height=204.032 row=a0
+PROBE|132|deco|DecoA#1|rowFocusPercent=0 row=a0
+PROBE|133|deco|DecoA#1|rowHeightPercent=0 row=a0
+PROBE|134|deco|DecoA#2|height=315.968 row=a1
+PROBE|135|deco|DecoA#2|rowFocusPercent=0.966 row=a1
+PROBE|136|deco|DecoA#2|rowHeightPercent=0.966 row=a1
+PROBE|137|deco|DecoA#1|height=202.48 row=a0
+PROBE|138|deco|DecoA#2|height=317.52 row=a1
+PROBE|139|deco|DecoA#2|rowFocusPercent=0.979 row=a1
+PROBE|140|deco|DecoA#2|rowHeightPercent=0.979 row=a1
+PROBE|141|deco|DecoA#1|height=201.387 row=a0
+PROBE|142|deco|DecoA#2|height=318.613 row=a1
+PROBE|143|deco|DecoA#2|rowFocusPercent=0.988 row=a1
+PROBE|144|deco|DecoA#2|rowHeightPercent=0.988 row=a1
+PROBE|145|deco|DecoA#1|height=200.674 row=a0
+PROBE|146|deco|DecoA#2|height=319.326 row=a1
+PROBE|147|deco|DecoA#2|rowFocusPercent=0.994 row=a1
+PROBE|148|deco|DecoA#2|rowHeightPercent=0.994 row=a1
+PROBE|149|deco|DecoA#1|height=200.259 row=a0
+PROBE|150|deco|DecoA#2|height=319.741 row=a1
+PROBE|151|deco|DecoA#2|rowFocusPercent=0.998 row=a1
+PROBE|152|deco|DecoA#2|rowHeightPercent=0.998 row=a1
+PROBE|153|deco|DecoA#1|height=200.062 row=a0
+PROBE|154|deco|DecoA#2|height=319.938 row=a1
+PROBE|155|deco|DecoA#2|rowFocusPercent=0.999 row=a1
+PROBE|156|deco|DecoA#2|rowHeightPercent=0.999 row=a1
+PROBE|157|deco|DecoA#1|height=200.004 row=a0
+PROBE|158|deco|DecoA#2|height=319.996 row=a1
+PROBE|159|deco|DecoA#2|rowFocusPercent=1 row=a1
+PROBE|160|deco|DecoA#2|rowHeightPercent=1 row=a1
+PROBE|161|deco|DecoA#1|height=200 row=a0
+PROBE|162|deco|DecoA#2|height=320 row=a1
+PROBE|163|down1|state|rowItemFocused=[1,0]
+PROBE|164|await|shot|name=down1
+PROBE|165|jump|to|value=[1,7]
+PROBE|166|deco|DecoA#2|rowFocused=7 row=a1
+PROBE|167|deco|DecoA#2|rowCounterText=8 of 12 row=a1
+PROBE|168|jump17|state|rowItemFocused=[1,7]
+PROBE|169|content|assign|
+PROBE|170|deco|DecoA#6|init= row=
+PROBE|171|deco|DecoA#6|width=1720 row=
+PROBE|172|deco|DecoA#6|height=320 row=
+PROBE|173|deco|DecoA#6|rowFocusPercent=1 row=
+PROBE|174|deco|DecoA#6|rowHeightPercent=1 row=
+PROBE|175|deco|DecoA#6|rowFocused=2 row=
+PROBE|176|deco|DecoA#6|rowCounterText=3 of 3 row=
+PROBE|177|deco|DecoA#6|rowContent=b0 parent=ZoomRowList row=b0
+PROBE|178|deco|DecoA#7|init= row=
+PROBE|179|deco|DecoA#7|width=1720 row=
+PROBE|180|deco|DecoA#7|height=200 row=
+PROBE|181|deco|DecoA#7|rowFocusPercent=0 row=
+PROBE|182|deco|DecoA#7|rowHeightPercent=0 row=
+PROBE|183|deco|DecoA#7|rowFocused=2 row=
+PROBE|184|deco|DecoA#7|rowCounterText=3 of 3 row=
+PROBE|185|deco|DecoA#7|rowContent=b1 parent=ZoomRowList row=b1
+PROBE|186|deco|DecoA#8|init= row=
+PROBE|187|deco|DecoA#8|width=1720 row=
+PROBE|188|deco|DecoA#8|height=200 row=
+PROBE|189|deco|DecoA#8|rowFocusPercent=0 row=
+PROBE|190|deco|DecoA#8|rowHeightPercent=0 row=
+PROBE|191|deco|DecoA#8|rowFocused=0 row=
+PROBE|192|deco|DecoA#8|rowCounterText=1 of 3 row=
+PROBE|193|deco|DecoA#8|rowContent=b2 parent=ZoomRowList row=b2
+PROBE|194|deco|DecoA#9|init= row=
+PROBE|195|deco|DecoA#9|width=1720 row=
+PROBE|196|deco|DecoA#9|height=200 row=
+PROBE|197|deco|DecoA#9|rowFocusPercent=0 row=
+PROBE|198|deco|DecoA#9|rowHeightPercent=0 row=
+PROBE|199|deco|DecoA#9|rowFocused=0 row=
+PROBE|200|deco|DecoA#9|rowCounterText=1 of 3 row=
+PROBE|201|deco|DecoA#9|rowContent=b3 parent=ZoomRowList row=b3
+PROBE|202|content|state|rowItemFocused=[0,2]
+PROBE|203|title|row1|value=nested-go
+PROBE|204|deco|DecoA#7|rowContent=nested-go parent=ZoomRowList row=nested-go
+PROBE|205|deco|DecoA#7|rowContent=nested-done parent=ZoomRowList row=nested-done
+PROBE|206|nested|state|rowItemFocused=[0,2]
+PROBE|207|swap|DecoB|
+PROBE|208|deco|DecoB#10|init= row=
+PROBE|209|deco|DecoB#10|width=1720 row=
+PROBE|210|deco|DecoB#10|height=320 row=
+PROBE|211|deco|DecoB#10|rowFocusPercent=1 row=
+PROBE|212|deco|DecoB#10|rowHeightPercent=1 row=
+PROBE|213|deco|DecoB#10|rowFocused=2 row=
+PROBE|214|deco|DecoB#10|rowCounterText=3 of 3 row=
+PROBE|215|deco|DecoB#10|rowContent=b0 parent=ZoomRowList row=b0
+PROBE|216|deco|DecoB#11|init= row=
+PROBE|217|deco|DecoB#11|width=1720 row=
+PROBE|218|deco|DecoB#11|height=200 row=
+PROBE|219|deco|DecoB#11|rowFocusPercent=0 row=
+PROBE|220|deco|DecoB#11|rowHeightPercent=0 row=
+PROBE|221|deco|DecoB#11|rowFocused=2 row=
+PROBE|222|deco|DecoB#11|rowCounterText=3 of 3 row=
+PROBE|223|deco|DecoB#11|rowContent=nested-done parent=ZoomRowList row=nested-done
+PROBE|224|deco|DecoB#12|init= row=
+PROBE|225|deco|DecoB#12|width=1720 row=
+PROBE|226|deco|DecoB#12|height=200 row=
+PROBE|227|deco|DecoB#12|rowFocusPercent=0 row=
+PROBE|228|deco|DecoB#12|rowHeightPercent=0 row=
+PROBE|229|deco|DecoB#12|rowFocused=0 row=
+PROBE|230|deco|DecoB#12|rowCounterText=1 of 3 row=
+PROBE|231|deco|DecoB#12|rowContent=b2 parent=ZoomRowList row=b2
+PROBE|232|deco|DecoB#13|init= row=
+PROBE|233|deco|DecoB#13|width=1720 row=
+PROBE|234|deco|DecoB#13|height=200 row=
+PROBE|235|deco|DecoB#13|rowFocusPercent=0 row=
+PROBE|236|deco|DecoB#13|rowHeightPercent=0 row=
+PROBE|237|deco|DecoB#13|rowFocused=0 row=
+PROBE|238|deco|DecoB#13|rowCounterText=1 of 3 row=
+PROBE|239|deco|DecoB#13|rowContent=b3 parent=ZoomRowList row=b3
+PROBE|240|swapped|state|rowItemFocused=[0,2]
+PROBE|241|title|row1|value=after-swap
+PROBE|242|deco|DecoB#11|rowContent=after-swap parent=ZoomRowList row=after-swap
+PROBE|243|retitled|state|rowItemFocused=[0,2]
+PROBE|244|jump|to|value=[3,0]
+PROBE|245|deco|DecoB#10|height=200 row=b0
+PROBE|246|deco|DecoB#10|rowFocusPercent=0 row=b0
+PROBE|247|deco|DecoB#10|rowHeightPercent=0 row=b0
+PROBE|248|deco|DecoB#13|height=320 row=b3
+PROBE|249|deco|DecoB#13|rowFocusPercent=1 row=b3
+PROBE|250|deco|DecoB#13|rowHeightPercent=1 row=b3
+PROBE|251|deco|DecoB#14|init= row=
+PROBE|252|deco|DecoB#14|width=1720 row=
+PROBE|253|deco|DecoB#14|height=200 row=
+PROBE|254|deco|DecoB#14|rowFocusPercent=0 row=
+PROBE|255|deco|DecoB#14|rowHeightPercent=0 row=
+PROBE|256|deco|DecoB#14|rowFocused=0 row=
+PROBE|257|deco|DecoB#14|rowCounterText=1 of 3 row=
+PROBE|258|deco|DecoB#14|rowContent=b4 parent=ZoomRowList row=b4
+PROBE|259|deco|DecoB#15|init= row=
+PROBE|260|deco|DecoB#15|width=1720 row=
+PROBE|261|deco|DecoB#15|height=200 row=
+PROBE|262|deco|DecoB#15|rowFocusPercent=0 row=
+PROBE|263|deco|DecoB#15|rowHeightPercent=0 row=
+PROBE|264|deco|DecoB#15|rowFocused=0 row=
+PROBE|265|deco|DecoB#15|rowCounterText=1 of 3 row=
+PROBE|266|deco|DecoB#15|rowContent=b5 parent=ZoomRowList row=b5
+PROBE|267|jump30|state|rowItemFocused=[3,0]
+PROBE|268|done|end|
+PROBE|999|boot|end|
