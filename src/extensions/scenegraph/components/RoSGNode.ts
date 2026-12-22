@@ -7,7 +7,6 @@ import {
     BrsValue,
     Int32,
     isBrsString,
-    isInvalid,
     ISGNode,
     RoArray,
     RoAssociativeArray,
@@ -207,7 +206,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
     abstract getValue(fieldName: string): BrsType;
     abstract getValues(): BrsType[];
     abstract setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind, sync?: boolean): void;
-    abstract assignValue(fieldName: string, value: BrsType, alwaysNotify?: boolean): void;
+    abstract assignValue(fieldName: string, value: BrsType, alwaysNotify?: boolean, quiet?: boolean): void;
     abstract setValueSilent(fieldName: string, value: BrsType, alwaysNotify?: boolean): void;
     abstract addNodeField(
         fieldName: string,
@@ -408,7 +407,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
         });
     }
 
-    /** Appends a new node to another. If two keys are the same, the value of the original AA is replaced with the new one. */
+    /** Adds the fields of an associative array the node doesn't have, keeping the value of the ones it has. */
     protected get append(): Callable {
         return new Callable("append", {
             signature: {
@@ -1033,11 +1032,9 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                     return BrsBoolean.False;
                 } else if (!this.canAcceptValue(name, value)) {
                     BrsDevice.stderr.write(
-                        `warning,BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: ${this.location}`
+                        `warning,BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: ${this.location}`
                     );
-                    // A rejected `invalid` returns false, as on a device (invalid-field-probe). Other mismatches
-                    // still return true, since strings a device converts are also rejected here.
-                    return BrsBoolean.from(!isInvalid(value));
+                    return BrsBoolean.False;
                 }
                 this.assignValue(name, value);
                 return BrsBoolean.True;

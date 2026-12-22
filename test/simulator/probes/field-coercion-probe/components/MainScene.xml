@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MainScene" extends="Scene">
+    <script type="text/brightscript" uri="MainScene.brs" />
+    <children>
+        <Rectangle id="bg" width="1280" height="720" color="0x202020FF" />
+        <Group id="stage" />
+        <Timer id="ticker" duration="0.3" repeat="true" />
+    </children>
+</component>

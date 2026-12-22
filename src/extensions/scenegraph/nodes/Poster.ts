@@ -76,15 +76,16 @@ export class Poster extends Group {
         const fieldName = index.toLowerCase();
         if (fieldName === "uri") {
             const uri = jsValueOf(value);
-            if (typeof uri === "string" && uri.trim() !== "" && this.uri !== uri) {
+            // Any new uri loads, an empty one too: it fails and shows `failedBitmapUri`, as on a device
+            // (field-coercion-probe). A write the field rejects leaves everything as it is.
+            if (typeof uri === "string" && this.uri !== uri && this.canAcceptValue(fieldName, value)) {
                 super.setValue("loadStatus", new BrsString("loading"));
-                // On a real device bitmapWidth/bitmapHeight read 0 until the image finishes loading.
-                // Reset them here (silently) so the post-load values are always seen as a change and
-                // notify observers on every load — even when the new image has the same dimensions as
-                // the previous one (e.g. fixed loadWidth/loadHeight). Without this, an observer on
-                // bitmapWidth (a common cross-fade trigger) never fires for same-size images.
-                this.setValueSilent("bitmapWidth", new Float(0));
-                this.setValueSilent("bitmapHeight", new Float(0));
+                // Every load resets the bitmap fields and notifies it, so the size after the load is a change too,
+                // even when the new image is as big as the previous one (field-append-probe).
+                const margins = brsValueOf({ left: 0, right: 0, top: 0, bottom: 0 });
+                super.setValue("bitmapWidth", new Float(0));
+                super.setValue("bitmapHeight", new Float(0));
+                super.setValue("bitmapMargins", margins);
                 this.uri = uri;
                 // Commit the uri field BEFORE the (synchronous) load and the loadStatus
                 // notification below, so that when the resulting loadStatus="ready"/"failed"
@@ -98,19 +99,12 @@ export class Poster extends Group {
                 super.setValue(index, value, alwaysNotify, kind);
                 const loadStatus = this.loadUri(uri);
                 if (loadStatus !== "ready") {
-                    const failedUri = this.getValueJS("failedBitmapUri") as string;
-                    this.loadUri(failedUri);
+                    // The placeholder's size is not reported: the bitmap fields stay 0 after a failed load.
+                    this.bitmap = this.loadBitmap(this.getValueJS("failedBitmapUri") as string);
+                    super.setValue("bitmapMargins", margins);
                 }
                 this.loadStatusWrites.set(loadStatus);
                 return;
-            } else if (typeof uri !== "string" || uri.trim() === "") {
-                this.uri = "";
-                this.bitmap = undefined;
-                this.loadStatusWrites.set("none");
-                super.setValue("bitmapWidth", new Float(0));
-                super.setValue("bitmapHeight", new Float(0));
-                const margins = { left: 0, right: 0, top: 0, bottom: 0 };
-                super.setValue("bitmapMargins", brsValueOf(margins));
             }
         }
         super.setValue(index, value, alwaysNotify, kind);

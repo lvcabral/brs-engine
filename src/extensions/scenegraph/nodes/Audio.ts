@@ -78,7 +78,7 @@ export class Audio extends Node {
             this.checkContentChanged();
             const position = jsValueOf(value) as number;
             if (!sgRoot.inTaskThread()) postMessage(`audio,seek,${position * 1000}`);
-        } else if (fieldName === "notificationInterval" && isNumberComp(value)) {
+        } else if (fieldName === "notificationinterval" && isNumberComp(value)) {
             if (!sgRoot.inTaskThread()) postMessage(`audio,notify,${Math.round(jsValueOf(value) * 1000)}`);
         } else if (fieldName === "loop" && isBrsBoolean(value)) {
             if (!sgRoot.inTaskThread()) postMessage(`audio,loop,${value.toBoolean()}`);

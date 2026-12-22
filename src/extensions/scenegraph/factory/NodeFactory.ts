@@ -1254,6 +1254,20 @@ export function getBrsValueFromFieldType(type: string, value?: string, defaultVa
 }
 
 /**
+ * Reads a string as a literal of a field type (`"[1, 2]"`, `"{}"`, `"font:..."`).
+ * @param type Field type to read it as.
+ * @param text String the app wrote.
+ * @returns Undefined when the string is not such a literal.
+ */
+export function readFieldLiteral(type: FieldKind, text: string): BrsType | undefined {
+    // The parser hands back the fallback it was given for a literal it can't read, or invalid for an `assocarray`.
+    const unread = new RoArray([]);
+    const parsed = getBrsValueFromFieldType(type, text, unread);
+    const failed = parsed === unread || (isInvalid(parsed) && type !== FieldKind.Font);
+    return failed ? undefined : parsed;
+}
+
+/**
  * Parses a string representation of a font into a Font object.
  * Supports system fonts prefixed with "font:".
  * @param value String representation of the font, undefined for a field declared without a value

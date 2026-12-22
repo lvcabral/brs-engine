@@ -555,6 +555,48 @@ logs a type mismatch (`uri`, `vector2d`, `vector2darray`, `rect2d`, strings that
 
 Regression: `test/extensions/scenegraph/InvalidScalarField.test.js`.
 
+## A value of another type — the field converts it by its DECLARED type, or rejects it
+
+DEVICE-MEASURED (`test/simulator/probes/field-coercion-probe`, full rules in its README). Every write path stores the
+same value; what differs is the report:
+
+| Path | Mismatch returns | Mismatch logs |
+| --- | --- | --- |
+| `node.f = x` | — | yes (`AddReplace`) |
+| `setField` | **false** | yes |
+| `setFields` | true | no |
+| `update` | — | no |
+
+(`invalid` keeps its own rule above: it logs on every path.)
+
+- A **string** written to a numeric, boolean, `color`, `uri` or array field is read by `parseFieldString` (`SGUtil.ts`):
+  the number at its start, C-style (`"12abc"` 12, `"1 "` 1, `"1e2"` 100), hex after `0x`/`&h`/`#`, or a leading
+  `true`/`false`. No number (`""`, `" 1"`, `"abc"`) is a mismatch. `Field.fromString` then applies the type's quirks: a
+  `uri` takes only a string that does NOT start with a number (`"1.png"` is rejected), `color` hex is RGB(A) and
+  `"FF0000"` without a prefix is rejected, array types also read a `"[...]"` literal. These types are
+  `StringReadingKinds`; a `Group` must not parse color strings itself.
+- Other types with a literal form (`vector2d` `"[1,2]"`, `assocarray` `"{}"`, `font`) go through `Node.fromLiteral`, used
+  by both `setValue` and `canAcceptValue`. A literal that doesn't parse stays a string so it is rejected; never fall back
+  to the current value, which hides the mismatch.
+- Numbers and booleans convert by the field's **declared type** (`Field.acceptsScalar`), not by the type of the value
+  it holds: `time` and `color` reject longinteger and boolean, `uri` rejects both.
+- A node that reacts to a field before `super.setValue` validates it (`Poster.uri`, `SoundEffect.uri`, `Font.uri`,
+  `ScrollableText`'s scrollbar uris) must check `canAcceptValue` first, or a rejected write still changes the node.
+- `Node.assignValue`, the funnel of every app write, hands a number or boolean field's `setValue` the converted value
+  (`Field.scalarValueFor`), as it does for `invalid`. An override (`Video.mute`, `ArrayGrid.jumpToItem`, …) can then
+  test the value's type; don't convert again in the override.
+- `node.append(aa)` only adds the fields the node lacks (`field-append-probe`): it never writes an existing one, and
+  ignores a node argument.
+- Every new `Poster.uri` first notifies `bitmapWidth`, `bitmapHeight` and `bitmapMargins` as 0, whether the load then
+  works or not (`field-append-probe`).
+- A string that reaches `convertValue` without validation (`setValueSilent`) and doesn't parse keeps the field's value; it
+  must never be stored as a string in a typed field. A `longinteger` string is built with `Int64.fromString` (all 64
+  bits): an `Int64` made from this bundle's `Long` fails the engine's `instanceof Long` and loses precision.
+- Parse a literal with `readFieldLiteral` (`NodeFactory.ts`), never by comparing `getBrsValueFromFieldType`'s result
+  with the current value: a field holding `invalid` gets back `[]`, which looks like a parse.
+
+Regression: `test/extensions/scenegraph/FieldCoercion.test.js`.
+
 ## A channel component named after a built-in shadows it everywhere
 
 A channel's `components/ButtonGroup.xml` replaces the built-in `ButtonGroup` (device trace:

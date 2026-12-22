@@ -9,6 +9,8 @@ import {
     FlexObject,
     getTextureManager,
     isBoxable,
+    isAnyNumber,
+    isBrsBoolean,
     isBrsString,
     isInvalid,
     isUnboxable,
@@ -43,7 +45,13 @@ import {
     MethodCallPayload,
 } from "../SGTypes";
 import { RoSGNode, SubRectSpace } from "../components/RoSGNode";
-import { createFlatNode, createNode, getBrsValueFromFieldType, subtypeHierarchy } from "../factory/NodeFactory";
+import {
+    createFlatNode,
+    createNode,
+    getBrsValueFromFieldType,
+    readFieldLiteral,
+    subtypeHierarchy,
+} from "../factory/NodeFactory";
 import { Field } from "../nodes/Field";
 import { toAssociativeArray, jsValueOf, fromSGNode } from "../factory/Serializer";
 import { sgRoot } from "../SGRoot";
@@ -118,6 +126,8 @@ export class Node extends RoSGNode implements BrsValue {
     private static readonly detachedFocus = new WeakMap<Node, DetachedFocus>();
     /** Number of focus claims made; while 0, attaching a subtree has none to look for. */
     private static focusClaimCount = 0;
+    /** The write `setFields` or `update` is making, whose type mismatch a device doesn't log. */
+    private static quietWrite: { node: Node; field: string } | undefined;
     /** Field registry keyed by lowercase name. */
     protected readonly fields: Map<string, Field>;
     /** Alias definitions pointing to fields on child nodes. */
@@ -358,10 +368,28 @@ export class Node extends RoSGNode implements BrsValue {
      */
     protected canAcceptValue(fieldName: string, value: BrsType): boolean {
         const field = this.resolveField(fieldName.toLowerCase());
-        if (!field?.canAcceptValue(value)) {
+        if (!field) {
             return false;
         }
-        return true;
+        // A font field takes any string, so the Font isn't built just to check it.
+        return field.canAcceptValue(field.getType() === FieldKind.Font ? value : Node.fromLiteral(field, value));
+    }
+
+    /**
+     * Reads a string written to a field whose type has a literal form (`"[1, 2]"` for a `vector2d`, `"{}"` for an
+     * `assocarray`, `"font:..."` for a `font`). Any other value, or a string that is not such a literal, comes back
+     * as it is, so a string is rejected as a type mismatch. The types that read a number from a string do that in
+     * `Field`.
+     * @param field Field being written.
+     * @param value Value the app wrote.
+     * @returns The value to write.
+     */
+    private static fromLiteral(field: Field, value: BrsType): BrsType {
+        const type = field.getType();
+        if (!isBrsString(value) || Field.readsStrings(type) || FieldKind.holdsString(type)) {
+            return value;
+        }
+        return readFieldLiteral(type, value.getValue()) ?? value;
     }
 
     /**
@@ -374,13 +402,16 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
-     * Writes a field on behalf of the app. `invalid` is replaced here with the value it stands for, so each
-     * node's `setValue` reacts to what the field ends up holding, or rejected if the field doesn't take it.
+     * Writes a field on behalf of the app. `invalid` is replaced here with the value it stands for, or rejected
+     * if the field doesn't take it, and a value of another type written to a number or boolean field with the
+     * converted one, so each node's `setValue` reacts to what the field ends up holding.
      * @param fieldName Field to write.
      * @param value Value the app assigned.
      * @param alwaysNotify When defined, a missing field is created (see `setValue`).
+     * @param quiet Whether a type mismatch other than `invalid` goes unlogged, as `setFields` and `update` do on a
+     *        device (field-coercion-probe).
      */
-    assignValue(fieldName: string, value: BrsType, alwaysNotify?: boolean) {
+    assignValue(fieldName: string, value: BrsType, alwaysNotify?: boolean, quiet = false) {
         if (isInvalid(value)) {
             const field = this.resolveField(fieldName.toLowerCase());
             const stored = field ? field.valueForInvalid() : value;
@@ -390,12 +421,24 @@ export class Node extends RoSGNode implements BrsValue {
                 return;
             }
             value = stored;
+        } else if (isBrsString(value) || isBrsBoolean(value) || isAnyNumber(value)) {
+            value = this.resolveField(fieldName.toLowerCase())?.scalarValueFor(value) ?? value;
         }
-        this.setValue(fieldName, value, alwaysNotify);
+        if (!quiet) {
+            this.setValue(fieldName, value, alwaysNotify);
+            return;
+        }
+        const outer = Node.quietWrite;
+        Node.quietWrite = { node: this, field: fieldName.toLowerCase() };
+        try {
+            this.setValue(fieldName, value, alwaysNotify);
+        } finally {
+            Node.quietWrite = outer;
+        }
     }
 
     private typeMismatchMessage(fieldName: string): string {
-        return `BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "${this.nodeSubtype}.${fieldName}": Type mismatch!`;
+        return `BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "${fieldName}": Type mismatch:`;
     }
 
     /**
@@ -521,8 +564,8 @@ export class Node extends RoSGNode implements BrsValue {
         const mapKey = index.toLowerCase();
         const fieldType = kind ?? FieldKind.fromBrsType(value);
         let field = this.resolveField(mapKey);
-        if (field && !FieldKind.holdsString(field.getType()) && isBrsString(value)) {
-            value = getBrsValueFromFieldType(field.getType(), value.getValue(), field.getValue());
+        if (field) {
+            value = Node.fromLiteral(field, value);
         }
         let errorMsg = "";
         try {
@@ -563,7 +606,7 @@ export class Node extends RoSGNode implements BrsValue {
                 if (changed || this.shouldRendezvous()) {
                     this.makeDirty();
                 }
-            } else {
+            } else if (Node.quietWrite?.node !== this || Node.quietWrite.field !== mapKey) {
                 errorMsg = this.typeMismatchMessage(index);
             }
         } catch (err: any) {
@@ -783,18 +826,16 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
-     * Appends field definitions from another node or associative array.
-     * @param fieldsToAppend Field source.
+     * Adds the fields of an associative array the node doesn't have. The ones it has keep their value, and a
+     * node adds nothing. DEVICE-MEASURED, `field-append-probe`.
+     * @param fieldsToAppend Data source.
      */
     protected appendNodeFields(fieldsToAppend: BrsType) {
         if (fieldsToAppend instanceof RoAssociativeArray) {
             for (const [key, value] of fieldsToAppend.elements) {
-                this.setValueSilent(key, value);
-            }
-        } else if (fieldsToAppend instanceof Node) {
-            for (const [key, value] of fieldsToAppend.getNodeFields()) {
-                this.fields.set(key, value);
-                this.makeDirty();
+                if (!this.hasNodeField(key)) {
+                    this.setValueSilent(key, value);
+                }
             }
         }
     }
@@ -812,7 +853,7 @@ export class Node extends RoSGNode implements BrsValue {
                 if (silent) {
                     this.setValueSilent(key, value);
                 } else {
-                    this.assignValue(key, value, false);
+                    this.assignValue(key, value, false, !addFields);
                 }
             }
         }
@@ -2261,7 +2302,7 @@ export class Node extends RoSGNode implements BrsValue {
             }
             // Set all other fields, respecting the createFields parameter
             else if (node.hasNodeField(fieldName) || (createFields && !isInvalid(value))) {
-                node.assignValue(key, value, false);
+                node.assignValue(key, value, false, true);
             }
         }
     }
