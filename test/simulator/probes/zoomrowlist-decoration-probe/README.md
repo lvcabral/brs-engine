@@ -41,10 +41,4 @@ The engine matches these, and lands the row being left on exactly 0, as it does 
 
 ## Differences left in the engine
 
--   The row left above the focus keeps `height=320` and `rowHeightPercent=1` on the device, consistent with
-    `remainZoomedAboveFocus="focusIsAtTop"`. The engine doesn't implement that field: the row shrinks to 200 and 0.
--   The device keeps the focus on `[1,2]` when new content is assigned; the engine resets it to row 0.
--   The device creates a new decoration when a row's content changes, and one for a row below the window. The engine
-    updates the instance it has, and creates one when the row is first drawn.
--   The device shows the row counter with `showRowCounter` unset; the engine hides it.
--   `getParent()` is a `Group` on the device and the ZoomRowList in the engine.
+See `../zoomrowlist-row-layout-probe`, which measured them further. The engine traces here predate its fixes.

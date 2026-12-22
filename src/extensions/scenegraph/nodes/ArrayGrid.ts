@@ -16,7 +16,7 @@ import {
 import { FieldKind, FieldModel } from "../SGTypes";
 import { Poster, SGNodeType } from ".";
 import { Group } from "./Group";
-import { Node } from "./Node";
+import { ChangeOperation, Node } from "./Node";
 import type { RoSGNode, SubRectSpace } from "../components/RoSGNode";
 import { Field } from "./Field";
 import { createNode, SGNodeFactory } from "../factory/NodeFactory";
@@ -274,7 +274,7 @@ export class ArrayGrid extends Group implements UITransition {
     /** The content node's children changed in place since the internal content view was last rebuilt. */
     private contentDirty = false;
     /** `setNodeFocus` is re-applying the focus on a gain (see `setFocusedItem`). */
-    private gainingFocus = false;
+    protected gainingFocus = false;
 
     /** @override Creates and renders item components. */
     protected hostsItemComponents(): boolean {
@@ -533,7 +533,7 @@ export class ArrayGrid extends Group implements UITransition {
      * publishes `itemFocused` again for the item it is on, as new content does. Render thread only: a Task's
      * copy of the list follows the render thread's.
      */
-    contentChildrenChanged(field: Field) {
+    contentChildrenChanged(field: Field, _operation: ChangeOperation, _index1: number, _index2?: number) {
         if (field !== this.fields.get("content") || !this.listFocusModel() || sgRoot.inTaskThread()) {
             return;
         }
@@ -1509,7 +1509,7 @@ export class ArrayGrid extends Group implements UITransition {
     }
 
     /** Drops a motion whose content went away, without publishing a settle. */
-    private abortMotion() {
+    protected abortMotion() {
         const motion = this.dropMotion();
         if (!motion) {
             return;

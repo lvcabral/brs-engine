@@ -268,7 +268,7 @@ export class ContentNode extends Node {
     protected recordChildChange(operation: ChangeOperation, index1: number, index2?: number) {
         super.recordChildChange(operation, index1, index2);
         for (const field of this.parentFields) {
-            field.getContainer()?.contentChildrenChanged(field);
+            field.getContainer()?.contentChildrenChanged(field, operation, index1, index2);
         }
     }
 

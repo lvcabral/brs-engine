@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ProbeScene" extends="Scene">
+    <interface>
+        <field id="probeExit" type="boolean" value="false" />
+        <function name="register" />
+        <function name="noteContent" />
+    </interface>
+    <children>
+        <Rectangle width="1920" height="1080" color="0x201828FF" />
+        <Group id="holder" />
+        <Button id="other" text="other" translation="[1500,20]" />
+        <Label id="cur" translation="[900,20]" />
+        <Timer id="loopTimer" repeat="true" duration="3" />
+        <Timer id="editTimer" duration="0.15" repeat="false" />
+        <Timer id="stepTimer" repeat="false" />
+    </children>
+    <script type="text/brightscript" uri="pkg:/components/ProbeScene.brs" />
+</component>

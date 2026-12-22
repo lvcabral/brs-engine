@@ -1383,7 +1383,7 @@ Row lists (RowList, ZoomRowList; `rowlist-focus-motion-probe`) reuse the same en
 `startFocusMotion` takes the target cell and an `apply` callback, and `openMotion` /
 `emitMotionFrame` / `publishMotionSettle` / `directionFieldFor` / `onMotionPaused` are overridden.
 `motionRowWeight`, `motionCellPercentIn`, `emitRowMotionFrame` and `settleRowMotionPercents` write
-`rowFocusPercent` (ZoomRowList also `rowHeightPercent`, same values) and `focusPercent` over the
+`rowFocusPercent` (ZoomRowList also `rowHeightPercent`, see `rowZoomWeight`) and `focusPercent` over the
 `rowItemComps` matrix. Device facts that look like bugs but are not:
 
 -   **The settle order differs per node and axis:**
@@ -1433,10 +1433,28 @@ Row lists (RowList, ZoomRowList; `rowlist-focus-motion-probe`) reuse the same en
     -   `rowContent` is written after the other fields.
     -   `rowFocus` never points past a row's items: `refreshContent` puts such a column on the last item for new
         `content`, and back to 0, unpublished, for items removed in place.
-    -   Every path that moves the focus or the motion calls `publishDecorationZoom`: a row that scrolls off the
-        list stops being drawn before the motion lands.
+    -   Every path that moves the focus or the motion calls `publishRowZoom`: a row that scrolls off the list
+        stops being drawn before the motion lands.
     -   Drop instances through `discardRowDecorations`, which releases their `rowContent`. Clearing the cache
         alone leaves them observing the row.
+    -   Regression: `ZoomRowListDecoration.test.js`.
+-   **ZoomRowList rows above the focus and new content** (`zoomrowlist-row-layout-probe`):
+    -   `rowFocusPercent` follows the focus (`motionRowWeight`), `rowHeightPercent` and the row's size follow
+        `rowZoomWeight`. They differ: a row above the focus keeps its zoom (`remainZoomedAboveFocus`), so it
+        scrolls off at full height. Not when it doesn't zoom, and on a wrapping list only while it moves.
+    -   The leaving row fades with its focus weight (`fadeOutAboveFocus`). `focusIsAtTop` applies both fields
+        only while the top of `itemClippingRect` is 0. The ring neither fades nor resizes.
+    -   New content keeps the focused row and column. It publishes `rowFocused`, and `rowItemFocused` only in
+        the focus chain; a focus gain publishes that alone. `itemFocused` is never written, so
+        `focusGainIndex` must not read it: that sent every focus gain back to row 0.
+    -   Rows edited in place move the focus with its row, synchronously at each edit (`contentChildrenChanged`,
+        `followFocusedRow`): removing the focused row goes to row 0, replacing it changes nothing, and moving a
+        row is a removal plus an insertion. The remembered columns stay with the row INDEX. In a row change the
+        row followed is the one at the top (`topMotionRow`), and a shift lands the motion on its target first.
+        An emptied list and its first new row publish nothing.
+    -   With the row offsets unset, items sit at the bottom of the row. The counter shows by default and
+        reserves no space, or the focused row's items would move.
+    -   `animateToRow` never wraps; a key does.
     -   Regression: `ZoomRowListDecoration.test.js`.
 -   A device ZoomRowList is not an ArrayGrid: it has no `vertFocusDirection`, `horizFocusDirection`,
     `skipFocusAnimations` or `numRows`. The engine keeps them, but doesn't emit the direction fields.

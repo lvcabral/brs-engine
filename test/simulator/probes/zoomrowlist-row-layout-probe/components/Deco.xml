@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="Deco" extends="Group">
+    <interface>
+        <field id="height" type="float" />
+        <field id="rowContent" type="node" onChange="onContent" />
+        <field id="rowFocusPercent" type="float" value="-1" />
+        <field id="rowHeightPercent" type="float" value="-1" />
+        <field id="rowCounterText" type="string" />
+    </interface>
+    <children>
+        <Rectangle width="40" height="40" color="0xC02020FF" />
+    </children>
+    <script type="text/brightscript">
+    <![CDATA[
+    sub init()
+        m.top.getScene().callFunc("register", { kind: "deco", node: m.top })
+    end sub
+
+    sub onContent()
+        m.top.getScene().callFunc("noteContent", { node: m.top })
+    end sub
+    ]]>
+    </script>
+</component>
