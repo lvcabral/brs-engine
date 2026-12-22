@@ -312,7 +312,10 @@ export class PanelSet extends Group implements UITransition {
             return childIndex >= 0;
         }
         const hadFocus = oldPanel.isFocusWithin(sgRoot.focused);
-        if (!super.replaceChildAtIndex(newPanel, childIndex)) {
+        // The index counts the children left once a panel already in the set is taken out.
+        const movedFrom = this.children.indexOf(newPanel);
+        const target = movedFrom >= 0 && movedFrom < childIndex ? childIndex - 1 : childIndex;
+        if (!super.replaceChildAtIndex(newPanel, target)) {
             return false;
         }
         const panelIndex = this.panels.indexOf(oldPanel);

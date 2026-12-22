@@ -80,6 +80,59 @@ describe("attaching a node that already has a parent reparents it (single-parent
         expect(second.getNodeParent()).toBe(parent);
     });
 
+    describe.each(["Group", "ContentNode"])("moving a child of the same %s (move-child-probe)", (type) => {
+        /** A parent of A..E, and how its children read afterwards. */
+        function family() {
+            const make = () => (type === "ContentNode" ? new ContentNode() : new Node([], type));
+            const parent = make();
+            const nodes = {};
+            for (const id of "ABCDEX") {
+                nodes[id] = make();
+                if (id !== "X") {
+                    parent.appendChildToParent(nodes[id]);
+                }
+            }
+            const order = () =>
+                parent
+                    .getNodeChildren()
+                    .map((child) => Object.keys(nodes).find((id) => nodes[id] === child))
+                    .join("");
+            return { parent, nodes, order };
+        }
+
+        test.each([
+            ["A", 0, "ABCDE"],
+            ["A", 1, "BACDE"],
+            ["A", 3, "BCDAE"],
+            ["A", 4, "BCDEA"],
+            ["A", 9, "BCDEA"],
+            ["A", -1, "BCDEA"],
+            ["C", 3, "ABDCE"],
+            ["E", 1, "AEBCD"],
+            ["X", 2, "ABXCDE"],
+        ])("insertChild(%s, %i) gives %s", (id, index, expected) => {
+            const { parent, nodes, order } = family();
+            expect(parent.insertChildAtIndex(nodes[id], index)).toBe(true);
+            expect(order()).toBe(expected);
+            expect(nodes[id].getNodeParent()).toBe(parent);
+        });
+
+        test.each([
+            ["A", 0, "ACDE"],
+            ["A", 1, "BADE"],
+            ["A", 3, "BCDA"],
+            ["A", 4, "BCDEA"],
+            ["C", 1, "ACDE"],
+            ["D", 0, "DBCE"],
+            ["X", 4, "ABCDX"],
+        ])("replaceChild(%s, %i) gives %s", (id, index, expected) => {
+            const { parent, nodes, order } = family();
+            expect(parent.replaceChildAtIndex(nodes[id], index)).toBe(true);
+            expect(order()).toBe(expected);
+            expect(nodes[id].getNodeParent()).toBe(parent);
+        });
+    });
+
     test("ContentNode append detaches from the previous ContentNode parent", () => {
         const oldParent = new ContentNode();
         const newParent = new ContentNode();

@@ -2500,7 +2500,8 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
-     * Replaces the child at the provided index with a new node.
+     * Replaces the child at the provided index with a new node. A node that is already a child is taken out
+     * first, so the index counts the remaining children; one past the last of them appends it.
      * @param newChild Node to insert.
      * @param index index indicating the desired position.
      * @returns True when replacement succeeded.
@@ -2509,18 +2510,7 @@ export class Node extends RoSGNode implements BrsValue {
         if (index < 0 || index >= this.children.length || newChild.isSelfOrAncestorOf(this)) {
             return false;
         }
-        const existingIndex = this.children.indexOf(newChild);
-        if (existingIndex >= 0) {
-            this.children.splice(existingIndex, 1);
-            if (existingIndex < index) {
-                index -= 1;
-            }
-        }
-        if (this.children.length === 0) {
-            index = 0;
-        } else if (index >= this.children.length) {
-            index = this.children.length - 1;
-        }
+        this.takeOutChild(newChild);
         const oldChild = this.children[index];
         if (oldChild instanceof Node) {
             this.detachChild(oldChild);
@@ -2534,7 +2524,8 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
-     * Inserts a child node at the specified index, shifting subsequent entries.
+     * Inserts a child node at the specified index, shifting subsequent entries. A node that is already a
+     * child is moved, and ends up at that index.
      * @param child Node to insert.
      * @param index Target index.
      * @returns True when insertion occurred.
@@ -2543,32 +2534,31 @@ export class Node extends RoSGNode implements BrsValue {
         if (!(child instanceof Node) || child.isSelfOrAncestorOf(this)) {
             return false;
         }
+        if (!this.takeOutChild(child)) {
+            this.detachFromCurrentParent(child);
+            child.setNodeParent(this);
+        }
         const childrenSize = this.children.length;
-        if (index < 0) {
-            index = childrenSize;
-        } else if (index > childrenSize) {
-            index = childrenSize;
-        }
-        const existingIndex = this.children.indexOf(child);
-        if (existingIndex >= 0) {
-            if (existingIndex === index) {
-                return true;
-            }
-            this.children.splice(existingIndex, 1);
-            this.recordChildChange("remove", existingIndex, existingIndex);
-            if (existingIndex < index) {
-                index -= 1;
-            }
-            this.children.splice(index, 0, child);
-            this.makeDirty();
-            this.recordChildChange("insert", index, index);
-            return true;
-        }
-        this.detachFromCurrentParent(child);
-        child.setNodeParent(this);
-        this.children.splice(index, 0, child);
+        const atEnd = index < 0 || index >= childrenSize;
+        const position = atEnd ? childrenSize : index;
+        this.children.splice(position, 0, child);
         this.makeDirty();
-        this.recordChildChange("insert", index);
+        this.recordChildChange(atEnd ? "add" : "insert", position);
+        return true;
+    }
+
+    /**
+     * Takes a node that is already a child out of the list, still parented, to place it again. The target
+     * index then counts the remaining children (DEVICE-MEASURED, move-child-probe).
+     * @returns Whether it was a child.
+     */
+    private takeOutChild(child: Node): boolean {
+        const existingIndex = this.children.indexOf(child);
+        if (existingIndex < 0) {
+            return false;
+        }
+        this.children.splice(existingIndex, 1);
+        this.recordChildChange("remove", existingIndex);
         return true;
     }
 
