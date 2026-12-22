@@ -296,10 +296,23 @@ describe("a value of another type written to a SceneGraph field", () => {
 
     test("a write that skips validation keeps the value for a string the field can't read", () => {
         const node = nodeWith("boolean", BrsBoolean.True);
-        call(node, "append", new RoAssociativeArray([{ name: str("f"), value: str("no") }]));
+        node.setValueSilent("f", str("no"));
         expect(node.getValueJS("f")).toBe(true);
-        call(node, "append", new RoAssociativeArray([{ name: str("f"), value: str("false") }]));
+        node.setValueSilent("f", str("false"));
         expect(node.getValueJS("f")).toBe(false);
+    });
+
+    test("append only adds the fields a node doesn't have (field-append-probe)", () => {
+        const node = nodeWith("integer", new Int32(5));
+        const fields = [
+            { name: str("F"), value: new Int32(7) },
+            { name: str("added"), value: str("x") },
+        ];
+        call(node, "append", new RoAssociativeArray(fields));
+        expect(node.getValueJS("f")).toBe(5);
+        expect(node.getValueJS("added")).toBe("x");
+        call(node, "append", nodeWith("integer", new Int32(9)));
+        expect(node.getValueJS("f")).toBe(5);
     });
 
     test.each([
@@ -455,21 +468,27 @@ describe("a node acts on the value its field stores", () => {
         expect(group.wrap).toBe(false);
     });
 
-    test("a Poster notifies bitmapWidth and bitmapHeight when a cleared uri fails", () => {
+    test.each([
+        ["", [0, 0]],
+        ["common:/images/missing.png", [0, 0]],
+        ["common:/images/icon_options_off.png", [0, 0, "width", "height"]],
+    ])("a loaded Poster notifies its bitmap size as 0, then the new one: %j", (uri, expected) => {
         const poster = SGNodeFactory.createNode("Poster");
         poster.set(str("uri"), str("common:/images/icon_options.png"));
-        expect(poster.getValueJS("bitmapWidth")).toBeGreaterThan(0);
         const port = new RoMessagePort();
         const sizes = [];
         port.pushMessage = (event) => sizes.push(event.fieldValue.getValue());
         const fakeInterpreter = { environment: {}, inSubEnv: () => {} };
         poster.addObserver(fakeInterpreter, "unscoped", str("bitmapWidth"), port);
         poster.addObserver(fakeInterpreter, "unscoped", str("bitmapHeight"), port);
-        poster.set(str("uri"), str(""));
-        expect(sizes).toEqual([0, 0]);
-        // A Poster without a size before doesn't notify one.
-        poster.set(str("uri"), str("common:/images/missing.png"));
-        expect(sizes).toEqual([0, 0]);
+        poster.set(str("uri"), str(uri));
+        const size = { width: poster.getValueJS("bitmapWidth"), height: poster.getValueJS("bitmapHeight") };
+        expect(sizes).toEqual(expected.map((item) => size[item] ?? item));
+        // Without a size before, a failed load has no change to notify.
+        if (uri === "") {
+            poster.set(str("uri"), str("common:/images/missing.png"));
+            expect(sizes).toEqual([0, 0]);
+        }
     });
 
     describe("a uri the field rejects changes nothing", () => {

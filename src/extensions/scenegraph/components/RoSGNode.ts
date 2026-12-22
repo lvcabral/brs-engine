@@ -407,7 +407,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
         });
     }
 
-    /** Appends a new node to another. If two keys are the same, the value of the original AA is replaced with the new one. */
+    /** Adds the fields of an associative array the node doesn't have, keeping the value of the ones it has. */
     protected get append(): Callable {
         return new Callable("append", {
             signature: {

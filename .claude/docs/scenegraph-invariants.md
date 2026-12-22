@@ -585,7 +585,11 @@ same value; what differs is the report:
 - `Node.assignValue`, the funnel of every app write, hands a number or boolean field's `setValue` the converted value
   (`Field.scalarValueFor`), as it does for `invalid`. An override (`Video.mute`, `ArrayGrid.jumpToItem`, …) can then
   test the value's type; don't convert again in the override.
-- A string that reaches `convertValue` without validation (`append`) and doesn't parse keeps the field's value; it
+- `node.append(aa)` only adds the fields the node lacks (`field-append-probe`): it never writes an existing one, and
+  ignores a node argument.
+- Every new `Poster.uri` first notifies `bitmapWidth`, `bitmapHeight` and `bitmapMargins` as 0, whether the load then
+  works or not (`field-append-probe`).
+- A string that reaches `convertValue` without validation (`setValueSilent`) and doesn't parse keeps the field's value; it
   must never be stored as a string in a typed field. A `longinteger` string is built with `Int64.fromString` (all 64
   bits): an `Int64` made from this bundle's `Long` fails the engine's `instanceof Long` and loses precision.
 - Parse a literal with `readFieldLiteral` (`NodeFactory.ts`), never by comparing `getBrsValueFromFieldType`'s result

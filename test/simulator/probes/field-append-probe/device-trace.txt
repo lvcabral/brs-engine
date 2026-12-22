@@ -1,0 +1,1403 @@
+PROBE|start
+PROBE|po|loaded-empty|before|"pkg:/images/poster.png" "ready" bitmap= 66.6667 x 40 
+PROBE|po|loaded-empty-failedBitmap|before|"pkg:/images/poster.png" "ready" bitmap= 66.6667 x 40 
+PROBE|po|loaded-missing|before|"pkg:/images/poster.png" "ready" bitmap= 66.6667 x 40 
+PROBE|po|loaded-missing-failedBitmap|before|"pkg:/images/poster.png" "ready" bitmap= 66.6667 x 40 
+PROBE|po|loaded-samesize|before|"pkg:/images/poster.png" "ready" bitmap= 66.6667 x 40 
+PROBE|po|failed-empty|before|"pkg:/images/missing.png" "failed" bitmap= 0 x 0 
+PROBE|po|loaded-rejected|before|"pkg:/images/poster.png" "ready" bitmap= 66.6667 x 40 
+PROBE|po|loaded-empty|write|""
+PROBE|po|loaded-empty|event|loadStatus="loading" now= 66.6667 x 40  "loading"
+PROBE|po|loaded-empty|event|bitmapWidth=0 now= 0 x 40  "loading"
+PROBE|po|loaded-empty|event|bitmapHeight=0 now= 0 x 0  "loading"
+PROBE|po|loaded-empty|event|bitmapMargins={bottom=0,left=0,right=0,top=0} now= 0 x 0  "loading"
+PROBE|po|loaded-empty|event|bitmapMargins={bottom=0,left=0,right=0,top=0} now= 0 x 0  "loading"
+PROBE|po|loaded-empty|event|loadStatus="failed" now= 0 x 0  "failed"
+PROBE|po|loaded-empty|event|uri="" now= 0 x 0  "failed"
+PROBE|po|loaded-empty|same step|"" "failed" bitmap= 0 x 0 
+PROBE|po|loaded-empty|later|"" "failed" bitmap= 0 x 0 
+PROBE|po|loaded-empty-failedBitmap|write|""
+PROBE|po|loaded-empty-failedBitmap|event|loadStatus="loading" now= 66.6667 x 40  "loading"
+PROBE|po|loaded-empty-failedBitmap|event|bitmapWidth=0 now= 0 x 40  "loading"
+PROBE|po|loaded-empty-failedBitmap|event|bitmapHeight=0 now= 0 x 0  "loading"
+PROBE|po|loaded-empty-failedBitmap|event|bitmapMargins={bottom=0,left=0,right=0,top=0} now= 0 x 0  "loading"
+PROBE|po|loaded-empty-failedBitmap|event|bitmapMargins={bottom=0,left=0,right=0,top=0} now= 0 x 0  "loading"
+PROBE|po|loaded-empty-failedBitmap|event|loadStatus="failed" now= 0 x 0  "failed"
+PROBE|po|loaded-empty-failedBitmap|event|uri="" now= 0 x 0  "failed"
+PROBE|po|loaded-empty-failedBitmap|same step|"" "failed" bitmap= 0 x 0 
+PROBE|po|loaded-empty-failedBitmap|later|"" "failed" bitmap= 0 x 0 
+PROBE|po|loaded-missing|write|"pkg:/images/missing.png"
+PROBE|po|loaded-missing|event|loadStatus="loading" now= 66.6667 x 40  "loading"
+PROBE|po|loaded-missing|event|bitmapWidth=0 now= 0 x 40  "loading"
+PROBE|po|loaded-missing|event|bitmapHeight=0 now= 0 x 0  "loading"
+PROBE|po|loaded-missing|event|bitmapMargins={bottom=0,left=0,right=0,top=0} now= 0 x 0  "loading"
+PROBE|po|loaded-missing|event|uri="pkg:/images/missing.png" now= 0 x 0  "loading"
+PROBE|po|loaded-missing|same step|"pkg:/images/missing.png" "loading" bitmap= 0 x 0 
+PROBE|po|loaded-missing|event|bitmapMargins={bottom=0,left=0,right=0,top=0} now= 0 x 0  "loading"
+PROBE|po|loaded-missing|event|loadStatus="failed" now= 0 x 0  "failed"
+PROBE|po|loaded-missing|later|"pkg:/images/missing.png" "failed" bitmap= 0 x 0 
+PROBE|po|loaded-missing-failedBitmap|write|"pkg:/images/missing.png"
+PROBE|po|loaded-missing-failedBitmap|event|loadStatus="loading" now= 66.6667 x 40  "loading"
+PROBE|po|loaded-missing-failedBitmap|event|bitmapWidth=0 now= 0 x 40  "loading"
+PROBE|po|loaded-missing-failedBitmap|event|bitmapHeight=0 now= 0 x 0  "loading"
+PROBE|po|loaded-missing-failedBitmap|event|bitmapMargins={bottom=0,left=0,right=0,top=0} now= 0 x 0  "loading"
+PROBE|po|loaded-missing-failedBitmap|event|uri="pkg:/images/missing.png" now= 0 x 0  "loading"
+PROBE|po|loaded-missing-failedBitmap|same step|"pkg:/images/missing.png" "loading" bitmap= 0 x 0 
+PROBE|po|loaded-missing-failedBitmap|event|bitmapMargins={bottom=0,left=0,right=0,top=0} now= 0 x 0  "loading"
+PROBE|po|loaded-missing-failedBitmap|event|loadStatus="failed" now= 0 x 0  "failed"
+PROBE|po|loaded-missing-failedBitmap|later|"pkg:/images/missing.png" "failed" bitmap= 0 x 0 
+PROBE|po|loaded-samesize|write|"pkg:/images/same-size.png"
+PROBE|po|loaded-samesize|event|loadStatus="loading" now= 66.6667 x 40  "loading"
+PROBE|po|loaded-samesize|event|bitmapWidth=0 now= 0 x 40  "loading"
+PROBE|po|loaded-samesize|event|bitmapHeight=0 now= 0 x 0  "loading"
+PROBE|po|loaded-samesize|event|bitmapMargins={bottom=0,left=0,right=0,top=0} now= 0 x 0  "loading"
+PROBE|po|loaded-samesize|event|uri="pkg:/images/same-size.png" now= 0 x 0  "loading"
+PROBE|po|loaded-samesize|same step|"pkg:/images/same-size.png" "loading" bitmap= 0 x 0 
+PROBE|po|loaded-samesize|event|bitmapWidth=66.6667 now= 66.6667 x 0  "loading"
+PROBE|po|loaded-samesize|event|bitmapHeight=40 now= 66.6667 x 40  "loading"
+PROBE|po|loaded-samesize|event|bitmapMargins={bottom=0,left=0,right=0,top=0} now= 66.6667 x 40  "loading"
+PROBE|po|loaded-samesize|event|loadStatus="ready" now= 66.6667 x 40  "ready"
+PROBE|po|loaded-samesize|later|"pkg:/images/same-size.png" "ready" bitmap= 66.6667 x 40 
+PROBE|po|failed-empty|write|""
+PROBE|po|failed-empty|event|loadStatus="loading" now= 0 x 0  "loading"
+PROBE|po|failed-empty|event|bitmapMargins={bottom=0,left=0,right=0,top=0} now= 0 x 0  "loading"
+PROBE|po|failed-empty|event|bitmapMargins={bottom=0,left=0,right=0,top=0} now= 0 x 0  "loading"
+PROBE|po|failed-empty|event|loadStatus="failed" now= 0 x 0  "failed"
+PROBE|po|failed-empty|event|uri="" now= 0 x 0  "failed"
+PROBE|po|failed-empty|same step|"" "failed" bitmap= 0 x 0 
+PROBE|po|failed-empty|later|"" "failed" bitmap= 0 x 0 
+PROBE|po|loaded-rejected|write|"1.png"
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/MainScene.brs(43)
+PROBE|po|loaded-rejected|same step|"pkg:/images/poster.png" "ready" bitmap= 66.6667 x 40 
+PROBE|po|loaded-rejected|later|"pkg:/images/poster.png" "ready" bitmap= 66.6667 x 40 
+PROBE|ap|integer|append|"1"|5 roInt|n= 0
+PROBE|ap|integer|update|"1"|1 roInt|n= 1
+PROBE|ap|integer|append|"-2"|5 roInt|n= 0
+PROBE|ap|integer|update|"-2"|-2 roInt|n= 1
+PROBE|ap|integer|append|"1.5"|5 roInt|n= 0
+PROBE|ap|integer|update|"1.5"|1 roInt|n= 1
+PROBE|ap|integer|append|" 1"|5 roInt|n= 0
+PROBE|ap|integer|update|" 1"|5 roInt|n= 0
+PROBE|ap|integer|append|"1 "|5 roInt|n= 0
+PROBE|ap|integer|update|"1 "|1 roInt|n= 1
+PROBE|ap|integer|append|"0x10"|5 roInt|n= 0
+PROBE|ap|integer|update|"0x10"|16 roInt|n= 1
+PROBE|ap|integer|append|"&h10"|5 roInt|n= 0
+PROBE|ap|integer|update|"&h10"|16 roInt|n= 1
+PROBE|ap|integer|append|"1e2"|5 roInt|n= 0
+PROBE|ap|integer|update|"1e2"|100 roInt|n= 1
+PROBE|ap|integer|append|""|5 roInt|n= 0
+PROBE|ap|integer|update|""|5 roInt|n= 0
+PROBE|ap|integer|append|"abc"|5 roInt|n= 0
+PROBE|ap|integer|update|"abc"|5 roInt|n= 0
+PROBE|ap|integer|append|"12abc"|5 roInt|n= 0
+PROBE|ap|integer|update|"12abc"|12 roInt|n= 1
+PROBE|ap|integer|append|"true"|5 roInt|n= 0
+PROBE|ap|integer|update|"true"|1 roInt|n= 1
+PROBE|ap|integer|append|"TRUE"|5 roInt|n= 0
+PROBE|ap|integer|update|"TRUE"|1 roInt|n= 1
+PROBE|ap|integer|append|"True"|5 roInt|n= 0
+PROBE|ap|integer|update|"True"|1 roInt|n= 1
+PROBE|ap|integer|append|"false"|5 roInt|n= 0
+PROBE|ap|integer|update|"false"|0 roInt|n= 1
+PROBE|ap|integer|append|"0"|5 roInt|n= 0
+PROBE|ap|integer|update|"0"|0 roInt|n= 1
+PROBE|ap|integer|append|"#FF0000"|5 roInt|n= 0
+PROBE|ap|integer|update|"#FF0000"|16711680 roInt|n= 1
+PROBE|ap|integer|append|7|5 roInt|n= 0
+PROBE|ap|integer|update|7|7 roInt|n= 1
+PROBE|ap|integer|append|7.5|5 roInt|n= 0
+PROBE|ap|integer|update|7.5|7 roInt|n= 1
+PROBE|ap|integer|append|7.5|5 roInt|n= 0
+PROBE|ap|integer|update|7.5|7 roInt|n= 1
+PROBE|ap|integer|append|7|5 roInt|n= 0
+PROBE|ap|integer|update|7|7 roInt|n= 1
+PROBE|ap|integer|append|true|5 roInt|n= 0
+PROBE|ap|integer|update|true|1 roInt|n= 1
+PROBE|ap|integer|append|false|5 roInt|n= 0
+PROBE|ap|integer|update|false|0 roInt|n= 1
+PROBE|ap|integer|append|{}|5 roInt|n= 0
+PROBE|ap|integer|update|{}|5 roInt|n= 0
+PROBE|ap|integer|append|[1,2]|5 roInt|n= 0
+PROBE|ap|integer|update|[1,2]|5 roInt|n= 0
+PROBE|ap|integer|append|[]|5 roInt|n= 0
+PROBE|ap|integer|update|[]|5 roInt|n= 0
+PROBE|ap|integer|append|<Node>|5 roInt|n= 0
+PROBE|ap|integer|update|<Node>|5 roInt|n= 0
+PROBE|ap|integer|append|invalid|5 roInt|n= 0
+PROBE|ap|integer|update|invalid|0 roInt|n= 1
+PROBE|ap|integer|append|"no"|5 roInt|n= 0
+PROBE|ap|integer|update|"no"|5 roInt|n= 0
+PROBE|ap|integer|append|"trueabc"|5 roInt|n= 0
+PROBE|ap|integer|update|"trueabc"|1 roInt|n= 1
+PROBE|ap|integer|append|"[1,2]"|5 roInt|n= 0
+PROBE|ap|integer|update|"[1,2]"|5 roInt|n= 0
+PROBE|ap|integer|append|"{}"|5 roInt|n= 0
+PROBE|ap|integer|update|"{}"|5 roInt|n= 0
+PROBE|ap|integer|append|"1.png"|5 roInt|n= 0
+PROBE|ap|integer|update|"1.png"|1 roInt|n= 1
+PROBE|ap|integer|append|-2|5 roInt|n= 0
+PROBE|ap|integer|update|-2|-2 roInt|n= 1
+PROBE|ap|integer|append|-2.5|5 roInt|n= 0
+PROBE|ap|integer|update|-2.5|-2 roInt|n= 1
+PROBE|ap|longinteger|append|"1"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"1"|1 LongInteger|n= 1
+PROBE|ap|longinteger|append|"-2"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"-2"|-2 LongInteger|n= 1
+PROBE|ap|longinteger|append|"1.5"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"1.5"|1 LongInteger|n= 1
+PROBE|ap|longinteger|append|" 1"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|" 1"|5 LongInteger|n= 0
+PROBE|ap|longinteger|append|"1 "|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"1 "|1 LongInteger|n= 1
+PROBE|ap|longinteger|append|"0x10"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"0x10"|16 LongInteger|n= 1
+PROBE|ap|longinteger|append|"&h10"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"&h10"|16 LongInteger|n= 1
+PROBE|ap|longinteger|append|"1e2"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"1e2"|100 LongInteger|n= 1
+PROBE|ap|longinteger|append|""|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|""|5 LongInteger|n= 0
+PROBE|ap|longinteger|append|"abc"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"abc"|5 LongInteger|n= 0
+PROBE|ap|longinteger|append|"12abc"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"12abc"|12 LongInteger|n= 1
+PROBE|ap|longinteger|append|"true"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"true"|1 LongInteger|n= 1
+PROBE|ap|longinteger|append|"TRUE"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"TRUE"|1 LongInteger|n= 1
+PROBE|ap|longinteger|append|"True"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"True"|1 LongInteger|n= 1
+PROBE|ap|longinteger|append|"false"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"false"|0 LongInteger|n= 1
+PROBE|ap|longinteger|append|"0"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"0"|0 LongInteger|n= 1
+PROBE|ap|longinteger|append|"#FF0000"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"#FF0000"|16711680 LongInteger|n= 1
+PROBE|ap|longinteger|append|7|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|7|7 LongInteger|n= 1
+PROBE|ap|longinteger|append|7.5|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|7.5|7 LongInteger|n= 1
+PROBE|ap|longinteger|append|7.5|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|7.5|7 LongInteger|n= 1
+PROBE|ap|longinteger|append|7|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|7|7 LongInteger|n= 1
+PROBE|ap|longinteger|append|true|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|true|1 LongInteger|n= 1
+PROBE|ap|longinteger|append|false|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|false|0 LongInteger|n= 1
+PROBE|ap|longinteger|append|{}|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|{}|5 LongInteger|n= 0
+PROBE|ap|longinteger|append|[1,2]|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|[1,2]|5 LongInteger|n= 0
+PROBE|ap|longinteger|append|[]|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|[]|5 LongInteger|n= 0
+PROBE|ap|longinteger|append|<Node>|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|<Node>|5 LongInteger|n= 0
+PROBE|ap|longinteger|append|invalid|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|invalid|0 LongInteger|n= 1
+PROBE|ap|longinteger|append|"no"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"no"|5 LongInteger|n= 0
+PROBE|ap|longinteger|append|"trueabc"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"trueabc"|1 LongInteger|n= 1
+PROBE|ap|longinteger|append|"[1,2]"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"[1,2]"|5 LongInteger|n= 0
+PROBE|ap|longinteger|append|"{}"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"{}"|5 LongInteger|n= 0
+PROBE|ap|longinteger|append|"1.png"|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|"1.png"|1 LongInteger|n= 1
+PROBE|ap|longinteger|append|-2|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|-2|-2 LongInteger|n= 1
+PROBE|ap|longinteger|append|-2.5|5 LongInteger|n= 0
+PROBE|ap|longinteger|update|-2.5|-2 LongInteger|n= 1
+PROBE|ap|float|append|"1"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"1"|1 roFloat|n= 1
+PROBE|ap|float|append|"-2"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"-2"|-2 roFloat|n= 1
+PROBE|ap|float|append|"1.5"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"1.5"|1.5 roFloat|n= 1
+PROBE|ap|float|append|" 1"|2.5 roFloat|n= 0
+PROBE|ap|float|update|" 1"|2.5 roFloat|n= 0
+PROBE|ap|float|append|"1 "|2.5 roFloat|n= 0
+PROBE|ap|float|update|"1 "|1 roFloat|n= 1
+PROBE|ap|float|append|"0x10"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"0x10"|16 roFloat|n= 1
+PROBE|ap|float|append|"&h10"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"&h10"|16 roFloat|n= 1
+PROBE|ap|float|append|"1e2"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"1e2"|100 roFloat|n= 1
+PROBE|ap|float|append|""|2.5 roFloat|n= 0
+PROBE|ap|float|update|""|2.5 roFloat|n= 0
+PROBE|ap|float|append|"abc"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"abc"|2.5 roFloat|n= 0
+PROBE|ap|float|append|"12abc"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"12abc"|12 roFloat|n= 1
+PROBE|ap|float|append|"true"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"true"|1 roFloat|n= 1
+PROBE|ap|float|append|"TRUE"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"TRUE"|1 roFloat|n= 1
+PROBE|ap|float|append|"True"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"True"|1 roFloat|n= 1
+PROBE|ap|float|append|"false"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"false"|0 roFloat|n= 1
+PROBE|ap|float|append|"0"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"0"|0 roFloat|n= 1
+PROBE|ap|float|append|"#FF0000"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"#FF0000"|1.67117e+07 roFloat|n= 1
+PROBE|ap|float|append|7|2.5 roFloat|n= 0
+PROBE|ap|float|update|7|7 roFloat|n= 1
+PROBE|ap|float|append|7.5|2.5 roFloat|n= 0
+PROBE|ap|float|update|7.5|7.5 roFloat|n= 1
+PROBE|ap|float|append|7.5|2.5 roFloat|n= 0
+PROBE|ap|float|update|7.5|7.5 roFloat|n= 1
+PROBE|ap|float|append|7|2.5 roFloat|n= 0
+PROBE|ap|float|update|7|7 roFloat|n= 1
+PROBE|ap|float|append|true|2.5 roFloat|n= 0
+PROBE|ap|float|update|true|1 roFloat|n= 1
+PROBE|ap|float|append|false|2.5 roFloat|n= 0
+PROBE|ap|float|update|false|0 roFloat|n= 1
+PROBE|ap|float|append|{}|2.5 roFloat|n= 0
+PROBE|ap|float|update|{}|2.5 roFloat|n= 0
+PROBE|ap|float|append|[1,2]|2.5 roFloat|n= 0
+PROBE|ap|float|update|[1,2]|2.5 roFloat|n= 0
+PROBE|ap|float|append|[]|2.5 roFloat|n= 0
+PROBE|ap|float|update|[]|2.5 roFloat|n= 0
+PROBE|ap|float|append|<Node>|2.5 roFloat|n= 0
+PROBE|ap|float|update|<Node>|2.5 roFloat|n= 0
+PROBE|ap|float|append|invalid|2.5 roFloat|n= 0
+PROBE|ap|float|update|invalid|0 roFloat|n= 1
+PROBE|ap|float|append|"no"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"no"|2.5 roFloat|n= 0
+PROBE|ap|float|append|"trueabc"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"trueabc"|1 roFloat|n= 1
+PROBE|ap|float|append|"[1,2]"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"[1,2]"|2.5 roFloat|n= 0
+PROBE|ap|float|append|"{}"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"{}"|2.5 roFloat|n= 0
+PROBE|ap|float|append|"1.png"|2.5 roFloat|n= 0
+PROBE|ap|float|update|"1.png"|1 roFloat|n= 1
+PROBE|ap|float|append|-2|2.5 roFloat|n= 0
+PROBE|ap|float|update|-2|-2 roFloat|n= 1
+PROBE|ap|float|append|-2.5|2.5 roFloat|n= 0
+PROBE|ap|float|update|-2.5|-2.5 roFloat|n= 1
+PROBE|ap|double|append|"1"|2.5 Double|n= 0
+PROBE|ap|double|update|"1"|1 Double|n= 1
+PROBE|ap|double|append|"-2"|2.5 Double|n= 0
+PROBE|ap|double|update|"-2"|-2 Double|n= 1
+PROBE|ap|double|append|"1.5"|2.5 Double|n= 0
+PROBE|ap|double|update|"1.5"|1.5 Double|n= 1
+PROBE|ap|double|append|" 1"|2.5 Double|n= 0
+PROBE|ap|double|update|" 1"|2.5 Double|n= 0
+PROBE|ap|double|append|"1 "|2.5 Double|n= 0
+PROBE|ap|double|update|"1 "|1 Double|n= 1
+PROBE|ap|double|append|"0x10"|2.5 Double|n= 0
+PROBE|ap|double|update|"0x10"|16 Double|n= 1
+PROBE|ap|double|append|"&h10"|2.5 Double|n= 0
+PROBE|ap|double|update|"&h10"|16 Double|n= 1
+PROBE|ap|double|append|"1e2"|2.5 Double|n= 0
+PROBE|ap|double|update|"1e2"|100 Double|n= 1
+PROBE|ap|double|append|""|2.5 Double|n= 0
+PROBE|ap|double|update|""|2.5 Double|n= 0
+PROBE|ap|double|append|"abc"|2.5 Double|n= 0
+PROBE|ap|double|update|"abc"|2.5 Double|n= 0
+PROBE|ap|double|append|"12abc"|2.5 Double|n= 0
+PROBE|ap|double|update|"12abc"|12 Double|n= 1
+PROBE|ap|double|append|"true"|2.5 Double|n= 0
+PROBE|ap|double|update|"true"|1 Double|n= 1
+PROBE|ap|double|append|"TRUE"|2.5 Double|n= 0
+PROBE|ap|double|update|"TRUE"|1 Double|n= 1
+PROBE|ap|double|append|"True"|2.5 Double|n= 0
+PROBE|ap|double|update|"True"|1 Double|n= 1
+PROBE|ap|double|append|"false"|2.5 Double|n= 0
+PROBE|ap|double|update|"false"|0 Double|n= 1
+PROBE|ap|double|append|"0"|2.5 Double|n= 0
+PROBE|ap|double|update|"0"|0 Double|n= 1
+PROBE|ap|double|append|"#FF0000"|2.5 Double|n= 0
+PROBE|ap|double|update|"#FF0000"|1.67117e+07 Double|n= 1
+PROBE|ap|double|append|7|2.5 Double|n= 0
+PROBE|ap|double|update|7|7 Double|n= 1
+PROBE|ap|double|append|7.5|2.5 Double|n= 0
+PROBE|ap|double|update|7.5|7.5 Double|n= 1
+PROBE|ap|double|append|7.5|2.5 Double|n= 0
+PROBE|ap|double|update|7.5|7.5 Double|n= 1
+PROBE|ap|double|append|7|2.5 Double|n= 0
+PROBE|ap|double|update|7|7 Double|n= 1
+PROBE|ap|double|append|true|2.5 Double|n= 0
+PROBE|ap|double|update|true|1 Double|n= 1
+PROBE|ap|double|append|false|2.5 Double|n= 0
+PROBE|ap|double|update|false|0 Double|n= 1
+PROBE|ap|double|append|{}|2.5 Double|n= 0
+PROBE|ap|double|update|{}|2.5 Double|n= 0
+PROBE|ap|double|append|[1,2]|2.5 Double|n= 0
+PROBE|ap|double|update|[1,2]|2.5 Double|n= 0
+PROBE|ap|double|append|[]|2.5 Double|n= 0
+PROBE|ap|double|update|[]|2.5 Double|n= 0
+PROBE|ap|double|append|<Node>|2.5 Double|n= 0
+PROBE|ap|double|update|<Node>|2.5 Double|n= 0
+PROBE|ap|double|append|invalid|2.5 Double|n= 0
+PROBE|ap|double|update|invalid|0 Double|n= 1
+PROBE|ap|double|append|"no"|2.5 Double|n= 0
+PROBE|ap|double|update|"no"|2.5 Double|n= 0
+PROBE|ap|double|append|"trueabc"|2.5 Double|n= 0
+PROBE|ap|double|update|"trueabc"|1 Double|n= 1
+PROBE|ap|double|append|"[1,2]"|2.5 Double|n= 0
+PROBE|ap|double|update|"[1,2]"|2.5 Double|n= 0
+PROBE|ap|double|append|"{}"|2.5 Double|n= 0
+PROBE|ap|double|update|"{}"|2.5 Double|n= 0
+PROBE|ap|double|append|"1.png"|2.5 Double|n= 0
+PROBE|ap|double|update|"1.png"|1 Double|n= 1
+PROBE|ap|double|append|-2|2.5 Double|n= 0
+PROBE|ap|double|update|-2|-2 Double|n= 1
+PROBE|ap|double|append|-2.5|2.5 Double|n= 0
+PROBE|ap|double|update|-2.5|-2.5 Double|n= 1
+PROBE|ap|time|append|"1"|2.5 Double|n= 0
+PROBE|ap|time|update|"1"|1 Double|n= 1
+PROBE|ap|time|append|"-2"|2.5 Double|n= 0
+PROBE|ap|time|update|"-2"|0 Double|n= 1
+PROBE|ap|time|append|"1.5"|2.5 Double|n= 0
+PROBE|ap|time|update|"1.5"|1.5 Double|n= 1
+PROBE|ap|time|append|" 1"|2.5 Double|n= 0
+PROBE|ap|time|update|" 1"|2.5 Double|n= 0
+PROBE|ap|time|append|"1 "|2.5 Double|n= 0
+PROBE|ap|time|update|"1 "|1 Double|n= 1
+PROBE|ap|time|append|"0x10"|2.5 Double|n= 0
+PROBE|ap|time|update|"0x10"|16 Double|n= 1
+PROBE|ap|time|append|"&h10"|2.5 Double|n= 0
+PROBE|ap|time|update|"&h10"|16 Double|n= 1
+PROBE|ap|time|append|"1e2"|2.5 Double|n= 0
+PROBE|ap|time|update|"1e2"|100 Double|n= 1
+PROBE|ap|time|append|""|2.5 Double|n= 0
+PROBE|ap|time|update|""|0 Double|n= 1
+PROBE|ap|time|append|"abc"|2.5 Double|n= 0
+PROBE|ap|time|update|"abc"|2.5 Double|n= 0
+PROBE|ap|time|append|"12abc"|2.5 Double|n= 0
+PROBE|ap|time|update|"12abc"|12 Double|n= 1
+PROBE|ap|time|append|"true"|2.5 Double|n= 0
+PROBE|ap|time|update|"true"|1 Double|n= 1
+PROBE|ap|time|append|"TRUE"|2.5 Double|n= 0
+PROBE|ap|time|update|"TRUE"|1 Double|n= 1
+PROBE|ap|time|append|"True"|2.5 Double|n= 0
+PROBE|ap|time|update|"True"|1 Double|n= 1
+PROBE|ap|time|append|"false"|2.5 Double|n= 0
+PROBE|ap|time|update|"false"|0 Double|n= 1
+PROBE|ap|time|append|"0"|2.5 Double|n= 0
+PROBE|ap|time|update|"0"|0 Double|n= 1
+PROBE|ap|time|append|"#FF0000"|2.5 Double|n= 0
+PROBE|ap|time|update|"#FF0000"|1.67117e+07 Double|n= 1
+PROBE|ap|time|append|7|2.5 Double|n= 0
+PROBE|ap|time|update|7|7 Double|n= 1
+PROBE|ap|time|append|7.5|2.5 Double|n= 0
+PROBE|ap|time|update|7.5|7.5 Double|n= 1
+PROBE|ap|time|append|7.5|2.5 Double|n= 0
+PROBE|ap|time|update|7.5|7.5 Double|n= 1
+PROBE|ap|time|append|7|2.5 Double|n= 0
+PROBE|ap|time|update|7|2.5 Double|n= 0
+PROBE|ap|time|append|true|2.5 Double|n= 0
+PROBE|ap|time|update|true|2.5 Double|n= 0
+PROBE|ap|time|append|false|2.5 Double|n= 0
+PROBE|ap|time|update|false|2.5 Double|n= 0
+PROBE|ap|time|append|{}|2.5 Double|n= 0
+PROBE|ap|time|update|{}|2.5 Double|n= 0
+PROBE|ap|time|append|[1,2]|2.5 Double|n= 0
+PROBE|ap|time|update|[1,2]|2.5 Double|n= 0
+PROBE|ap|time|append|[]|2.5 Double|n= 0
+PROBE|ap|time|update|[]|2.5 Double|n= 0
+PROBE|ap|time|append|<Node>|2.5 Double|n= 0
+PROBE|ap|time|update|<Node>|2.5 Double|n= 0
+PROBE|ap|time|append|invalid|2.5 Double|n= 0
+PROBE|ap|time|update|invalid|0 Double|n= 1
+PROBE|ap|time|append|"no"|2.5 Double|n= 0
+PROBE|ap|time|update|"no"|2.5 Double|n= 0
+PROBE|ap|time|append|"trueabc"|2.5 Double|n= 0
+PROBE|ap|time|update|"trueabc"|1 Double|n= 1
+PROBE|ap|time|append|"[1,2]"|2.5 Double|n= 0
+PROBE|ap|time|update|"[1,2]"|2.5 Double|n= 0
+PROBE|ap|time|append|"{}"|2.5 Double|n= 0
+PROBE|ap|time|update|"{}"|2.5 Double|n= 0
+PROBE|ap|time|append|"1.png"|2.5 Double|n= 0
+PROBE|ap|time|update|"1.png"|1 Double|n= 1
+PROBE|ap|time|append|-2|2.5 Double|n= 0
+PROBE|ap|time|update|-2|1.84467e+16 Double|n= 1
+PROBE|ap|time|append|-2.5|2.5 Double|n= 0
+PROBE|ap|time|update|-2.5|0 Double|n= 1
+PROBE|ap|boolean|append|"1"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"1"|true roBoolean|n= 0
+PROBE|ap|boolean|append|"-2"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"-2"|true roBoolean|n= 0
+PROBE|ap|boolean|append|"1.5"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"1.5"|true roBoolean|n= 0
+PROBE|ap|boolean|append|" 1"|true roBoolean|n= 0
+PROBE|ap|boolean|update|" 1"|true roBoolean|n= 0
+PROBE|ap|boolean|append|"1 "|true roBoolean|n= 0
+PROBE|ap|boolean|update|"1 "|true roBoolean|n= 0
+PROBE|ap|boolean|append|"0x10"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"0x10"|true roBoolean|n= 0
+PROBE|ap|boolean|append|"&h10"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"&h10"|true roBoolean|n= 0
+PROBE|ap|boolean|append|"1e2"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"1e2"|true roBoolean|n= 0
+PROBE|ap|boolean|append|""|true roBoolean|n= 0
+PROBE|ap|boolean|update|""|true roBoolean|n= 0
+PROBE|ap|boolean|append|"abc"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"abc"|true roBoolean|n= 0
+PROBE|ap|boolean|append|"12abc"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"12abc"|true roBoolean|n= 0
+PROBE|ap|boolean|append|"true"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"true"|true roBoolean|n= 0
+PROBE|ap|boolean|append|"TRUE"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"TRUE"|true roBoolean|n= 0
+PROBE|ap|boolean|append|"True"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"True"|true roBoolean|n= 0
+PROBE|ap|boolean|append|"false"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"false"|false roBoolean|n= 1
+PROBE|ap|boolean|append|"0"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"0"|false roBoolean|n= 1
+PROBE|ap|boolean|append|"#FF0000"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"#FF0000"|true roBoolean|n= 0
+PROBE|ap|boolean|append|7|true roBoolean|n= 0
+PROBE|ap|boolean|update|7|true roBoolean|n= 0
+PROBE|ap|boolean|append|7.5|true roBoolean|n= 0
+PROBE|ap|boolean|update|7.5|true roBoolean|n= 0
+PROBE|ap|boolean|append|7.5|true roBoolean|n= 0
+PROBE|ap|boolean|update|7.5|true roBoolean|n= 0
+PROBE|ap|boolean|append|7|true roBoolean|n= 0
+PROBE|ap|boolean|update|7|true roBoolean|n= 0
+PROBE|ap|boolean|append|true|true roBoolean|n= 0
+PROBE|ap|boolean|update|true|true roBoolean|n= 0
+PROBE|ap|boolean|append|false|true roBoolean|n= 0
+PROBE|ap|boolean|update|false|false roBoolean|n= 1
+PROBE|ap|boolean|append|{}|true roBoolean|n= 0
+PROBE|ap|boolean|update|{}|true roBoolean|n= 0
+PROBE|ap|boolean|append|[1,2]|true roBoolean|n= 0
+PROBE|ap|boolean|update|[1,2]|true roBoolean|n= 0
+PROBE|ap|boolean|append|[]|true roBoolean|n= 0
+PROBE|ap|boolean|update|[]|true roBoolean|n= 0
+PROBE|ap|boolean|append|<Node>|true roBoolean|n= 0
+PROBE|ap|boolean|update|<Node>|true roBoolean|n= 0
+PROBE|ap|boolean|append|invalid|true roBoolean|n= 0
+PROBE|ap|boolean|update|invalid|false roBoolean|n= 1
+PROBE|ap|boolean|append|"no"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"no"|true roBoolean|n= 0
+PROBE|ap|boolean|append|"trueabc"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"trueabc"|true roBoolean|n= 0
+PROBE|ap|boolean|append|"[1,2]"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"[1,2]"|true roBoolean|n= 0
+PROBE|ap|boolean|append|"{}"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"{}"|true roBoolean|n= 0
+PROBE|ap|boolean|append|"1.png"|true roBoolean|n= 0
+PROBE|ap|boolean|update|"1.png"|true roBoolean|n= 0
+PROBE|ap|boolean|append|-2|true roBoolean|n= 0
+PROBE|ap|boolean|update|-2|true roBoolean|n= 0
+PROBE|ap|boolean|append|-2.5|true roBoolean|n= 0
+PROBE|ap|boolean|update|-2.5|true roBoolean|n= 0
+PROBE|ap|string|append|"1"|"abc" roString|n= 0
+PROBE|ap|string|update|"1"|"1" roString|n= 1
+PROBE|ap|string|append|"-2"|"abc" roString|n= 0
+PROBE|ap|string|update|"-2"|"-2" roString|n= 1
+PROBE|ap|string|append|"1.5"|"abc" roString|n= 0
+PROBE|ap|string|update|"1.5"|"1.5" roString|n= 1
+PROBE|ap|string|append|" 1"|"abc" roString|n= 0
+PROBE|ap|string|update|" 1"|" 1" roString|n= 1
+PROBE|ap|string|append|"1 "|"abc" roString|n= 0
+PROBE|ap|string|update|"1 "|"1 " roString|n= 1
+PROBE|ap|string|append|"0x10"|"abc" roString|n= 0
+PROBE|ap|string|update|"0x10"|"0x10" roString|n= 1
+PROBE|ap|string|append|"&h10"|"abc" roString|n= 0
+PROBE|ap|string|update|"&h10"|"&h10" roString|n= 1
+PROBE|ap|string|append|"1e2"|"abc" roString|n= 0
+PROBE|ap|string|update|"1e2"|"1e2" roString|n= 1
+PROBE|ap|string|append|""|"abc" roString|n= 0
+PROBE|ap|string|update|""|"" roString|n= 1
+PROBE|ap|string|append|"abc"|"abc" roString|n= 0
+PROBE|ap|string|update|"abc"|"abc" roString|n= 0
+PROBE|ap|string|append|"12abc"|"abc" roString|n= 0
+PROBE|ap|string|update|"12abc"|"12abc" roString|n= 1
+PROBE|ap|string|append|"true"|"abc" roString|n= 0
+PROBE|ap|string|update|"true"|"true" roString|n= 1
+PROBE|ap|string|append|"TRUE"|"abc" roString|n= 0
+PROBE|ap|string|update|"TRUE"|"TRUE" roString|n= 1
+PROBE|ap|string|append|"True"|"abc" roString|n= 0
+PROBE|ap|string|update|"True"|"True" roString|n= 1
+PROBE|ap|string|append|"false"|"abc" roString|n= 0
+PROBE|ap|string|update|"false"|"false" roString|n= 1
+PROBE|ap|string|append|"0"|"abc" roString|n= 0
+PROBE|ap|string|update|"0"|"0" roString|n= 1
+PROBE|ap|string|append|"#FF0000"|"abc" roString|n= 0
+PROBE|ap|string|update|"#FF0000"|"#FF0000" roString|n= 1
+PROBE|ap|string|append|7|"abc" roString|n= 0
+PROBE|ap|string|update|7|"7" roString|n= 1
+PROBE|ap|string|append|7.5|"abc" roString|n= 0
+PROBE|ap|string|update|7.5|"7.5" roString|n= 1
+PROBE|ap|string|append|7.5|"abc" roString|n= 0
+PROBE|ap|string|update|7.5|"7.5" roString|n= 1
+PROBE|ap|string|append|7|"abc" roString|n= 0
+PROBE|ap|string|update|7|"7" roString|n= 1
+PROBE|ap|string|append|true|"abc" roString|n= 0
+PROBE|ap|string|update|true|"1" roString|n= 1
+PROBE|ap|string|append|false|"abc" roString|n= 0
+PROBE|ap|string|update|false|"0" roString|n= 1
+PROBE|ap|string|append|{}|"abc" roString|n= 0
+PROBE|ap|string|update|{}|"abc" roString|n= 0
+PROBE|ap|string|append|[1,2]|"abc" roString|n= 0
+PROBE|ap|string|update|[1,2]|"abc" roString|n= 0
+PROBE|ap|string|append|[]|"abc" roString|n= 0
+PROBE|ap|string|update|[]|"abc" roString|n= 0
+PROBE|ap|string|append|<Node>|"abc" roString|n= 0
+PROBE|ap|string|update|<Node>|"abc" roString|n= 0
+PROBE|ap|string|append|invalid|"abc" roString|n= 0
+PROBE|ap|string|update|invalid|"" roString|n= 1
+PROBE|ap|string|append|"no"|"abc" roString|n= 0
+PROBE|ap|string|update|"no"|"no" roString|n= 1
+PROBE|ap|string|append|"trueabc"|"abc" roString|n= 0
+PROBE|ap|string|update|"trueabc"|"trueabc" roString|n= 1
+PROBE|ap|string|append|"[1,2]"|"abc" roString|n= 0
+PROBE|ap|string|update|"[1,2]"|"[1,2]" roString|n= 1
+PROBE|ap|string|append|"{}"|"abc" roString|n= 0
+PROBE|ap|string|update|"{}"|"{}" roString|n= 1
+PROBE|ap|string|append|"1.png"|"abc" roString|n= 0
+PROBE|ap|string|update|"1.png"|"1.png" roString|n= 1
+PROBE|ap|string|append|-2|"abc" roString|n= 0
+PROBE|ap|string|update|-2|"-2" roString|n= 1
+PROBE|ap|string|append|-2.5|"abc" roString|n= 0
+PROBE|ap|string|update|-2.5|"-2.5" roString|n= 1
+PROBE|ap|uri|append|"1"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"1"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|"-2"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"-2"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|"1.5"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"1.5"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|" 1"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|" 1"|" 1" roString|n= 1
+PROBE|ap|uri|append|"1 "|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"1 "|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|"0x10"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"0x10"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|"&h10"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"&h10"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|"1e2"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"1e2"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|""|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|""|"" roString|n= 1
+PROBE|ap|uri|append|"abc"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"abc"|"abc" roString|n= 1
+PROBE|ap|uri|append|"12abc"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"12abc"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|"true"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"true"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|"TRUE"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"TRUE"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|"True"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"True"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|"false"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"false"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|"0"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"0"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|"#FF0000"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"#FF0000"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|7|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|7|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|7.5|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|7.5|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|7.5|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|7.5|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|7|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|7|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|true|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|true|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|false|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|false|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|{}|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|{}|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|[1,2]|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|[1,2]|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|[]|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|[]|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|<Node>|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|<Node>|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|invalid|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|invalid|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|"no"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"no"|"no" roString|n= 1
+PROBE|ap|uri|append|"trueabc"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"trueabc"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|"[1,2]"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"[1,2]"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|"{}"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"{}"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|"1.png"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|"1.png"|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|-2|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|-2|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|append|-2.5|"pkg:/a.png" roString|n= 0
+PROBE|ap|uri|update|-2.5|"pkg:/a.png" roString|n= 0
+PROBE|ap|color|append|"1"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"1"|1 roInt|n= 1
+PROBE|ap|color|append|"-2"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"-2"|-2 roInt|n= 1
+PROBE|ap|color|append|"1.5"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"1.5"|1 roInt|n= 1
+PROBE|ap|color|append|" 1"|-16776961 roInt|n= 0
+PROBE|ap|color|update|" 1"|-16776961 roInt|n= 0
+PROBE|ap|color|append|"1 "|-16776961 roInt|n= 0
+PROBE|ap|color|update|"1 "|1 roInt|n= 1
+PROBE|ap|color|append|"0x10"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"0x10"|4351 roInt|n= 1
+PROBE|ap|color|append|"&h10"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"&h10"|4351 roInt|n= 1
+PROBE|ap|color|append|"1e2"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"1e2"|100 roInt|n= 1
+PROBE|ap|color|append|""|-16776961 roInt|n= 0
+PROBE|ap|color|update|""|-16776961 roInt|n= 0
+PROBE|ap|color|append|"abc"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"abc"|-16776961 roInt|n= 0
+PROBE|ap|color|append|"12abc"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"12abc"|12 roInt|n= 1
+PROBE|ap|color|append|"true"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"true"|-16776961 roInt|n= 0
+PROBE|ap|color|append|"TRUE"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"TRUE"|-16776961 roInt|n= 0
+PROBE|ap|color|append|"True"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"True"|-16776961 roInt|n= 0
+PROBE|ap|color|append|"false"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"false"|-16776961 roInt|n= 0
+PROBE|ap|color|append|"0"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"0"|0 roInt|n= 1
+PROBE|ap|color|append|"#FF0000"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"#FF0000"|-16776961 roInt|n= 0
+PROBE|ap|color|append|7|-16776961 roInt|n= 0
+PROBE|ap|color|update|7|7 roInt|n= 1
+PROBE|ap|color|append|7.5|-16776961 roInt|n= 0
+PROBE|ap|color|update|7.5|7 roInt|n= 1
+PROBE|ap|color|append|7.5|-16776961 roInt|n= 0
+PROBE|ap|color|update|7.5|7 roInt|n= 1
+PROBE|ap|color|append|7|-16776961 roInt|n= 0
+PROBE|ap|color|update|7|-16776961 roInt|n= 0
+PROBE|ap|color|append|true|-16776961 roInt|n= 0
+PROBE|ap|color|update|true|-16776961 roInt|n= 0
+PROBE|ap|color|append|false|-16776961 roInt|n= 0
+PROBE|ap|color|update|false|-16776961 roInt|n= 0
+PROBE|ap|color|append|{}|-16776961 roInt|n= 0
+PROBE|ap|color|update|{}|255 roInt|n= 1
+PROBE|ap|color|append|[1,2]|-16776961 roInt|n= 0
+PROBE|ap|color|update|[1,2]|16908543 roInt|n= 1
+PROBE|ap|color|append|[]|-16776961 roInt|n= 0
+PROBE|ap|color|update|[]|255 roInt|n= 1
+PROBE|ap|color|append|<Node>|-16776961 roInt|n= 0
+PROBE|ap|color|update|<Node>|-16776961 roInt|n= 0
+PROBE|ap|color|append|invalid|-16776961 roInt|n= 0
+PROBE|ap|color|update|invalid|-1 roInt|n= 1
+PROBE|ap|color|append|"no"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"no"|-16776961 roInt|n= 0
+PROBE|ap|color|append|"trueabc"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"trueabc"|-16776961 roInt|n= 0
+PROBE|ap|color|append|"[1,2]"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"[1,2]"|16908543 roInt|n= 1
+PROBE|ap|color|append|"{}"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"{}"|255 roInt|n= 1
+PROBE|ap|color|append|"1.png"|-16776961 roInt|n= 0
+PROBE|ap|color|update|"1.png"|1 roInt|n= 1
+PROBE|ap|color|append|-2|-16776961 roInt|n= 0
+PROBE|ap|color|update|-2|-2 roInt|n= 1
+PROBE|ap|color|append|-2.5|-16776961 roInt|n= 0
+PROBE|ap|color|update|-2.5|0 roInt|n= 1
+PROBE|ap|assocarray|append|"1"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"1"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|"-2"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"-2"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|"1.5"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"1.5"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|" 1"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|" 1"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|"1 "|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"1 "|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|"0x10"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"0x10"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|"&h10"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"&h10"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|"1e2"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"1e2"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|""|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|""|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|"abc"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"abc"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|"12abc"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"12abc"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|"true"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"true"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|"TRUE"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"TRUE"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|"True"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"True"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|"false"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"false"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|"0"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"0"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|"#FF0000"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"#FF0000"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|7|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|7|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|7.5|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|7.5|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|7.5|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|7.5|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|7|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|7|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|true|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|true|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|false|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|false|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|{}|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|{}|{} roAssociativeArray|n= 1
+PROBE|ap|assocarray|append|[1,2]|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|[1,2]|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|[]|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|[]|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|<Node>|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|<Node>|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|invalid|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|invalid|invalid Invalid|n= 1
+PROBE|ap|assocarray|append|"no"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"no"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|"trueabc"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"trueabc"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|"[1,2]"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"[1,2]"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|"{}"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"{}"|{} roAssociativeArray|n= 1
+PROBE|ap|assocarray|append|"1.png"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|"1.png"|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|-2|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|-2|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|append|-2.5|{a=1} roAssociativeArray|n= 0
+PROBE|ap|assocarray|update|-2.5|{a=1} roAssociativeArray|n= 0
+PROBE|ap|array|append|"1"|[9] roArray|n= 0
+PROBE|ap|array|update|"1"|[1] roArray|n= 1
+PROBE|ap|array|append|"-2"|[9] roArray|n= 0
+PROBE|ap|array|update|"-2"|[-2] roArray|n= 1
+PROBE|ap|array|append|"1.5"|[9] roArray|n= 0
+PROBE|ap|array|update|"1.5"|[1.5] roArray|n= 1
+PROBE|ap|array|append|" 1"|[9] roArray|n= 0
+PROBE|ap|array|update|" 1"|[9] roArray|n= 0
+PROBE|ap|array|append|"1 "|[9] roArray|n= 0
+PROBE|ap|array|update|"1 "|[1] roArray|n= 1
+PROBE|ap|array|append|"0x10"|[9] roArray|n= 0
+PROBE|ap|array|update|"0x10"|[16] roArray|n= 1
+PROBE|ap|array|append|"&h10"|[9] roArray|n= 0
+PROBE|ap|array|update|"&h10"|[16] roArray|n= 1
+PROBE|ap|array|append|"1e2"|[9] roArray|n= 0
+PROBE|ap|array|update|"1e2"|[100] roArray|n= 1
+PROBE|ap|array|append|""|[9] roArray|n= 0
+PROBE|ap|array|update|""|[9] roArray|n= 0
+PROBE|ap|array|append|"abc"|[9] roArray|n= 0
+PROBE|ap|array|update|"abc"|[9] roArray|n= 0
+PROBE|ap|array|append|"12abc"|[9] roArray|n= 0
+PROBE|ap|array|update|"12abc"|[12] roArray|n= 1
+PROBE|ap|array|append|"true"|[9] roArray|n= 0
+PROBE|ap|array|update|"true"|[true] roArray|n= 1
+PROBE|ap|array|append|"TRUE"|[9] roArray|n= 0
+PROBE|ap|array|update|"TRUE"|[true] roArray|n= 1
+PROBE|ap|array|append|"True"|[9] roArray|n= 0
+PROBE|ap|array|update|"True"|[true] roArray|n= 1
+PROBE|ap|array|append|"false"|[9] roArray|n= 0
+PROBE|ap|array|update|"false"|[false] roArray|n= 1
+PROBE|ap|array|append|"0"|[9] roArray|n= 0
+PROBE|ap|array|update|"0"|[0] roArray|n= 1
+PROBE|ap|array|append|"#FF0000"|[9] roArray|n= 0
+PROBE|ap|array|update|"#FF0000"|[16711680] roArray|n= 1
+PROBE|ap|array|append|7|[9] roArray|n= 0
+PROBE|ap|array|update|7|[9] roArray|n= 0
+PROBE|ap|array|append|7.5|[9] roArray|n= 0
+PROBE|ap|array|update|7.5|[9] roArray|n= 0
+PROBE|ap|array|append|7.5|[9] roArray|n= 0
+PROBE|ap|array|update|7.5|[9] roArray|n= 0
+PROBE|ap|array|append|7|[9] roArray|n= 0
+PROBE|ap|array|update|7|[9] roArray|n= 0
+PROBE|ap|array|append|true|[9] roArray|n= 0
+PROBE|ap|array|update|true|[9] roArray|n= 0
+PROBE|ap|array|append|false|[9] roArray|n= 0
+PROBE|ap|array|update|false|[9] roArray|n= 0
+PROBE|ap|array|append|{}|[9] roArray|n= 0
+PROBE|ap|array|update|{}|[9] roArray|n= 0
+PROBE|ap|array|append|[1,2]|[9] roArray|n= 0
+PROBE|ap|array|update|[1,2]|[1,2] roArray|n= 1
+PROBE|ap|array|append|[]|[9] roArray|n= 0
+PROBE|ap|array|update|[]|[] roArray|n= 1
+PROBE|ap|array|append|<Node>|[9] roArray|n= 0
+PROBE|ap|array|update|<Node>|[9] roArray|n= 0
+PROBE|ap|array|append|invalid|[9] roArray|n= 0
+PROBE|ap|array|update|invalid|invalid Invalid|n= 1
+PROBE|ap|array|append|"no"|[9] roArray|n= 0
+PROBE|ap|array|update|"no"|[9] roArray|n= 0
+PROBE|ap|array|append|"trueabc"|[9] roArray|n= 0
+PROBE|ap|array|update|"trueabc"|[true] roArray|n= 1
+PROBE|ap|array|append|"[1,2]"|[9] roArray|n= 0
+PROBE|ap|array|update|"[1,2]"|[1,2] roArray|n= 1
+PROBE|ap|array|append|"{}"|[9] roArray|n= 0
+PROBE|ap|array|update|"{}"|[{}] roArray|n= 1
+PROBE|ap|array|append|"1.png"|[9] roArray|n= 0
+PROBE|ap|array|update|"1.png"|[1] roArray|n= 1
+PROBE|ap|array|append|-2|[9] roArray|n= 0
+PROBE|ap|array|update|-2|[9] roArray|n= 0
+PROBE|ap|array|append|-2.5|[9] roArray|n= 0
+PROBE|ap|array|update|-2.5|[9] roArray|n= 0
+PROBE|ap|node|append|"1"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"1"|invalid roInvalid|n= 1
+PROBE|ap|node|append|"-2"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"-2"|invalid roInvalid|n= 1
+PROBE|ap|node|append|"1.5"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"1.5"|invalid roInvalid|n= 1
+PROBE|ap|node|append|" 1"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|" 1"|invalid roInvalid|n= 1
+PROBE|ap|node|append|"1 "|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"1 "|invalid roInvalid|n= 1
+PROBE|ap|node|append|"0x10"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"0x10"|invalid roInvalid|n= 1
+PROBE|ap|node|append|"&h10"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"&h10"|invalid roInvalid|n= 1
+PROBE|ap|node|append|"1e2"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"1e2"|invalid roInvalid|n= 1
+PROBE|ap|node|append|""|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|""|invalid roInvalid|n= 1
+PROBE|ap|node|append|"abc"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"abc"|invalid roInvalid|n= 1
+PROBE|ap|node|append|"12abc"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"12abc"|invalid roInvalid|n= 1
+PROBE|ap|node|append|"true"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"true"|invalid roInvalid|n= 1
+PROBE|ap|node|append|"TRUE"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"TRUE"|invalid roInvalid|n= 1
+PROBE|ap|node|append|"True"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"True"|invalid roInvalid|n= 1
+PROBE|ap|node|append|"false"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"false"|invalid roInvalid|n= 1
+PROBE|ap|node|append|"0"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"0"|invalid roInvalid|n= 1
+PROBE|ap|node|append|"#FF0000"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"#FF0000"|invalid roInvalid|n= 1
+PROBE|ap|node|append|7|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|7|invalid roInvalid|n= 1
+PROBE|ap|node|append|7.5|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|7.5|invalid roInvalid|n= 1
+PROBE|ap|node|append|7.5|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|7.5|invalid roInvalid|n= 1
+PROBE|ap|node|append|7|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|7|invalid roInvalid|n= 1
+PROBE|ap|node|append|true|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|true|invalid roInvalid|n= 1
+PROBE|ap|node|append|false|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|false|invalid roInvalid|n= 1
+PROBE|ap|node|append|{}|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|{}|<Node> roSGNode|n= 1
+PROBE|ap|node|append|[1,2]|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|[1,2]|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|append|[]|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|[]|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|append|<Node>|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|<Node>|<Node> roSGNode|n= 1
+PROBE|ap|node|append|invalid|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|invalid|invalid roInvalid|n= 1
+PROBE|ap|node|append|"no"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"no"|invalid roInvalid|n= 1
+PROBE|ap|node|append|"trueabc"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"trueabc"|invalid roInvalid|n= 1
+PROBE|ap|node|append|"[1,2]"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"[1,2]"|invalid roInvalid|n= 1
+PROBE|ap|node|append|"{}"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"{}"|invalid roInvalid|n= 1
+PROBE|ap|node|append|"1.png"|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|"1.png"|invalid roInvalid|n= 1
+PROBE|ap|node|append|-2|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|-2|invalid roInvalid|n= 1
+PROBE|ap|node|append|-2.5|<ContentNode> roSGNode|n= 0
+PROBE|ap|node|update|-2.5|invalid roInvalid|n= 1
+PROBE|ap|vector2d|append|"1"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"1"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"-2"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"-2"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"1.5"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"1.5"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|" 1"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|" 1"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"1 "|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"1 "|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"0x10"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"0x10"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"&h10"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"&h10"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"1e2"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"1e2"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|""|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|""|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"abc"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"abc"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"12abc"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"12abc"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"true"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"true"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"TRUE"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"TRUE"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"True"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"True"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"false"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"false"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"0"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"0"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"#FF0000"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"#FF0000"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|7|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|7|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|7.5|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|7.5|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|7.5|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|7.5|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|7|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|7|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|true|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|true|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|false|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|false|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|{}|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|{}|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|[1,2]|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|[1,2]|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|[]|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|[]|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|<Node>|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|<Node>|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|invalid|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|invalid|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"no"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"no"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"trueabc"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"trueabc"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"[1,2]"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"[1,2]"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"{}"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"{}"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|"1.png"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|"1.png"|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|-2|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|-2|[1,2] roArray|n= 0
+PROBE|ap|vector2d|append|-2.5|[1,2] roArray|n= 0
+PROBE|ap|vector2d|update|-2.5|[1,2] roArray|n= 0
+PROBE|ap|rect2d|append|"1"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"1"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"-2"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"-2"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"1.5"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"1.5"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|" 1"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|" 1"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"1 "|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"1 "|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"0x10"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"0x10"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"&h10"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"&h10"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"1e2"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"1e2"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|""|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|""|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"abc"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"abc"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"12abc"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"12abc"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"true"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"true"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"TRUE"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"TRUE"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"True"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"True"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"false"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"false"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"0"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"0"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"#FF0000"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"#FF0000"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|7|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|7|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|7.5|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|7.5|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|7.5|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|7.5|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|7|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|7|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|{}|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|{}|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|[1,2]|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|[1,2]|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|[]|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|[]|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|<Node>|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|<Node>|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|invalid|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|invalid|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"no"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"no"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"trueabc"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"trueabc"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"[1,2]"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"[1,2]"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"{}"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"{}"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|"1.png"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|"1.png"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|-2|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|-2|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|append|-2.5|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|rect2d|update|-2.5|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|ap|floatarray|append|"1"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"1"|[1] roArray|n= 1
+PROBE|ap|floatarray|append|"-2"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"-2"|[-2] roArray|n= 1
+PROBE|ap|floatarray|append|"1.5"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"1.5"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|append|" 1"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|" 1"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|append|"1 "|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"1 "|[1] roArray|n= 1
+PROBE|ap|floatarray|append|"0x10"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"0x10"|[16] roArray|n= 1
+PROBE|ap|floatarray|append|"&h10"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"&h10"|[16] roArray|n= 1
+PROBE|ap|floatarray|append|"1e2"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"1e2"|[100] roArray|n= 1
+PROBE|ap|floatarray|append|""|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|""|[1.5] roArray|n= 0
+PROBE|ap|floatarray|append|"abc"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"abc"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|append|"12abc"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"12abc"|[12] roArray|n= 1
+PROBE|ap|floatarray|append|"true"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"true"|[1] roArray|n= 1
+PROBE|ap|floatarray|append|"TRUE"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"TRUE"|[1] roArray|n= 1
+PROBE|ap|floatarray|append|"True"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"True"|[1] roArray|n= 1
+PROBE|ap|floatarray|append|"false"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"false"|[0] roArray|n= 1
+PROBE|ap|floatarray|append|"0"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"0"|[0] roArray|n= 1
+PROBE|ap|floatarray|append|"#FF0000"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"#FF0000"|[1.67117e+07] roArray|n= 1
+PROBE|ap|floatarray|append|7|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|7|[7] roArray|n= 1
+PROBE|ap|floatarray|append|7.5|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|7.5|[7.5] roArray|n= 1
+PROBE|ap|floatarray|append|7.5|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|7.5|[7.5] roArray|n= 1
+PROBE|ap|floatarray|append|7|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|7|[7] roArray|n= 1
+PROBE|ap|floatarray|append|true|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|true|[1] roArray|n= 1
+PROBE|ap|floatarray|append|false|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|false|[0] roArray|n= 1
+PROBE|ap|floatarray|append|{}|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|{}|[1.5] roArray|n= 0
+PROBE|ap|floatarray|append|[1,2]|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|[1,2]|[1,2] roArray|n= 1
+PROBE|ap|floatarray|append|[]|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|[]|[] roArray|n= 1
+PROBE|ap|floatarray|append|<Node>|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|<Node>|[1.5] roArray|n= 0
+PROBE|ap|floatarray|append|invalid|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|invalid|[] roArray|n= 1
+PROBE|ap|floatarray|append|"no"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"no"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|append|"trueabc"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"trueabc"|[1] roArray|n= 1
+PROBE|ap|floatarray|append|"[1,2]"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"[1,2]"|[1,2] roArray|n= 1
+PROBE|ap|floatarray|append|"{}"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"{}"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|append|"1.png"|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|"1.png"|[1] roArray|n= 1
+PROBE|ap|floatarray|append|-2|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|-2|[-2] roArray|n= 1
+PROBE|ap|floatarray|append|-2.5|[1.5] roArray|n= 0
+PROBE|ap|floatarray|update|-2.5|[-2.5] roArray|n= 1
+PROBE|ap|intarray|append|"1"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"1"|[1] roArray|n= 1
+PROBE|ap|intarray|append|"-2"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"-2"|[-2] roArray|n= 1
+PROBE|ap|intarray|append|"1.5"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"1.5"|[1] roArray|n= 1
+PROBE|ap|intarray|append|" 1"|[3] roArray|n= 0
+PROBE|ap|intarray|update|" 1"|[3] roArray|n= 0
+PROBE|ap|intarray|append|"1 "|[3] roArray|n= 0
+PROBE|ap|intarray|update|"1 "|[1] roArray|n= 1
+PROBE|ap|intarray|append|"0x10"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"0x10"|[16] roArray|n= 1
+PROBE|ap|intarray|append|"&h10"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"&h10"|[16] roArray|n= 1
+PROBE|ap|intarray|append|"1e2"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"1e2"|[100] roArray|n= 1
+PROBE|ap|intarray|append|""|[3] roArray|n= 0
+PROBE|ap|intarray|update|""|[3] roArray|n= 0
+PROBE|ap|intarray|append|"abc"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"abc"|[3] roArray|n= 0
+PROBE|ap|intarray|append|"12abc"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"12abc"|[12] roArray|n= 1
+PROBE|ap|intarray|append|"true"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"true"|[1] roArray|n= 1
+PROBE|ap|intarray|append|"TRUE"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"TRUE"|[1] roArray|n= 1
+PROBE|ap|intarray|append|"True"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"True"|[1] roArray|n= 1
+PROBE|ap|intarray|append|"false"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"false"|[0] roArray|n= 1
+PROBE|ap|intarray|append|"0"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"0"|[0] roArray|n= 1
+PROBE|ap|intarray|append|"#FF0000"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"#FF0000"|[16711680] roArray|n= 1
+PROBE|ap|intarray|append|7|[3] roArray|n= 0
+PROBE|ap|intarray|update|7|[7] roArray|n= 1
+PROBE|ap|intarray|append|7.5|[3] roArray|n= 0
+PROBE|ap|intarray|update|7.5|[7] roArray|n= 1
+PROBE|ap|intarray|append|7.5|[3] roArray|n= 0
+PROBE|ap|intarray|update|7.5|[7] roArray|n= 1
+PROBE|ap|intarray|append|7|[3] roArray|n= 0
+PROBE|ap|intarray|update|7|[7] roArray|n= 1
+PROBE|ap|intarray|append|true|[3] roArray|n= 0
+PROBE|ap|intarray|update|true|[1] roArray|n= 1
+PROBE|ap|intarray|append|false|[3] roArray|n= 0
+PROBE|ap|intarray|update|false|[0] roArray|n= 1
+PROBE|ap|intarray|append|{}|[3] roArray|n= 0
+PROBE|ap|intarray|update|{}|[3] roArray|n= 0
+PROBE|ap|intarray|append|[1,2]|[3] roArray|n= 0
+PROBE|ap|intarray|update|[1,2]|[1,2] roArray|n= 1
+PROBE|ap|intarray|append|[]|[3] roArray|n= 0
+PROBE|ap|intarray|update|[]|[] roArray|n= 1
+PROBE|ap|intarray|append|<Node>|[3] roArray|n= 0
+PROBE|ap|intarray|update|<Node>|[3] roArray|n= 0
+PROBE|ap|intarray|append|invalid|[3] roArray|n= 0
+PROBE|ap|intarray|update|invalid|[] roArray|n= 1
+PROBE|ap|intarray|append|"no"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"no"|[3] roArray|n= 0
+PROBE|ap|intarray|append|"trueabc"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"trueabc"|[1] roArray|n= 1
+PROBE|ap|intarray|append|"[1,2]"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"[1,2]"|[1,2] roArray|n= 1
+PROBE|ap|intarray|append|"{}"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"{}"|[3] roArray|n= 0
+PROBE|ap|intarray|append|"1.png"|[3] roArray|n= 0
+PROBE|ap|intarray|update|"1.png"|[1] roArray|n= 1
+PROBE|ap|intarray|append|-2|[3] roArray|n= 0
+PROBE|ap|intarray|update|-2|[-2] roArray|n= 1
+PROBE|ap|intarray|append|-2.5|[3] roArray|n= 0
+PROBE|ap|intarray|update|-2.5|[-2] roArray|n= 1
+PROBE|ap|boolarray|append|"1"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"1"|[true] roArray|n= 0
+PROBE|ap|boolarray|append|"-2"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"-2"|[true] roArray|n= 0
+PROBE|ap|boolarray|append|"1.5"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"1.5"|[true] roArray|n= 0
+PROBE|ap|boolarray|append|" 1"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|" 1"|[true] roArray|n= 0
+PROBE|ap|boolarray|append|"1 "|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"1 "|[true] roArray|n= 0
+PROBE|ap|boolarray|append|"0x10"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"0x10"|[true] roArray|n= 0
+PROBE|ap|boolarray|append|"&h10"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"&h10"|[true] roArray|n= 0
+PROBE|ap|boolarray|append|"1e2"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"1e2"|[true] roArray|n= 0
+PROBE|ap|boolarray|append|""|[true] roArray|n= 0
+PROBE|ap|boolarray|update|""|[true] roArray|n= 0
+PROBE|ap|boolarray|append|"abc"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"abc"|[true] roArray|n= 0
+PROBE|ap|boolarray|append|"12abc"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"12abc"|[true] roArray|n= 0
+PROBE|ap|boolarray|append|"true"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"true"|[true] roArray|n= 0
+PROBE|ap|boolarray|append|"TRUE"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"TRUE"|[true] roArray|n= 0
+PROBE|ap|boolarray|append|"True"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"True"|[true] roArray|n= 0
+PROBE|ap|boolarray|append|"false"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"false"|[false] roArray|n= 1
+PROBE|ap|boolarray|append|"0"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"0"|[false] roArray|n= 1
+PROBE|ap|boolarray|append|"#FF0000"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"#FF0000"|[true] roArray|n= 0
+PROBE|ap|boolarray|append|7|[true] roArray|n= 0
+PROBE|ap|boolarray|update|7|[true] roArray|n= 0
+PROBE|ap|boolarray|append|7.5|[true] roArray|n= 0
+PROBE|ap|boolarray|update|7.5|[true] roArray|n= 0
+PROBE|ap|boolarray|append|7.5|[true] roArray|n= 0
+PROBE|ap|boolarray|update|7.5|[true] roArray|n= 0
+PROBE|ap|boolarray|append|7|[true] roArray|n= 0
+PROBE|ap|boolarray|update|7|[true] roArray|n= 0
+PROBE|ap|boolarray|append|true|[true] roArray|n= 0
+PROBE|ap|boolarray|update|true|[true] roArray|n= 0
+PROBE|ap|boolarray|append|false|[true] roArray|n= 0
+PROBE|ap|boolarray|update|false|[false] roArray|n= 1
+PROBE|ap|boolarray|append|{}|[true] roArray|n= 0
+PROBE|ap|boolarray|update|{}|[true] roArray|n= 0
+PROBE|ap|boolarray|append|[1,2]|[true] roArray|n= 0
+PROBE|ap|boolarray|update|[1,2]|[true,true] roArray|n= 1
+PROBE|ap|boolarray|append|[]|[true] roArray|n= 0
+PROBE|ap|boolarray|update|[]|[] roArray|n= 1
+PROBE|ap|boolarray|append|<Node>|[true] roArray|n= 0
+PROBE|ap|boolarray|update|<Node>|[true] roArray|n= 0
+PROBE|ap|boolarray|append|invalid|[true] roArray|n= 0
+PROBE|ap|boolarray|update|invalid|[] roArray|n= 1
+PROBE|ap|boolarray|append|"no"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"no"|[true] roArray|n= 0
+PROBE|ap|boolarray|append|"trueabc"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"trueabc"|[true] roArray|n= 0
+PROBE|ap|boolarray|append|"[1,2]"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"[1,2]"|[true,true] roArray|n= 1
+PROBE|ap|boolarray|append|"{}"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"{}"|[true] roArray|n= 0
+PROBE|ap|boolarray|append|"1.png"|[true] roArray|n= 0
+PROBE|ap|boolarray|update|"1.png"|[true] roArray|n= 0
+PROBE|ap|boolarray|append|-2|[true] roArray|n= 0
+PROBE|ap|boolarray|update|-2|[true] roArray|n= 0
+PROBE|ap|boolarray|append|-2.5|[true] roArray|n= 0
+PROBE|ap|boolarray|update|-2.5|[true] roArray|n= 0
+PROBE|ap|stringarray|append|"1"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"1"|["1"] roArray|n= 1
+PROBE|ap|stringarray|append|"-2"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"-2"|["-2"] roArray|n= 1
+PROBE|ap|stringarray|append|"1.5"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"1.5"|["1.5"] roArray|n= 1
+PROBE|ap|stringarray|append|" 1"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|" 1"|["x"] roArray|n= 0
+PROBE|ap|stringarray|append|"1 "|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"1 "|["1"] roArray|n= 1
+PROBE|ap|stringarray|append|"0x10"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"0x10"|["16"] roArray|n= 1
+PROBE|ap|stringarray|append|"&h10"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"&h10"|["16"] roArray|n= 1
+PROBE|ap|stringarray|append|"1e2"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"1e2"|["100"] roArray|n= 1
+PROBE|ap|stringarray|append|""|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|""|["x"] roArray|n= 0
+PROBE|ap|stringarray|append|"abc"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"abc"|["x"] roArray|n= 0
+PROBE|ap|stringarray|append|"12abc"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"12abc"|["12"] roArray|n= 1
+PROBE|ap|stringarray|append|"true"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"true"|["1"] roArray|n= 1
+PROBE|ap|stringarray|append|"TRUE"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"TRUE"|["1"] roArray|n= 1
+PROBE|ap|stringarray|append|"True"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"True"|["1"] roArray|n= 1
+PROBE|ap|stringarray|append|"false"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"false"|["0"] roArray|n= 1
+PROBE|ap|stringarray|append|"0"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"0"|["0"] roArray|n= 1
+PROBE|ap|stringarray|append|"#FF0000"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"#FF0000"|["16711680"] roArray|n= 1
+PROBE|ap|stringarray|append|7|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|7|["7"] roArray|n= 1
+PROBE|ap|stringarray|append|7.5|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|7.5|["7.5"] roArray|n= 1
+PROBE|ap|stringarray|append|7.5|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|7.5|["7.5"] roArray|n= 1
+PROBE|ap|stringarray|append|7|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|7|["7"] roArray|n= 1
+PROBE|ap|stringarray|append|true|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|true|["1"] roArray|n= 1
+PROBE|ap|stringarray|append|false|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|false|["0"] roArray|n= 1
+PROBE|ap|stringarray|append|{}|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|{}|["x"] roArray|n= 0
+PROBE|ap|stringarray|append|[1,2]|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|[1,2]|["1","2"] roArray|n= 1
+PROBE|ap|stringarray|append|[]|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|[]|[] roArray|n= 1
+PROBE|ap|stringarray|append|<Node>|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|<Node>|["x"] roArray|n= 0
+PROBE|ap|stringarray|append|invalid|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|invalid|[] roArray|n= 1
+PROBE|ap|stringarray|append|"no"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"no"|["x"] roArray|n= 0
+PROBE|ap|stringarray|append|"trueabc"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"trueabc"|["1"] roArray|n= 1
+PROBE|ap|stringarray|append|"[1,2]"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"[1,2]"|["1","2"] roArray|n= 1
+PROBE|ap|stringarray|append|"{}"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"{}"|["x"] roArray|n= 0
+PROBE|ap|stringarray|append|"1.png"|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|"1.png"|["1"] roArray|n= 1
+PROBE|ap|stringarray|append|-2|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|-2|["-2"] roArray|n= 1
+PROBE|ap|stringarray|append|-2.5|["x"] roArray|n= 0
+PROBE|ap|stringarray|update|-2.5|["-2.5"] roArray|n= 1
+PROBE|ap|Label.visible|append|"no"|true roBoolean|n= 0
+PROBE|ap|Label.visible|update|"no"|true roBoolean|n= 0
+PROBE|ap|Label.visible|append|"false"|true roBoolean|n= 0
+PROBE|ap|Label.visible|update|"false"|false roBoolean|n= 1
+PROBE|ap|Label.visible|append|0|true roBoolean|n= 0
+PROBE|ap|Label.visible|update|0|false roBoolean|n= 1
+PROBE|ap|Label.text|append|5|"" roString|n= 0
+PROBE|ap|Label.text|update|5|"5" roString|n= 1
+PROBE|ap|Label.width|append|"abc"|0 roFloat|n= 0
+PROBE|ap|Label.width|update|"abc"|0 roFloat|n= 0
+PROBE|ap|Label.width|append|"120"|0 roFloat|n= 0
+PROBE|ap|Label.width|update|"120"|120 roFloat|n= 1
+PROBE|ap|Rectangle.color|append|"abc"|-1 roInt|n= 0
+PROBE|ap|Rectangle.color|update|"abc"|-1 roInt|n= 0
+PROBE|ap|Rectangle.color|append|"0xFF0000FF"|-1 roInt|n= 0
+PROBE|ap|Rectangle.color|update|"0xFF0000FF"|-16776961 roInt|n= 1
+PROBE|ap|Poster.uri|append|"1.png"|"pkg:/images/same-size.png" roString|n= 0
+PROBE|po||append same step|"pkg:/images/same-size.png" "ready" bitmap= 66.6667 x 40 
+PROBE|ap|Poster.uri|update|"1.png"|"pkg:/images/same-size.png" roString|n= 0
+PROBE|po||update same step|"pkg:/images/same-size.png" "ready" bitmap= 66.6667 x 40 
+PROBE|ap|Poster.uri|append|"pkg:/images/poster.png"|"pkg:/images/same-size.png" roString|n= 0
+PROBE|po||append same step|"pkg:/images/same-size.png" "ready" bitmap= 66.6667 x 40 
+PROBE|ap|Poster.uri|update|"pkg:/images/poster.png"|"pkg:/images/poster.png" roString|n= 1
+PROBE|po||update same step|"pkg:/images/poster.png" "ready" bitmap= 66.6667 x 40 
+PROBE|ap|Poster.uri|append|""|"pkg:/images/same-size.png" roString|n= 0
+PROBE|po||append same step|"pkg:/images/same-size.png" "ready" bitmap= 66.6667 x 40 
+PROBE|ap|Poster.uri|update|""|"" roString|n= 1
+PROBE|po||update same step|"" "failed" bitmap= 0 x 0 
+PROBE|ap|Group.translation|append|"[10,20]"|[0,0] roArray|n= 0
+PROBE|ap|Group.translation|update|"[10,20]"|[10,20] roArray|n= 1
+PROBE|ap|Group.translation|append|[10,20]|[0,0] roArray|n= 0
+PROBE|ap|Group.translation|update|[10,20]|[10,20] roArray|n= 1
+PROBE|ad|append|AA|ret=-|f=true|id=""|n= 0
+PROBE|ad|append|AA|F2|7 roInt|"integer"
+PROBE|ad|append|AA|text|"x" roString|"string"
+PROBE|ad|append|AA|flag|true roBoolean|"boolean"
+PROBE|ad|append|AA|list|[1,2] roArray|"array"
+PROBE|ad|append|AA|map|{a=1} roAssociativeArray|"associativearray"
+PROBE|ad|append|AA|child|<ContentNode> roSGNode|"node"
+PROBE|ad|append|AA|none|not added
+PROBE|ad|append|AA|color|not added
+PROBE|ad|append|AA|equal write n= 0|after source write 7
+PROBE|ad|append|node|ret=-|f=true|id=""|n= 0
+PROBE|ad|append|node|F2|not added
+PROBE|ad|append|node|text|not added
+PROBE|ad|append|node|flag|not added
+PROBE|ad|append|node|list|not added
+PROBE|ad|append|node|map|not added
+PROBE|ad|append|node|child|not added
+PROBE|ad|append|node|none|not added
+PROBE|ad|append|node|color|not added
+PROBE|ad|addFields|AA|ret=true|f=true|id=""|n= 0
+PROBE|ad|addFields|AA|F2|7 roInt|"integer"
+PROBE|ad|addFields|AA|text|"x" roString|"string"
+PROBE|ad|addFields|AA|flag|true roBoolean|"boolean"
+PROBE|ad|addFields|AA|list|[1,2] roArray|"array"
+PROBE|ad|addFields|AA|map|{a=1} roAssociativeArray|"associativearray"
+PROBE|ad|addFields|AA|child|<ContentNode> roSGNode|"node"
+PROBE|ad|addFields|AA|none|not added
+PROBE|ad|addFields|AA|color|not added
+PROBE|ad|addFields|AA|equal write n= 0|after source write 7
+PROBE|ad|addFields|node|ret=false|f=true|id=""|n= 0
+PROBE|ad|addFields|node|F2|not added
+PROBE|ad|addFields|node|text|not added
+PROBE|ad|addFields|node|flag|not added
+PROBE|ad|addFields|node|list|not added
+PROBE|ad|addFields|node|map|not added
+PROBE|ad|addFields|node|child|not added
+PROBE|ad|addFields|node|none|not added
+PROBE|ad|addFields|node|color|not added
+PROBE|done

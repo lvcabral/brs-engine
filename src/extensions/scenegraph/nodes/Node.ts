@@ -826,18 +826,16 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
-     * Appends field definitions from another node or associative array.
-     * @param fieldsToAppend Field source.
+     * Adds the fields of an associative array the node doesn't have. The ones it has keep their value, and a
+     * node adds nothing. DEVICE-MEASURED, `field-append-probe`.
+     * @param fieldsToAppend Data source.
      */
     protected appendNodeFields(fieldsToAppend: BrsType) {
         if (fieldsToAppend instanceof RoAssociativeArray) {
             for (const [key, value] of fieldsToAppend.elements) {
-                this.setValueSilent(key, value);
-            }
-        } else if (fieldsToAppend instanceof Node) {
-            for (const [key, value] of fieldsToAppend.getNodeFields()) {
-                this.fields.set(key, value);
-                this.makeDirty();
+                if (!this.hasNodeField(key)) {
+                    this.setValueSilent(key, value);
+                }
             }
         }
     }
