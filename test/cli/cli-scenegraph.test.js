@@ -650,6 +650,11 @@ describe.concurrent("cli scenegraph", () => {
             "customField = hello",
             "sharedField = base",
             "afterField type = Invalid",
+            "types = string string",
+            "title = base, length = long",
+            "changedBy = written",
+            "derived title = base",
+            "aliasTitle = []",
             "=== Duplicate System Field Repro Complete ===",
             "------ Finished 'main.brs' execution [EXIT_USER_NAV] ------",
             "",
@@ -659,6 +664,9 @@ describe.concurrent("cli scenegraph", () => {
         expect(stderr).not.toContain('duplicate field "opacity"');
         // ...but redeclaring a field defined in an ancestor XML component still must.
         expect(stderr).toContain('Attempt to add duplicate field "sharedField" to RokuML component "XmlChildComp"');
+        // The same goes for a ContentNode's metadata an ancestor redeclared.
+        expect(stderr).toContain('Attempt to add duplicate field "title" to RokuML component "ContentDerived"');
+        expect(stderr).not.toContain('to RokuML component "ContentBase"');
     }, 30000);
 
     it("Normalizes Poster loadDisplayMode on alias, XML and redeclared paths like a device", async () => {
@@ -1213,6 +1221,23 @@ describe.concurrent("cli scenegraph", () => {
             expect(lines).toContain(`${where} after the task: [-1,"pkg:/a.png",3,[],0.5]`);
             expect(lines).toContain(`${where} after render: [-1,"pkg:/a.png",3,[],3]`);
         }
+        expect(lines).toContain("=== Complete ===");
+    }, 30000);
+
+    it("Keeps the owner's value and type of a field a Task adds again", async () => {
+        let command = ["node", brsCliPath, "-r task-added-existing-field-app", "source/main.brs", "-c 0"].join(" ");
+
+        let { stdout } = await exec(command, {
+            cwd: path.join(__dirname, "resources"),
+        });
+        // As on a device (field-append-probe).
+        const lines = stdout.split("\n").map((line) => line.trimEnd());
+        expect(lines).toContain("same = 5 roInt");
+        expect(lines).toContain("other = 5 roInt");
+        expect(lines).toContain("fresh = 0 roInt");
+        expect(lines).toContain("viaFields = 5 roInt");
+        expect(lines).toContain("viaAppend = 5 roInt");
+        expect(lines).toContain("written = 7 roInt");
         expect(lines).toContain("=== Complete ===");
     }, 30000);
 

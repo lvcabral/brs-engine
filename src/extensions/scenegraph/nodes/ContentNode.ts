@@ -161,12 +161,6 @@ export class ContentNode extends Node {
         this.registerDefaultFields(this.defaultFields);
     }
 
-    /** @override — registers the base node methods, then overrides the AA-style introspection ones. */
-    protected buildMethods() {
-        super.buildMethods();
-        this.overrideMethods([this.count, this.keys, this.items, this.hasField]);
-    }
-
     private getVisibleFields() {
         let fields = this.getNodeFields();
         return Array.from(fields).filter(([key, value]) => !value.isHidden());
@@ -286,17 +280,6 @@ export class ContentNode extends Node {
         this.parentFields.delete(parentField);
     }
 
-    replaceField(fieldName: string, type: string, defaultValue?: BrsType, alwaysNotify: boolean = false) {
-        if (this.fields.has(fieldName.toLowerCase())) {
-            this.fields.delete(fieldName.toLowerCase());
-            this.addNodeField(fieldName, type, alwaysNotify, false);
-            // set default value if it was specified in xml
-            if (defaultValue) {
-                this.setValueSilent(fieldName, defaultValue);
-            }
-        }
-    }
-
     /** @override */
     getElements() {
         return this.getVisibleFields()
@@ -384,26 +367,18 @@ export class ContentNode extends Node {
      * @override
      * Returns true if the field exists. Marks the field as not hidden.
      */
-    protected get hasField(): Callable {
-        return new Callable("hasField", {
+    protected get doesExist(): Callable {
+        return new Callable("doesExist", {
             signature: {
-                args: [new StdlibArgument("fieldname", ValueKind.String)],
+                args: [new StdlibArgument("str", ValueKind.String)],
                 returns: ValueKind.Boolean,
             },
-            impl: (interpreter: Interpreter, fieldname: BrsString) => {
-                const remote = this.rendezvousCall(interpreter, "hasField", [fieldname]);
+            impl: (interpreter: Interpreter, str: BrsString) => {
+                const remote = this.rendezvousCall(interpreter, "doesExist", [str]);
                 if (remote !== undefined) {
                     return remote;
                 }
-                // resolveField materializes a not-yet-touched hidden default from the class spec, so a
-                // ContentNode metadata field (e.g. "title") reports as present and becomes visible.
-                const field = this.resolveField(fieldname.value.toLowerCase());
-                if (field) {
-                    field.setHidden(false);
-                    return BrsBoolean.True;
-                } else {
-                    return BrsBoolean.False;
-                }
+                return BrsBoolean.from(this.exposeField(str.getValue()));
             },
         });
     }

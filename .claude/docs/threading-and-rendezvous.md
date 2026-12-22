@@ -212,7 +212,8 @@ A node's authoritative copy lives on its owner thread, so reading/writing a node
     a `vector2d` an array, and a float holding 3 arrives as an integer (a Task writing 0.5 to it then stored 0). So
     `fromSGNode` sends `_fieldtypes_` for those kinds (`KindsSeenInValue` lists the ones that don't need it), and
     `setValueSilent` takes the declared `kind` over the inferred one. **An override of `setValueSilent` must pass `hidden`
-    and `kind` on.** Regression: `task-added-field-types-app` in `test/cli/`, `NodeSerialization.test.js`.
+    and `kind` on.** A Task that adds a field the owner already has gets the owner's value and type on the next read:
+    the reply to a read carries `fieldType`, and `Node.mirrorOwnerValue` applies it. Regression: `task-added-field-types-app` in `test/cli/`, `NodeSerialization.test.js`.
 -   **Function values cross threads via AST rebuild** — `jsValueOf` serializes a user-defined `Callable` as
     name + source location; `restoreCallable` (`factory/Serializer.ts`) resolves it from the per-worker anon
     registry (location-verified — `$anon_N` ids collide across workers) or rebuilds it with `toCallable`

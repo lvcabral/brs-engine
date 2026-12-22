@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="RedeclaredAgain" extends="Redeclared">
+    <interface>
+        <field id="title" type="string" value="derived" onChange="onDerived" />
+        <field id="afterDerived" type="string" value="yes" />
+    </interface>
+</component>

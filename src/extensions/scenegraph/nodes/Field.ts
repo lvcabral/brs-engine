@@ -385,7 +385,7 @@ export class Field {
     constructor(
         private readonly name: string = "",
         private value: BrsType,
-        private readonly type: FieldKind,
+        private type: FieldKind,
         private readonly alwaysNotify: boolean = false,
         private readonly system: boolean = false,
         private hidden: boolean = false,
@@ -503,12 +503,13 @@ export class Field {
         return this.type;
     }
 
-    getValue(unhide: boolean = true): BrsType {
-        // Once a field is accessed, it is no longer hidden.
-        if (unhide) {
-            this.hidden = false;
-        }
+    /** Changes the type of a mirrored field to the one its owner declares. The value must be written next. */
+    setType(type: FieldKind) {
+        this.type = type;
+    }
 
+    /** The stored value. Reading it doesn't un-hide the field: only an app's access does (see `Node.get`). */
+    getValue(): BrsType {
         return this.value;
     }
 

@@ -593,6 +593,8 @@ export type ThreadUpdate = {
     requestId?: number;
     /** Marks a request/reply that must travel over the dedicated `callBackBuffer`, not the broker. */
     direct?: true;
+    /** Declared type of the field, in the reply to a read of one that isn't built-in. */
+    fieldType?: string;
 };
 
 /**

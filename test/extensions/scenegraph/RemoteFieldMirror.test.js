@@ -40,6 +40,44 @@ describe("remote field management mirrors on the local node copy", () => {
         expect(node.hasNodeField("counter")).toBe(true);
     });
 
+    test.each(["addFields", "append"])("%s mirrors the fields without trusting their values", (method) => {
+        const node = new ContentNode();
+        node.rendezvousCall = () => BrsBoolean.True;
+        const fields = new RoAssociativeArray([
+            { name: new BrsString("added"), value: new Int32(1) },
+            { name: new BrsString("title"), value: new RoArray([new BrsString("a")]) },
+        ]);
+        node.getMethod(method).call(interpreter, fields);
+
+        expect(node.getValueJS("added")).toBe(1);
+        // The owner rejects an array for title, so the copy must not hold it.
+        expect(node.getValueJS("title")).toBe("");
+        // The owner may have kept another value, so even `fastFieldReads` asks it on the next read.
+        expect(node.consumeFreshField("added")).toBe(false);
+    });
+
+    test("addField mirrors the field without trusting its default", () => {
+        const node = remoteNode();
+        node.getMethod("addField").call(
+            interpreter,
+            new BrsString("added"),
+            new BrsString("integer"),
+            BrsBoolean.False
+        );
+
+        expect(node.getValueJS("added")).toBe(0);
+        expect(node.consumeFreshField("added")).toBe(false);
+    });
+
+    test("the owner's type wins over the one this thread added the field with", () => {
+        const node = remoteNode();
+        node.addNodeField("added", "string", false, true, true);
+        node.mirrorOwnerValue("added", new Int32(5), "integer");
+
+        expect(node.getValueJS("added")).toBe(5);
+        expect(node.resolveField("added").getType()).toBe("integer");
+    });
+
     test("the add mirror is silent — it does not re-notify observers already fired by the owner", () => {
         // A ContentNode held in a parent's Node-typed field registers that field as a parentField;
         // adding a field to the ContentNode notifies it. When the ContentNode is remote, the owning

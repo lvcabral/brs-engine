@@ -466,7 +466,7 @@ function createNodeByTypeDef(typeDef: ComponentDefinition, subtype: string): Nod
                 if (!(fieldValue instanceof Object)) {
                     continue;
                 }
-                node.addNodeField(fieldName, fieldValue.type, fieldValue.alwaysNotify === "true", false);
+                node.declareField(fieldName, fieldValue.type, fieldValue.alwaysNotify === "true");
             }
             // Flat/deserialized nodes skip initializeNode(), so establish the `m` context here
             // (top/global) that a custom component's script functions expect. Without it, invoking
@@ -882,19 +882,14 @@ function addFields(interpreter: Interpreter, node: Node, typeDef: ComponentDefin
                 node.setValueSilent(fieldName, getBrsValueFromFieldType(aliasField.getType(), fieldValue.value));
             }
         } else {
-            // resolveField materializes a ContentNode hidden metadata default so a component that
-            // redeclares one (e.g. "title") is still detected and routed through replaceField.
-            const field = node.resolveField(fieldName.toLowerCase());
-            if (node instanceof ContentNode && field?.isHidden()) {
-                const defaultValue = fieldValue.value
-                    ? getBrsValueFromFieldType(fieldValue.type, fieldValue.value)
-                    : undefined;
-                node.replaceField(fieldName, fieldValue.type, defaultValue, fieldValue.alwaysNotify === "true");
-            } else if (field?.isSystem()) {
-                // A device ignores a <field> that redeclares a built-in one: its type, value and
-                // onChange (DEVICE-MEASURED, `poster-displaymode-probe`). Later fields are still added.
-                continue;
-            } else if (field) {
+            // A ContentNode's hidden metadata isn't a field the node has yet: declareField replaces it.
+            const field = node.getNodeFields().get(fieldName.toLowerCase());
+            if (field && !field.isHidden()) {
+                if (field.isSystem()) {
+                    // A device ignores a <field> that redeclares a built-in one: its type, value and
+                    // onChange (DEVICE-MEASURED, `poster-displaymode-probe`). Later fields are still added.
+                    continue;
+                }
                 let msg = `warning,Error creating XML component ${node.nodeSubtype}\n`;
                 msg += `-- Attempt to add duplicate field "${fieldName}" to RokuML component "${node.nodeSubtype}"\n`;
                 msg += `---- Extends node type "${typeDef.extends}" already has a field named ${fieldName}\n`;
@@ -902,7 +897,7 @@ function addFields(interpreter: Interpreter, node: Node, typeDef: ComponentDefin
                 BrsDevice.stderr.write(msg);
                 return;
             }
-            node.addNodeField(fieldName, fieldValue.type, fieldValue.alwaysNotify === "true", false);
+            node.declareField(fieldName, fieldValue.type, fieldValue.alwaysNotify === "true");
             // set default value if it was specified in xml
             if (fieldValue.value) {
                 node.setValueSilent(fieldName, getBrsValueFromFieldType(fieldValue.type, fieldValue.value));

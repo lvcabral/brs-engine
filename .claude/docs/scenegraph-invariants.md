@@ -518,8 +518,10 @@ When `addFields` builds a custom component's fields, a `<field>` whose name alre
     that component are never added (they read back `invalid`). A device goes further and fails to create
     the component at all (`CreateObject` returns `invalid`); the engine doesn't reproduce that yet.
 
-A ContentNode's hidden metadata fields are system fields too, but a redeclaration of one goes through
-`replaceField` before this check. Regression: `duplicate-system-field-app` in `test/cli/cli-scenegraph.test.js`.
+A ContentNode's hidden metadata fields are system fields too, but `Node.declareField` swaps one an XML
+interface declares for a non-system field with the XML's type, value and onChange. So redeclaring it again in a
+derived component is a duplicate, as on a device (`field-append-probe`). An alias to a child's metadata un-hides
+it (`addNodeFieldAlias`), so both nodes have the field. Regression: `duplicate-system-field-app` in `test/cli/cli-scenegraph.test.js`.
 
 ## Option string fields normalize in the `Field` (`FieldModel.normalize`)
 
@@ -585,8 +587,12 @@ same value; what differs is the report:
 - `Node.assignValue`, the funnel of every app write, hands a number or boolean field's `setValue` the converted value
   (`Field.scalarValueFor`), as it does for `invalid`. An override (`Video.mute`, `ArrayGrid.jumpToItem`, …) can then
   test the value's type; don't convert again in the override.
-- `node.append(aa)` only adds the fields the node lacks (`field-append-probe`): it never writes an existing one, and
-  ignores a node argument.
+- `node.addFields(aa)` and `node.append(aa)` only add the fields the node lacks (`Node.hasExposedField`,
+  `field-append-probe`): they never write an existing one, not even a built-in nothing has written, and ignore a node
+  argument. A ContentNode's `hidden` metadata is lacking until the app names it (reads, writes, observes, `hasField`,
+  `doesExist`, `addField`, an XML declaration or alias), so `addFields({ title: ... })` on a new ContentNode does set it. Never test this with
+  `hasNodeField`, which counts hidden defaults. A Task mirrors the added fields (`addField` too)
+  on its copy (`mirrorField`) but never marks them fresh: the owner may have kept another value. Regression: `AddFields.test.js`.
 - Every new `Poster.uri` first notifies `bitmapWidth`, `bitmapHeight` and `bitmapMargins` as 0, whether the load then
   works or not (`field-append-probe`).
 - A string that reaches `convertValue` without validation (`setValueSilent`) and doesn't parse keeps the field's value; it
@@ -1000,10 +1006,11 @@ per-instance costs used to be paid eagerly and could exhaust V8's young generati
    (`Node.hiddenSpecCache`, a `WeakMap<constructor, Map<name, FieldModel>>`; only `ContentNode` populates
    it). Non-hidden defaults are still materialized in the constructor. **`resolveField(mapKey)`** builds
    the real `Field` on first read/write/observe/probe, preserving `system`+`hidden` flags — so a
-   type-check-only resolve (`canAcceptValue`) does **not** un-hide it, while a genuine read/write does.
+   type-check-only resolve (`canAcceptValue`) does **not** un-hide it, nor does the engine's own read
+   (`getValue`/`getValueJS`, e.g. a list drawing the node), while an app's read (`get`) or a write does.
    Any by-name lookup that must see hidden metadata goes through public **`resolveField`** (not
    `this.fields.get`) and spec-aware **`hasNodeField`** (not `this.fields.has`) — routed sites: `Node`
-   get/getValue/setValue/observers, `ContentNode.hasField`, and `NodeFactory` paths (`addFields`,
+   get/getValue/setValue/observers, `exposeField` (`hasField`, `addField`), and `NodeFactory` paths (`addFields`,
    `addAliases`, `addChildren`, `populateNodeFromAA`, `linkField`). A fresh `ContentNode` materializes ~4
    fields instead of ~107. Regression: `test/extensions/scenegraph/HiddenFields.test.js`.
 

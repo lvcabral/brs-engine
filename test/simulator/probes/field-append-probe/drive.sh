@@ -23,9 +23,7 @@ while (( SECONDS < deadline )); do
     nap 1
 done
 nap 1
-kill $LOOP 2>/dev/null
-pkill -f "nc $IP 8085" 2>/dev/null
-pkill -f "sleep 600" 2>/dev/null
+kill $LOOP $(pgrep -P $LOOP) 2>/dev/null
 # Keeps this run only (the console replays earlier ones).
 tr -d '\r' < $RAW | awk '/^PROBE\|start/{n=0} {buf[n++]=$0} END{for (i = 0; i < n; i++) print buf[i]}' \
     | grep -E '^PROBE\||ERROR: roSGNode' > $OUT

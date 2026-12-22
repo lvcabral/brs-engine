@@ -361,6 +361,26 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
+     * Whether `addFields` and `append` find the field on the node, and so leave it alone. A `hidden` default (a
+     * ContentNode's metadata) doesn't count until the app names it: reads, writes, observes or asks for it.
+     * DEVICE-MEASURED, `field-append-probe`.
+     * @param fieldName Name of the field to test.
+     */
+    private hasExposedField(fieldName: string): boolean {
+        return this.fields.get(fieldName.toLowerCase())?.isHidden() === false;
+    }
+
+    /**
+     * Whether the node has the field, for an app that names it: a `hidden` default becomes one the node has.
+     * @param fieldName Name of the field.
+     */
+    protected exposeField(fieldName: string): boolean {
+        const field = this.resolveField(fieldName.toLowerCase());
+        field?.setHidden(false);
+        return field !== undefined;
+    }
+
+    /**
      * Validates whether the specified field can accept the supplied value.
      * @param fieldName Field to validate against.
      * @param value BrightScript value candidate.
@@ -504,6 +524,7 @@ export class Node extends RoSGNode implements BrsValue {
         }
         const field = this.resolveField(key);
         if (field) {
+            field.setHidden(false);
             const value = field.getValue();
             if (value instanceof RoAssociativeArray || value instanceof RoArray) {
                 // Reading an `assocarray`/`array` field hands back a copy of the *container* (Roku
@@ -582,7 +603,7 @@ export class Node extends RoSGNode implements BrsValue {
                 // A `focusedChild` write made while a focus transaction is staging is applied now
                 // but notified later, once the whole chain is committed — see stageFocusedChild.
                 const sink = mapKey === "focusedchild" ? Node.focusStagingSink : undefined;
-                const staged = sink ? field.getValue(false) : undefined;
+                const staged = sink ? field.getValue() : undefined;
                 this.notified = field.setValue(value, sink === undefined);
                 if (sink) {
                     sink.push(field);
@@ -798,16 +819,39 @@ export class Node extends RoSGNode implements BrsValue {
      *        (used to mirror a field already added authoritatively on the owning thread).
      */
     addNodeField(fieldName: string, type: string, alwaysNotify: boolean, sync?: boolean, silent = false) {
-        let defaultValue = getBrsValueFromFieldType(type);
-        let fieldKind = FieldKind.fromString(type);
-
-        if (defaultValue !== Uninitialized.Instance && !this.hasNodeField(fieldName.toLowerCase())) {
+        if (this.exposeField(fieldName)) {
+            return;
+        }
+        const defaultValue = getBrsValueFromFieldType(type);
+        const fieldKind = FieldKind.fromString(type);
+        if (defaultValue !== Uninitialized.Instance) {
             if (silent) {
-                this.setValueSilent(fieldName, defaultValue, undefined, fieldKind);
+                this.mirrorField(fieldName, defaultValue, fieldKind);
             } else {
                 this.setValue(fieldName, defaultValue, alwaysNotify, fieldKind, sync);
             }
             this.makeDirty();
+        }
+    }
+
+    /**
+     * Adds a field an XML interface declares. It replaces a `hidden` default of that name with a field of the
+     * declared type that isn't built-in, so a derived component declaring it again is a duplicate
+     * (`field-append-probe`).
+     * @param fieldName Name of the field.
+     * @param type Declared type.
+     * @param alwaysNotify Whether observers should always fire for the field.
+     */
+    declareField(fieldName: string, type: string, alwaysNotify: boolean) {
+        if (this.hasExposedField(fieldName) || !this.hasNodeField(fieldName)) {
+            this.addNodeField(fieldName, type, alwaysNotify, false);
+            return;
+        }
+        const kind = FieldKind.fromString(type);
+        if (kind) {
+            const field = new Field(fieldName, getBrsValueFromFieldType(type), kind, alwaysNotify);
+            field.setContainer(this);
+            this.fields.set(fieldName.toLowerCase(), field);
         }
     }
 
@@ -820,41 +864,69 @@ export class Node extends RoSGNode implements BrsValue {
     addNodeFieldAlias(aliasName: string, targets: FieldAliasTarget[], sharedField: Field) {
         // Use the first target's field as the primary field for type checking and reading
         if (targets.length > 0) {
+            // Naming a ContentNode's metadata makes it a field both nodes have (field-append-probe).
+            sharedField.setHidden(false);
             this.fields.set(aliasName.toLowerCase(), sharedField);
             this.aliases.set(aliasName.toLowerCase(), { aliasName, targets });
         }
     }
 
     /**
-     * Adds the fields of an associative array the node doesn't have. The ones it has keep their value, and a
-     * node adds nothing. DEVICE-MEASURED, `field-append-probe`.
-     * @param fieldsToAppend Data source.
+     * Adds the fields of an associative array the node doesn't have (see `hasExposedField`), as `addFields` and
+     * `append` do. The ones it has keep their value. DEVICE-MEASURED, `field-append-probe`.
+     * @param fields Data source.
      */
-    protected appendNodeFields(fieldsToAppend: BrsType) {
-        if (fieldsToAppend instanceof RoAssociativeArray) {
-            for (const [key, value] of fieldsToAppend.elements) {
-                if (!this.hasNodeField(key)) {
-                    this.setValueSilent(key, value);
-                }
+    protected addMissingFields(fields: RoAssociativeArray) {
+        for (const [key, value] of fields.elements) {
+            if (!this.hasExposedField(key)) {
+                this.assignValue(key, value, false);
             }
         }
     }
 
     /**
-     * Sets one or more fields from an associative array.
-     * @param fieldsToSet Data source.
-     * @param addFields If true, missing fields are created.
-     * @param silent When true the fields are set without notifying observers or rendezvousing
-     *        (used to mirror fields already added authoritatively on the owning thread).
+     * Mirrors on this thread's copy the fields the owning thread added, without notifying or rendezvousing. The
+     * copy may lack a field the owner has, whose value it kept, so the next read still asks the owner.
+     * @param fields Fields sent to the owner.
      */
-    protected setNodeFields(fieldsToSet: RoAssociativeArray, addFields: boolean, silent = false) {
+    protected mirrorMissingFields(fields: RoAssociativeArray) {
+        for (const [key, value] of fields.elements) {
+            if (this.hasExposedField(key) || (this.hasNodeField(key) && !this.canAcceptValue(key, value))) {
+                continue;
+            }
+            this.mirrorField(key, value);
+        }
+    }
+
+    /** Adds a field to this thread's copy after the owner did, leaving the next read to ask the owner. */
+    private mirrorField(fieldName: string, value: BrsType, kind?: FieldKind) {
+        this.setValueSilent(fieldName, value, undefined, kind);
+        this.freshFields.delete(fieldName.toLowerCase());
+    }
+
+    /**
+     * Stores on this thread's copy the value the owner answered a read with. A field this thread added too may
+     * have another type there, which wins (DEVICE-MEASURED, `field-append-probe`).
+     * @param fieldName Field read.
+     * @param value The owner's value.
+     * @param kind The owner's type, when the field isn't built-in.
+     */
+    mirrorOwnerValue(fieldName: string, value: BrsType, kind?: FieldKind) {
+        const field = this.fields.get(fieldName.toLowerCase());
+        if (kind && field && field.getType() !== kind) {
+            field.setType(kind);
+        }
+        this.setValueSilent(fieldName, value, undefined, kind);
+    }
+
+    /**
+     * Writes the fields of an associative array the node has.
+     * @param fieldsToSet Data source.
+     */
+    protected setNodeFields(fieldsToSet: RoAssociativeArray) {
         for (const [key, value] of fieldsToSet.elements) {
-            if (addFields || (!addFields && this.hasNodeField(key.toLowerCase()))) {
-                if (silent) {
-                    this.setValueSilent(key, value);
-                } else {
-                    this.assignValue(key, value, false, !addFields);
-                }
+            if (this.hasNodeField(key)) {
+                this.assignValue(key, value, false, true);
             }
         }
     }
@@ -2983,7 +3055,7 @@ export class Node extends RoSGNode implements BrsValue {
         if (!this.changed) {
             return undefined;
         }
-        const value = field.getValue(false);
+        const value = field.getValue();
         if (this.shouldRendezvous()) {
             const task = sgRoot.getCurrentThreadTask();
             task?.syncRemoteField(fieldName, value, this.syncType, this.address);
@@ -3009,7 +3081,7 @@ export class Node extends RoSGNode implements BrsValue {
         if (!field) {
             return;
         }
-        const value = field.getValue(false);
+        const value = field.getValue();
         for (const task of sgRoot.threadTasks) {
             // Deliver only to the threads that actually registered a port observer. `isPortObserved`
             // cannot distinguish them (see `Field.remotePortObservers`) — using it here broadcast

@@ -14,5 +14,23 @@ sub Main()
     print "sharedField = "; xmlNode.sharedField
     print "afterField type = "; type(xmlNode.afterField)
 
+    ' A ContentNode's metadata is redeclared once: the XML type, value and onChange apply, and addFields finds it.
+    content = CreateObject("roSGNode", "ContentBase")
+    print "types = "; content.getFieldTypes().title; " "; content.getFieldTypes().length
+    content.addFields({ title: "new", length: "new" })
+    print "title = "; content.title; ", length = "; content.length
+    content.title = "written"
+    print "changedBy = "; content.changedBy
+
+    ' Redeclaring it again in a derived component is a duplicate.
+    derived = CreateObject("roSGNode", "ContentDerived")
+    print "derived title = "; derived.title
+
+    ' An alias to a child's metadata makes it a field both nodes have.
+    aliased = CreateObject("roSGNode", "ContentAlias")
+    aliased.addFields({ aliasTitle: "new" })
+    aliased.findNode("item").append({ title: "new" })
+    print "aliasTitle = ["; aliased.aliasTitle; "]"
+
     print "=== Duplicate System Field Repro Complete ==="
 end sub

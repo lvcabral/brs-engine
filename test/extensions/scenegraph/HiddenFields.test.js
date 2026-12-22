@@ -35,16 +35,19 @@ describe("ContentNode hidden-field lazy materialization", () => {
         expect(node.hasNodeField("notafield")).toBe(false);
     });
 
-    test("reading a hidden field returns its declared default and un-hides it", () => {
+    test("an app reading a hidden field gets its declared default and un-hides it", () => {
         const node = SGNodeFactory.createNode("ContentNode");
 
         // String default is "", integer default is 0 — same values the eager Field produced.
         expect(node.getValueJS("title")).toBe("");
         expect(node.getValueJS("length")).toBe(0);
 
-        // The read materialized the field and it is now visible (no longer hidden).
+        // Those are the engine's own reads (a list drawing the node), which leave the field hidden.
         const titleField = node.getNodeFields().get("title");
         expect(titleField).toBeDefined();
+        expect(titleField.isHidden()).toBe(true);
+        // An app's read makes it visible.
+        expect(node.get(new BrsString("title")).toString()).toBe("");
         expect(titleField.isHidden()).toBe(false);
         // It now shows up among the visible field names.
         const names = node.getElements().map((s) => s.getValue().toLowerCase());

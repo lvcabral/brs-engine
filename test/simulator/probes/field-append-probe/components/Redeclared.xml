@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="Redeclared" extends="ContentNode">
+    <script type="text/brightscript" uri="Redeclared.brs" />
+    <interface>
+        <field id="title" type="string" value="base" onChange="onBase" />
+        <field id="url" type="string" />
+        <field id="length" type="string" value="long" />
+        <field id="afterBase" type="string" value="yes" />
+    </interface>
+</component>
