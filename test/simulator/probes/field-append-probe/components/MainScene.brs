@@ -11,6 +11,7 @@
 '   PROBE|al|<append or addFields>|<access before>|<alias>|<value after>|<value of the child's field>
 '   PROBE|ho|<append or addFields>|<fields written>|n=<times a field holding the ContentNode notified>
 '   PROBE|rm|<fields removed>|ret=<returned>|<fields left>|<values after addFields>
+'   PROBE|tk|<case>|ret=<returned>|<value the Task reads> <type>|again <second read>|<field type>
 '   PROBE|ap|<field type>|<way>|<value written>|<value after> <type after>|n=<observer calls>
 sub init()
     m.stage = m.top.findNode("stage")
@@ -64,6 +65,8 @@ sub onTick()
             showLists()
         else if p = m.types.count() + 2
             declared()
+        else if p = m.types.count() + 3
+            startTask()
         else if p = m.types.count() + 10
             addToLists()
         else if p > m.types.count() + 10
@@ -244,11 +247,7 @@ end sub
 sub untouched(way as string)
     for each c in [["ContentNode", { title: "new", HDPosterUrl: "pkg:/new.png", url: "http://new", length: 7, live: true, actors: ["a"], id: "new", code: "c" }], ["DeclaredContent", { title: "new", extra: "new", code: "c" }], ["Declared", { plain: "new", count: 7, visible: false }], ["Label", { text: "new", visible: false }]]
         node = CreateObject("roSGNode", c[0])
-        if way = "append"
-            node.append(c[1])
-        else
-            node.addFields(c[1])
-        end if
+        addTo(node, way, c[1])
         for each item in c[1].items()
             print "PROBE|un|"; way; "|"; c[0]; "."; item.key; "|"; show(item.value); "|"; show(node[item.key])
         end for
@@ -312,11 +311,7 @@ sub touched(way as string)
         catch e
             err = "|error=" + e.message
         end try
-        if way = "append"
-            node.append({ title: "new" })
-        else
-            node.addFields({ title: "new" })
-        end if
+        addTo(node, way, { title: "new" })
         print "PROBE|to|"; way; "|"; touch; "|"; show(node.title); err
     end for
 end sub
@@ -327,11 +322,7 @@ sub otherTypes(way as string)
         node = CreateObject("roSGNode", "ContentNode")
         fields = {}
         fields[c[0]] = c[1]
-        if way = "append"
-            node.append(fields)
-        else
-            node.addFields(fields)
-        end if
+        addTo(node, way, fields)
         print "PROBE|ot|"; way; "|"; c[0]; "|"; show(c[1]); "|"; show(node[c[0]]); " "; type(node[c[0]]); "|"; show(node.getFieldTypes()[c[0]])
     end for
 end sub
@@ -420,6 +411,22 @@ sub addTo(node as object, way as string, fields as object)
     else
         node.addFields(fields)
     end if
+end sub
+
+' A Task adds fields the render thread added after the Task took the nodes.
+sub startTask()
+    m.task = CreateObject("roSGNode", "AddTask")
+    m.task.node = CreateObject("roSGNode", "Node")
+    m.task.content = CreateObject("roSGNode", "ContentNode")
+    m.task.observeField("ready", "onTaskReady")
+    m.task.control = "RUN"
+end sub
+
+sub onTaskReady()
+    m.task.node.addFields({ same: 5, other: 5, list: [1, 2], viaFields: 5, viaAppend: 5, written: 5 })
+    m.task.content.title = "old"
+    m.task.content.url = "old"
+    m.task.go = true
 end sub
 
 ' Whether the nodes that draw a ContentNode make its unset metadata count as fields it has.

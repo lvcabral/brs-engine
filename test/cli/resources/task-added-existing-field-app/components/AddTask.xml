@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Adds fields render already added: the task must read render's value and type, as on a device (field-append-probe). -->
+<component name="AddTask" extends="Task">
+    <interface>
+        <field id="shared" type="node" />
+        <field id="ready" type="boolean" />
+        <field id="go" type="boolean" />
+        <field id="finished" type="boolean" />
+    </interface>
+    <script type="text/brightscript"><![CDATA[
+    sub init()
+        m.top.functionName = "work"
+    end sub
+
+    sub work()
+        port = createObject("roMessagePort")
+        m.top.observeField("go", port)
+        node = m.top.shared
+        m.top.ready = true
+        wait(5000, port)
+        node.addField("same", "integer", false)
+        node.addField("other", "string", false)
+        node.addField("fresh", "integer", false)
+        node.addFields({ viaFields: 1 })
+        node.append({ viaAppend: 1 })
+        node.addField("written", "string", false)
+        node.written = 7
+        for each name in ["same", "other", "fresh", "viaFields", "viaAppend", "written"]
+            print name; " = "; formatJson(node[name]); " "; type(node[name])
+        end for
+        m.top.finished = true
+    end sub
+    ]]></script>
+</component>

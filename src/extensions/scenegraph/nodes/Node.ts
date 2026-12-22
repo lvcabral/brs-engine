@@ -371,6 +371,16 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
+     * Whether the node has the field, for an app that names it: a `hidden` default becomes one the node has.
+     * @param fieldName Name of the field.
+     */
+    protected exposeField(fieldName: string): boolean {
+        const field = this.resolveField(fieldName.toLowerCase());
+        field?.setHidden(false);
+        return field !== undefined;
+    }
+
+    /**
      * Validates whether the specified field can accept the supplied value.
      * @param fieldName Field to validate against.
      * @param value BrightScript value candidate.
@@ -514,6 +524,7 @@ export class Node extends RoSGNode implements BrsValue {
         }
         const field = this.resolveField(key);
         if (field) {
+            field.setHidden(false);
             const value = field.getValue();
             if (value instanceof RoAssociativeArray || value instanceof RoArray) {
                 // Reading an `assocarray`/`array` field hands back a copy of the *container* (Roku
@@ -538,8 +549,7 @@ export class Node extends RoSGNode implements BrsValue {
      */
     getValue(fieldName: string) {
         const field = this.resolveField(fieldName.toLowerCase());
-        // The engine's own read, so it doesn't un-hide the field: only an app's access does (see `get`).
-        return field ? field.getValue(false) : BrsInvalid.Instance;
+        return field ? field.getValue() : BrsInvalid.Instance;
     }
 
     /**
@@ -549,7 +559,7 @@ export class Node extends RoSGNode implements BrsValue {
      */
     getValueJS(fieldName: string) {
         const field = this.resolveField(fieldName.toLowerCase());
-        const value = field?.getValue(false);
+        const value = field?.getValue();
         return field && value ? jsValueOf(value) : undefined;
     }
 
@@ -593,7 +603,7 @@ export class Node extends RoSGNode implements BrsValue {
                 // A `focusedChild` write made while a focus transaction is staging is applied now
                 // but notified later, once the whole chain is committed — see stageFocusedChild.
                 const sink = mapKey === "focusedchild" ? Node.focusStagingSink : undefined;
-                const staged = sink ? field.getValue(false) : undefined;
+                const staged = sink ? field.getValue() : undefined;
                 this.notified = field.setValue(value, sink === undefined);
                 if (sink) {
                     sink.push(field);
@@ -809,19 +819,39 @@ export class Node extends RoSGNode implements BrsValue {
      *        (used to mirror a field already added authoritatively on the owning thread).
      */
     addNodeField(fieldName: string, type: string, alwaysNotify: boolean, sync?: boolean, silent = false) {
-        let defaultValue = getBrsValueFromFieldType(type);
-        let fieldKind = FieldKind.fromString(type);
-
-        if (this.hasNodeField(fieldName)) {
-            // Asking for a hidden default makes it one the node has (field-append-probe).
-            this.resolveField(fieldName.toLowerCase())?.setHidden(false);
-        } else if (defaultValue !== Uninitialized.Instance) {
+        if (this.exposeField(fieldName)) {
+            return;
+        }
+        const defaultValue = getBrsValueFromFieldType(type);
+        const fieldKind = FieldKind.fromString(type);
+        if (defaultValue !== Uninitialized.Instance) {
             if (silent) {
-                this.setValueSilent(fieldName, defaultValue, undefined, fieldKind);
+                this.mirrorField(fieldName, defaultValue, fieldKind);
             } else {
                 this.setValue(fieldName, defaultValue, alwaysNotify, fieldKind, sync);
             }
             this.makeDirty();
+        }
+    }
+
+    /**
+     * Adds a field an XML interface declares. It replaces a `hidden` default of that name with a field of the
+     * declared type that isn't built-in, so a derived component declaring it again is a duplicate
+     * (`field-append-probe`).
+     * @param fieldName Name of the field.
+     * @param type Declared type.
+     * @param alwaysNotify Whether observers should always fire for the field.
+     */
+    declareField(fieldName: string, type: string, alwaysNotify: boolean) {
+        if (this.hasExposedField(fieldName) || !this.hasNodeField(fieldName)) {
+            this.addNodeField(fieldName, type, alwaysNotify, false);
+            return;
+        }
+        const kind = FieldKind.fromString(type);
+        if (kind) {
+            const field = new Field(fieldName, getBrsValueFromFieldType(type), kind, alwaysNotify);
+            field.setContainer(this);
+            this.fields.set(fieldName.toLowerCase(), field);
         }
     }
 
@@ -834,6 +864,8 @@ export class Node extends RoSGNode implements BrsValue {
     addNodeFieldAlias(aliasName: string, targets: FieldAliasTarget[], sharedField: Field) {
         // Use the first target's field as the primary field for type checking and reading
         if (targets.length > 0) {
+            // Naming a ContentNode's metadata makes it a field both nodes have (field-append-probe).
+            sharedField.setHidden(false);
             this.fields.set(aliasName.toLowerCase(), sharedField);
             this.aliases.set(aliasName.toLowerCase(), { aliasName, targets });
         }
@@ -862,9 +894,29 @@ export class Node extends RoSGNode implements BrsValue {
             if (this.hasExposedField(key) || (this.hasNodeField(key) && !this.canAcceptValue(key, value))) {
                 continue;
             }
-            this.setValueSilent(key, value, false);
-            this.freshFields.delete(key.toLowerCase());
+            this.mirrorField(key, value);
         }
+    }
+
+    /** Adds a field to this thread's copy after the owner did, leaving the next read to ask the owner. */
+    private mirrorField(fieldName: string, value: BrsType, kind?: FieldKind) {
+        this.setValueSilent(fieldName, value, undefined, kind);
+        this.freshFields.delete(fieldName.toLowerCase());
+    }
+
+    /**
+     * Stores on this thread's copy the value the owner answered a read with. A field this thread added too may
+     * have another type there, which wins (DEVICE-MEASURED, `field-append-probe`).
+     * @param fieldName Field read.
+     * @param value The owner's value.
+     * @param kind The owner's type, when the field isn't built-in.
+     */
+    mirrorOwnerValue(fieldName: string, value: BrsType, kind?: FieldKind) {
+        const field = this.fields.get(fieldName.toLowerCase());
+        if (kind && field && field.getType() !== kind) {
+            field.setType(kind);
+        }
+        this.setValueSilent(fieldName, value, undefined, kind);
     }
 
     /**
@@ -3003,7 +3055,7 @@ export class Node extends RoSGNode implements BrsValue {
         if (!this.changed) {
             return undefined;
         }
-        const value = field.getValue(false);
+        const value = field.getValue();
         if (this.shouldRendezvous()) {
             const task = sgRoot.getCurrentThreadTask();
             task?.syncRemoteField(fieldName, value, this.syncType, this.address);
@@ -3029,7 +3081,7 @@ export class Node extends RoSGNode implements BrsValue {
         if (!field) {
             return;
         }
-        const value = field.getValue(false);
+        const value = field.getValue();
         for (const task of sgRoot.threadTasks) {
             // Deliver only to the threads that actually registered a port observer. `isPortObserved`
             // cannot distinguish them (see `Field.remotePortObservers`) — using it here broadcast

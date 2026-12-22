@@ -249,6 +249,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
     protected abstract canGetFieldByRef(fieldName: string): boolean;
     protected abstract getFieldByRef(fieldName: string): RoAssociativeArray | string;
     protected abstract updateFields(interpreter: Interpreter, content: BrsType, createFields: boolean): void;
+    protected abstract exposeField(fieldName: string): boolean;
     protected abstract addMissingFields(fields: RoAssociativeArray): void;
     protected abstract mirrorMissingFields(fields: RoAssociativeArray): void;
     protected abstract setNodeFields(fieldsToSet: RoAssociativeArray): void;
@@ -786,7 +787,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                 if (remote !== undefined) {
                     return remote;
                 }
-                return BrsBoolean.from(this.hasNodeField(fieldName.getValue()));
+                return BrsBoolean.from(this.exposeField(fieldName.getValue()));
             },
         });
     }

@@ -16,6 +16,7 @@ to load, and what `node.append()` does with the fields a node has. Extended for 
 - **aliases** (`PROBE|al|`): `append` and `addFields` on an alias to a child's metadata, after each way to access it.
 - **holders** (`PROBE|ho|`): how often a field holding the ContentNode notifies.
 - **removeFields** (`PROBE|rm|`): what it removes and returns, then what `addFields` writes back.
+- **task** (`PROBE|tk|`): a Task adds fields the render thread added after the Task took the nodes.
 - **lists** (`PROBE|li|`): `addFields` on items a list has already drawn.
 
 ## Run
@@ -49,12 +50,16 @@ isn't created. An alias to a child's metadata makes it a field both nodes have, 
 **`removeFields`** removes every field named and skips the others. It always returns true, even for an empty array.
 It removes metadata too: `title` is missing again.
 
+**From a Task**, `addField`, `addFields` and `append` keep the value and type of a field the render thread already added.
+The Task reads those, even when it asked for another type. `addField` always returns true, even for an unknown type.
+
 ## What still differs in `engine-trace.txt`
 
 - A value of another type given for missing metadata creates the field with the value's type on a device
   (`addFields({ title: 5 })` makes `title` an integer). The engine keeps the declared type: it converts the value, or
   leaves the default.
 - A component with a duplicate field is created without the rest of its fields. A device doesn't create it.
+- `getFieldTypes()` calls a ContentNode's `url` "BrightScript::ScriptUrl" on a device, "string" in the engine.
 - `removeFields` doesn't remove a ContentNode's metadata.
 - `append` and `addFields` with a ContentNode's `id` notify a field holding it on a device, though `id` doesn't change.
 - An AA's keys keep their case in the engine's `items()`; on a device a literal AA's keys are lowercase.

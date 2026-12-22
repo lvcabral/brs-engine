@@ -1224,6 +1224,23 @@ describe.concurrent("cli scenegraph", () => {
         expect(lines).toContain("=== Complete ===");
     }, 30000);
 
+    it("Keeps the owner's value and type of a field a Task adds again", async () => {
+        let command = ["node", brsCliPath, "-r task-added-existing-field-app", "source/main.brs", "-c 0"].join(" ");
+
+        let { stdout } = await exec(command, {
+            cwd: path.join(__dirname, "resources"),
+        });
+        // As on a device (field-append-probe).
+        const lines = stdout.split("\n").map((line) => line.trimEnd());
+        expect(lines).toContain("same = 5 roInt");
+        expect(lines).toContain("other = 5 roInt");
+        expect(lines).toContain("fresh = 0 roInt");
+        expect(lines).toContain("viaFields = 5 roInt");
+        expect(lines).toContain("viaAppend = 5 roInt");
+        expect(lines).toContain("written = 7 roInt");
+        expect(lines).toContain("=== Complete ===");
+    }, 30000);
+
     it("Rendezvouses a m.global field another task added after this task's own launch (#1219)", async () => {
         let command = ["node", brsCliPath, "-r task-global-late-field-app", "source/main.brs", "-c 0"].join(" ");
 

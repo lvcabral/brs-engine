@@ -335,9 +335,9 @@ export class Task extends Node {
                 // (`threadId < 0`) and its own `syncRemoteField` would drop the write silently. Send
                 // it out through the current thread's channel, addressed at the target node, exactly
                 // as `Node.rendezvousSet` does for non-Task nodes.
-                ownTask.syncRemoteField(mapKey, synced.getValue(false), this.syncType, this.address);
+                ownTask.syncRemoteField(mapKey, synced.getValue(), this.syncType, this.address);
             } else {
-                this.syncRemoteField(mapKey, synced.getValue(false));
+                this.syncRemoteField(mapKey, synced.getValue());
             }
             this.changed = false;
         }
@@ -390,6 +390,10 @@ export class Task extends Node {
         );
         update.action = "set";
         update.address = node.getAddress();
+        const field = node.resolveField(update.key.toLowerCase());
+        if (field && !field.isSystem()) {
+            update.fieldType = field.getType();
+        }
         if (value instanceof Node) {
             // Serialize the node SHALLOW (identity + own fields, no children). The requester reads a
             // node it does not own, so every child/method access rendezvouses back here anyway — the
@@ -1374,7 +1378,7 @@ export class Task extends Node {
         // so it must not fire this thread's observers (see `pendingReads`).
         const isReadReply = update.requestId !== undefined && this.pendingReads.has(update.requestId);
         if (isReadReply) {
-            node.setValueSilent(update.key, value);
+            node.mirrorOwnerValue(update.key, value, FieldKind.fromString(update.fieldType ?? ""));
         } else {
             node.setValue(update.key, value, false, undefined, false);
         }

@@ -966,7 +966,7 @@ export function fromSGNode(
 
     for (const [name, field] of fields) {
         if (!field.isHidden()) {
-            let fieldValue = field.getValue(false);
+            let fieldValue = field.getValue();
             if (isUnboxable(fieldValue)) {
                 fieldValue = fieldValue.unbox();
             }
@@ -1161,7 +1161,7 @@ export function fromContentNode(contentNode: ContentNode): RoAssociativeArray {
     // force every consumer to read back through a case-insensitive lookup. This matches how the base
     // `Node.getElements`/`getNodeFieldsAsAA` already expose field names.
     for (const field of contentNode.getNodeFields().values()) {
-        result.set(new BrsString(field.getName()), field.getValue(false));
+        result.set(new BrsString(field.getName()), field.getValue());
     }
 
     return result;

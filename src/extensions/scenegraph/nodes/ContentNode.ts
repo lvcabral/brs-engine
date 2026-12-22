@@ -15,7 +15,6 @@ import { Field } from "./Field";
 import { FieldKind, FieldModel } from "../SGTypes";
 import { SGNodeType } from ".";
 import { sgRoot } from "../SGRoot";
-import { getBrsValueFromFieldType } from "../factory/NodeFactory";
 import { toAssociativeArray } from "../factory/Serializer";
 
 export class ContentNode extends Node {
@@ -162,12 +161,6 @@ export class ContentNode extends Node {
         this.registerDefaultFields(this.defaultFields);
     }
 
-    /** @override — registers the base node methods, then overrides the AA-style introspection ones. */
-    protected buildMethods() {
-        super.buildMethods();
-        this.overrideMethods([this.count, this.keys, this.items, this.hasField, this.doesExist]);
-    }
-
     private getVisibleFields() {
         let fields = this.getNodeFields();
         return Array.from(fields).filter(([key, value]) => !value.isHidden());
@@ -287,19 +280,6 @@ export class ContentNode extends Node {
         this.parentFields.delete(parentField);
     }
 
-    /**
-     * Replaces a metadata field with the one an XML interface declares under its name, as a device does: with the
-     * declared type, and no longer a built-in field, so declaring it again in a derived component is a duplicate.
-     */
-    replaceField(fieldName: string, type: string, alwaysNotify: boolean) {
-        const kind = FieldKind.fromString(type);
-        if (kind) {
-            const field = new Field(fieldName, getBrsValueFromFieldType(type), kind, alwaysNotify);
-            field.setContainer(this);
-            this.fields.set(fieldName.toLowerCase(), field);
-        }
-    }
-
     /** @override */
     getElements() {
         return this.getVisibleFields()
@@ -387,26 +367,6 @@ export class ContentNode extends Node {
      * @override
      * Returns true if the field exists. Marks the field as not hidden.
      */
-    protected get hasField(): Callable {
-        return new Callable("hasField", {
-            signature: {
-                args: [new StdlibArgument("fieldname", ValueKind.String)],
-                returns: ValueKind.Boolean,
-            },
-            impl: (interpreter: Interpreter, fieldname: BrsString) => {
-                const remote = this.rendezvousCall(interpreter, "hasField", [fieldname]);
-                if (remote !== undefined) {
-                    return remote;
-                }
-                return BrsBoolean.from(this.exposeField(fieldname.getValue()));
-            },
-        });
-    }
-
-    /**
-     * @override
-     * Returns true if the field exists. Marks the field as not hidden.
-     */
     protected get doesExist(): Callable {
         return new Callable("doesExist", {
             signature: {
@@ -421,16 +381,6 @@ export class ContentNode extends Node {
                 return BrsBoolean.from(this.exposeField(str.getValue()));
             },
         });
-    }
-
-    /**
-     * Whether the node has the field. resolveField materializes a not-yet-touched hidden default from the class
-     * spec, so a metadata field (e.g. "title") reports as present and becomes visible.
-     */
-    private exposeField(fieldName: string): boolean {
-        const field = this.resolveField(fieldName.toLowerCase());
-        field?.setHidden(false);
-        return field !== undefined;
     }
 
     /**

@@ -8,21 +8,19 @@ const str = (text) => new BrsString(text);
 const aa = (fields) =>
     new RoAssociativeArray(Object.entries(fields).map(([name, value]) => ({ name: str(name), value })));
 
+let interpreter;
+
+/** Calls a node method as an app does. */
+function call(node, name, ...args) {
+    interpreter ??= new Interpreter();
+    return interpreter.call(node.getMethod(name), args, node.m, interpreter.location);
+}
+
 /**
  * `addFields` and `append` only add the fields a node doesn't have. The expected values are the device's
  * (test/simulator/probes/field-append-probe, Roku Express 4K+, OS 16.1.4).
  */
 describe.each(["addFields", "append"])("node.%s", (method) => {
-    let interpreter;
-
-    beforeAll(() => {
-        interpreter = new Interpreter();
-    });
-
-    function call(node, name, ...args) {
-        return interpreter.call(node.getMethod(name), args, node.m, interpreter.location);
-    }
-
     test("keeps the fields the node has and doesn't notify them", () => {
         const node = SGNodeFactory.createNode("Node");
         node.addNodeField("f", "integer", false);
@@ -108,11 +106,7 @@ describe.each(["addFields", "append"])("node.%s", (method) => {
 });
 
 describe("removeFields", () => {
-    const removeFields = (node, ...names) => {
-        const interpreter = new Interpreter();
-        const list = new RoArray(names);
-        return interpreter.call(node.getMethod("removeFields"), [list], node.m, interpreter.location).toBoolean();
-    };
+    const removeFields = (node, ...names) => call(node, "removeFields", new RoArray(names)).toBoolean();
 
     test("removes every field named, skipping the ones it can't", () => {
         const node = SGNodeFactory.createNode("Node");
@@ -131,18 +125,15 @@ describe("removeFields", () => {
 });
 
 test("setFields still writes the fields a node has", () => {
-    const interpreter = new Interpreter();
     const node = SGNodeFactory.createNode("ContentNode");
     node.set(str("title"), str("old"));
-    interpreter.call(node.getMethod("setFields"), [aa({ title: str("new") })], node.m, interpreter.location);
+    call(node, "setFields", aa({ title: str("new") }));
     expect(node.getValueJS("title")).toBe("new");
 });
 
 test("doesExist finds a ContentNode's unset metadata, as hasField does", () => {
-    const interpreter = new Interpreter();
     const node = SGNodeFactory.createNode("ContentNode");
-    const exists = (name) =>
-        interpreter.call(node.getMethod("doesExist"), [str(name)], node.m, interpreter.location).toBoolean();
+    const exists = (name) => call(node, "doesExist", str(name)).toBoolean();
     expect(exists("title")).toBe(true);
     expect(exists("noSuchField")).toBe(false);
 });

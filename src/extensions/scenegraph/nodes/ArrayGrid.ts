@@ -2872,7 +2872,7 @@ export class ArrayGridItem extends Group {
 
     /** @override The poster follows the content's poster URL. */
     heldContentChanged(field: Field) {
-        const content = field.getValue(false);
+        const content = field.getValue();
         if (field.getName().toLowerCase() === "itemcontent" && content instanceof ContentNode) {
             this.poster.setValue("uri", new BrsString(this.getPosterUri(content)));
         }

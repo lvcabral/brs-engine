@@ -67,7 +67,7 @@ PROBE|po|failed-empty|event|uri="" now= 0 x 0  "failed"
 PROBE|po|failed-empty|same step|"" "failed" bitmap= 0 x 0 
 PROBE|po|failed-empty|later|"" "failed" bitmap= 0 x 0 
 PROBE|po|loaded-rejected|write|"1.png"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/MainScene.brs(52)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/MainScene.brs(53)
 PROBE|po|loaded-rejected|same step|"pkg:/images/poster.png" "ready" bitmap= 66.6667 x 40 
 PROBE|po|loaded-rejected|later|"pkg:/images/poster.png" "ready" bitmap= 66.6667 x 40 
 PROBE|ap|integer|append|"1"|5 roInt|n= 0
@@ -1558,7 +1558,7 @@ PROBE|rd|append|Redeclared|types|"string"|"string"|"string"
 PROBE|rd|append|Redeclared|defaults|"base"|""|"long"|"yes"|invalid
 PROBE|rd|onChange|base|Redeclared|written
 PROBE|rd|append|Redeclared|written|"written"
-BRIGHTSCRIPT: ERROR: roSGNode: Failed to create roSGNode with type RedeclaredAgain: pkg:/components/MainScene.brs(359)
+BRIGHTSCRIPT: ERROR: roSGNode: Failed to create roSGNode with type RedeclaredAgain: pkg:/components/MainScene.brs(350)
 PROBE|rd|append|RedeclaredAgain|not created
 PROBE|rd|append|RedeclaredOnce|keys|["id","focusable","focusedChild","change","afterDerived","extra","title"]
 PROBE|rd|append|RedeclaredOnce|untouched|"derived"|"new"|"new"
@@ -1590,7 +1590,7 @@ PROBE|rd|addFields|Redeclared|types|"string"|"string"|"string"
 PROBE|rd|addFields|Redeclared|defaults|"base"|""|"long"|"yes"|invalid
 PROBE|rd|onChange|base|Redeclared|written
 PROBE|rd|addFields|Redeclared|written|"written"
-BRIGHTSCRIPT: ERROR: roSGNode: Failed to create roSGNode with type RedeclaredAgain: pkg:/components/MainScene.brs(359)
+BRIGHTSCRIPT: ERROR: roSGNode: Failed to create roSGNode with type RedeclaredAgain: pkg:/components/MainScene.brs(350)
 PROBE|rd|addFields|RedeclaredAgain|not created
 PROBE|rd|addFields|RedeclaredOnce|keys|["id","focusable","focusedChild","change","afterDerived","extra","title"]
 PROBE|rd|addFields|RedeclaredOnce|untouched|"derived"|"new"|"new"
@@ -1624,6 +1624,17 @@ PROBE|rm|["visible","a"]|ret=true|["id","focusable","focusedChild","change","b",
 PROBE|rm|["a",5,"b"]|ret=true|["id","focusable","focusedChild","change","c","title"]| 2 2 1 "old"
 PROBE|rm|["title","a"]|ret=true|["id","focusable","focusedChild","change","b","c"]| 2 1 1 "new"
 PROBE|rm|[]|ret=true|["id","focusable","focusedChild","change","a","b","c","title"]| 1 1 1 "old"
+PROBE|tk|same type|ret=true|5 roInt|again 5|integer
+PROBE|tk|other type|ret=true|5 roInt|again 5|integer
+PROBE|tk|array|ret=true|[1,2] roArray|again [1,2]|array
+PROBE|tk|new|ret=true|0 roInt|again 0|integer
+PROBE|tk|new color|ret=true|-1 roInt|again -1|color
+PROBE|tk|bad type|ret=true|null Invalid|again null|invalid
+PROBE|tk|metadata|ret=true|"old" roString|again "old"|string
+PROBE|tk|metadata other type|ret=true|"old" roString|again "old"|BrightScript::ScriptUrl
+PROBE|tk|addFields|ret=true|5 roInt|again 5|integer
+PROBE|tk|append|ret=-|5 roInt|again 5|integer
+PROBE|tk|write after addField|ret=-|7 roInt|again 7|integer
 PROBE|li|LabelList|description|"new"
 PROBE|li|LabelList|hdgridposterurl|"pkg:/images/poster.png"
 PROBE|li|LabelList|hdlistitemiconurl|"pkg:/images/poster.png"

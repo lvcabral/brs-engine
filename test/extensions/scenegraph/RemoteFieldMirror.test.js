@@ -56,6 +56,28 @@ describe("remote field management mirrors on the local node copy", () => {
         expect(node.consumeFreshField("added")).toBe(false);
     });
 
+    test("addField mirrors the field without trusting its default", () => {
+        const node = remoteNode();
+        node.getMethod("addField").call(
+            interpreter,
+            new BrsString("added"),
+            new BrsString("integer"),
+            BrsBoolean.False
+        );
+
+        expect(node.getValueJS("added")).toBe(0);
+        expect(node.consumeFreshField("added")).toBe(false);
+    });
+
+    test("the owner's type wins over the one this thread added the field with", () => {
+        const node = remoteNode();
+        node.addNodeField("added", "string", false, true, true);
+        node.mirrorOwnerValue("added", new Int32(5), "integer");
+
+        expect(node.getValueJS("added")).toBe(5);
+        expect(node.resolveField("added").getType()).toBe("integer");
+    });
+
     test("the add mirror is silent — it does not re-notify observers already fired by the owner", () => {
         // A ContentNode held in a parent's Node-typed field registers that field as a parentField;
         // adding a field to the ContentNode notifies it. When the ContentNode is remote, the owning

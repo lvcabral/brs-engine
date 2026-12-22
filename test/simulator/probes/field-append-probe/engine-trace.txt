@@ -67,7 +67,7 @@ PROBE|po|failed-empty|event|loadStatus="failed" now= 0x 0 "failed"
 PROBE|po|failed-empty|same step|"" "failed" bitmap= 0x 0
 PROBE|po|failed-empty|later|"" "failed" bitmap= 0x 0
 PROBE|po|loaded-rejected|write|"1.png"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/MainScene.brs(52)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/MainScene.brs(53)
 PROBE|po|loaded-rejected|same step|"pkg:/images/poster.png" "ready" bitmap= 100x 60
 PROBE|po|loaded-rejected|later|"pkg:/images/poster.png" "ready" bitmap= 100x 60
 PROBE|ap|integer|append|"1"|5 roInt|n= 0
@@ -615,7 +615,7 @@ PROBE|ap|uri|update|[]|"pkg:/a.png" roString|n= 0
 PROBE|ap|uri|append|<Node>|"pkg:/a.png" roString|n= 0
 PROBE|ap|uri|update|<Node>|"pkg:/a.png" roString|n= 0
 PROBE|ap|uri|append|invalid|"pkg:/a.png" roString|n= 0
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(122)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(125)
 PROBE|ap|uri|update|invalid|"pkg:/a.png" roString|n= 0
 PROBE|ap|uri|append|"no"|"pkg:/a.png" roString|n= 0
 PROBE|ap|uri|update|"no"|"no" roString|n= 1
@@ -966,7 +966,7 @@ PROBE|ap|vector2d|update|[]|[1,2] roArray|n= 0
 PROBE|ap|vector2d|append|<Node>|[1,2] roArray|n= 0
 PROBE|ap|vector2d|update|<Node>|[1,2] roArray|n= 0
 PROBE|ap|vector2d|append|invalid|[1,2] roArray|n= 0
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(122)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(125)
 PROBE|ap|vector2d|update|invalid|[1,2] roArray|n= 0
 PROBE|ap|vector2d|append|"no"|[1,2] roArray|n= 0
 PROBE|ap|vector2d|update|"no"|[1,2] roArray|n= 0
@@ -1037,7 +1037,7 @@ PROBE|ap|rect2d|update|[]|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
 PROBE|ap|rect2d|append|<Node>|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
 PROBE|ap|rect2d|update|<Node>|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
 PROBE|ap|rect2d|append|invalid|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(122)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(125)
 PROBE|ap|rect2d|update|invalid|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
 PROBE|ap|rect2d|append|"no"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
 PROBE|ap|rect2d|update|"no"|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
@@ -1450,17 +1450,17 @@ PROBE|to|append|clone|"new"
 PROBE|to|append|second add|"old"
 PROBE|ot|append|title|5|"5" roString|"string"
 PROBE|ot|append|title|true|"1" roString|"string"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "title": Type mismatch: pkg:/components/MainScene.brs(331)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "title": Type mismatch: pkg:/components/MainScene.brs(410)
 PROBE|ot|append|title|["a"]|"" roString|"string"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "title": Type mismatch: pkg:/components/MainScene.brs(331)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "title": Type mismatch: pkg:/components/MainScene.brs(410)
 PROBE|ot|append|title|{a=1}|"" roString|"string"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "length": Type mismatch: pkg:/components/MainScene.brs(331)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "length": Type mismatch: pkg:/components/MainScene.brs(410)
 PROBE|ot|append|length|"abc"|0 roInt|"integer"
 PROBE|ot|append|length|"7"|7 roInt|"integer"
 PROBE|ot|append|length|7.5|7 roInt|"integer"
 PROBE|ot|append|live|"true"|true roBoolean|"boolean"
 PROBE|ot|append|live|1|true roBoolean|"boolean"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "actors": Type mismatch: pkg:/components/MainScene.brs(331)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "actors": Type mismatch: pkg:/components/MainScene.brs(410)
 PROBE|ot|append|actors|"x"|[] roArray|"stringarray"
 PROBE|ot|append|id|5|"" roString|"string"
 PROBE|ot|append|title|invalid|"" roString|"string"
@@ -1549,17 +1549,17 @@ PROBE|to|addFields|clone|"new"
 PROBE|to|addFields|second add|"old"
 PROBE|ot|addFields|title|5|"5" roString|"string"
 PROBE|ot|addFields|title|true|"1" roString|"string"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "title": Type mismatch: pkg:/components/MainScene.brs(333)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "title": Type mismatch: pkg:/components/MainScene.brs(412)
 PROBE|ot|addFields|title|["a"]|"" roString|"string"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "title": Type mismatch: pkg:/components/MainScene.brs(333)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "title": Type mismatch: pkg:/components/MainScene.brs(412)
 PROBE|ot|addFields|title|{a=1}|"" roString|"string"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "length": Type mismatch: pkg:/components/MainScene.brs(333)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "length": Type mismatch: pkg:/components/MainScene.brs(412)
 PROBE|ot|addFields|length|"abc"|0 roInt|"integer"
 PROBE|ot|addFields|length|"7"|7 roInt|"integer"
 PROBE|ot|addFields|length|7.5|7 roInt|"integer"
 PROBE|ot|addFields|live|"true"|true roBoolean|"boolean"
 PROBE|ot|addFields|live|1|true roBoolean|"boolean"
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "actors": Type mismatch: pkg:/components/MainScene.brs(333)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "actors": Type mismatch: pkg:/components/MainScene.brs(412)
 PROBE|ot|addFields|actors|"x"|[] roArray|"stringarray"
 PROBE|ot|addFields|id|5|"" roString|"string"
 PROBE|ot|addFields|title|invalid|"" roString|"string"
@@ -1576,7 +1576,7 @@ PROBE|rd|append|RedeclaredAgain|defaults|"base"|""|"long"|"yes"|invalid
 PROBE|rd|onChange|base|RedeclaredAgain|written
 PROBE|rd|append|RedeclaredAgain|written|"written"
 PROBE|rd|append|RedeclaredOnce|keys|["afterderived","change","extra","focusable","focusedchild","id","title"]
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "length": Type mismatch: pkg:/components/MainScene.brs(419)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "length": Type mismatch: pkg:/components/MainScene.brs(410)
 PROBE|rd|append|RedeclaredOnce|untouched|"derived"|"new"|0
 PROBE|rd|append|RedeclaredOnce|types|"string"|invalid|invalid
 PROBE|rd|append|RedeclaredOnce|defaults|"derived"|""|0|invalid|"yes"
@@ -1613,7 +1613,7 @@ PROBE|rd|addFields|RedeclaredAgain|defaults|"base"|""|"long"|"yes"|invalid
 PROBE|rd|onChange|base|RedeclaredAgain|written
 PROBE|rd|addFields|RedeclaredAgain|written|"written"
 PROBE|rd|addFields|RedeclaredOnce|keys|["afterderived","change","extra","focusable","focusedchild","id","title"]
-BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "length": Type mismatch: pkg:/components/MainScene.brs(421)
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "length": Type mismatch: pkg:/components/MainScene.brs(412)
 PROBE|rd|addFields|RedeclaredOnce|untouched|"derived"|"new"|0
 PROBE|rd|addFields|RedeclaredOnce|types|"string"|invalid|invalid
 PROBE|rd|addFields|RedeclaredOnce|defaults|"derived"|""|0|invalid|"yes"
@@ -1645,6 +1645,17 @@ PROBE|rm|["visible","a"]|ret=true|["b","c","change","focusable","focusedchild","
 PROBE|rm|["a",5,"b"]|ret=true|["c","change","focusable","focusedchild","id","title"]| 2 2 1 "old"
 PROBE|rm|["title","a"]|ret=true|["b","c","change","focusable","focusedchild","id","title"]| 2 1 1 "old"
 PROBE|rm|[]|ret=true|["a","b","c","change","focusable","focusedchild","id","title"]| 1 1 1 "old"
+PROBE|tk|same type|ret=true|5 roInt|again 5|integer
+PROBE|tk|other type|ret=true|5 roInt|again 5|integer
+PROBE|tk|array|ret=true|[1,2] roArray|again [1,2]|array
+PROBE|tk|new|ret=true|0 roInt|again 0|integer
+PROBE|tk|new color|ret=true|-1 roInt|again -1|color
+PROBE|tk|bad type|ret=true|null Invalid|again null|invalid
+PROBE|tk|metadata|ret=true|"old" roString|again "old"|string
+PROBE|tk|metadata other type|ret=true|"old" roString|again "old"|string
+PROBE|tk|addFields|ret=true|5 roInt|again 5|integer
+PROBE|tk|append|ret=-|5 roInt|again 5|integer
+PROBE|tk|write after addField|ret=-|7 roInt|again 7|integer
 PROBE|li|LabelList|description|"new"
 PROBE|li|LabelList|hdGridPosterUrl|"pkg:/images/poster.png"
 PROBE|li|LabelList|hdListItemIconUrl|"pkg:/images/poster.png"
