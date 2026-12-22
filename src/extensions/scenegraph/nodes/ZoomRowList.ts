@@ -35,15 +35,14 @@ interface RowMetrics {
     spacingX: number;
     spacingY: number;
     itemYOffset: number;
+    /** How zoomed the row is (`rowZoomWeight`). */
+    zoom: number;
 }
 
 const ValidFocusStyles = new Set(Object.values(FocusStyle).map((style) => style.toLowerCase()));
 
 /** DEVICE-MEASURED: `animateToRow` moves ~265 ms per row (key steps take ~330 ms). */
 const ZoomAnimateRowMs = 265;
-/** The row-level percent that follows the focus; `publishRowZoom` writes `rowHeightPercent`. */
-const ZoomRowFields = ["rowFocusPercent"];
-
 export class ZoomRowList extends ArrayGrid {
     readonly defaultFields: FieldModel[] = [
         { name: "itemComponentName", type: "string", value: "" },
@@ -170,11 +169,10 @@ export class ZoomRowList extends ArrayGrid {
         if (fieldName === "content") {
             this.discardRowDecorations();
             super.setValue(index, value, alwaysNotify, kind);
-            this.rowItemComps.length = 0;
-            this.rowItemComps.push([]);
-            this.publishedWeights.length = 0;
-            this.refreshContent();
-            this.publishContentFocus();
+            if (!(value instanceof ContentNode)) {
+                this.refreshContent();
+                this.resetFocusForNewContent();
+            }
             return;
         } else if (["jumptorow", "animatetorow"].includes(fieldName) && isNumberComp(value)) {
             const next = jsValueOf(value) as number;
@@ -234,14 +232,7 @@ export class ZoomRowList extends ArrayGrid {
         } else {
             colIndex = 0;
         }
-        if (this.gainingFocus) {
-            // Only this call is the gain: an observer it runs moves the focus as usual.
-            this.gainingFocus = false;
-            this.publishFocusGain(rowIndex, colIndex);
-            return;
-        }
-        const inFocusChain = sgRoot.focused === this || this.isChildrenFocused();
-        if (inFocusChain && rowIndex !== this.focusIndex && this.zoomMotionWanted()) {
+        if (this.inFocusChain() && rowIndex !== this.focusIndex && this.zoomMotionWanted()) {
             this.animateZoomRow(rowIndex, colIndex);
             return;
         }
@@ -266,8 +257,12 @@ export class ZoomRowList extends ArrayGrid {
     }
 
     /** A gain publishes `rowItemFocused` (DEVICE-MEASURED, zoomrowlist-row-layout-probe). */
-    private publishFocusGain(rowIndex: number, colIndex: number) {
-        this.placeFocus(rowIndex, colIndex);
+    protected applyFocusGain(rowIndex: number) {
+        if (rowIndex >= this.content.length) {
+            return;
+        }
+        const lastCol = Math.max(0, this.rowItemCount(rowIndex) - 1);
+        this.placeFocus(rowIndex, Math.min(this.rowFocus[rowIndex] ?? 0, lastCol));
         if (this.getValueJS("rowFocused") !== rowIndex) {
             // Rows added in place since the content was assigned.
             super.setValue("currFocusRow", new Float(rowIndex));
@@ -276,25 +271,16 @@ export class ZoomRowList extends ArrayGrid {
         this.publishRowItemFocused();
     }
 
-    /** New content keeps the focus where it is: `publishContentFocus` publishes it once the rows are read. */
-    protected resetFocusForNewContent(_freshContent: boolean) {
-        // Handled by the `content` branch of setValue.
-    }
-
     /**
      * New content keeps the focused row and column, each moved to the last one left when it is gone. It
      * publishes `rowFocused`, and `rowItemFocused` only in the focus chain: an unfocused list publishes
      * that when it gains the focus (DEVICE-MEASURED, zoomrowlist-row-layout-probe).
      */
-    private publishContentFocus() {
-        const rowIndex = this.focusIndex;
-        const colIndex = this.rowFocus[rowIndex] ?? 0;
-        this.placeFocus(rowIndex, colIndex);
-        super.setValue("currFocusRow", new Float(this.content.length > 0 ? rowIndex : -1));
-        super.setValue("rowFocused", new Int32(rowIndex));
-        if (sgRoot.focused === this || this.isChildrenFocused()) {
-            this.publishRowItemFocused();
-        }
+    protected resetFocusForNewContent() {
+        this.rowItemComps.length = 0;
+        this.rowItemComps.push([]);
+        this.publishedWeights.length = 0;
+        this.landFocus(this.focusIndex, true);
     }
 
     /**
@@ -359,14 +345,23 @@ export class ZoomRowList extends ArrayGrid {
             return;
         }
         const row = Math.min(to, this.content.length - 1);
-        this.placeFocus(row, this.rowFocus[row] ?? 0);
-        super.setValue("currFocusRow", new Float(row));
-        if (rowChanged) {
-            super.setValue("rowFocused", new Int32(row));
+        this.landFocus(row, rowChanged);
+    }
+
+    /** Puts the focus at rest on `rowIndex` and publishes it: `rowItemFocused` only in the focus chain. */
+    private landFocus(rowIndex: number, publishRow: boolean) {
+        this.placeFocus(rowIndex, this.rowFocus[rowIndex] ?? 0);
+        super.setValue("currFocusRow", new Float(this.content.length > 0 ? rowIndex : -1));
+        if (publishRow) {
+            super.setValue("rowFocused", new Int32(rowIndex));
         }
-        if (sgRoot.focused === this || this.isChildrenFocused()) {
+        if (this.inFocusChain()) {
             this.publishRowItemFocused();
         }
+    }
+
+    private inFocusChain(): boolean {
+        return sgRoot.focused === this || this.isChildrenFocused();
     }
 
     /** Lands the motion in flight. A slide along `row` lands there: a row press queued behind it is dropped. */
@@ -514,7 +509,7 @@ export class ZoomRowList extends ArrayGrid {
             const rows = this.motionRows();
             super.setValue("currFocusRow", new Float(positiveMod(this.motionPos, rows)));
         }
-        this.emitRowMotionFrame(this.rowItemComps, this.rowFocus, (row) => this.rowColumnCount(row), ZoomRowFields);
+        this.emitRowMotionFrame(this.rowItemComps, this.rowFocus, (row) => this.rowColumnCount(row));
         this.publishRowZoom();
     }
 
@@ -529,7 +524,7 @@ export class ZoomRowList extends ArrayGrid {
         this.motionPos = rowIndex;
         this.motionCol = colIndex;
         const nodeFocus = sgRoot.focused === this;
-        this.settleRowMotionPercents(this.rowItemComps, rowIndex, colIndex, ZoomRowFields);
+        this.settleRowMotionPercents(this.rowItemComps, rowIndex, colIndex);
         this.publishRowZoom();
         const focusedComp = this.rowItemComps[rowIndex]?.[colIndex];
         super.setValue("currFocusRow", new Float(rowIndex));
@@ -621,8 +616,7 @@ export class ZoomRowList extends ArrayGrid {
         }
         if (nextCol !== this.rowFocus[currentRow]) {
             this.rowFocus[currentRow] = nextCol;
-            const inFocusChain = sgRoot.focused === this || this.isChildrenFocused();
-            if (inFocusChain && this.zoomMotionWanted()) {
+            if (this.inFocusChain() && this.zoomMotionWanted()) {
                 this.animateZoomCol(currentRow, nextCol, numCols, canWrapItems);
                 return true;
             }
@@ -786,7 +780,7 @@ export class ZoomRowList extends ArrayGrid {
             };
 
             this.renderedRowRects.set(rowIndex, { ...rowRect, x: 0, y: rowTop - rect.y });
-            const rowOpacity = displayIndex === 0 ? opacity * this.leavingRowOpacity(rowIndex) : opacity;
+            const rowOpacity = opacity * this.leavingRowOpacity(rowIndex);
             const decoration = this.updateRowDecoration(interpreter, rowIndex, metrics);
             const decorationFirst = decoration?.getValueJS("drawBeforeItems") === true;
             if (decoration && decorationFirst) {
@@ -952,6 +946,7 @@ export class ZoomRowList extends ArrayGrid {
                     [rowIndex, colIndex],
                     rowContent,
                     itemRect,
+                    metrics.zoom,
                     rotation,
                     opacity,
                     draw2D
@@ -1086,8 +1081,7 @@ export class ZoomRowList extends ArrayGrid {
     }
 
     private getRowMetrics(rowIndex: number, zoom = this.rowZoomWeight(rowIndex)): RowMetrics {
-        const baseRowHeight = this.resolveNumber(this.getValueJS("rowHeight"), rowIndex, this.defaultRowHeight);
-        const zoomRowHeight = this.resolveNumber(this.getValueJS("rowZoomHeight"), rowIndex, this.defaultRowZoomHeight);
+        const [baseRowHeight, zoomRowHeight] = this.rowHeights(rowIndex);
         const rowHeight = this.lerp(baseRowHeight, zoomRowHeight, zoom);
         const baseItemHeight = this.resolveNumber(this.getValueJS("rowItemHeight"), rowIndex, this.defaultRowHeight);
         const zoomItemHeight = this.resolveNumber(
@@ -1129,7 +1123,16 @@ export class ZoomRowList extends ArrayGrid {
             spacingX,
             spacingY,
             itemYOffset,
+            zoom,
         };
+    }
+
+    /** The row's unzoomed and zoomed heights. */
+    private rowHeights(rowIndex: number): [number, number] {
+        return [
+            this.resolveNumber(this.getValueJS("rowHeight"), rowIndex, this.defaultRowHeight),
+            this.resolveNumber(this.getValueJS("rowZoomHeight"), rowIndex, this.defaultRowZoomHeight),
+        ];
     }
 
     /** Unset, the items sit at the bottom of the row (DEVICE-MEASURED, zoomrowlist-row-layout-probe). */
@@ -1153,11 +1156,6 @@ export class ZoomRowList extends ArrayGrid {
         return ((this.getValueJS("itemClippingRect") as Rect | undefined)?.y ?? 0) === 0;
     }
 
-    /** The row at the top of the motion: the one leaving when moving down, entering when moving up. */
-    private topMotionRow(): number {
-        return this.motion ? Math.floor(positiveMod(this.motionPos, this.motionRows())) : this.focusIndex;
-    }
-
     /**
      * How zoomed a row is drawn. It follows the row's focus weight, except that a row above the focus keeps
      * its zoomed size. On a wrapping list that is only the row in motion, which comes back at the bottom.
@@ -1169,8 +1167,7 @@ export class ZoomRowList extends ArrayGrid {
         if (weight === 1 || !above || !this.appliesAboveFocus("remainZoomedAboveFocus")) {
             return weight;
         }
-        const height = this.resolveNumber(this.getValueJS("rowHeight"), rowIndex, this.defaultRowHeight);
-        const zoomHeight = this.resolveNumber(this.getValueJS("rowZoomHeight"), rowIndex, this.defaultRowZoomHeight);
+        const [height, zoomHeight] = this.rowHeights(rowIndex);
         return height === zoomHeight ? weight : 1;
     }
 
@@ -1185,6 +1182,7 @@ export class ZoomRowList extends ArrayGrid {
         itemVector: number[],
         cols: ContentNode[],
         itemRect: Rect,
+        zoom: number,
         rotation: number,
         opacity: number,
         draw2D?: IfDraw2D
@@ -1220,7 +1218,7 @@ export class ZoomRowList extends ArrayGrid {
             }
             itemComp.setValue("focusPercent", new Float(percent), false);
             itemComp.setValue("rowFocusPercent", new Float(rowPercent), false);
-            const zoomPercent = this.publishedPercent(this.rowZoomWeight(rowIndex));
+            const zoomPercent = this.publishedPercent(zoom);
             itemComp.setValue("rowHeightPercent", new Float(zoomPercent), false);
         }
 
@@ -1262,7 +1260,7 @@ export class ZoomRowList extends ArrayGrid {
         const items = this.rowItemCount(rowIndex);
         const focused = this.rowFocus[rowIndex] ?? 0;
         this.setDecorationField(decoration, "width", new Float(this.rowWidth));
-        this.setDecorationZoom(decoration, rowIndex, metrics.rowHeight);
+        this.setDecorationZoom(decoration, metrics.rowHeight, this.motionRowWeight(rowIndex), metrics.zoom);
         this.setDecorationField(decoration, "rowFocused", new Int32(focused));
         this.setDecorationField(decoration, "rowCounterText", new BrsString(items ? `${focused + 1} of ${items}` : ""));
         if (decoration.hasNodeField("rowContent") && this.giveContent(decoration, "rowContent", row)) {
@@ -1299,12 +1297,10 @@ export class ZoomRowList extends ArrayGrid {
     }
 
     /** Writes the fields that follow the row's focus and zoom. */
-    private setDecorationZoom(decoration: Group, rowIndex: number, height: number) {
-        const focus = this.publishedPercent(this.motionRowWeight(rowIndex));
-        const zoom = this.publishedPercent(this.rowZoomWeight(rowIndex));
+    private setDecorationZoom(decoration: Group, height: number, focus: number, zoom: number) {
         this.setDecorationField(decoration, "height", new Float(height));
-        this.setDecorationField(decoration, "rowFocusPercent", new Float(focus));
-        this.setDecorationField(decoration, "rowHeightPercent", new Float(zoom));
+        this.setDecorationField(decoration, "rowFocusPercent", new Float(this.publishedPercent(focus)));
+        this.setDecorationField(decoration, "rowHeightPercent", new Float(this.publishedPercent(zoom)));
     }
 
     /**
@@ -1329,7 +1325,7 @@ export class ZoomRowList extends ArrayGrid {
             }
             const decoration = this.rowDecorations[rowIndex];
             if (decoration) {
-                this.setDecorationZoom(decoration, rowIndex, this.getRowMetrics(rowIndex).rowHeight);
+                this.setDecorationZoom(decoration, this.getRowMetrics(rowIndex, zoom).rowHeight, focus, zoom);
             }
         }
     }
@@ -1381,11 +1377,9 @@ export class ZoomRowList extends ArrayGrid {
         opacity: number,
         draw2D?: IfDraw2D
     ) {
-        const show = this.resolveBoolean(this.getValueJS("showRowCounter"), rowIndex, true);
-        const row = this.content[rowIndex];
         const weight = this.motionRowWeight(rowIndex);
-        const items = row.getNodeChildren().length;
-        if (!show || items === 0 || weight === 0) {
+        const items = this.rowItemCount(rowIndex);
+        if (weight === 0 || items === 0 || !this.resolveBoolean(this.getValueJS("showRowCounter"), rowIndex, true)) {
             return;
         }
         const showShortRows = (this.getValueJS("showRowCounterForShortRows") as boolean) ?? true;

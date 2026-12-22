@@ -525,9 +525,7 @@ export class RowList extends ArrayGrid {
             const numCols = this.rowColumnCount(this.stepRow());
             super.setValue("currFocusColumn", new Float(positiveMod(this.motionCol, numCols)));
         }
-        this.emitRowMotionFrame(this.rowItemComps, this.rowFocus, (row) => this.rowColumnCount(row), [
-            "rowFocusPercent",
-        ]);
+        this.emitRowMotionFrame(this.rowItemComps, this.rowFocus, (row) => this.rowColumnCount(row));
     }
 
     /**
@@ -542,7 +540,7 @@ export class RowList extends ArrayGrid {
         this.motionCol = colIndex;
         const nodeFocus = sgRoot.focused === this;
         const inFocusChain = nodeFocus || this.isChildrenFocused();
-        this.settleRowMotionPercents(this.rowItemComps, rowIndex, colIndex, ["rowFocusPercent"]);
+        this.settleRowMotionPercents(this.rowItemComps, rowIndex, colIndex);
         const focusedComp = this.rowItemComps[rowIndex]?.[colIndex];
         const { column, rowItem } = this.publishedFocus(rowIndex, colIndex);
         super.setValue("currFocusRow", new Float(rowIndex));

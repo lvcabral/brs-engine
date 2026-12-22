@@ -118,6 +118,29 @@ describe("ZoomRowList row decorations", () => {
         return seen;
     }
 
+    const at = (row, col) => new RoArray([new Int32(row), new Int32(col)]);
+
+    function newRow() {
+        const row = makeContent(8, 1).getNodeChildren()[0];
+        row.removeParent();
+        return row;
+    }
+
+    /** Logs every change of the list's focus fields, running `onEvent` for each one. */
+    function observeFocus(list, onEvent = () => {}) {
+        const log = [];
+        const port = new RoMessagePort();
+        port.pushMessage = (event) => {
+            const name = event.fieldName.getValue();
+            log.push(`${name}=${JSON.stringify(list.getValueJS(name))}`);
+            onEvent(name);
+        };
+        for (const field of ["rowUnfocused", "rowFocused", "rowItemFocused"]) {
+            list.addObserver({ environment: {}, inSubEnv: () => {} }, "unscoped", new BrsString(field), port);
+        }
+        return log;
+    }
+
     test("a row that scrolls off the list gets its final zoom values", () => {
         const list = makeList();
         list.setValue("remainZoomedAboveFocus", new BrsString("never"));
@@ -233,21 +256,6 @@ describe("ZoomRowList row decorations", () => {
     });
 
     describe("new content (zoomrowlist-row-layout-probe)", () => {
-        const at = (row, col) => new RoArray([new Int32(row), new Int32(col)]);
-
-        function observeFocus(list) {
-            const log = [];
-            const port = new RoMessagePort();
-            port.pushMessage = (event) => {
-                const name = event.fieldName.getValue();
-                log.push(`${name}=${JSON.stringify(list.getValueJS(name))}`);
-            };
-            for (const field of ["rowUnfocused", "rowFocused", "rowItemFocused"]) {
-                list.addObserver({ environment: {}, inSubEnv: () => {} }, "unscoped", new BrsString(field), port);
-            }
-            return log;
-        }
-
         test("keeps the focused row and column, moved to the last ones left", () => {
             const list = makeList();
             list.setValue("jumpToRowItem", at(2, 5));
@@ -289,12 +297,6 @@ describe("ZoomRowList row decorations", () => {
     });
 
     describe("rows edited in place (zoomrowlist-row-layout-probe)", () => {
-        const at = (row, col) => new RoArray([new Int32(row), new Int32(col)]);
-        const newRow = () => {
-            const row = makeContent(8, 1).getNodeChildren()[0];
-            row.removeParent();
-            return row;
-        };
         const content = (list) => list.getValue("content");
         const insert = (list, index) => content(list).insertChildAtIndex(newRow(), index);
         const remove = (list, index, count = 1) => content(list).removeChildrenAtIndex(index, count);
@@ -303,15 +305,7 @@ describe("ZoomRowList row decorations", () => {
         function watch(row, col) {
             const list = makeList();
             list.setValue("jumpToRowItem", at(row, col));
-            const log = [];
-            const port = new RoMessagePort();
-            port.pushMessage = (event) => {
-                const name = event.fieldName.getValue();
-                log.push(`${name}=${JSON.stringify(list.getValueJS(name))}`);
-            };
-            for (const field of ["rowUnfocused", "rowFocused", "rowItemFocused"]) {
-                list.addObserver({ environment: {}, inSubEnv: () => {} }, "unscoped", new BrsString(field), port);
-            }
+            const log = observeFocus(list);
             return { list, take: () => log.splice(0) };
         }
 
@@ -431,28 +425,15 @@ describe("ZoomRowList row decorations", () => {
     describe("moves made by an observer of the focus fields (zoomrowlist-row-layout-probe)", () => {
         /** Logs the focus fields; the next event of `field` runs `act` on the list, once. */
         function hook(list, field, act) {
-            const log = [];
             let pending = act;
-            const port = new RoMessagePort();
-            port.pushMessage = (event) => {
-                const name = event.fieldName.getValue();
-                log.push(`${name}=${JSON.stringify(list.getValueJS(name))}`);
+            return observeFocus(list, (name) => {
                 if (name === field && pending) {
                     const run = pending;
                     pending = undefined;
                     run();
                 }
-            };
-            for (const name of ["rowUnfocused", "rowFocused", "rowItemFocused"]) {
-                list.addObserver({ environment: {}, inSubEnv: () => {} }, "unscoped", new BrsString(name), port);
-            }
-            return log;
+            });
         }
-        const newRow = () => {
-            const row = makeContent(8, 1).getNodeChildren()[0];
-            row.removeParent();
-            return row;
-        };
         const insertFirst = (list) => list.getValue("content").insertChildAtIndex(newRow(), 0);
         const focusOf = (list) => [list.getValueJS("rowFocused"), ...list.getValueJS("rowItemFocused")];
         const settle = () => {
@@ -601,7 +582,7 @@ describe("ZoomRowList row decorations", () => {
 
     test("the column is clamped to the row's items after a content change", () => {
         const list = makeList();
-        list.setValue("jumpToRowItem", new RoArray([new Int32(1), new Int32(7)]));
+        list.setValue("jumpToRowItem", at(1, 7));
         paint(list);
         expect(list.rowDecorations[1].getValueJS("rowCounterText")).toBe("8 of 8");
 

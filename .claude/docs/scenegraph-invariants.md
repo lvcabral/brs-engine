@@ -1454,7 +1454,7 @@ Row lists (RowList, ZoomRowList; `rowlist-focus-motion-probe`) reuse the same en
         An emptied list and its first new row publish nothing.
     -   Observers can move the focus while these paths publish. `rowItemFocused` is written from the live focus
         (`publishRowItemFocused`), so a move made on `rowFocused` stands. A move made before an edit has placed
-        the focus is dropped along with its motion, and `gainingFocus` covers only the gain's own call.
+        the focus is dropped along with its motion.
     -   The row title reserves no space: items sit at the offset even when they overlap it.
     -   With the row offsets unset, items sit at the bottom of the row. The counter shows by default and
         reserves no space, or the focused row's items would move.
@@ -2053,8 +2053,8 @@ LabelList/MarkupList (and the grids, which share the code). RowList, ZoomRowList
 `listFocusModel()` to keep their older behavior until they are measured.
 
 -   **A focus gain re-applies the focus where it is.** The item's `itemHasFocus` (if it changes) and then
-    `itemFocused`; never `itemUnfocused`, also not -1 on the first focus. `setNodeFocus` sets `gainingFocus`
-    around its `setFocusedItem` call.
+    `itemFocused`; never `itemUnfocused`, also not -1 on the first focus. `applyFocusGain` sets
+    `gainingFocus` around its `setFocusedItem` call; ZoomRowList overrides it.
 -   **A move** (`jumpToItem`, an instant key): the old item's `itemHasFocus` false, `itemUnfocused`, the
     direction, then the new item's `itemHasFocus` true, `currFocusRow`/`Column` and `itemFocused`.
 -   **An unfocused `jumpToItem`** publishes `itemUnfocused` -1 at once, on every write (the field is
