@@ -53,37 +53,11 @@ describe("attaching a node that already has a parent reparents it (single-parent
         expect(placeholder.getNodeParent()).toBe(BrsInvalid.Instance);
     });
 
-    test("same-parent append moves the child to the end without duplication", () => {
-        // Device behavior: re-appending an existing child reorders it to the end — apps rely on
-        // this to move a menu entry after a newly appended one (see AppendChildReorder.test.js).
-        const parent = new Node([], "Group");
-        const first = new Node([], "Group");
-        const second = new Node([], "Group");
-
-        parent.appendChildToParent(first);
-        parent.appendChildToParent(second);
-        parent.appendChildToParent(first);
-        expect(parent.getNodeChildren()).toEqual([second, first]);
-        expect(parent.getNodeChildren()).toHaveLength(2);
-        expect(first.getNodeParent()).toBe(parent);
-    });
-
-    test("same-parent insert still reorders without duplication", () => {
-        const parent = new Node([], "Group");
-        const first = new Node([], "Group");
-        const second = new Node([], "Group");
-
-        parent.appendChildToParent(first);
-        parent.appendChildToParent(second);
-        parent.insertChildAtIndex(second, 0);
-        expect(parent.getNodeChildren()).toEqual([second, first]);
-        expect(second.getNodeParent()).toBe(parent);
-    });
-
     describe.each(["Group", "ContentNode"])("moving a child of the same %s (move-child-probe)", (type) => {
+        const make = () => (type === "ContentNode" ? new ContentNode() : new Node([], type));
+
         /** A parent of A..E, and how its children read afterwards. */
         function family() {
-            const make = () => (type === "ContentNode" ? new ContentNode() : new Node([], type));
             const parent = make();
             const nodes = {};
             for (const id of "ABCDEX") {
@@ -160,7 +134,7 @@ describe("attaching a node that already has a parent reparents it (single-parent
 
         test.each(moves)("%s wins over an observer that attaches the child elsewhere", (_name, move, expected) => {
             const { parent, nodes, order } = family();
-            const other = type === "ContentNode" ? new ContentNode() : new Node([], type);
+            const other = make();
             onChange(parent, (operation) => {
                 if (operation === "remove") {
                     other.appendChildToParent(nodes.A);

@@ -38,13 +38,7 @@ sub runFocus()
         child = nodes[c[1]]
         child.setFocus(true)
         before = child.hasFocus().toStr()
-        if c[0] = "insertChild"
-            parent.insertChild(child, c[2])
-        else if c[0] = "replaceChild"
-            parent.replaceChild(child, c[2])
-        else
-            parent.appendChild(child)
-        end if
+        moveChild(parent, c[0], child, c[2])
         print "PROBE|focus|"; c[0]; "("; c[1]; ","; c[2].toStr(); ")|"; orderOf(parent); "|"; before; " -> "; child.hasFocus().toStr(); " parentInChain="; parent.isInFocusChain().toStr()
         m.top.removeChild(parent)
     end for
@@ -163,13 +157,7 @@ sub runReattachCase(kind as string, c as object, action as string, observed as s
     m.action = action
     m.changes = ""
     if observed = "parent" then m.parent.observeField("change", "onReattach") else m.other.observeField("change", "onReattach")
-    if c[0] = "insertChild"
-        result = m.parent.insertChild(m.child, c[2])
-    else if c[0] = "replaceChild"
-        result = m.parent.replaceChild(m.child, c[2])
-    else
-        result = m.parent.appendChild(m.child)
-    end if
+    result = moveChild(m.parent, c[0], m.child, c[2])
     print "PROBE|"; kind; "|"; c[0]; "("; c[1]; ","; c[2].toStr(); ") "; action; "|"; result.toStr(); "|"; places(); "|"; m.changes
 end sub
 
@@ -211,6 +199,12 @@ function orderOf(parent as object) as string
     return order
 end function
 
+function moveChild(parent as object, op as string, child as object, index as integer) as boolean
+    if op = "insertChild" then return parent.insertChild(child, index)
+    if op = "replaceChild" then return parent.replaceChild(child, index)
+    return parent.appendChild(child)
+end function
+
 sub runCase(kind as string, c as object)
     parent = CreateObject("roSGNode", kind)
     nodes = {}
@@ -227,25 +221,16 @@ sub runCase(kind as string, c as object)
         list.push(nodes[mid(c[1], i, 1)])
     end for
     op = c[0]
-    if op = "insertChild"
-        result = parent.insertChild(list[0], c[2])
-    else if op = "replaceChild"
-        result = parent.replaceChild(list[0], c[2])
-    else if op = "insertChildren"
+    if op = "insertChildren"
         result = parent.insertChildren(list, c[2])
     else if op = "replaceChildren"
         result = parent.replaceChildren(list, c[2])
     else if op = "appendChildren"
         result = parent.appendChildren(list)
     else
-        result = parent.appendChild(list[0])
+        result = moveChild(parent, op, list[0], c[2])
     end if
-    order = ""
-    for i = 0 to parent.getChildCount() - 1
-        child = parent.getChild(i)
-        if child = invalid then order += "-" else order += child.id
-    end for
-    print "PROBE|"; kind; "|"; op; "("; c[1]; ","; c[2].toStr(); ")|"; result.toStr(); "|"; order; "|"; m.changes
+    print "PROBE|"; kind; "|"; op; "("; c[1]; ","; c[2].toStr(); ")|"; result.toStr(); "|"; orderOf(parent); "|"; m.changes
 end sub
 
 sub onChange(event as object)

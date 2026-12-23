@@ -2476,16 +2476,7 @@ export class Node extends RoSGNode implements BrsValue {
      * @returns True when the child was appended.
      */
     appendChildToParent(child: BrsType): boolean {
-        if (child instanceof Node && !child.isSelfOrAncestorOf(this)) {
-            this.detachFromCurrentParent(child);
-            const insertionIndex = this.children.length;
-            this.children.push(child);
-            child.setNodeParent(this);
-            this.makeDirty();
-            this.recordChildChange("add", insertionIndex);
-            return true;
-        }
-        return false;
+        return this.insertChildAtIndex(child, -1);
     }
 
     /**
@@ -2524,7 +2515,7 @@ export class Node extends RoSGNode implements BrsValue {
      * Inserts a child node at the specified index, shifting subsequent entries. A node that is already a
      * child is moved, and ends up at that index.
      * @param child Node to insert.
-     * @param index Target index.
+     * @param index Target index; negative or past the last child, it goes at the end.
      * @returns True when insertion occurred.
      */
     insertChildAtIndex(child: BrsType, index: number): boolean {
@@ -2532,11 +2523,11 @@ export class Node extends RoSGNode implements BrsValue {
             return false;
         }
         this.detachFromCurrentParent(child);
-        child.setNodeParent(this);
         const childrenSize = this.children.length;
         const atEnd = index < 0 || index >= childrenSize;
         const position = atEnd ? childrenSize : index;
         this.children.splice(position, 0, child);
+        child.setNodeParent(this);
         this.makeDirty();
         this.recordChildChange(atEnd ? "add" : "insert", position);
         return true;

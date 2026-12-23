@@ -298,18 +298,22 @@ export class PanelSet extends Group implements UITransition {
      */
     replaceChildAtIndex(newChild: Node, index: number): boolean {
         if (newChild instanceof Panel && index >= 0 && index < this.panels.length) {
-            return index < this.panels.length - 1 || this.replacePanel(this.panels[index], newChild);
+            return index < this.panels.length - 1 || this.replaceLastPanel(newChild);
         }
         return super.replaceChildAtIndex(newChild, index);
     }
 
     /**
-     * Swaps a panel in place: the new panel takes the old one's slot — and, mid-slide, its motion —
+     * Swaps the last panel in place: the new panel takes the old one's slot — and, mid-slide, its motion —
      * without sliding (DEVICE-MEASURED), and inherits its focus. A panel already in the set isn't taken out,
      * so it is listed twice, as on a device.
      */
-    private replacePanel(oldPanel: Panel, newPanel: Panel): boolean {
-        const childIndex = this.children.indexOf(oldPanel);
+    private replaceLastPanel(newPanel: Panel): boolean {
+        const oldPanel = this.panels.at(-1);
+        if (!oldPanel) {
+            return false;
+        }
+        const childIndex = this.children.lastIndexOf(oldPanel);
         if (childIndex < 0 || oldPanel === newPanel) {
             return childIndex >= 0;
         }
@@ -321,7 +325,7 @@ export class PanelSet extends Group implements UITransition {
             this.detachFromCurrentParent(newPanel);
         }
         this.setChildAt(newPanel, childIndex);
-        const panelIndex = this.panels.indexOf(oldPanel);
+        const panelIndex = this.panels.lastIndexOf(oldPanel);
         if (panelIndex >= 0) {
             this.panels[panelIndex] = newPanel;
         }
@@ -428,10 +432,7 @@ export class PanelSet extends Group implements UITransition {
                 }
                 return;
             }
-            const trailing = this.panels.at(-1);
-            if (trailing) {
-                this.replacePanel(trailing, nextPanel);
-            }
+            this.replaceLastPanel(nextPanel);
         };
         panel.clearNextPanelCallback = () => this.clearTrailingPanel(panel);
     }

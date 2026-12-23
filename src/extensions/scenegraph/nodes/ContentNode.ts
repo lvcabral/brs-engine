@@ -178,23 +178,17 @@ export class ContentNode extends Node {
 
     /** @override */
     appendChildToParent(child: BrsType): boolean {
-        if (child instanceof Node && child.isSelfOrAncestorOf(this)) {
-            return false;
-        }
-        if (!(child instanceof Node || child instanceof BrsInvalid)) {
-            return false;
-        }
         if (child instanceof ContentNode) {
-            // Appending an existing child moves it to the end.
-            this.detachFromCurrentParent(child);
-            this.children.push(child);
-            child.setNodeParent(this);
-        } else {
+            if (!super.appendChildToParent(child)) {
+                return false;
+            }
+        } else if (child instanceof BrsInvalid || (child instanceof Node && !child.isSelfOrAncestorOf(this))) {
             this.children.push(BrsInvalid.Instance);
+            this.makeDirty();
+            this.recordChildChange("add", this.children.length - 1);
+        } else {
+            return false;
         }
-        this.changed = true;
-        this.makeDirty();
-        this.recordChildChange("add", this.children.length - 1);
         // Propagate changes notification to parent fields
         this.notifyParentFields();
         return true;

@@ -1375,8 +1375,6 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                     if (childNodesElements.length !== 0) {
                         for (const childNode of childNodesElements) {
                             if (childNode instanceof RoSGNode) {
-                                // Remove if it exists to re-append
-                                this.removeChildByReference(childNode);
                                 this.appendChildToParent(childNode);
                             }
                         }
