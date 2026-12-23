@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ProbeScene" extends="Scene">
+    <interface>
+        <field id="probeExit" type="boolean" value="false" />
+        <function name="register" />
+    </interface>
+    <children>
+        <Group id="holder" />
+        <Label id="ruler" text="Row" visible="false" font="font:SmallestSystemFont" />
+        <Timer id="timer" repeat="false" duration="9" />
+    </children>
+    <script type="text/brightscript" uri="pkg:/components/ProbeScene.brs" />
+</component>

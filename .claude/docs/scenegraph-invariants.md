@@ -1470,6 +1470,10 @@ Row lists (RowList, ZoomRowList; `rowlist-focus-motion-probe`) reuse the same en
     -   Explicit heights are used as they are. Items taller than the row start above it (negative offset).
     -   The space between items scales with the item height. 0 and negative values are valid. `spacingAfterRow`
         defaults to 28 (HD) or 42 (FHD), also when it is 0.
+    -   Items are cut at the row's left edge, and items, titles and decorations at the list top (`topCut`), at
+        rest as in motion. The focus ring is never cut, so draw it outside those clips.
+    -   `renderRows` stops at the first row whose top is below the screen, as a device does, even if that row's
+        items would start above it.
     -   Regression: "ZoomRowList zoom defaults" in `ZoomRowList.test.js`.
 -   A device ZoomRowList is not an ArrayGrid: it has no `vertFocusDirection`, `horizFocusDirection`,
     `skipFocusAnimations` or `numRows`. The engine keeps them, but doesn't emit the direction fields.

@@ -4,7 +4,7 @@ const scenegraph = require("../../../packages/scenegraph/lib/brs-sg.node.js");
 const core = require("../../../packages/node/bin/brs.node.js");
 
 const { SGNodeFactory, sgRoot } = scenegraph;
-const { BrsDevice, BrsString, BrsBoolean, Float, RoArray } = core;
+const { BrsDevice, BrsString, BrsBoolean, Float, Interpreter, RoArray } = core;
 
 /** Builds root → rows → items so a ZoomRowList has the given row/column shape. */
 function buildContent(rows) {
@@ -96,6 +96,62 @@ describe("ZoomRowList zoom defaults", () => {
         expect(spacing({ ...heights, spacingAfterRowItem: floats(20) })).toEqual([40, 20]);
         expect(spacing({ ...heights, spacingAfterRowItem: floats(0) })).toEqual([0, 0]);
         expect(spacing({ ...heights, spacingAfterRowItem: floats(-10) })).toEqual([-20, -10]);
+    });
+
+    /** Paints the list at y=200 and returns each clip, text, item and focus ring in drawing order. */
+    function paintEvents(fields) {
+        const { list } = layout({ itemComponentName: new BrsString("Group"), ...fields });
+        // A built-in item type is not an XML component; render it anyway.
+        list.validateRenderPrerequisites = () => true;
+        const events = [];
+        const depth = () =>
+            events.filter(([kind]) => kind === "push").length - events.filter(([kind]) => kind === "pop").length;
+        const draw2D = new Proxy(
+            {},
+            {
+                get: (_t, name) => {
+                    if (name === "pushClip") {
+                        return (rect) => events.push(["push", { ...rect }]);
+                    }
+                    return name === "popClip" ? () => events.push(["pop"]) : () => undefined;
+                },
+            }
+        );
+        vi.spyOn(list, "renderFocus").mockImplementation((rect) => events.push(["ring", { ...rect }, depth()]));
+        list.setNodeFocus(true);
+        list.renderNode(interpreter, [100, 200], 0, 1, draw2D);
+        const rendered = list.getValueJS("rowItemsRendered");
+        sgRoot.setFocused();
+        return { events, rendered, list };
+    }
+    const interpreter = new Interpreter();
+    const tall = { rowHeight: floats(100), rowZoomHeight: floats(150) };
+
+    test("a settled list is cut at its top and left edge, but not its focus ring (device screenshot)", () => {
+        for (const onTop of [false, true]) {
+            const { events } = paintEvents({ ...tall, drawFocusFeedbackOnTop: BrsBoolean.from(onTop) });
+            const clips = events.filter(([kind]) => kind === "push").map(([, rect]) => rect);
+            expect(clips.length).toBeGreaterThan(0);
+            expect(clips.every(({ y }) => y === 200)).toBe(true);
+            expect(clips.some(({ x }) => x === 100)).toBe(true);
+            // Items of 214 px in a row of 150 px start 64 px above the list.
+            const rings = events.filter(([kind]) => kind === "ring");
+            expect(rings).toEqual([["ring", expect.objectContaining({ x: 100, y: 136 }), 0]]);
+            expect(events.filter(([kind]) => kind === "pop")).toHaveLength(clips.length);
+        }
+    });
+
+    test("items spaced closer than their width are all drawn", () => {
+        // Row 0 has two items; a pitch of 0 or less used to give no items or a NaN row width.
+        for (const spacing of [-136, -300]) {
+            const { rendered, list } = paintEvents({
+                rowItemAspectRatio: floats(1),
+                rowItemZoomHeight: floats(136),
+                spacingAfterRowItem: floats(spacing),
+            });
+            expect(rendered.slice(0, 3)).toEqual([0, 0, 1]);
+            expect(list.rowWidth).toBeGreaterThan(0);
+        }
     });
 });
 

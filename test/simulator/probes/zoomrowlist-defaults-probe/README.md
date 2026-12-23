@@ -28,5 +28,12 @@ scene position. The `item<r>` sub rects lay out every row at its zoomed size on 
 - **`spacingAfterRowItem` scales with the item height**: 20 px between 50 px items becomes 40 px at 100 px, whatever
   the row heights are. Values of 0 and below are used. Measured from a screenshot, not part of the trace.
 
-The engine matches these, except that its system font lines are 1 or 2 px shorter, and so is the band.
+- **Items are cut at the row's left edge, and items, titles and decorations at the top of the list**, at rest too. A
+  negative `itemClippingRect` top moves the top cut up by as much. `device-clip.jpg` shows it, left to right: items
+  taller than their row, items as tall as their row, `itemClippingRect` `{-10,-30,180,400}`, a title at `[0,-60]` and a
+  decoration drawn from -60. Every item draws 20 px outside its left and top. `clip/` holds that app's scene and
+  components, to use in place of the ones in `components/`, with `ui_resolutions=hd`.
+- A row whose top is below the screen isn't drawn, even when its items would reach into view (`device-clip.jpg`: row 4).
+
+The engine doesn't cut by the other sides of `itemClippingRect`. It matches the rest, except that its system font lines are 1 or 2 px shorter, and so is the band.
 The device's `item<r>` sub rects are 1536 px (FHD) or 1024 px (HD) wide by default; the engine's default `rowWidth` differs.
