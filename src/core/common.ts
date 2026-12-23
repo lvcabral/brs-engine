@@ -852,7 +852,8 @@ export const AnalogBufferSize = MaxControllers * AnalogAxesPerController;
 // to 0 (`Atomics.exchange`), so no motion is lost between reads. Only populated when the
 // `mouse_controls` manifest flag is enabled - see `roRemoteInfo.GetMouseMovement()`.
 export const MouseBufferIndex = AnalogBufferIndex + AnalogBufferSize;
-export const MouseBufferSize = 3; // X, Y, Wheel
+export const MouseBufferSize = 4; // X, Y, Wheel, Captured
+export const MouseCapturedIndex = MouseBufferIndex + 3; // 1 while the display has captured the mouse
 export const MouseFixedPoint = 1000;
 
 // Index where the data buffer starts and the size of the data buffer.

@@ -56,12 +56,12 @@ export class RoRemoteInfo extends BrsComponent implements BrsValue {
             returns: ValueKind.Boolean,
         },
         impl: (interpreter: Interpreter, feature: BrsString, remoteIndex: Int32) => {
-            // MuteSwitch feature always returns true in Roku; `multi_controllers` and `mouse` are
+            // MuteSwitch feature always returns true in Roku; `multi_controllers` and `mouse_controls` are
             // brs-engine-only capability flags (no Roku equivalent) - unconditional so apps can
             // detect a simulator new enough to support `roUniversalControlEvent.GetValue()` and
             // `roRemoteInfo.GetMouseMovement()` before calling them, regardless of whether the
             // app's manifest turns the behavior on.
-            const features = ["muteswitch", "multi_controllers", "mouse"];
+            const features = ["muteswitch", "multi_controllers", "mouse_controls"];
             const remote = getRemote(interpreter, remoteIndex.getValue());
             if (remote.features.length) {
                 features.push(...remote.features);
@@ -73,8 +73,9 @@ export class RoRemoteInfo extends BrsComponent implements BrsValue {
     /**
      * [brs-engine extension - no equivalent on real Roku hardware] Returns the relative mouse
      * motion since the previous call as `{ x, y, wheel }` (Floats, in screen pixels) and resets
-     * it. Only populated when the app manifest sets `mouse_controls=1` and the host has captured
-     * the pointer; otherwise every value is 0, so apps can poll it unconditionally each frame.
+     * it, plus `captured` (Boolean), whether the display has the mouse captured now. Without
+     * `mouse_controls=1` in the manifest it is always zeros and `false`, so apps can poll it
+     * unconditionally each frame.
      */
     private readonly getMouseMovement = new Callable("getMouseMovement", {
         signature: {
@@ -82,11 +83,12 @@ export class RoRemoteInfo extends BrsComponent implements BrsValue {
             returns: ValueKind.Object,
         },
         impl: (_: Interpreter) => {
-            const { x, y, wheel } = BrsDevice.getMouseMovement();
+            const { x, y, wheel, captured } = BrsDevice.getMouseMovement();
             return new RoAssociativeArray([
                 { name: new BrsString("x"), value: new Float(x) },
                 { name: new BrsString("y"), value: new Float(y) },
                 { name: new BrsString("wheel"), value: new Float(wheel) },
+                { name: new BrsString("captured"), value: BrsBoolean.from(captured) },
             ]);
         },
     });

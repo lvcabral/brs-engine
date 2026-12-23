@@ -10,6 +10,8 @@ const {
     RemoteType,
     MouseAxis,
     MouseBufferIndex,
+    MouseBufferSize,
+    MouseCapturedIndex,
     MouseFixedPoint,
     MouseButtonCodes,
 } = brs;
@@ -48,7 +50,7 @@ describe("mouse controls (brs-engine extension)", () => {
     });
 
     test("the mouse buffer sits between the analog buffer and the data buffer", () => {
-        expect(MouseBufferIndex + 3).toBe(DataBufferIndex);
+        expect(MouseBufferIndex + MouseBufferSize).toBe(DataBufferIndex);
     });
 
     describe("manifest flag", () => {
@@ -100,13 +102,26 @@ describe("mouse controls (brs-engine extension)", () => {
 
         test("reads the never-written sentinel as no motion", () => {
             BrsDevice.mouseControls = true;
-            expect(BrsDevice.getMouseMovement()).toEqual({ x: 0, y: 0, wheel: 0 });
+            expect(BrsDevice.getMouseMovement()).toEqual({ x: 0, y: 0, wheel: 0, captured: false });
         });
 
-        test('HasFeature("mouse") is true whatever the manifest says', () => {
+        test("reports whether the mouse is captured", () => {
+            const captured = () => {
+                const result = new RoRemoteInfo().getMethod("getmousemovement").call(interpreter);
+                return result.get(new BrsString("captured")).toBoolean();
+            };
+            Atomics.store(sharedArray, MouseCapturedIndex, 1);
+            expect(captured()).toBe(false); // mouse_controls is off
+            BrsDevice.mouseControls = true;
+            expect(captured()).toBe(true);
+            Atomics.store(sharedArray, MouseCapturedIndex, 0);
+            expect(captured()).toBe(false);
+        });
+
+        test('HasFeature("mouse_controls") is true whatever the manifest says', () => {
             const remoteInfo = new RoRemoteInfo();
             const hasFeature = remoteInfo.getMethod("hasfeature");
-            expect(hasFeature.call(interpreter, new BrsString("mouse"), new Int32(0)).toBoolean()).toBe(true);
+            expect(hasFeature.call(interpreter, new BrsString("mouse_controls"), new Int32(0)).toBoolean()).toBe(true);
         });
     });
 

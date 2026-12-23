@@ -19,6 +19,7 @@ import {
     MouseAxis,
     MouseBufferIndex,
     MouseButtonCodes,
+    MouseCapturedIndex,
     MouseFixedPoint,
 } from "../core/common";
 /// #if BROWSER
@@ -173,7 +174,12 @@ export function enableSendKeys(enable: boolean) {
         releaseMouse();
     }
     /// #endif
+    if (!enable) {
+        // The key-up events are missed from now on: the releases wait until keys are enabled again
+        queueHeldKeys();
+    }
     sendKeysEnabled = enable;
+    flushReleases();
 }
 
 /**
@@ -219,14 +225,21 @@ export function sendKey(key: string, mod: number, type: RemoteType = RemoteType.
 }
 
 // Keyboard and mouse keys currently held down, so they can be released when the mouse capture
-// ends: after a blur, their real key-up/button-up events never arrive.
-const heldKeys: Map<string, { key: string; type: RemoteType; index: number }> = new Map();
+// ends or the app is paused: their real key-up/button-up events may never arrive.
+type HeldKey = { key: string; type: RemoteType; index: number };
+const heldKeys: Map<string, HeldKey> = new Map();
+// Releases waiting for a free slot in the key buffer, which would drop older events if overfilled.
+const pendingReleases: Map<string, HeldKey> = new Map();
+const ReleaseRetryMs = 10;
+let releaseTimer: ReturnType<typeof setTimeout> | undefined;
 
 function trackHeld(key: string, mod: number, type: RemoteType, index: number) {
     if (type !== RemoteType.WD && type !== RemoteType.MS) {
         return;
     }
     const id = `${type + index}:${key}`;
+    // A newer press or release of the same key replaces its pending release
+    pendingReleases.delete(id);
     if (mod === 0) {
         heldKeys.set(id, { key, type, index });
     } else {
@@ -236,11 +249,43 @@ function trackHeld(key: string, mod: number, type: RemoteType, index: number) {
 
 /** Sends a release for every keyboard key and mouse button still held down. */
 function releaseHeldKeys() {
-    const held = [...heldKeys.values()];
+    queueHeldKeys();
+    flushReleases();
+}
+
+function queueHeldKeys() {
+    for (const [id, held] of heldKeys) {
+        pendingReleases.set(id, held);
+    }
     heldKeys.clear();
-    for (const { key, type, index } of held) {
+}
+
+/** Sends the pending releases that fit in the key buffer, and retries later for the others. */
+function flushReleases() {
+    clearTimeout(releaseTimer);
+    releaseTimer = undefined;
+    if (!sendKeysEnabled) {
+        return;
+    }
+    for (const { key, type, index } of pendingReleases.values()) {
+        if (!hasFreeSlot()) {
+            releaseTimer = setTimeout(flushReleases, ReleaseRetryMs);
+            return;
+        }
         sendKey(key, 100, type, index);
     }
+}
+
+/** Forgets the held keys and pending releases, so they don't reach the next app. */
+export function clearHeldKeys() {
+    heldKeys.clear();
+    pendingReleases.clear();
+    clearTimeout(releaseTimer);
+    releaseTimer = undefined;
+}
+
+function hasFreeSlot(): boolean {
+    return Atomics.load(sharedArray, DataType.KEY + (KeyBufferSize - 1) * KeyArraySpots) < 0;
 }
 
 /**
@@ -353,7 +398,7 @@ function keyUpHandler(event: KeyboardEvent) {
  *               still prevented, but no key event is sent to the app
  */
 function handleKeyboardEvent(event: KeyboardEvent, mod: number, repeat = false) {
-    if (!controls.keyboard || isCaptureEscape(event, mod)) {
+    if (isCaptureEscape(event, mod) || !controls.keyboard) {
         return;
     }
     let keyCode: string = event.code;
@@ -602,9 +647,11 @@ const MouseRemoteIndex = 1;
 const WheelLinePixels = 16;
 let mouseCaptured = false;
 let captureEndedAt = 0;
+let releaseRequested = false;
 let escapeSwallowed = false;
 // Chrome still delivers the Esc keydown that releases the pointer lock, sometimes after the
-// `pointerlockchange`; this window covers that ordering.
+// `pointerlockchange`; this window covers that ordering. Not used when the engine asked for the
+// release, as no Esc is due then.
 const CaptureEscapeWindowMs = 500;
 let mouseInitialized = false;
 
@@ -612,9 +659,9 @@ function getDisplayCanvas(): HTMLCanvasElement | null {
     return document.getElementById("display") as HTMLCanvasElement | null;
 }
 
-/** Whether the running app's manifest has `mouse_controls=1`, as mirrored by the worker. */
-function isMouseApp(): boolean {
-    return sharedArray !== undefined && Atomics.load(sharedArray, DataType.MSE) === 1;
+/** Whether the host enabled the mouse and the running app takes input and has `mouse_controls=1`. */
+function canCaptureMouse(): boolean {
+    return controls.mouse && sendKeysEnabled && Atomics.load(sharedArray, DataType.MSE) === 1;
 }
 
 /**
@@ -632,6 +679,7 @@ export function releaseMouse() {
         document.pointerLockElement &&
         document.pointerLockElement === getDisplayCanvas()
     ) {
+        releaseRequested = true;
         document.exitPointerLock();
     }
 }
@@ -643,15 +691,6 @@ function initMouseCapture() {
     mouseInitialized = true;
     document.addEventListener("click", mouseClickHandler);
     document.addEventListener("pointerlockchange", pointerLockChangeHandler);
-    document.addEventListener("mousemove", mouseMoveHandler);
-    document.addEventListener("mousedown", mouseButtonHandler);
-    document.addEventListener("mouseup", mouseButtonHandler);
-    document.addEventListener("wheel", mouseWheelHandler, { passive: false });
-    document.addEventListener("contextmenu", (event: MouseEvent) => {
-        if (mouseCaptured) {
-            event.preventDefault();
-        }
-    });
     document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "hidden") {
             releaseMouse();
@@ -660,12 +699,23 @@ function initMouseCapture() {
     globalThis.addEventListener?.("blur", releaseMouse);
 }
 
+/** Listens to the mouse only while captured: a non-passive wheel listener slows the page scrolling. */
+function toggleMouseListeners(enable: boolean) {
+    const toggle = enable ? document.addEventListener : document.removeEventListener;
+    toggle.call(document, "mousemove", mouseMoveHandler as EventListener);
+    toggle.call(document, "mousedown", mouseButtonHandler as EventListener);
+    toggle.call(document, "mouseup", mouseButtonHandler as EventListener);
+    toggle.call(document, "wheel", mouseWheelHandler as EventListener, { passive: false });
+    toggle.call(document, "contextmenu", preventDefaultHandler);
+}
+
+function preventDefaultHandler(event: Event) {
+    event.preventDefault();
+}
+
 function mouseClickHandler(event: MouseEvent) {
     const display = getDisplayCanvas();
-    if (!display || event.target !== display || mouseCaptured) {
-        return;
-    }
-    if (!controls.mouse || !sendKeysEnabled || !isMouseApp()) {
+    if (!display || event.target !== display || mouseCaptured || !canCaptureMouse()) {
         return;
     }
     // Raw (unaccelerated) motion where supported, which is what mouselook wants
@@ -683,14 +733,23 @@ function mouseClickHandler(event: MouseEvent) {
 
 function pointerLockChangeHandler() {
     const captured = document.pointerLockElement !== null && document.pointerLockElement === getDisplayCanvas();
-    if (captured === mouseCaptured) {
+    if (captured && !canCaptureMouse()) {
+        // The app ended or the mouse was disabled while the lock was being granted
+        releaseMouse();
         return;
     }
-    mouseCaptured = captured;
-    if (!captured) {
-        captureEndedAt = Date.now();
+    if (captured !== mouseCaptured) {
+        updateMouseCapture(captured);
     }
+    releaseRequested = false;
+}
+
+function updateMouseCapture(captured: boolean) {
+    mouseCaptured = captured;
+    Atomics.store(sharedArray, MouseCapturedIndex, captured ? 1 : 0);
+    toggleMouseListeners(captured);
     if (!captured) {
+        captureEndedAt = releaseRequested ? 0 : Date.now();
         releaseHeldKeys();
     }
     notifyAll("mouseCapture", captured);
@@ -698,7 +757,8 @@ function pointerLockChangeHandler() {
 
 /**
  * Whether this keyboard event is the Esc that releases the mouse capture (the browser's rule), or
- * its key-up. It is swallowed so the app doesn't also get a Back press from it.
+ * its key-up. It is swallowed so the app doesn't also get a Back press from it. The mouse is also
+ * released here, for hosts where the browser doesn't do it.
  * @param event Keyboard event
  * @param mod Key modifier (0 = down, 100 = up)
  */
@@ -713,8 +773,13 @@ function isCaptureEscape(event: KeyboardEvent, mod: number): boolean {
     }
     if (mod === 0 && (mouseCaptured || Date.now() - captureEndedAt < CaptureEscapeWindowMs)) {
         escapeSwallowed = true;
+        captureEndedAt = 0;
+        releaseMouse();
         event.preventDefault();
         return true;
+    }
+    if (mod === 0 && !event.repeat) {
+        escapeSwallowed = false;
     }
     return false;
 }
@@ -727,16 +792,11 @@ function addMouseMotion(axis: MouseAxis, value: number) {
 }
 
 function mouseMoveHandler(event: MouseEvent) {
-    if (mouseCaptured) {
-        addMouseMotion(MouseAxis.X, event.movementX);
-        addMouseMotion(MouseAxis.Y, event.movementY);
-    }
+    addMouseMotion(MouseAxis.X, event.movementX);
+    addMouseMotion(MouseAxis.Y, event.movementY);
 }
 
 function mouseButtonHandler(event: MouseEvent) {
-    if (!mouseCaptured || !controls.mouse) {
-        return;
-    }
     const key = mouseButtons[event.button];
     if (key) {
         sendKey(key, event.type === "mousedown" ? 0 : 100, RemoteType.MS, MouseRemoteIndex);
@@ -745,9 +805,6 @@ function mouseButtonHandler(event: MouseEvent) {
 }
 
 function mouseWheelHandler(event: WheelEvent) {
-    if (!mouseCaptured) {
-        return;
-    }
     let delta = event.deltaY;
     if (event.deltaMode === WheelEvent.DOM_DELTA_LINE) {
         delta *= WheelLinePixels;

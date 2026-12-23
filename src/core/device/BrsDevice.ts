@@ -33,6 +33,7 @@ import {
     ChannelCredMaxSize,
     MouseAxis,
     MouseBufferIndex,
+    MouseCapturedIndex,
     MouseFixedPoint,
 } from "../common";
 import { collectGraphicsData } from "./Graphics";
@@ -813,18 +814,20 @@ export class BrsDevice {
      * Returns the relative motion accumulated since the previous read (X/Y in screen pixels,
      * Wheel in pixels of vertical scroll) and resets it, so each call reports only new motion.
      * The swap is atomic, so motion added by the main thread between reads is never lost.
+     * `captured` tells whether the display has the mouse captured now.
      * Returns zeros (and leaves the buffer untouched) when `mouse_controls` is off.
      */
-    static getMouseMovement(): { x: number; y: number; wheel: number } {
-        if (!this.mouseControls || this.sharedArray.length < MouseBufferIndex + MouseAxis.Wheel + 1) {
-            return { x: 0, y: 0, wheel: 0 };
+    static getMouseMovement(): { x: number; y: number; wheel: number; captured: boolean } {
+        if (!this.mouseControls || this.sharedArray.length <= MouseCapturedIndex) {
+            return { x: 0, y: 0, wheel: 0, captured: false };
         }
         const read = (axis: MouseAxis) => {
             const raw = Atomics.exchange(this.sharedArray, MouseBufferIndex + axis, 0);
             // -1 is the shared array's "never written" sentinel (a host without mouse capture)
             return raw === -1 ? 0 : raw / MouseFixedPoint;
         };
-        return { x: read(MouseAxis.X), y: read(MouseAxis.Y), wheel: read(MouseAxis.Wheel) };
+        const captured = Atomics.load(this.sharedArray, MouseCapturedIndex) === 1;
+        return { x: read(MouseAxis.X), y: read(MouseAxis.Y), wheel: read(MouseAxis.Wheel), captured };
     }
 
     /**

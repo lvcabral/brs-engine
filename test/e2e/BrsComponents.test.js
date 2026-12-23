@@ -1288,7 +1288,7 @@ describe("end to end brightscript functions", () => {
             "Keyboard? false",
             "GamePad? false",
             "Multi Controllers? true",
-            "Mouse? true",
+            "Mouse Controls? true",
             "Mouse Movement:  0 0 0",
         ]);
     });

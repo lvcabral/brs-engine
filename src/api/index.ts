@@ -98,7 +98,7 @@ import {
     subscribeVideo,
     switchVideoState,
 } from "./video";
-import { subscribeControl, initControlModule, enableSendKeys, sendKey } from "./control";
+import { subscribeControl, initControlModule, enableSendKeys, clearHeldKeys, sendKey } from "./control";
 import { handleTaskData, handleThreadUpdate, initTaskModule, resetTasks, subscribeTask } from "./task";
 import { handleBridgeCommand, disposeBridgesForRealm } from "./bridgeHost";
 import SharedObject from "../core/SharedObject";
@@ -515,6 +515,7 @@ export function terminate(reason: AppExitReason = AppExitReason.Unknown) {
     resetWorker();
     resetCurrentApp();
     enableSendKeys(false);
+    clearHeldKeys();
     notifyAll("closed", reason);
 }
 
@@ -766,7 +767,7 @@ function resetArray() {
     // reset that starts each app, rather than silently turning itself off.
     Atomics.store(sharedArray, DataType.RDZ, deviceData.logRendezvous ? 1 : 0);
     Atomics.store(sharedArray, DataType.RDT, rendezvousTracking);
-    // Mouse motion is summed into its slots, so they start from zero, not the sentinel
+    // Mouse motion is summed into its slots, so they start from zero, not the sentinel (and not captured)
     for (let i = 0; i < MouseBufferSize; i++) {
         Atomics.store(sharedArray, MouseBufferIndex + i, 0);
     }

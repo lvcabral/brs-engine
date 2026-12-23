@@ -17,7 +17,7 @@ sub main()
         print "Keyboard? "; m.remote.hasFeature("Keyboard",i)
         print "GamePad? "; m.remote.hasFeature("Gamepad",i)
         print "Multi Controllers? "; m.remote.hasFeature("multi_controllers",i)
-        print "Mouse? "; m.remote.hasFeature("mouse",i)
+        print "Mouse Controls? "; m.remote.hasFeature("mouse_controls",i)
         move = m.remote.GetMouseMovement()
         print "Mouse Movement: "; move.x; move.y; move.wheel
         if m.remote.getModel(i) = 0

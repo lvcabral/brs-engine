@@ -7,7 +7,7 @@ sub Main()
     screen.SetAlphaEnable(true)
     font = CreateObject("roFontRegistry").GetDefaultFont(24, false, false)
     ri = CreateObject("roRemoteInfo")
-    print "HasFeature(mouse): "; ri.HasFeature("mouse", 0)
+    print "HasFeature(mouse_controls): "; ri.HasFeature("mouse_controls", 0)
 
     cx = 640.0 : cy = 360.0 : wheel = 0.0
     px = 200 : py = 360
@@ -49,7 +49,8 @@ sub Main()
         screen.DrawRect(cx - 1, cy - 15, 3, 30, &hFF4040FF)
         screen.DrawText("total x=" + Int(totalX).ToStr() + " y=" + Int(totalY).ToStr() + " wheel=" + Int(wheel).ToStr(), 40, 30, &hFFFFFFFF, font)
         screen.DrawText("last mouse button: " + lastButton, 40, 64, &hFFFFFFFF, font)
-        screen.DrawText("click to capture, Esc to release, WASD moves the square", 40, 660, &hA0A0A0FF, font)
+        hint = iif(move.captured, "captured: Esc to release", "click to capture")
+        screen.DrawText(hint + ", WASD moves the square", 40, 660, &hA0A0A0FF, font)
         screen.SwapBuffers()
     end while
 end sub
