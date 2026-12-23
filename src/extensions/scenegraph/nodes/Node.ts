@@ -2865,8 +2865,11 @@ export class Node extends RoSGNode implements BrsValue {
      * Called when the children of a ContentNode held by one of this node's fields are added, removed or
      * replaced in place. Lists and grids override it to republish their focus.
      * @param _field The field holding the ContentNode.
+     * @param _operation What happened to the children.
+     * @param _index1 First child index affected.
+     * @param _index2 Last child index affected, when more than one was.
      */
-    contentChildrenChanged(_field: Field) {
+    contentChildrenChanged(_field: Field, _operation: ChangeOperation, _index1: number, _index2?: number) {
         // Only nodes that present content react.
     }
 

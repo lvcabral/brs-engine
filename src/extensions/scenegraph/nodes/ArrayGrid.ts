@@ -16,7 +16,7 @@ import {
 import { FieldKind, FieldModel } from "../SGTypes";
 import { Poster, SGNodeType } from ".";
 import { Group } from "./Group";
-import { Node } from "./Node";
+import { ChangeOperation, Node } from "./Node";
 import type { RoSGNode, SubRectSpace } from "../components/RoSGNode";
 import { Field } from "./Field";
 import { createNode, SGNodeFactory } from "../factory/NodeFactory";
@@ -460,15 +460,20 @@ export class ArrayGrid extends Group implements UITransition {
                 super.setValue("itemFocused", new Int32(-1));
             }
             if (focusIndex >= 0) {
-                this.gainingFocus = true;
-                try {
-                    this.setFocusedItem(focusIndex);
-                } finally {
-                    this.gainingFocus = false;
-                }
+                this.applyFocusGain(focusIndex);
             }
         }
         return focus;
+    }
+
+    /** Puts the focus on the item a focus gain lands on. */
+    protected applyFocusGain(index: number) {
+        this.gainingFocus = true;
+        try {
+            this.setFocusedItem(index);
+        } finally {
+            this.gainingFocus = false;
+        }
     }
 
     /**
@@ -533,7 +538,7 @@ export class ArrayGrid extends Group implements UITransition {
      * publishes `itemFocused` again for the item it is on, as new content does. Render thread only: a Task's
      * copy of the list follows the render thread's.
      */
-    contentChildrenChanged(field: Field) {
+    contentChildrenChanged(field: Field, _operation: ChangeOperation, _index1: number, _index2?: number) {
         if (field !== this.fields.get("content") || !this.listFocusModel() || sgRoot.inTaskThread()) {
             return;
         }
@@ -1172,6 +1177,11 @@ export class ArrayGrid extends Group implements UITransition {
         return next >= 0 && next < rows;
     }
 
+    /** The row at the top of the motion: the one leaving when moving down, entering when moving up. */
+    protected topMotionRow(): number {
+        return this.motion ? Math.floor(positiveMod(this.motionPos, this.motionRows())) : this.focusIndex;
+    }
+
     /** Weight of row `rowIndex` in the vertical motion: the row being left `1 - f`, the next one `f`. */
     protected motionRowWeight(rowIndex: number): number {
         if (!this.motion) {
@@ -1250,20 +1260,19 @@ export class ArrayGrid extends Group implements UITransition {
         this.motionCellSet.add(`${oldRow},${oldCol}`);
     }
 
-    /** Writes the row percents (`rowFields`) and cells' `focusPercent` for this motion frame. */
+    /** Writes the rows' `rowFocusPercent` and cells' `focusPercent` for this motion frame. */
     protected emitRowMotionFrame(
         comps: (Group | undefined)[][],
         rowFocus: number[],
-        numColsOf: (row: number) => number,
-        rowFields: string[]
+        numColsOf: (row: number) => number
     ) {
         const rows = this.motionRows();
-        const row0 = Math.floor(positiveMod(this.motionPos, rows));
+        const row0 = this.topMotionRow();
         const touchedRows = new Set([...this.motionRowSet, row0, (row0 + 1) % rows]);
         this.motionRowSet.clear();
         for (const rowIndex of touchedRows) {
             const weight = this.publishedPercent(this.motionRowWeight(rowIndex));
-            this.setRowPercent(comps[rowIndex], rowFields, weight);
+            this.setRowPercent(comps[rowIndex], weight);
             if (weight > 0) {
                 this.motionRowSet.add(rowIndex);
             }
@@ -1294,11 +1303,11 @@ export class ArrayGrid extends Group implements UITransition {
         }
     }
 
-    /** Lands the row percents and `focusPercent` on [row, col] when a row-list motion settles. */
-    protected settleRowMotionPercents(comps: (Group | undefined)[][], row: number, col: number, rowFields: string[]) {
+    /** Lands `rowFocusPercent` and `focusPercent` on [row, col] when a row-list motion settles. */
+    protected settleRowMotionPercents(comps: (Group | undefined)[][], row: number, col: number) {
         for (const rowIndex of this.motionRowSet) {
             if (rowIndex !== row) {
-                this.setRowPercent(comps[rowIndex], rowFields, 0);
+                this.setRowPercent(comps[rowIndex], 0);
             }
         }
         for (const key of this.motionCellSet) {
@@ -1309,17 +1318,15 @@ export class ArrayGrid extends Group implements UITransition {
         }
         this.motionRowSet.clear();
         this.motionCellSet.clear();
-        this.setRowPercent(comps[row], rowFields, 1);
+        this.setRowPercent(comps[row], 1);
         comps[row]?.[col]?.setValue("focusPercent", new Float(1), false);
     }
 
-    /** Writes one percent to each of `rowFields` on every item component of a row. */
-    private setRowPercent(rowComps: (Group | undefined)[] | undefined, rowFields: string[], percent: number) {
+    /** Writes `rowFocusPercent` on every item component of a row. */
+    private setRowPercent(rowComps: (Group | undefined)[] | undefined, percent: number) {
         const value = new Float(percent);
         for (const comp of rowComps ?? []) {
-            for (const field of rowFields) {
-                comp?.setValue(field, value, false);
-            }
+            comp?.setValue("rowFocusPercent", value, false);
         }
     }
 
@@ -1509,7 +1516,7 @@ export class ArrayGrid extends Group implements UITransition {
     }
 
     /** Drops a motion whose content went away, without publishing a settle. */
-    private abortMotion() {
+    protected abortMotion() {
         const motion = this.dropMotion();
         if (!motion) {
             return;
