@@ -370,7 +370,9 @@ describe("LayoutGroup spacing reflects a button whose label is collapsed via sca
 
 /** Label layout measured on a device with test/simulator/probes/label-newline-probe (#1400). */
 describe("Label layout", () => {
-    const LINE = 22; // SmallSystemFont in HD
+    // SmallSystemFont in HD: the bundled 22 px font's ceil(ascent) + ceil(descent) + 1 = 18 + 5 + 1
+    // (RoFont.measureTextHeight); in FHD (33 px) it gives the device's 35 / 82 / 129 for 1 / 2 / 3 lines.
+    const LINE = 24;
     const GAP = 8; // the default lineSpacing in HD
     const LONG = "A line that is far too long to fit the width";
 
@@ -526,5 +528,146 @@ describe("Label layout", () => {
         expect(captureLineTexts(label)).toEqual(["One..."]);
         label.setValueSilent("ellipsisText", new BrsString("!"));
         expect(captureLineTexts(label)).toEqual(["One!"]);
+    });
+
+    describe("ellipsizeOnBoundary", () => {
+        const width = (text) => layout(text).width;
+        const cut = (text, fields) => layout(text, { ...fields, ellipsizeOnBoundary: true });
+
+        test("cuts at the last word boundary and keeps the space before the ellipsis", () => {
+            const fields = { width: width("BIG CITY NIG...") };
+            expect(layout("BIG CITY NIGHTS", fields).texts).toEqual(["BIG CITY NIG..."]);
+            expect(cut("BIG CITY NIGHTS", fields)).toMatchObject({ texts: ["BIG CITY ..."], ellipsized: true });
+            const sentence = { width: width("The quick bro...") };
+            expect(layout("The quick brown fox jumps over", sentence).texts).toEqual(["The quick bro..."]);
+            expect(cut("The quick brown fox jumps over", sentence).texts).toEqual(["The quick ..."]);
+        });
+
+        test("finds the boundary before the spaces before the ellipsis are dropped", () => {
+            // The longest prefix that fits is "BIG CITY ", which the plain cut trims to "BIG CITY...".
+            const fields = { width: width("BIG CITY ...") };
+            expect(layout("BIG CITY NIGHTS", fields).texts).toEqual(["BIG CITY..."]);
+            expect(cut("BIG CITY NIGHTS", fields).texts).toEqual(["BIG CITY ..."]);
+            // A prefix that ends right before a space keeps its last word, without the space that doesn't fit.
+            expect(cut("BIG CITY NIGHTS", { width: width("BIG CITY...") }).texts).toEqual(["BIG CITY..."]);
+        });
+
+        test("a first word that doesn't fit leaves only the ellipsis, after the space", () => {
+            // DEVICE-MEASURED (text-metrics-probe): "Supercalifragilistic word" in 120 px gives " ...".
+            const fields = { width: width("Extraord...") };
+            expect(layout("Extraordinary words", fields).texts[0]).toMatch(/^Extrao\w+\.\.\.$/);
+            expect(cut("Extraordinary words", fields)).toMatchObject({ texts: [" ..."], ellipsized: true });
+            expect(cut("Extraordinary", fields).texts).toEqual([" ..."]);
+            // A comma is not a boundary ("Hello,world,again,and,again" gives " ...").
+            expect(cut("Hello,world,again,and,again", { width: width("Hello,world...") }).texts).toEqual([" ..."]);
+        });
+
+        test("a hyphen is a boundary, kept before the ellipsis", () => {
+            // DEVICE-MEASURED (text-metrics-probe): "Well-known world-wide web" in 200 px gives "Well- ...".
+            const fields = { width: width("Well-know...") };
+            expect(layout("Well-known world-wide web", fields).texts).toEqual(["Well-know..."]);
+            expect(cut("Well-known world-wide web", fields).texts).toEqual(["Well- ..."]);
+        });
+
+        test("a no-break space is not a boundary, and spaces before the cut become one", () => {
+            // DEVICE-MEASURED (text-metrics-probe): "BIG CITY\u00a0NIGHTS" gives "BIG ...", and
+            // "BIG CITY    NIGHTS" gives "BIG CITY ...".
+            const fields = { width: width("BIG CITY NIG...") };
+            expect(cut("BIG CITY\u00a0NIGHTS", fields).texts).toEqual(["BIG ..."]);
+            expect(cut("BIG CITY    NIGHTS", fields).texts).toEqual(["BIG CITY ..."]);
+        });
+
+        test("text that fits is not cut", () => {
+            expect(cut("BIG CITY NIGHTS", { width: 300 })).toMatchObject({
+                texts: ["BIG CITY NIGHTS"],
+                ellipsized: false,
+            });
+        });
+
+        test("cuts the last line of wrapped text at a word boundary", () => {
+            const fields = { width: width("One two three"), wrap: true };
+            expect(layout("One two three four", fields).texts).toEqual(["One two three", "four"]);
+            expect(layout("One two three four", { ...fields, maxLines: 1 }).texts).toEqual(["One two thr..."]);
+            const onBoundary = cut("One two three four", { ...fields, maxLines: 1 });
+            expect(onBoundary).toMatchObject({ texts: ["One two ..."], ellipsized: true });
+            // The end of a wrapped line is a boundary too: the whole line is kept when it fits with the ellipsis.
+            const wide = { width: width("One two three ..."), wrap: true, maxLines: 1 };
+            expect(cut("One two three\nfour", wide).texts).toEqual(["One two three ..."]);
+            expect(cut("One two three four five six seven", { ...fields, height: LINE }).texts).toEqual([
+                "One two ...",
+            ]);
+        });
+
+        test("a wrapped last line that is part of a word too long for a line leaves only the ellipsis", () => {
+            // DEVICE-MEASURED (text-metrics-probe): "Supercalifragilisticexpialidocious word" in 120 px
+            // with maxLines 2 draws "Superc" and " ...".
+            const fields = { width: width("Extraordin"), wrap: true, maxLines: 2 };
+            const plain = layout("Extraordinarilyextraordinary", fields).texts;
+            expect(plain[1]).toMatch(/\.\.\.$/);
+            expect(cut("Extraordinarilyextraordinary", fields)).toMatchObject({
+                texts: [plain[0], " ..."],
+                ellipsized: true,
+            });
+            expect(
+                cut("One two\nExtraordinarilyextraordinarily", { ...fields, width: width("One two three") }).texts
+            ).toEqual(["One two", " ..."]);
+        });
+
+        test("is part of the layout, so changing it after a render applies to the next one", () => {
+            const label = SGNodeFactory.createNode("Label");
+            label.setValue("font", new BrsString("font:SmallSystemFont"));
+            label.setValue("width", new Float(width("BIG CITY NIG...")));
+            label.setValue("text", new BrsString("BIG CITY NIGHTS"));
+            expect(captureLineTexts(label)).toEqual(["BIG CITY NIG..."]);
+            label.setValueSilent("ellipsizeOnBoundary", BrsBoolean.True);
+            expect(captureLineTexts(label)).toEqual(["BIG CITY ..."]);
+            label.setValue("ellipsizeOnBoundary", BrsBoolean.False);
+            expect(label.getMeasured().text).toBe("BIG CITY NIG...");
+        });
+    });
+});
+
+/**
+ * Line height and baseline: ceil(ascent) + ceil(descent) + 1 and ceil(ascent), measured on a device
+ * with fonts with and without a line gap (Product Sans, the system font and text-metrics-probe's fonts).
+ */
+describe("Label line height", () => {
+    function drawFontOf(uri, size) {
+        const font = SGNodeFactory.createNode("Font");
+        font.setValue("uri", new BrsString(uri));
+        font.setValue("size", new Int32(size));
+        return font;
+    }
+
+    function labelHeight(font) {
+        const label = SGNodeFactory.createNode("Label");
+        label.setValue("font", font);
+        label.setValue("text", new BrsString("Wg"));
+        return label.getMeasured().height;
+    }
+
+    test("a font without a line gap rounds its ascent and descent up, plus one", () => {
+        // The bundled system font: ascent 0.795, descent 0.205, no line gap. SmallSystemFont in HD
+        // is 22 px: 17.49 and 4.51.
+        const label = SGNodeFactory.createNode("Label");
+        label.setValue("font", new BrsString("font:SmallSystemFont"));
+        const drawFont = label.getValue("font").createDrawFont();
+        expect(drawFont.measureTextHeight()).toBe(18 + 5 + 1);
+        expect(drawFont.getBaselineOffset()).toBe(18);
+        expect(drawFont.getMethod("getOneLineHeight").call(fakeInterpreter).getValue()).toBe(24);
+        expect(labelHeight(label.getValue("font"))).toBe(24);
+    });
+
+    test("a font with a line gap leaves it out", () => {
+        // DEVICE-MEASURED (text-metrics-probe): Colon W01 (ascent 0.75, descent 0.25, line gap 0.209)
+        // is 25 px tall at 24 px and 41 at 40, in a Label and in GetOneLineHeight(). At 30 px: 23 + 8 + 1.
+        const font = drawFontOf("common:/Fonts/Colon W01 Regular.ttf", 30);
+        const drawFont = font.createDrawFont();
+        expect(drawFont.measureTextHeight()).toBe(32);
+        expect(drawFont.getBaselineOffset()).toBe(23);
+        expect(drawFont.getMethod("getOneLineHeight").call(fakeInterpreter).getValue()).toBe(32);
+        expect(drawFont.getMethod("getAscent").call(fakeInterpreter).getValue()).toBe(23);
+        expect(drawFont.getMethod("getDescent").call(fakeInterpreter).getValue()).toBe(8);
+        expect(labelHeight(font)).toBe(32);
     });
 });

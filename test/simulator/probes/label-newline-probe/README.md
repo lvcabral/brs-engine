@@ -54,6 +54,9 @@ Both nodes:
 - `numLines` and `maxLines` cut lines without an ellipsis. Each line that `numLines` reserves is as tall as the last line.
 - Without a `width`, `horizAlign` aligns the lines to the widest one.
 
-The engine matches these rules. Its glyphs and line heights differ from the device's by 1-3 px, which changes what fits in
-a few cases (`h81`, `fitTrim`, `wrapFitEnd`, `wrapPart46b`, `cutSp445`). Two more differences remain: a device draws a box
-for a tab (`w0tab`), and breaks a `MultiStyleLabel` word that fits when the spaces after it don't (`blankCutNlBot`).
+The engine matches these rules. A line is as tall as on a device, `ceil(ascent) + ceil(descent) + 1` (35 px for
+`SmallSystemFont` in FHD), so `engine-trace.txt` matches `device-trace.txt` in 357 of 364 heights. The others are
+`MultiStyleLabel` lines with a `LargeSystemFont` span, 1-2 px taller with the bundled font, and `wrapFitEnd`. Glyph widths
+differ from the device's by 1-3 px (321 of 364 widths match), which changes what fits in a few cases (`fitTrim`,
+`wrapFitEnd`, `cutSp445`). Two more differences remain: a device draws a box for a tab (`w0tab`), and breaks a
+`MultiStyleLabel` word that fits when the spaces after it don't (`blankCutNlBot`).
