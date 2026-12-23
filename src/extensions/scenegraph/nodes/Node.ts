@@ -2435,13 +2435,14 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
-     * Detaches a child from its current parent before attaching it elsewhere.
-     * Roku nodes have exactly one parent: appendChild/insertChild/replaceChild reparent implicitly.
+     * Detaches a child from its current parent before attaching it to this node. Moving it within this node
+     * works the same: it is removed first, losing the focus, and the target index counts the children left
+     * (DEVICE-MEASURED, move-child-probe).
      * @param child Child about to be attached to this node.
      */
     protected detachFromCurrentParent(child: Node) {
         const oldParent = child.getNodeParent();
-        if (oldParent instanceof RoSGNode && oldParent !== this) {
+        if (oldParent instanceof RoSGNode) {
             oldParent.removeChildByReference(child);
         }
     }
@@ -2475,32 +2476,12 @@ export class Node extends RoSGNode implements BrsValue {
      * @returns True when the child was appended.
      */
     appendChildToParent(child: BrsType): boolean {
-        if (child instanceof Node && !child.isSelfOrAncestorOf(this)) {
-            const existingIndex = this.children.indexOf(child);
-            if (existingIndex >= 0) {
-                if (existingIndex === this.children.length - 1) {
-                    return true;
-                }
-                this.children.splice(existingIndex, 1);
-                this.recordChildChange("remove", existingIndex, existingIndex);
-                this.children.push(child);
-                this.makeDirty();
-                this.recordChildChange("add", this.children.length - 1);
-                return true;
-            }
-            this.detachFromCurrentParent(child);
-            const insertionIndex = this.children.length;
-            this.children.push(child);
-            child.setNodeParent(this);
-            this.makeDirty();
-            this.recordChildChange("add", insertionIndex);
-            return true;
-        }
-        return false;
+        return this.insertChildAtIndex(child, -1);
     }
 
     /**
-     * Replaces the child at the provided index with a new node.
+     * Replaces the child at the provided index with a new node. A node that is already a child is taken out
+     * first, so the index counts the remaining children; one past the last of them appends it.
      * @param newChild Node to insert.
      * @param index index indicating the desired position.
      * @returns True when replacement succeeded.
@@ -2509,66 +2490,46 @@ export class Node extends RoSGNode implements BrsValue {
         if (index < 0 || index >= this.children.length || newChild.isSelfOrAncestorOf(this)) {
             return false;
         }
-        const existingIndex = this.children.indexOf(newChild);
-        if (existingIndex >= 0) {
-            this.children.splice(existingIndex, 1);
-            if (existingIndex < index) {
-                index -= 1;
-            }
-        }
-        if (this.children.length === 0) {
-            index = 0;
-        } else if (index >= this.children.length) {
-            index = this.children.length - 1;
-        }
-        const oldChild = this.children[index];
-        if (oldChild instanceof Node) {
-            this.detachChild(oldChild);
-        }
         this.detachFromCurrentParent(newChild);
-        newChild.setNodeParent(this);
-        this.children.splice(index, 1, newChild);
-        this.makeDirty();
-        this.recordChildChange("set", index);
+        this.setChildAt(newChild, index);
         return true;
     }
 
     /**
-     * Inserts a child node at the specified index, shifting subsequent entries.
+     * Puts a node in the place of the child at an index, without taking it out of where it was.
+     * @param newChild Node to place.
+     * @param index Index of the child it replaces, or one past the last to append it.
+     */
+    protected setChildAt(newChild: Node, index: number) {
+        const oldChild = this.children[index];
+        if (oldChild instanceof Node) {
+            this.detachChild(oldChild);
+        }
+        newChild.setNodeParent(this);
+        this.children.splice(index, 1, newChild);
+        this.makeDirty();
+        this.recordChildChange("set", index);
+    }
+
+    /**
+     * Inserts a child node at the specified index, shifting subsequent entries. A node that is already a
+     * child is moved, and ends up at that index.
      * @param child Node to insert.
-     * @param index Target index.
+     * @param index Target index; negative or past the last child, it goes at the end.
      * @returns True when insertion occurred.
      */
     insertChildAtIndex(child: BrsType, index: number): boolean {
         if (!(child instanceof Node) || child.isSelfOrAncestorOf(this)) {
             return false;
         }
-        const childrenSize = this.children.length;
-        if (index < 0) {
-            index = childrenSize;
-        } else if (index > childrenSize) {
-            index = childrenSize;
-        }
-        const existingIndex = this.children.indexOf(child);
-        if (existingIndex >= 0) {
-            if (existingIndex === index) {
-                return true;
-            }
-            this.children.splice(existingIndex, 1);
-            this.recordChildChange("remove", existingIndex, existingIndex);
-            if (existingIndex < index) {
-                index -= 1;
-            }
-            this.children.splice(index, 0, child);
-            this.makeDirty();
-            this.recordChildChange("insert", index, index);
-            return true;
-        }
         this.detachFromCurrentParent(child);
+        const childrenSize = this.children.length;
+        const atEnd = index < 0 || index >= childrenSize;
+        const position = atEnd ? childrenSize : index;
+        this.children.splice(position, 0, child);
         child.setNodeParent(this);
-        this.children.splice(index, 0, child);
         this.makeDirty();
-        this.recordChildChange("insert", index);
+        this.recordChildChange(atEnd ? "add" : "insert", position);
         return true;
     }
 

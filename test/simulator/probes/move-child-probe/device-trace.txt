@@ -1,0 +1,279 @@
+PROBE|start
+PROBE|Group|insertChild(A,0)|true|ABCDE|remove:0-0 insert:0-0 
+PROBE|Group|insertChild(A,1)|true|BACDE|remove:0-0 insert:1-1 
+PROBE|Group|insertChild(A,3)|true|BCDAE|remove:0-0 insert:3-3 
+PROBE|Group|insertChild(A,4)|true|BCDEA|remove:0-0 add:4-4 
+PROBE|Group|insertChild(A,5)|true|BCDEA|remove:0-0 add:4-4 
+PROBE|Group|insertChild(A,9)|true|BCDEA|remove:0-0 add:4-4 
+PROBE|Group|insertChild(A,-1)|true|BCDEA|remove:0-0 add:4-4 
+PROBE|Group|insertChild(C,0)|true|CABDE|remove:2-2 insert:0-0 
+PROBE|Group|insertChild(C,2)|true|ABCDE|remove:2-2 insert:2-2 
+PROBE|Group|insertChild(C,3)|true|ABDCE|remove:2-2 insert:3-3 
+PROBE|Group|insertChild(C,4)|true|ABDEC|remove:2-2 add:4-4 
+PROBE|Group|insertChild(E,1)|true|AEBCD|remove:4-4 insert:1-1 
+PROBE|Group|insertChild(E,4)|true|ABCDE|remove:4-4 add:4-4 
+PROBE|Group|insertChild(E,5)|true|ABCDE|remove:4-4 add:4-4 
+PROBE|Group|insertChild(E,-1)|true|ABCDE|remove:4-4 add:4-4 
+PROBE|Group|insertChild(X,2)|true|ABXCDE|insert:2-2 
+PROBE|Group|insertChild(X,9)|true|ABCDEX|add:5-5 
+PROBE|Group|insertChild(X,-1)|true|ABCDEX|add:5-5 
+PROBE|Group|replaceChild(A,0)|true|ACDE|remove:0-0 set:0-0 
+PROBE|Group|replaceChild(A,1)|true|BADE|remove:0-0 set:1-1 
+PROBE|Group|replaceChild(A,3)|true|BCDA|remove:0-0 set:3-3 
+PROBE|Group|replaceChild(A,4)|true|BCDEA|remove:0-0 set:4-4 
+PROBE|Group|replaceChild(C,3)|true|ABDC|remove:2-2 set:3-3 
+PROBE|Group|replaceChild(C,1)|true|ACDE|remove:2-2 set:1-1 
+PROBE|Group|replaceChild(D,0)|true|DBCE|remove:3-3 set:0-0 
+PROBE|Group|replaceChild(E,3)|true|ABCE|remove:4-4 set:3-3 
+PROBE|Group|replaceChild(X,5)|false|ABCDE|
+PROBE|Group|replaceChild(X,-1)|true|ABCDE|
+PROBE|Group|insertChildren(AB,3)|true|CDAEB|remove:0-0 insert:3-3 remove:0-0 add:4-4 
+PROBE|Group|insertChildren(AB,5)|true|CDEAB|remove:0-0 add:4-4 remove:0-0 add:4-4 
+PROBE|Group|insertChildren(AB,0)|true|ABCDE|remove:0-0 insert:0-0 remove:1-1 insert:1-1 
+PROBE|Group|insertChildren(DE,0)|true|DEABC|remove:3-3 insert:0-0 remove:4-4 insert:1-1 
+PROBE|Group|insertChildren(BD,2)|true|ACBDE|remove:1-1 insert:2-2 remove:3-3 insert:3-3 
+PROBE|Group|insertChildren(XA,4)|true|BCDXEA|insert:4-4 remove:0-0 add:5-5 
+PROBE|Group|insertChildren(AX,4)|true|BCDEAX|remove:0-0 add:4-5 
+PROBE|Group|insertChildren(XY,-1)|true|YABCDEX|add:5-5 insert:0-0 
+PROBE|Group|insertChildren(XY,9)|true|ABCDEXY|add:5-6 
+PROBE|Group|insertChildren(AB,-1)|true|BCDEA|remove:0-0 add:4-4 remove:0-0 insert:0-0 
+PROBE|Group|replaceChildren(AB,2)|true|CAEB|remove:0-0 set:2-2 remove:0-0 set:3-3 
+PROBE|Group|replaceChildren(DE,0)|true|DEC|remove:3-3 set:0-0 remove:3-3 set:1-1 
+PROBE|Group|replaceChildren(DE,3)|true|ABCD|remove:3-3 set:3-3 
+PROBE|Group|replaceChildren(CD,1)|true|ACD|remove:2-2 set:1-1 remove:2-2 set:2-2 
+PROBE|Group|replaceChildren(XA,3)|true|BCXEA|set:3-3 remove:0-0 set:4-4 
+PROBE|Group|replaceChildren(XY,4)|true|ABCDX|set:4-4 
+PROBE|Group|replaceChildren(AB,4)|true|CDEA|remove:0-0 set:4-4 remove:0-0 
+PROBE|Group|appendChildren(AC,0)|true|BDEAC|remove:0-0 add:4-4 remove:1-1 add:4-4 
+PROBE|Group|appendChild(A,0)|true|BCDEA|remove:0-0 add:4-4 
+PROBE|Group|appendChild(E,0)|true|ABCDE|remove:4-4 add:4-4 
+PROBE|ContentNode|insertChild(A,0)|true|ABCDE|remove:0-0 insert:0-0 
+PROBE|ContentNode|insertChild(A,1)|true|BACDE|remove:0-0 insert:1-1 
+PROBE|ContentNode|insertChild(A,3)|true|BCDAE|remove:0-0 insert:3-3 
+PROBE|ContentNode|insertChild(A,4)|true|BCDEA|remove:0-0 add:4-4 
+PROBE|ContentNode|insertChild(A,5)|true|BCDEA|remove:0-0 add:4-4 
+PROBE|ContentNode|insertChild(A,9)|true|BCDEA|remove:0-0 add:4-4 
+PROBE|ContentNode|insertChild(A,-1)|true|BCDEA|remove:0-0 add:4-4 
+PROBE|ContentNode|insertChild(C,0)|true|CABDE|remove:2-2 insert:0-0 
+PROBE|ContentNode|insertChild(C,2)|true|ABCDE|remove:2-2 insert:2-2 
+PROBE|ContentNode|insertChild(C,3)|true|ABDCE|remove:2-2 insert:3-3 
+PROBE|ContentNode|insertChild(C,4)|true|ABDEC|remove:2-2 add:4-4 
+PROBE|ContentNode|insertChild(E,1)|true|AEBCD|remove:4-4 insert:1-1 
+PROBE|ContentNode|insertChild(E,4)|true|ABCDE|remove:4-4 add:4-4 
+PROBE|ContentNode|insertChild(E,5)|true|ABCDE|remove:4-4 add:4-4 
+PROBE|ContentNode|insertChild(E,-1)|true|ABCDE|remove:4-4 add:4-4 
+PROBE|ContentNode|insertChild(X,2)|true|ABXCDE|insert:2-2 
+PROBE|ContentNode|insertChild(X,9)|true|ABCDEX|add:5-5 
+PROBE|ContentNode|insertChild(X,-1)|true|ABCDEX|add:5-5 
+PROBE|ContentNode|replaceChild(A,0)|true|ACDE|remove:0-0 set:0-0 
+PROBE|ContentNode|replaceChild(A,1)|true|BADE|remove:0-0 set:1-1 
+PROBE|ContentNode|replaceChild(A,3)|true|BCDA|remove:0-0 set:3-3 
+PROBE|ContentNode|replaceChild(A,4)|true|BCDEA|remove:0-0 set:4-4 
+PROBE|ContentNode|replaceChild(C,3)|true|ABDC|remove:2-2 set:3-3 
+PROBE|ContentNode|replaceChild(C,1)|true|ACDE|remove:2-2 set:1-1 
+PROBE|ContentNode|replaceChild(D,0)|true|DBCE|remove:3-3 set:0-0 
+PROBE|ContentNode|replaceChild(E,3)|true|ABCE|remove:4-4 set:3-3 
+PROBE|ContentNode|replaceChild(X,5)|false|ABCDE|
+PROBE|ContentNode|replaceChild(X,-1)|true|ABCDE|
+PROBE|ContentNode|insertChildren(AB,3)|true|CDAEB|remove:0-0 insert:3-3 remove:0-0 add:4-4 
+PROBE|ContentNode|insertChildren(AB,5)|true|CDEAB|remove:0-0 add:4-4 remove:0-0 add:4-4 
+PROBE|ContentNode|insertChildren(AB,0)|true|ABCDE|remove:0-0 insert:0-0 remove:1-1 insert:1-1 
+PROBE|ContentNode|insertChildren(DE,0)|true|DEABC|remove:3-3 insert:0-0 remove:4-4 insert:1-1 
+PROBE|ContentNode|insertChildren(BD,2)|true|ACBDE|remove:1-1 insert:2-2 remove:3-3 insert:3-3 
+PROBE|ContentNode|insertChildren(XA,4)|true|BCDXEA|insert:4-4 remove:0-0 add:5-5 
+PROBE|ContentNode|insertChildren(AX,4)|true|BCDEAX|remove:0-0 add:4-5 
+PROBE|ContentNode|insertChildren(XY,-1)|true|YABCDEX|add:5-5 insert:0-0 
+PROBE|ContentNode|insertChildren(XY,9)|true|ABCDEXY|add:5-6 
+PROBE|ContentNode|insertChildren(AB,-1)|true|BCDEA|remove:0-0 add:4-4 remove:0-0 insert:0-0 
+PROBE|ContentNode|replaceChildren(AB,2)|true|CAEB|remove:0-0 set:2-2 remove:0-0 set:3-3 
+PROBE|ContentNode|replaceChildren(DE,0)|true|DEC|remove:3-3 set:0-0 remove:3-3 set:1-1 
+PROBE|ContentNode|replaceChildren(DE,3)|true|ABCD|remove:3-3 set:3-3 
+PROBE|ContentNode|replaceChildren(CD,1)|true|ACD|remove:2-2 set:1-1 remove:2-2 set:2-2 
+PROBE|ContentNode|replaceChildren(XA,3)|true|BCXEA|set:3-3 remove:0-0 set:4-4 
+PROBE|ContentNode|replaceChildren(XY,4)|true|ABCDX|set:4-4 
+PROBE|ContentNode|replaceChildren(AB,4)|true|CDEA|remove:0-0 set:4-4 remove:0-0 
+PROBE|ContentNode|appendChildren(AC,0)|true|BDEAC|remove:0-0 add:4-4 remove:1-1 add:4-4 
+PROBE|ContentNode|appendChild(A,0)|true|BCDEA|remove:0-0 add:4-4 
+PROBE|ContentNode|appendChild(E,0)|true|ABCDE|remove:4-4 add:4-4 
+PROBE|Group|insertChild(A,3) none|true|BCDAE/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} insert:3 
+PROBE|Group|insertChild(A,3) toOther|true|BCDAE/XA/ in parent|remove:0 {BCDE/X/ in none} {BCDE/XA/ in other} insert:3 
+PROBE|Group|insertChild(A,3) toEnd|true|BCDAEA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDEA/X/ in parent} insert:3 
+PROBE|Group|insertChild(A,3) toStart|true|ABCADE/X/ in parent|remove:0 {BCDE/X/ in none} {ABCDE/X/ in parent} insert:3 
+PROBE|Group|insertChild(A,3) remove|true|BCDAE/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} insert:3 
+PROBE|Group|insertChild(A,3) removeE|true|BCDA/X/ in parent|remove:0 {BCDE/X/ in none} {BCD/X/ in none} add:3 
+PROBE|Group|insertChild(A,0) none|true|ABCDE/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} insert:0 
+PROBE|Group|insertChild(A,0) toOther|true|ABCDE/XA/ in parent|remove:0 {BCDE/X/ in none} {BCDE/XA/ in other} insert:0 
+PROBE|Group|insertChild(A,0) toEnd|true|ABCDEA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDEA/X/ in parent} insert:0 
+PROBE|Group|insertChild(A,0) toStart|true|AABCDE/X/ in parent|remove:0 {BCDE/X/ in none} {ABCDE/X/ in parent} insert:0 
+PROBE|Group|insertChild(A,0) remove|true|ABCDE/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} insert:0 
+PROBE|Group|insertChild(A,0) removeE|true|ABCD/X/ in parent|remove:0 {BCDE/X/ in none} {BCD/X/ in none} insert:0 
+PROBE|Group|insertChild(A,-1) none|true|BCDEA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} add:4 
+PROBE|Group|insertChild(A,-1) toOther|true|BCDEA/XA/ in parent|remove:0 {BCDE/X/ in none} {BCDE/XA/ in other} add:4 
+PROBE|Group|insertChild(A,-1) toEnd|true|BCDEAA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDEA/X/ in parent} add:5 
+PROBE|Group|insertChild(A,-1) toStart|true|ABCDEA/X/ in parent|remove:0 {BCDE/X/ in none} {ABCDE/X/ in parent} add:5 
+PROBE|Group|insertChild(A,-1) remove|true|BCDEA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} add:4 
+PROBE|Group|insertChild(A,-1) removeE|true|BCDA/X/ in parent|remove:0 {BCDE/X/ in none} {BCD/X/ in none} add:3 
+PROBE|Group|replaceChild(A,2) none|true|BCAE/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} set:2 
+PROBE|Group|replaceChild(A,2) toOther|true|BCAE/XA/ in parent|remove:0 {BCDE/X/ in none} {BCDE/XA/ in other} set:2 
+PROBE|Group|replaceChild(A,2) toEnd|true|BCAEA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDEA/X/ in parent} set:2 
+PROBE|Group|replaceChild(A,2) toStart|true|ABADE/X/ in parent|remove:0 {BCDE/X/ in none} {ABCDE/X/ in parent} set:2 
+PROBE|Group|replaceChild(A,2) remove|true|BCAE/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} set:2 
+PROBE|Group|replaceChild(A,2) removeE|true|BCA/X/ in parent|remove:0 {BCDE/X/ in none} {BCD/X/ in none} set:2 
+PROBE|Group|replaceChild(A,4) none|true|BCDEA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} set:4 
+PROBE|Group|replaceChild(A,4) toOther|true|BCDEA/XA/ in parent|remove:0 {BCDE/X/ in none} {BCDE/XA/ in other} set:4 
+PROBE|Group|replaceChild(A,4) toEnd|true|BCDEA/X/ in none|remove:0 {BCDE/X/ in none} {BCDEA/X/ in parent} set:4 
+PROBE|Group|replaceChild(A,4) toStart|true|ABCDA/X/ in parent|remove:0 {BCDE/X/ in none} {ABCDE/X/ in parent} set:4 
+PROBE|Group|replaceChild(A,4) remove|true|BCDEA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} set:4 
+PROBE|Group|replaceChild(A,4) removeE|true|BCDA/X/ in parent|remove:0 {BCDE/X/ in none} {BCD/X/ in none} set:4 
+PROBE|Group|appendChild(A,0) none|true|BCDEA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} add:4 
+PROBE|Group|appendChild(A,0) toOther|true|BCDEA/XA/ in parent|remove:0 {BCDE/X/ in none} {BCDE/XA/ in other} add:4 
+PROBE|Group|appendChild(A,0) toEnd|true|BCDEAA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDEA/X/ in parent} add:5 
+PROBE|Group|appendChild(A,0) toStart|true|ABCDEA/X/ in parent|remove:0 {BCDE/X/ in none} {ABCDE/X/ in parent} add:5 
+PROBE|Group|appendChild(A,0) remove|true|BCDEA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} add:4 
+PROBE|Group|appendChild(A,0) removeE|true|BCDA/X/ in parent|remove:0 {BCDE/X/ in none} {BCD/X/ in none} add:3 
+PROBE|Group|insertChild(X,2) none|true|ABXCDE// in parent|remove:0 {ABCDE// in none} {ABCDE// in none} 
+PROBE|Group|insertChild(X,2) toOther|true|ABXCDE/X/ in parent|remove:0 {ABCDE// in none} {ABCDE/X/ in other} 
+PROBE|Group|insertChild(X,2) toEnd|true|ABXCDEX// in parent|remove:0 {ABCDE// in none} {ABCDEX// in parent} 
+PROBE|Group|insertChild(X,2) toThird|true|ABXCDE//X in parent|remove:0 {ABCDE// in none} {ABCDE//X in third} 
+PROBE|Group|replaceChild(X,2) none|true|ABXDE// in parent|remove:0 {ABCDE// in none} {ABCDE// in none} 
+PROBE|Group|replaceChild(X,2) toOther|true|ABXDE/X/ in parent|remove:0 {ABCDE// in none} {ABCDE/X/ in other} 
+PROBE|Group|replaceChild(X,2) toEnd|true|ABXDEX// in parent|remove:0 {ABCDE// in none} {ABCDEX// in parent} 
+PROBE|Group|replaceChild(X,2) toThird|true|ABXDE//X in parent|remove:0 {ABCDE// in none} {ABCDE//X in third} 
+PROBE|Group|appendChild(X,0) none|true|ABCDEX// in parent|remove:0 {ABCDE// in none} {ABCDE// in none} 
+PROBE|Group|appendChild(X,0) toOther|true|ABCDEX/X/ in parent|remove:0 {ABCDE// in none} {ABCDE/X/ in other} 
+PROBE|Group|appendChild(X,0) toEnd|true|ABCDEXX// in parent|remove:0 {ABCDE// in none} {ABCDEX// in parent} 
+PROBE|Group|appendChild(X,0) toThird|true|ABCDEX//X in parent|remove:0 {ABCDE// in none} {ABCDE//X in third} 
+PROBE|ContentNode|insertChild(A,3) none|true|BCDAE/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} insert:3 
+PROBE|ContentNode|insertChild(A,3) toOther|true|BCDAE/XA/ in parent|remove:0 {BCDE/X/ in none} {BCDE/XA/ in other} insert:3 
+PROBE|ContentNode|insertChild(A,3) toEnd|true|BCDAEA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDEA/X/ in parent} insert:3 
+PROBE|ContentNode|insertChild(A,3) toStart|true|ABCADE/X/ in parent|remove:0 {BCDE/X/ in none} {ABCDE/X/ in parent} insert:3 
+PROBE|ContentNode|insertChild(A,3) remove|true|BCDAE/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} insert:3 
+PROBE|ContentNode|insertChild(A,3) removeE|true|BCDA/X/ in parent|remove:0 {BCDE/X/ in none} {BCD/X/ in none} add:3 
+PROBE|ContentNode|insertChild(A,0) none|true|ABCDE/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} insert:0 
+PROBE|ContentNode|insertChild(A,0) toOther|true|ABCDE/XA/ in parent|remove:0 {BCDE/X/ in none} {BCDE/XA/ in other} insert:0 
+PROBE|ContentNode|insertChild(A,0) toEnd|true|ABCDEA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDEA/X/ in parent} insert:0 
+PROBE|ContentNode|insertChild(A,0) toStart|true|AABCDE/X/ in parent|remove:0 {BCDE/X/ in none} {ABCDE/X/ in parent} insert:0 
+PROBE|ContentNode|insertChild(A,0) remove|true|ABCDE/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} insert:0 
+PROBE|ContentNode|insertChild(A,0) removeE|true|ABCD/X/ in parent|remove:0 {BCDE/X/ in none} {BCD/X/ in none} insert:0 
+PROBE|ContentNode|insertChild(A,-1) none|true|BCDEA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} add:4 
+PROBE|ContentNode|insertChild(A,-1) toOther|true|BCDEA/XA/ in parent|remove:0 {BCDE/X/ in none} {BCDE/XA/ in other} add:4 
+PROBE|ContentNode|insertChild(A,-1) toEnd|true|BCDEAA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDEA/X/ in parent} add:5 
+PROBE|ContentNode|insertChild(A,-1) toStart|true|ABCDEA/X/ in parent|remove:0 {BCDE/X/ in none} {ABCDE/X/ in parent} add:5 
+PROBE|ContentNode|insertChild(A,-1) remove|true|BCDEA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} add:4 
+PROBE|ContentNode|insertChild(A,-1) removeE|true|BCDA/X/ in parent|remove:0 {BCDE/X/ in none} {BCD/X/ in none} add:3 
+PROBE|ContentNode|replaceChild(A,2) none|true|BCAE/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} set:2 
+PROBE|ContentNode|replaceChild(A,2) toOther|true|BCAE/XA/ in parent|remove:0 {BCDE/X/ in none} {BCDE/XA/ in other} set:2 
+PROBE|ContentNode|replaceChild(A,2) toEnd|true|BCAEA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDEA/X/ in parent} set:2 
+PROBE|ContentNode|replaceChild(A,2) toStart|true|ABADE/X/ in parent|remove:0 {BCDE/X/ in none} {ABCDE/X/ in parent} set:2 
+PROBE|ContentNode|replaceChild(A,2) remove|true|BCAE/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} set:2 
+PROBE|ContentNode|replaceChild(A,2) removeE|true|BCA/X/ in parent|remove:0 {BCDE/X/ in none} {BCD/X/ in none} set:2 
+PROBE|ContentNode|replaceChild(A,4) none|true|BCDEA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} set:4 
+PROBE|ContentNode|replaceChild(A,4) toOther|true|BCDEA/XA/ in parent|remove:0 {BCDE/X/ in none} {BCDE/XA/ in other} set:4 
+PROBE|ContentNode|replaceChild(A,4) toEnd|true|BCDEA/X/ in none|remove:0 {BCDE/X/ in none} {BCDEA/X/ in parent} set:4 
+PROBE|ContentNode|replaceChild(A,4) toStart|true|ABCDA/X/ in parent|remove:0 {BCDE/X/ in none} {ABCDE/X/ in parent} set:4 
+PROBE|ContentNode|replaceChild(A,4) remove|true|BCDEA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} set:4 
+PROBE|ContentNode|replaceChild(A,4) removeE|true|BCDA/X/ in parent|remove:0 {BCDE/X/ in none} {BCD/X/ in none} set:4 
+PROBE|ContentNode|appendChild(A,0) none|true|BCDEA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} add:4 
+PROBE|ContentNode|appendChild(A,0) toOther|true|BCDEA/XA/ in parent|remove:0 {BCDE/X/ in none} {BCDE/XA/ in other} add:4 
+PROBE|ContentNode|appendChild(A,0) toEnd|true|BCDEAA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDEA/X/ in parent} add:5 
+PROBE|ContentNode|appendChild(A,0) toStart|true|ABCDEA/X/ in parent|remove:0 {BCDE/X/ in none} {ABCDE/X/ in parent} add:5 
+PROBE|ContentNode|appendChild(A,0) remove|true|BCDEA/X/ in parent|remove:0 {BCDE/X/ in none} {BCDE/X/ in none} add:4 
+PROBE|ContentNode|appendChild(A,0) removeE|true|BCDA/X/ in parent|remove:0 {BCDE/X/ in none} {BCD/X/ in none} add:3 
+PROBE|ContentNode|insertChild(X,2) none|true|ABXCDE// in parent|remove:0 {ABCDE// in none} {ABCDE// in none} 
+PROBE|ContentNode|insertChild(X,2) toOther|true|ABXCDE/X/ in parent|remove:0 {ABCDE// in none} {ABCDE/X/ in other} 
+PROBE|ContentNode|insertChild(X,2) toEnd|true|ABXCDEX// in parent|remove:0 {ABCDE// in none} {ABCDEX// in parent} 
+PROBE|ContentNode|insertChild(X,2) toThird|true|ABXCDE//X in parent|remove:0 {ABCDE// in none} {ABCDE//X in third} 
+PROBE|ContentNode|replaceChild(X,2) none|true|ABXDE// in parent|remove:0 {ABCDE// in none} {ABCDE// in none} 
+PROBE|ContentNode|replaceChild(X,2) toOther|true|ABXDE/X/ in parent|remove:0 {ABCDE// in none} {ABCDE/X/ in other} 
+PROBE|ContentNode|replaceChild(X,2) toEnd|true|ABXDEX// in parent|remove:0 {ABCDE// in none} {ABCDEX// in parent} 
+PROBE|ContentNode|replaceChild(X,2) toThird|true|ABXDE//X in parent|remove:0 {ABCDE// in none} {ABCDE//X in third} 
+PROBE|ContentNode|appendChild(X,0) none|true|ABCDEX// in parent|remove:0 {ABCDE// in none} {ABCDE// in none} 
+PROBE|ContentNode|appendChild(X,0) toOther|true|ABCDEX/X/ in parent|remove:0 {ABCDE// in none} {ABCDE/X/ in other} 
+PROBE|ContentNode|appendChild(X,0) toEnd|true|ABCDEXX// in parent|remove:0 {ABCDE// in none} {ABCDEX// in parent} 
+PROBE|ContentNode|appendChild(X,0) toThird|true|ABCDEX//X in parent|remove:0 {ABCDE// in none} {ABCDE//X in third} 
+PROBE|focus|insertChild(A,3)|BCDAE|true -> false parentInChain=false
+PROBE|focus|insertChild(A,0)|ABCDE|true -> false parentInChain=false
+PROBE|focus|replaceChild(A,2)|BCAE|true -> false parentInChain=false
+PROBE|focus|replaceChild(A,0)|ACDE|true -> false parentInChain=false
+PROBE|focus|appendChild(A,0)|BCDEA|true -> false parentInChain=false
+PROBE|focus|appendChild(E,0)|ABCDE|true -> false parentInChain=false
+PROBE|PanelSet AB|replaceChild(A,0)|true|AB attached=AB numPanels=2|
+PROBE|PanelSet AB|replaceChild(A,1)|true|AA attached=A numPanels=2|set:3-3 
+PROBE|PanelSet AB|replaceChild(B,0)|true|AB attached=AB numPanels=2|
+PROBE|PanelSet AB|replaceChild(B,1)|true|AB attached=AB numPanels=2|
+PROBE|PanelSet AB|replaceChild(X,0)|true|AB attached=AB numPanels=2|
+PROBE|PanelSet AB|replaceChild(X,1)|true|AX attached=AX numPanels=2|set:3-3 
+PROBE|PanelSet ABC|replaceChild(A,0)|true|ABC attached=ABC numPanels=3|
+PROBE|PanelSet ABC|replaceChild(A,1)|true|ABC attached=ABC numPanels=3|
+PROBE|PanelSet ABC|replaceChild(A,2)|true|ABA attached=AB numPanels=3|set:4-4 
+PROBE|PanelSet ABC|replaceChild(B,0)|true|ABC attached=ABC numPanels=3|
+PROBE|PanelSet ABC|replaceChild(B,1)|true|ABC attached=ABC numPanels=3|
+PROBE|PanelSet ABC|replaceChild(B,2)|true|ABB attached=AB numPanels=3|set:4-4 
+PROBE|PanelSet ABC|replaceChild(C,0)|true|ABC attached=ABC numPanels=3|
+PROBE|PanelSet ABC|replaceChild(C,1)|true|ABC attached=ABC numPanels=3|
+PROBE|PanelSet ABC|replaceChild(C,2)|true|ABC attached=ABC numPanels=3|
+PROBE|PanelSet ABC|replaceChild(X,0)|true|ABC attached=ABC numPanels=3|
+PROBE|PanelSet ABC|replaceChild(X,1)|true|ABC attached=ABC numPanels=3|
+PROBE|PanelSet ABC|replaceChild(X,2)|true|ABX attached=ABX numPanels=3|set:4-4 
+PROBE|PanelSet ABCD|replaceChild(A,0)|true|ABCD attached=ABCD numPanels=4|
+PROBE|PanelSet ABCD|replaceChild(A,1)|true|ABCD attached=ABCD numPanels=4|
+PROBE|PanelSet ABCD|replaceChild(A,2)|true|ABCD attached=ABCD numPanels=4|
+PROBE|PanelSet ABCD|replaceChild(A,3)|true|ABCD attached=ABCD numPanels=4|
+PROBE|PanelSet ABCD|replaceChild(B,0)|true|ABCD attached=ABCD numPanels=4|
+PROBE|PanelSet ABCD|replaceChild(B,1)|true|ABCD attached=ABCD numPanels=4|
+PROBE|PanelSet ABCD|replaceChild(B,2)|true|ABCD attached=ABCD numPanels=4|
+PROBE|PanelSet ABCD|replaceChild(B,3)|true|ABCB attached=ABC numPanels=4|set:5-5 
+PROBE|PanelSet ABCD|replaceChild(C,0)|true|ABCD attached=ABCD numPanels=4|
+PROBE|PanelSet ABCD|replaceChild(C,1)|true|ABCD attached=ABCD numPanels=4|
+PROBE|PanelSet ABCD|replaceChild(C,2)|true|ABCD attached=ABCD numPanels=4|
+PROBE|PanelSet ABCD|replaceChild(C,3)|true|ABCC attached=ABC numPanels=4|set:5-5 
+PROBE|PanelSet ABCD|replaceChild(D,0)|true|ABCD attached=ABCD numPanels=4|
+PROBE|PanelSet ABCD|replaceChild(D,1)|true|ABCD attached=ABCD numPanels=4|
+PROBE|PanelSet ABCD|replaceChild(D,2)|true|ABCD attached=ABCD numPanels=4|
+PROBE|PanelSet ABCD|replaceChild(D,3)|true|ABCD attached=ABCD numPanels=4|
+PROBE|PanelSet ABCD|replaceChild(X,0)|true|ABCD attached=ABCD numPanels=4|
+PROBE|PanelSet ABCD|replaceChild(X,1)|true|ABCD attached=ABCD numPanels=4|
+PROBE|PanelSet ABCD|replaceChild(X,2)|true|ABCD attached=ABCD numPanels=4|
+PROBE|PanelSet ABCD|replaceChild(X,3)|true|ABCX attached=ABCX numPanels=4|set:5-5 
+PROBE|PanelSet AB|replaceChild(A,0)|later|AB attached=AB numPanels=2
+PROBE|PanelSet AB|replaceChild(A,1)|later|AA attached=A numPanels=2
+PROBE|PanelSet AB|replaceChild(B,0)|later|AB attached=AB numPanels=2
+PROBE|PanelSet AB|replaceChild(B,1)|later|AB attached=AB numPanels=2
+PROBE|PanelSet AB|replaceChild(X,0)|later|AB attached=AB numPanels=2
+PROBE|PanelSet AB|replaceChild(X,1)|later|AX attached=AX numPanels=2
+PROBE|PanelSet ABC|replaceChild(A,0)|later|ABC attached=ABC numPanels=3
+PROBE|PanelSet ABC|replaceChild(A,1)|later|ABC attached=ABC numPanels=3
+PROBE|PanelSet ABC|replaceChild(A,2)|later|ABA attached=AB numPanels=3
+PROBE|PanelSet ABC|replaceChild(B,0)|later|ABC attached=ABC numPanels=3
+PROBE|PanelSet ABC|replaceChild(B,1)|later|ABC attached=ABC numPanels=3
+PROBE|PanelSet ABC|replaceChild(B,2)|later|ABB attached=AB numPanels=3
+PROBE|PanelSet ABC|replaceChild(C,0)|later|ABC attached=ABC numPanels=3
+PROBE|PanelSet ABC|replaceChild(C,1)|later|ABC attached=ABC numPanels=3
+PROBE|PanelSet ABC|replaceChild(C,2)|later|ABC attached=ABC numPanels=3
+PROBE|PanelSet ABC|replaceChild(X,0)|later|ABC attached=ABC numPanels=3
+PROBE|PanelSet ABC|replaceChild(X,1)|later|ABC attached=ABC numPanels=3
+PROBE|PanelSet ABC|replaceChild(X,2)|later|ABX attached=ABX numPanels=3
+PROBE|PanelSet ABCD|replaceChild(A,0)|later|ABCD attached=ABCD numPanels=4
+PROBE|PanelSet ABCD|replaceChild(A,1)|later|ABCD attached=ABCD numPanels=4
+PROBE|PanelSet ABCD|replaceChild(A,2)|later|ABCD attached=ABCD numPanels=4
+PROBE|PanelSet ABCD|replaceChild(A,3)|later|ABCD attached=ABCD numPanels=4
+PROBE|PanelSet ABCD|replaceChild(B,0)|later|ABCD attached=ABCD numPanels=4
+PROBE|PanelSet ABCD|replaceChild(B,1)|later|ABCD attached=ABCD numPanels=4
+PROBE|PanelSet ABCD|replaceChild(B,2)|later|ABCD attached=ABCD numPanels=4
+PROBE|PanelSet ABCD|replaceChild(B,3)|later|ABCB attached=ABC numPanels=4
+PROBE|PanelSet ABCD|replaceChild(C,0)|later|ABCD attached=ABCD numPanels=4
+PROBE|PanelSet ABCD|replaceChild(C,1)|later|ABCD attached=ABCD numPanels=4
+PROBE|PanelSet ABCD|replaceChild(C,2)|later|ABCD attached=ABCD numPanels=4
+PROBE|PanelSet ABCD|replaceChild(C,3)|later|ABCC attached=ABC numPanels=4
+PROBE|PanelSet ABCD|replaceChild(D,0)|later|ABCD attached=ABCD numPanels=4
+PROBE|PanelSet ABCD|replaceChild(D,1)|later|ABCD attached=ABCD numPanels=4
+PROBE|PanelSet ABCD|replaceChild(D,2)|later|ABCD attached=ABCD numPanels=4
+PROBE|PanelSet ABCD|replaceChild(D,3)|later|ABCD attached=ABCD numPanels=4
+PROBE|PanelSet ABCD|replaceChild(X,0)|later|ABCD attached=ABCD numPanels=4
+PROBE|PanelSet ABCD|replaceChild(X,1)|later|ABCD attached=ABCD numPanels=4
+PROBE|PanelSet ABCD|replaceChild(X,2)|later|ABCD attached=ABCD numPanels=4
+PROBE|PanelSet ABCD|replaceChild(X,3)|later|ABCX attached=ABCX numPanels=4
+PROBE|PanelSet focused on A|replaceChild(X,0)|true|ABC attached=ABC numPanels=3 focused=true leftPanelIndex=1|
+PROBE|PanelSet focused on A|replaceChild(X,1)|true|ABC attached=ABC numPanels=3 focused=true leftPanelIndex=1|
+PROBE|PanelSet focused on A|replaceChild(X,2)|true|ABX attached=ABX numPanels=3 focused=true leftPanelIndex=1|set:4-4 
+PROBE|done

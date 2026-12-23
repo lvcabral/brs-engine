@@ -1263,7 +1263,9 @@ PanelSet specifics (all device-measured, see `test/simulator/probes/panelset-sli
 -   a 40 px HD gap;
 -   `isGoingBack` is a pulse;
 -   a full-screen panel counts twice in `numPanels`;
--   `replaceChild` indexes panels, not children (the arrow Posters are children 0–1).
+-   `replaceChild` indexes panels, not children (the arrow Posters are children 0–1), and replaces only the
+    last one: at any other index it returns `true` and changes nothing. A panel already in the set isn't taken
+    out, so it is listed twice (`move-child-probe`, `PanelSetReplaceChild.test.js`).
 
 List and grid focus motion (`LabelList`, `MarkupList`, `MarkupGrid`, `PosterGrid`, via
 `ArrayGrid.focusMotionEnabled()`; device-measured, see the `list-focus-motion-probe` and
@@ -2130,6 +2132,13 @@ nothing under the scene holds the focus; otherwise the detached focus stays in i
 (see "Disconnected trees" below). The drop is deliberately not in
 `removeParent`: Scene's `dialog = invalid` calls that too, and dialog focus is unmodeled. Regression:
 `FocusOnRemoval.test.js`.
+
+**Moving a child within its parent is a full removal first** (DEVICE-MEASURED, OS 16.1,
+`test/simulator/probes/move-child-probe`): `insertChild`, `replaceChild` and `appendChild` take it out, with
+the `remove` change, no parent and the focus lost, even if it was already at that index. The target index then
+counts the children left. The call doesn't look again after the `remove` observers: a child one of them attached
+elsewhere is still placed, its parent is the node of the call, and the other place keeps listing it. Regression:
+`Reparent.test.js`.
 
 **A `ButtonGroup` rebuilds its children when `buttons` changes** (same probe): a different array removes
 every child, custom ones included, through `removeChildrenAtIndex` (one `remove(0, n-1)` change, the
