@@ -1,6 +1,8 @@
 // Exercises `src/api/control.ts` directly (not a compiled bundle): the mouse capture lives on the
 // browser main thread, so a minimal `document` stands in for the page. Events are read back with the
 // worker-side key buffer reader.
+import { newSharedArray } from "../testUtils/sharedArray";
+
 vi.mock("../../src/api/package", () => ({ deviceData: { remoteControls: [] } }));
 vi.mock("esm-gamecontroller.js", () => ({ default: { on() {}, getGamepads: () => ({}) } }));
 
@@ -37,7 +39,7 @@ const { DataType, DataBufferIndex, DataBufferSize, MouseAxis, MouseBufferIndex, 
     await import("../../src/core/common.ts");
 const { BrsDevice } = await import("../../src/core/device/BrsDevice.ts");
 
-const sharedArray = new Int32Array(new SharedArrayBuffer((DataBufferIndex + DataBufferSize) * 4));
+const sharedArray = newSharedArray(DataBufferIndex + DataBufferSize);
 const captureEvents = [];
 
 const keyDown = (code, key = code) => fire("keydown", { code, key });
@@ -84,8 +86,7 @@ describe("mouse capture", () => {
 
     afterEach(() => {
         setPointerLock(null);
-        control.enableSendKeys(false);
-        control.clearHeldKeys();
+        control.resetControls();
         vi.advanceTimersByTime(1000);
         vi.useRealTimers();
     });
@@ -176,8 +177,7 @@ describe("mouse capture", () => {
     test("doesn't send the keys held when an app ends to the next one", () => {
         keyDown("Escape");
         expect(readKeys()).toEqual(["WD:0 0 down"]);
-        control.enableSendKeys(false);
-        control.clearHeldKeys();
+        control.resetControls();
         control.enableSendKeys(true);
         setPointerLock(canvas);
         setPointerLock(null);

@@ -845,16 +845,16 @@ export const MaxControllers = 4;
 export const AnalogAxesPerController = 6; // LeftX, LeftY, RightX, RightY, LeftTrigger, RightTrigger
 export const AnalogBufferIndex = DataType.RID + KeyBufferSize * KeyArraySpots;
 export const AnalogBufferSize = MaxControllers * AnalogAxesPerController;
+export const AxisFixedPoint = 1000; // Scale of the fixed-point ints in the analog and mouse buffers
 
 // Mouse Movement State - fixed block right after the analog buffer. Each slot accumulates the
-// relative mouse motion (fixed-point *MouseFixedPoint ints, summed with `Atomics.add` by the
+// relative mouse motion (fixed-point *AxisFixedPoint ints, summed with `Atomics.add` by the
 // main thread while the pointer is captured) until BrightScript reads it, which swaps it back
 // to 0 (`Atomics.exchange`), so no motion is lost between reads. Only populated when the
 // `mouse_controls` manifest flag is enabled - see `roRemoteInfo.GetMouseMovement()`.
 export const MouseBufferIndex = AnalogBufferIndex + AnalogBufferSize;
 export const MouseBufferSize = 4; // X, Y, Wheel, Captured
 export const MouseCapturedIndex = MouseBufferIndex + 3; // 1 while the display has captured the mouse
-export const MouseFixedPoint = 1000;
 
 // Index where the data buffer starts and the size of the data buffer.
 // Derived from the mouse buffer so the data buffer always begins right after it, no matter how

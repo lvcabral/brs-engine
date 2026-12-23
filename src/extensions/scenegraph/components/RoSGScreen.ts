@@ -288,12 +288,12 @@ export class RoSGScreen extends BrsComponent implements BrsValue, BrsDraw2D, Dis
         if (!nextKey || !(sgRoot?.scene instanceof Scene)) {
             return BrsInvalid.Instance;
         }
-        this.isDirty = true;
         const keyCode = nextKey.key - nextKey.mod;
         if (keyCode > 0x10ffff) {
             // Not a remote key or a character (e.g. a brs-engine mouse button): no onKeyEvent
             return BrsInvalid.Instance;
         }
+        this.isDirty = true;
         let key: BrsString;
         if (keyCode < 32) {
             key = new BrsString(rokuKeys.get(keyCode) ?? "");

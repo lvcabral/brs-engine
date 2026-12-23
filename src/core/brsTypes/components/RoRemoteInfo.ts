@@ -1,7 +1,6 @@
 import { BrsValue, ValueKind, BrsString, BrsBoolean } from "../BrsType";
 import { BrsComponent } from "./BrsComponent";
-import { BrsType, Float, Int32 } from "..";
-import { RoAssociativeArray } from "./RoAssociativeArray";
+import { BrsType, Float, Int32, toAssociativeArray } from "..";
 import { Callable, StdlibArgument } from "../Callable";
 import { Interpreter } from "../../interpreter";
 import { RemoteControl } from "../../common";
@@ -84,12 +83,7 @@ export class RoRemoteInfo extends BrsComponent implements BrsValue {
         },
         impl: (_: Interpreter) => {
             const { x, y, wheel, captured } = BrsDevice.getMouseMovement();
-            return new RoAssociativeArray([
-                { name: new BrsString("x"), value: new Float(x) },
-                { name: new BrsString("y"), value: new Float(y) },
-                { name: new BrsString("wheel"), value: new Float(wheel) },
-                { name: new BrsString("captured"), value: BrsBoolean.from(captured) },
-            ]);
+            return toAssociativeArray({ x: new Float(x), y: new Float(y), wheel: new Float(wheel), captured });
         },
     });
 }

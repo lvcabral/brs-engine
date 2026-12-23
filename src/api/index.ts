@@ -98,7 +98,7 @@ import {
     subscribeVideo,
     switchVideoState,
 } from "./video";
-import { subscribeControl, initControlModule, enableSendKeys, clearHeldKeys, sendKey } from "./control";
+import { subscribeControl, initControlModule, enableSendKeys, resetControls, sendKey } from "./control";
 import { handleTaskData, handleThreadUpdate, initTaskModule, resetTasks, subscribeTask } from "./task";
 import { handleBridgeCommand, disposeBridgesForRealm } from "./bridgeHost";
 import SharedObject from "../core/SharedObject";
@@ -514,8 +514,7 @@ export function terminate(reason: AppExitReason = AppExitReason.Unknown) {
     }
     resetWorker();
     resetCurrentApp();
-    enableSendKeys(false);
-    clearHeldKeys();
+    resetControls();
     notifyAll("closed", reason);
 }
 

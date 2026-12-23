@@ -34,7 +34,7 @@ import {
     MouseAxis,
     MouseBufferIndex,
     MouseCapturedIndex,
-    MouseFixedPoint,
+    AxisFixedPoint,
 } from "../common";
 import { collectGraphicsData } from "./Graphics";
 import SharedObject from "../SharedObject";
@@ -806,7 +806,7 @@ export class BrsDevice {
             return undefined;
         }
         const raw = Atomics.load(this.sharedArray, base + axis);
-        return raw === -1 ? undefined : raw / 1000;
+        return raw === -1 ? undefined : raw / AxisFixedPoint;
     }
 
     /**
@@ -824,7 +824,7 @@ export class BrsDevice {
         const read = (axis: MouseAxis) => {
             const raw = Atomics.exchange(this.sharedArray, MouseBufferIndex + axis, 0);
             // -1 is the shared array's "never written" sentinel (a host without mouse capture)
-            return raw === -1 ? 0 : raw / MouseFixedPoint;
+            return raw === -1 ? 0 : raw / AxisFixedPoint;
         };
         const captured = Atomics.load(this.sharedArray, MouseCapturedIndex) === 1;
         return { x: read(MouseAxis.X), y: read(MouseAxis.Y), wheel: read(MouseAxis.Wheel), captured };

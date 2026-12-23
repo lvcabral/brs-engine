@@ -12,20 +12,14 @@ const {
     MouseBufferIndex,
     MouseBufferSize,
     MouseCapturedIndex,
-    MouseFixedPoint,
+    AxisFixedPoint,
     MouseButtonCodes,
 } = brs;
-
-function newSharedArray() {
-    const length = DataBufferIndex + DataBufferSize;
-    const array = new Int32Array(new SharedArrayBuffer(length * Int32Array.BYTES_PER_ELEMENT));
-    array.fill(-1);
-    return array;
-}
+const { newSharedArray } = require("../testUtils/sharedArray");
 
 /** Sums motion into a mouse slot the way the API thread does (src/api/control.ts). */
 function addMotion(array, axis, value) {
-    Atomics.add(array, MouseBufferIndex + axis, Math.round(value * MouseFixedPoint));
+    Atomics.add(array, MouseBufferIndex + axis, Math.round(value * AxisFixedPoint));
 }
 
 function getMouseMovement(interpreter) {
@@ -41,7 +35,7 @@ describe("mouse controls (brs-engine extension)", () => {
 
     beforeEach(() => {
         interpreter = new Interpreter();
-        sharedArray = newSharedArray();
+        sharedArray = newSharedArray(DataBufferIndex + DataBufferSize);
         BrsDevice.setSharedArray(sharedArray);
         BrsDevice.resetKeysBuffer();
         BrsDevice.singleKeyEvents = true;
