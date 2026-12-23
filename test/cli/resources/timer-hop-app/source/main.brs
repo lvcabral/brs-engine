@@ -7,6 +7,7 @@ sub Main()
     screen.show()
     for i = 0 to 200
         msg = wait(20, port)
+        if scene.done then exit for
     end for
     print "=== Timer Hop Repro Complete ==="
 end sub

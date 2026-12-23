@@ -84,6 +84,7 @@ describe("createPayloadFromFileMap API", () => {
             major_version=1
             minor_version=0
             build_version=1
+            splash_min_time=0
         `;
         fileMap.set("manifest", new Blob([manifest], { type: "text/plain" }));
 
@@ -263,6 +264,7 @@ describe("createPayloadFromFileMap API", () => {
             title=Mixed Folder Test
             major_version=1
             minor_version=0
+            splash_min_time=0
         `;
         fileMap.set("manifest", new Blob([manifest], { type: "text/plain" }));
 
@@ -382,6 +384,7 @@ end function
 title=Component Test App
 major_version=1
 minor_version=0
+splash_min_time=0
         `;
         fileMap.set("manifest", new Blob([manifest], { type: "text/plain" }));
 

@@ -1,2 +1,3 @@
 name=A manifest test
 bs_const=lorem=false;another=false
+splash_min_time=0

@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <component name="MainScene" extends="Scene">
+    <interface>
+        <field id="done" type="boolean" value="false" />
+    </interface>
     <script type="text/brightscript"><![CDATA[
     ' Mirrors rokucommunity/promises' "essentially next tick" resolution pattern: each hop chains a
     ' near-zero-duration Timer off the previous one's "fire" observer. If Timer polling is coupled to
@@ -33,6 +36,7 @@
 
     sub onHop2()
         print "total elapsed="; m.ts.totalMilliseconds()
+        m.top.done = true
     end sub
     ]]></script>
 </component>
