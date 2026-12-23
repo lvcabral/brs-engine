@@ -2714,16 +2714,15 @@ export class ArrayGrid extends Group implements UITransition {
     }
 
     /**
-     * How many `itemWidth` items, `spacing` apart, fit in `width` (the screen's when unset): only whole
-     * ones, at least one, or with `partial` also the one cut off at the edge.
+     * How many whole `itemWidth` items, `spacing` apart, fit in `width` (the screen's when unset), at
+     * least one.
      */
-    protected itemsInWidth(width: number, itemWidth: number, spacing: number, partial: boolean = false): number {
+    protected itemsInWidth(width: number, itemWidth: number, spacing: number): number {
         const available = width > 0 ? width : this.sceneRect.width;
         if (itemWidth <= 0 || available <= 0) {
             return 1;
         }
-        const count = (available + spacing) / (itemWidth + spacing);
-        return partial ? Math.ceil(count) : Math.max(1, Math.floor(count));
+        return Math.max(1, Math.floor((available + spacing) / (itemWidth + spacing)));
     }
 
     /**

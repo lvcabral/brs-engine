@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="RowItem" extends="Group">
+    <interface>
+        <field id="width" type="float" onChange="onSize" />
+        <field id="height" type="float" onChange="onSize" />
+        <field id="itemContent" type="node" onChange="onContent" />
+    </interface>
+    <children>
+        <Rectangle id="fill" translation="[-20,-20]" color="0x3060C0FF" />
+    </children>
+    <script type="text/brightscript">
+    <![CDATA[
+    sub onContent()
+        if m.top.itemContent.title = "R" then m.top.findNode("fill").color = "0xC03030FF" else m.top.findNode("fill").color = "0x3060C0FF"
+    end sub
+    sub onSize()
+        fill = m.top.findNode("fill")
+        fill.width = m.top.width
+        fill.height = m.top.height + 20
+    end sub
+    ]]>
+    </script>
+</component>

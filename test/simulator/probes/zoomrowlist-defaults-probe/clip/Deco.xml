@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="Deco" extends="Group">
+    <interface>
+        <field id="height" type="float" />
+        <field id="rowContent" type="node" />
+    </interface>
+    <children>
+        <Rectangle translation="[170,-60]" width="20" height="100" color="0xC02020FF" />
+    </children>
+</component>

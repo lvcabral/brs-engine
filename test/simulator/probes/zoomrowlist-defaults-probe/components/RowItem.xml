@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="RowItem" extends="Group">
+    <interface>
+        <field id="width" type="float" onChange="onSize" />
+        <field id="height" type="float" onChange="onSize" />
+        <field id="index" type="integer" value="-1" />
+        <field id="rowIndex" type="integer" value="-1" />
+        <field id="itemContent" type="node" onChange="onContent" />
+    </interface>
+    <children>
+        <Rectangle id="fill" color="0x3060C0FF" />
+    </children>
+    <script type="text/brightscript">
+    <![CDATA[
+    sub onContent()
+        if m.registered = true or m.top.itemContent = invalid then return
+        m.registered = true
+        m.top.getScene().callFunc("register", { kind: "item", node: m.top })
+    end sub
+
+    sub onSize()
+        fill = m.top.findNode("fill")
+        fill.width = m.top.width
+        fill.height = m.top.height
+    end sub
+    ]]>
+    </script>
+</component>
