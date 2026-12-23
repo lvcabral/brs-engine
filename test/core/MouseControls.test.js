@@ -137,5 +137,18 @@ describe("mouse controls (brs-engine extension)", () => {
             expect(event.getMethod("getkey").call(interpreter).getValue()).toBe(0);
             expect(event.getMethod("ispress").call(interpreter).toBoolean()).toBe(true);
         });
+
+        test("GetChar() is 0 on press and release, so apps don't read them as typed characters", () => {
+            const getChar = (key, mod) =>
+                new RoUniversalControlEvent({ remote: "MS:1", key: key + mod, mod })
+                    .getMethod("getchar")
+                    .call(interpreter)
+                    .getValue();
+            for (const code of MouseButtonCodes.values()) {
+                expect(getChar(code, 0)).toBe(0);
+                expect(getChar(code, 100)).toBe(0);
+            }
+            expect(getChar(0x10ffff, 0)).toBe(0x10ffff); // the last character
+        });
     });
 });
