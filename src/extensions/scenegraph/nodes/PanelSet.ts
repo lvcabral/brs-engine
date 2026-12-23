@@ -293,31 +293,34 @@ export class PanelSet extends Group implements UITransition {
 
     /**
      * `replaceChild` on a PanelSet addresses PANELS: DEVICE-MEASURED, `replaceChild(panel, 1)` replaces
-     * the second panel even though child index 1 is the PanelSet's internal right-arrow Poster.
+     * the second panel even though child index 1 is the PanelSet's internal right-arrow Poster. Only the
+     * last panel can be replaced: with any other index it returns true and changes nothing.
      */
     replaceChildAtIndex(newChild: Node, index: number): boolean {
         if (newChild instanceof Panel && index >= 0 && index < this.panels.length) {
-            return this.replacePanel(this.panels[index], newChild);
+            return index < this.panels.length - 1 || this.replacePanel(this.panels[index], newChild);
         }
         return super.replaceChildAtIndex(newChild, index);
     }
 
     /**
      * Swaps a panel in place: the new panel takes the old one's slot — and, mid-slide, its motion —
-     * without sliding (DEVICE-MEASURED), and inherits its focus.
+     * without sliding (DEVICE-MEASURED), and inherits its focus. A panel already in the set isn't taken out,
+     * so it is listed twice, as on a device.
      */
     private replacePanel(oldPanel: Panel, newPanel: Panel): boolean {
         const childIndex = this.children.indexOf(oldPanel);
         if (childIndex < 0 || oldPanel === newPanel) {
             return childIndex >= 0;
         }
-        const hadFocus = oldPanel.isFocusWithin(sgRoot.focused);
-        // The index counts the children left once a panel already in the set is taken out.
-        const movedFrom = this.children.indexOf(newPanel);
-        const target = movedFrom >= 0 && movedFrom < childIndex ? childIndex - 1 : childIndex;
-        if (!super.replaceChildAtIndex(newPanel, target)) {
+        if (newPanel.isSelfOrAncestorOf(this)) {
             return false;
         }
+        const hadFocus = oldPanel.isFocusWithin(sgRoot.focused);
+        if (newPanel.getNodeParent() !== this) {
+            this.detachFromCurrentParent(newPanel);
+        }
+        this.setChildAt(newPanel, childIndex);
         const panelIndex = this.panels.indexOf(oldPanel);
         if (panelIndex >= 0) {
             this.panels[panelIndex] = newPanel;

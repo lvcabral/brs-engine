@@ -178,47 +178,26 @@ export class ContentNode extends Node {
 
     /** @override */
     appendChildToParent(child: BrsType): boolean {
-        let success = false;
-        let added = false;
-        let appendedIndex: number | null = null;
         if (child instanceof Node && child.isSelfOrAncestorOf(this)) {
             return false;
         }
+        if (!(child instanceof Node || child instanceof BrsInvalid)) {
+            return false;
+        }
         if (child instanceof ContentNode) {
-            success = true;
-            const existingIndex = this.children.indexOf(child);
-            if (existingIndex >= 0) {
-                // Re-appending an existing child MOVES it to the end (device behavior): apps
-                // reorder list content this way — e.g. append a new entry, then re-append an
-                // existing one so it becomes the last option.
-                if (existingIndex !== this.children.length - 1) {
-                    this.children.splice(existingIndex, 1);
-                    this.recordChildChange("remove", existingIndex, existingIndex);
-                    appendedIndex = this.children.length;
-                    this.children.push(child);
-                    added = true;
-                }
-            } else {
-                this.detachFromCurrentParent(child);
-                appendedIndex = this.children.length;
-                this.children.push(child);
-                child.setNodeParent(this);
-                added = true;
-            }
-        } else if (child instanceof Node || child instanceof BrsInvalid) {
-            success = true;
-            appendedIndex = this.children.length;
+            // Appending an existing child moves it to the end.
+            this.detachFromCurrentParent(child);
+            this.children.push(child);
+            child.setNodeParent(this);
+        } else {
             this.children.push(BrsInvalid.Instance);
-            added = true;
         }
-        this.changed ||= success;
-        if (added && appendedIndex !== null) {
-            this.makeDirty();
-            this.recordChildChange("add", appendedIndex);
-            // Propagate changes notification to parent fields
-            this.notifyParentFields();
-        }
-        return success;
+        this.changed = true;
+        this.makeDirty();
+        this.recordChildChange("add", this.children.length - 1);
+        // Propagate changes notification to parent fields
+        this.notifyParentFields();
+        return true;
     }
 
     /**

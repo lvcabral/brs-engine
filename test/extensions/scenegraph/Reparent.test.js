@@ -131,6 +131,59 @@ describe("attaching a node that already has a parent reparents it (single-parent
             expect(order()).toBe(expected);
             expect(nodes[id].getNodeParent()).toBe(parent);
         });
+
+        const moves = [
+            ["insertChild", (parent, child) => parent.insertChildAtIndex(child, 3), "BCDAE"],
+            ["replaceChild", (parent, child) => parent.replaceChildAtIndex(child, 2), "BCAE"],
+            ["appendChild", (parent, child) => parent.appendChildToParent(child), "BCDEA"],
+        ];
+
+        /** Runs `action` at each record written to `parent`'s change field. */
+        function onChange(parent, action) {
+            const record = parent.recordChildChange;
+            parent.recordChildChange = function (...args) {
+                record.apply(this, args);
+                action(...args);
+            };
+        }
+
+        test.each(moves)("%s has no parent while it is out of the list", (_name, move, expected) => {
+            const { parent, nodes, order } = family();
+            const log = [];
+            onChange(parent, (operation) => log.push([operation, nodes.A.getNodeParent() === parent]));
+            expect(move(parent, nodes.A)).toBe(true);
+            expect(order()).toBe(expected);
+            expect(log[0]).toEqual(["remove", false]);
+            expect(log).toHaveLength(2);
+            expect(log[1][1]).toBe(true);
+        });
+
+        test.each(moves)("%s wins over an observer that attaches the child elsewhere", (_name, move, expected) => {
+            const { parent, nodes, order } = family();
+            const other = type === "ContentNode" ? new ContentNode() : new Node([], type);
+            onChange(parent, (operation) => {
+                if (operation === "remove") {
+                    other.appendChildToParent(nodes.A);
+                }
+            });
+            expect(move(parent, nodes.A)).toBe(true);
+            expect(order()).toBe(expected);
+            expect(nodes.A.getNodeParent()).toBe(parent);
+            // As on the device, the observer's parent keeps listing it.
+            expect(other.getNodeChildren()).toEqual([nodes.A]);
+        });
+
+        test("appendChild of the last child removes and adds it", () => {
+            const { parent, nodes, order } = family();
+            const log = [];
+            onChange(parent, (operation, index) => log.push([operation, index]));
+            expect(parent.appendChildToParent(nodes.E)).toBe(true);
+            expect(order()).toBe("ABCDE");
+            expect(log).toEqual([
+                ["remove", 4],
+                ["add", 4],
+            ]);
+        });
     });
 
     test("ContentNode append detaches from the previous ContentNode parent", () => {

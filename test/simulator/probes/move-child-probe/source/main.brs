@@ -8,7 +8,7 @@ sub Main()
     print "PROBE|start"
     scene.observeField("finished", port)
     scene.run = true
-    wait(20000, port)
+    wait(40000, port)
     print "PROBE|done"
     wait(1000, port)
 end sub

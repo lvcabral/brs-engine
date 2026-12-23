@@ -2435,13 +2435,14 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
-     * Detaches a child from its current parent before attaching it elsewhere.
-     * Roku nodes have exactly one parent: appendChild/insertChild/replaceChild reparent implicitly.
+     * Detaches a child from its current parent before attaching it to this node. Moving it within this node
+     * works the same: it is removed first, losing the focus, and the target index counts the children left
+     * (DEVICE-MEASURED, move-child-probe).
      * @param child Child about to be attached to this node.
      */
     protected detachFromCurrentParent(child: Node) {
         const oldParent = child.getNodeParent();
-        if (oldParent instanceof RoSGNode && oldParent !== this) {
+        if (oldParent instanceof RoSGNode) {
             oldParent.removeChildByReference(child);
         }
     }
@@ -2476,18 +2477,6 @@ export class Node extends RoSGNode implements BrsValue {
      */
     appendChildToParent(child: BrsType): boolean {
         if (child instanceof Node && !child.isSelfOrAncestorOf(this)) {
-            const existingIndex = this.children.indexOf(child);
-            if (existingIndex >= 0) {
-                if (existingIndex === this.children.length - 1) {
-                    return true;
-                }
-                this.children.splice(existingIndex, 1);
-                this.recordChildChange("remove", existingIndex, existingIndex);
-                this.children.push(child);
-                this.makeDirty();
-                this.recordChildChange("add", this.children.length - 1);
-                return true;
-            }
             this.detachFromCurrentParent(child);
             const insertionIndex = this.children.length;
             this.children.push(child);
@@ -2510,17 +2499,25 @@ export class Node extends RoSGNode implements BrsValue {
         if (index < 0 || index >= this.children.length || newChild.isSelfOrAncestorOf(this)) {
             return false;
         }
-        this.takeOutChild(newChild);
+        this.detachFromCurrentParent(newChild);
+        this.setChildAt(newChild, index);
+        return true;
+    }
+
+    /**
+     * Puts a node in the place of the child at an index, without taking it out of where it was.
+     * @param newChild Node to place.
+     * @param index Index of the child it replaces, or one past the last to append it.
+     */
+    protected setChildAt(newChild: Node, index: number) {
         const oldChild = this.children[index];
         if (oldChild instanceof Node) {
             this.detachChild(oldChild);
         }
-        this.detachFromCurrentParent(newChild);
         newChild.setNodeParent(this);
         this.children.splice(index, 1, newChild);
         this.makeDirty();
         this.recordChildChange("set", index);
-        return true;
     }
 
     /**
@@ -2534,31 +2531,14 @@ export class Node extends RoSGNode implements BrsValue {
         if (!(child instanceof Node) || child.isSelfOrAncestorOf(this)) {
             return false;
         }
-        if (!this.takeOutChild(child)) {
-            this.detachFromCurrentParent(child);
-            child.setNodeParent(this);
-        }
+        this.detachFromCurrentParent(child);
+        child.setNodeParent(this);
         const childrenSize = this.children.length;
         const atEnd = index < 0 || index >= childrenSize;
         const position = atEnd ? childrenSize : index;
         this.children.splice(position, 0, child);
         this.makeDirty();
         this.recordChildChange(atEnd ? "add" : "insert", position);
-        return true;
-    }
-
-    /**
-     * Takes a node that is already a child out of the list, still parented, to place it again. The target
-     * index then counts the remaining children (DEVICE-MEASURED, move-child-probe).
-     * @returns Whether it was a child.
-     */
-    private takeOutChild(child: Node): boolean {
-        const existingIndex = this.children.indexOf(child);
-        if (existingIndex < 0) {
-            return false;
-        }
-        this.children.splice(existingIndex, 1);
-        this.recordChildChange("remove", existingIndex);
         return true;
     }
 
