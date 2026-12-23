@@ -228,9 +228,9 @@ exports[`parser indexing > multi-level > dotted 1`] = `
             "line": -9,
           },
         },
-        "text": "bar",
+        "text": "baz",
       },
-      "obj": Variable {
+      "obj": DottedGet {
         "name": {
           "isReserved": false,
           "kind": "Identifier",
@@ -245,8 +245,27 @@ exports[`parser indexing > multi-level > dotted 1`] = `
               "line": -9,
             },
           },
-          "text": "foo",
+          "text": "bar",
         },
+        "obj": Variable {
+          "name": {
+            "isReserved": false,
+            "kind": "Identifier",
+            "literal": undefined,
+            "location": {
+              "end": {
+                "column": -9,
+                "line": -9,
+              },
+              "start": {
+                "column": -9,
+                "line": -9,
+              },
+            },
+            "text": "foo",
+          },
+        },
+        "optional": false,
       },
       "optional": false,
     },
