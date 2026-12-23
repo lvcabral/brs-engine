@@ -55,8 +55,10 @@ Both nodes:
 - Without a `width`, `horizAlign` aligns the lines to the widest one.
 
 The engine matches these rules. A line is as tall as on a device, `ceil(ascent) + ceil(descent) + 1` (35 px for
-`SmallSystemFont` in FHD), so `engine-trace.txt` matches `device-trace.txt` in 357 of 364 heights. The others are
-`MultiStyleLabel` lines with a `LargeSystemFont` span, 1-2 px taller with the bundled font, and `wrapFitEnd`. Glyph widths
-differ from the device's by 1-3 px (321 of 364 widths match), which changes what fits in a few cases (`fitTrim`,
-`wrapFitEnd`, `cutSp445`). Two more differences remain: a device draws a box for a tab (`w0tab`), and breaks a
-`MultiStyleLabel` word that fits when the spaces after it don't (`blankCutNlBot`).
+`SmallSystemFont` in FHD), so `engine-trace.txt` matches `device-trace.txt` in 359 of 364 heights. The others are
+`MultiStyleLabel` lines with a `LargeSystemFont` span, 1-2 px taller with the bundled font. Text is laid out in whole
+pixels like on a device (see `text-metrics-probe`), and 326 of 364 widths match. The bundled font is a stand-in for the
+device's system font, which is wider: the 44-character `LONG` line of a `MultiStyleLabel` is 603 px on the device and 572 here (592 with
+fractional advances), so the four `*long` cases hold 124 of the 229 px of width error. Every x, y and
+`isTextEllipsized` matches, `fitTrim` and `wrapFitEnd` included. Two more differences remain: a device draws a box for a
+tab (`w0tab`), and breaks a `MultiStyleLabel` word that fits when the spaces after it don't (`blankCutNlBot`).

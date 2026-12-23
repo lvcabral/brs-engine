@@ -587,7 +587,7 @@ describe("Label layout", () => {
         test("cuts the last line of wrapped text at a word boundary", () => {
             const fields = { width: width("One two three"), wrap: true };
             expect(layout("One two three four", fields).texts).toEqual(["One two three", "four"]);
-            expect(layout("One two three four", { ...fields, maxLines: 1 }).texts).toEqual(["One two thr..."]);
+            expect(layout("One two three four", { ...fields, maxLines: 1 }).texts).toEqual(["One two thre..."]);
             const onBoundary = cut("One two three four", { ...fields, maxLines: 1 });
             expect(onBoundary).toMatchObject({ texts: ["One two ..."], ellipsized: true });
             // The end of a wrapped line is a boundary too: the whole line is kept when it fits with the ellipsis.

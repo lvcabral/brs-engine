@@ -38,11 +38,18 @@ Line height:
   wrapped text, this happens when the last line is part of a word too long for a line (`wrapFirst`, `wrapLastLong`).
 - `boundingRect()` and `isTextEllipsized` are the same as without `ellipsizeOnBoundary`. The engine matches all 48.
 
-Text widths, for a later change (not in #1405):
+Text widths:
 
-- With the app fonts, the device's widths are the sum of each glyph's advance, kerning included, each rounded down to
-  whole pixels. With that rule, 90 of 96 `Label` widths and 97 of 105 `GetOneLineWidth()` widths match, all within
-  2 px. The engine's current fractional advances match 17 and 8, up to 35 px off.
-- The system font widths don't match either way: the bundled font is a different font from the device's.
-- Cyrillic text in the system font and DejaVu is drawn wider on the device than its glyphs (`cyr`, `cyrMark`), not
-  looked into yet.
+- With the app fonts, the device's widths are the sum of each character's advance plus its kerning with the next
+  character, each rounded down to whole pixels. Kerning with the previous character instead fits fewer widths.
+- The engine lays text out this way. Of the 7 Latin strings in the 6 app fonts at 24 and 40 px, 78 of 84 `Label`
+  widths and 78 of 84 `GetOneLineWidth()` widths are exact and all are within 2 px (9 px in all), against 5 of 84 exact
+  and up to 35 px off with the canvas's fractional advances.
+- `GetDefaultFont()` widths of the Latin strings match as well: 19 of 21 exact, all within 1 px (3 and 6 before). The
+  SceneGraph system fonts are different fonts on the device, so their widths match neither way (5 of 70 exact).
+- A combining mark has no advance of its own: `cyrMark` in Roboto is as wide as `абв`, 39 px at 24 and 66 at 40 px, and
+  the engine matches both. Roboto's `cyr` matches too (507 and 864 px).
+- The other app fonts have no Cyrillic glyphs, and the device draws something else for each character, every mark
+  included (Colon W01 `cyrMark`: 30 px at 24, 6 px per character). The system font and DejaVu draw Cyrillic much wider
+  than their glyphs (`cyr` 900 px at 24 where the glyphs give about 540), probably from a fallback font. The engine does
+  not follow either.

@@ -101,6 +101,74 @@ class GraphemeCuts {
     }
 }
 
+/**
+ * Text that is laid out one user-perceived character at a time ("glyph layout", see
+ * `RoFont.layoutGlyphs`): scripts written left to right whose letters keep their shape next to any
+ * neighbour. Combining marks (`Inherited`) stay in the cluster of their base letter. Arabic, Hebrew,
+ * Indic and other scripts that need shaping or right-to-left order, and the bidi controls that would
+ * reorder neutral text, keep the canvas's own layout.
+ */
+const GlyphLayoutText =
+    /^(?:[\x20-\x7e]|(?![\u200e\u200f\u202a-\u202e\u2066-\u2069])[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{Script=Common}\p{Script=Inherited}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}])*$/u;
+
+/** Printable ASCII, the common case of `GlyphLayoutText`, checked first because it is much cheaper. */
+const PrintableAscii = /^[\x20-\x7e]*$/;
+
+/**
+ * Cap on the entries of each per-font glyph cache (advances of clusters and kerning of cluster
+ * pairs), and on the characters their keys hold, so that a long run of distinct clusters (CJK text,
+ * a stack of combining marks) cannot grow them without bound.
+ */
+const GlyphCacheLimit = 4096;
+const GlyphCacheCharLimit = 1 << 16;
+
+/**
+ * A map that forgets everything when it would hold more than `limit` entries or `charLimit`
+ * characters of text (counted by the caller). Clearing wholesale keeps the bookkeeping free: the
+ * entries a screen actually uses are computed once more and the steady state is small.
+ */
+export class BoundedTextCache<V> {
+    private readonly map = new Map<string, V>();
+    private chars = 0;
+
+    constructor(readonly limit: number, readonly charLimit: number) {}
+
+    get size() {
+        return this.map.size;
+    }
+
+    /** Characters of text held by the entries. */
+    get heldChars() {
+        return this.chars;
+    }
+
+    get(key: string) {
+        return this.map.get(key);
+    }
+
+    set(key: string, value: V, chars = key.length) {
+        if (this.map.size >= this.limit || this.chars + chars > this.charLimit) {
+            this.map.clear();
+            this.chars = 0;
+        }
+        this.map.set(key, value);
+        this.chars += chars;
+    }
+}
+
+/** Calls `visit` with each user-perceived character of `text`, in order. */
+function forEachCluster(text: string, visit: (cluster: string) => void) {
+    if (SingleUnitCharacters.test(text)) {
+        for (const char of text) {
+            visit(char);
+        }
+    } else {
+        for (const { segment } of graphemes.segment(text)) {
+            visit(segment);
+        }
+    }
+}
+
 /** The longest prefix of `text`, cut between user-perceived characters, whose `measure` fits `maxWidth`. */
 function longestPrefix(text: string, maxWidth: number, measure: (prefix: string) => number) {
     const cuts = new GraphemeCuts(text);
@@ -131,9 +199,14 @@ export class RoFont extends BrsComponent implements BrsValue {
      *
      * Entries are returned as-is rather than copied, so callers must treat them as read-only.
      */
-    private readonly measureCache = new Map<string, { width: number; text: string; ellipsized: boolean }>();
-    /** Characters of text held by `measureCache` entries, bounded by `MeasureCacheCharLimit`. */
-    private measureCacheChars = 0;
+    private readonly measureCache = new BoundedTextCache<{ width: number; text: string; ellipsized: boolean }>(
+        MeasureCacheLimit,
+        MeasureCacheCharLimit
+    );
+    /** The canvas advance of each user-perceived character, in px at this font's size. */
+    private readonly advanceCache = new BoundedTextCache<number>(GlyphCacheLimit, GlyphCacheCharLimit);
+    /** The canvas kerning of each pair of user-perceived characters, keyed `left + NUL + right`. */
+    private readonly kerningCache = new BoundedTextCache<number>(GlyphCacheLimit, GlyphCacheCharLimit);
 
     // Constructor can only be used by RoFontRegistry()
     constructor(family: BrsString, size: Int32, bold: BrsBoolean, italic: BrsBoolean, metrics: FontMetrics) {
@@ -190,35 +263,90 @@ export class RoFont extends BrsComponent implements BrsValue {
         if (cached) {
             return cached;
         }
-        const ctx = this.canvas.getContext("2d", { alpha: false }) as BrsCanvasContext2D;
-        ctx.font = this.toFontString();
-        ctx.textBaseline = "top";
-        let width = ctx.measureText(text).width;
+        const ctx = this.context();
+        const advance = (str: string) => this.layoutGlyphs(str, ctx) ?? ctx.measureText(str).width;
+        let width = advance(text);
         let ellipsizedText = text;
         let ellipsized = false;
 
         if (ellipsis && maxWidth && width > maxWidth) {
-            const fit = longestPrefix(text, maxWidth, (prefix) => ctx.measureText(prefix + ellipsis).width);
+            const fit = longestPrefix(text, maxWidth, (prefix) => advance(prefix + ellipsis));
             // Spaces before the ellipsis are dropped.
             const prefix = fit.prefix.trimEnd();
             ellipsizedText = prefix + ellipsis;
-            width = prefix === fit.prefix ? fit.width : ctx.measureText(ellipsizedText).width;
+            width = prefix === fit.prefix ? fit.width : advance(ellipsizedText);
             ellipsized = true;
         }
         // Text wider than the box, an ellipsis that does not fit on its own included, reports the box width.
         const length = maxWidth ? Math.min(width, maxWidth) : width;
 
         const measured = { width: Math.round(length), text: ellipsizedText, ellipsized };
-        if (
-            this.measureCache.size >= MeasureCacheLimit ||
-            this.measureCacheChars + text.length > MeasureCacheCharLimit
-        ) {
-            this.measureCache.clear();
-            this.measureCacheChars = 0;
-        }
-        this.measureCache.set(cacheKey, measured);
-        this.measureCacheChars += text.length;
+        this.measureCache.set(cacheKey, measured, text.length);
         return measured;
+    }
+
+    /** The shared measuring canvas's context, set to this font. */
+    private context() {
+        const ctx = this.canvas.getContext("2d", { alpha: false }) as BrsCanvasContext2D;
+        ctx.font = this.toFontString();
+        ctx.textBaseline = "alphabetic";
+        return ctx;
+    }
+
+    /**
+     * Lays `text` out the way a Roku device does: one user-perceived character after another, each
+     * moving the pen by its advance plus its kerning with the next character, rounded down to whole
+     * pixels. Calls `visit` with each character and its pen x, and returns the text's width, or
+     * null for text that keeps the canvas's own layout (see `GlyphLayoutText`).
+     *
+     * DEVICE-MEASURED (text-metrics-probe, Roku Express 4K, OS 16.0.4, `Label` widths and
+     * `GetOneLineWidth()` of 7 Latin strings in 6 app fonts at 24 and 40 px): 156 of 168 widths are
+     * exact and all are within 2 px, where the canvas's fractional advances matched 10, up to 35 px
+     * off. Kerning with the previous character instead of the next one matched 120. A combining
+     * mark adds no advance of its own (Roboto `а҃б҄в`: 39 px at 24, 66 at 40, like `абв`).
+     */
+    layoutGlyphs(text: string, ctx?: BrsCanvasContext2D, visit?: (cluster: string, x: number) => void): number | null {
+        if (!PrintableAscii.test(text) && !GlyphLayoutText.test(text)) {
+            return null;
+        }
+        const context = ctx ?? this.context();
+        let pen = 0;
+        let previous: string | undefined;
+        forEachCluster(text, (cluster) => {
+            if (previous !== undefined) {
+                pen += Math.floor(
+                    this.advanceOf(previous, context) + this.kerningOf(previous, cluster, context) + 1e-6
+                );
+            }
+            visit?.(cluster, pen);
+            previous = cluster;
+        });
+        if (previous !== undefined) {
+            pen += Math.floor(this.advanceOf(previous, context) + 1e-6);
+        }
+        return pen;
+    }
+
+    private advanceOf(cluster: string, ctx: BrsCanvasContext2D) {
+        let advance = this.advanceCache.get(cluster);
+        if (advance === undefined) {
+            advance = ctx.measureText(cluster).width;
+            this.advanceCache.set(cluster, advance);
+        }
+        return advance;
+    }
+
+    private kerningOf(left: string, right: string, ctx: BrsCanvasContext2D) {
+        const key = `${left}\u0000${right}`;
+        let kerning = this.kerningCache.get(key);
+        if (kerning === undefined) {
+            kerning = ctx.measureText(left + right).width - this.advanceOf(left, ctx) - this.advanceOf(right, ctx);
+            if (Math.abs(kerning) < 1e-3) {
+                kerning = 0; // rounding noise of the canvas, not kerning
+            }
+            this.kerningCache.set(key, kerning);
+        }
+        return kerning;
     }
 
     /**
