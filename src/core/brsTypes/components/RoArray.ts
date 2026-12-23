@@ -315,166 +315,184 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
     }
 
     // ifArrayJoin
-    private readonly join = new Callable("join", {
-        signature: {
-            args: [new StdlibArgument("separator", ValueKind.String)],
-            returns: ValueKind.String,
-        },
-        impl: (interpreter: Interpreter, separator: BrsString) => {
-            if (
-                this.elements.some(function (element) {
-                    return !isBrsString(element);
-                })
-            ) {
-                if (BrsDevice.isDevMode) {
-                    BrsDevice.stderr.write(
-                        `warning,roArray.Join: Array contains non-string value(s). ${interpreter.formatLocation()}`
-                    );
+    private get join(): Callable {
+        return new Callable("join", {
+            signature: {
+                args: [new StdlibArgument("separator", ValueKind.String)],
+                returns: ValueKind.String,
+            },
+            impl: (interpreter: Interpreter, separator: BrsString) => {
+                if (
+                    this.elements.some(function (element) {
+                        return !isBrsString(element);
+                    })
+                ) {
+                    if (BrsDevice.isDevMode) {
+                        BrsDevice.stderr.write(
+                            `warning,roArray.Join: Array contains non-string value(s). ${interpreter.formatLocation()}`
+                        );
+                    }
+                    return new BrsString("");
                 }
-                return new BrsString("");
-            }
-            return new BrsString(this.elements.join(separator.value));
-        },
-    });
+                return new BrsString(this.elements.join(separator.value));
+            },
+        });
+    }
 
     // ifArraySort
-    private readonly sort = new Callable("sort", {
-        signature: {
-            args: [new StdlibArgument("flags", ValueKind.String, new BrsString(""))],
-            returns: ValueKind.Void,
-        },
-        impl: (interpreter: Interpreter, flags: BrsString) => {
-            if (flags.toString().match(/([^ir])/g) == null) {
-                const caseInsensitive = flags.toString().includes("i");
-                const originalArrayCopy = [...this.elements];
-                this.elements.sort((a, b) => {
-                    return sortCompare(originalArrayCopy, a, b, caseInsensitive);
-                });
-                if (flags.toString().includes("r")) {
-                    this.elements.reverse();
-                }
-            } else if (BrsDevice.isDevMode) {
-                BrsDevice.stderr.write(
-                    `warning,roArray.Sort: Flags contains invalid option(s). ${interpreter.formatLocation()}`
-                );
-            }
-            return BrsInvalid.Instance;
-        },
-    });
-
-    private readonly sortBy = new Callable("sortBy", {
-        signature: {
-            args: [
-                new StdlibArgument("fieldName", ValueKind.String),
-                new StdlibArgument("flags", ValueKind.String, new BrsString("")),
-            ],
-            returns: ValueKind.Void,
-        },
-        impl: (interpreter: Interpreter, fieldName: BrsString, flags: BrsString) => {
-            if (flags.toString().match(/([^ir])/g) == null) {
-                const originalArrayCopy = [...this.elements];
-                this.elements.sort((a, b) => {
-                    let compare = 0;
-                    if (a instanceof RoAssociativeArray && b instanceof RoAssociativeArray) {
-                        compare = this.aaCompare(fieldName, flags, a, b);
-                    } else if (a !== undefined && b !== undefined) {
-                        compare = sortCompare(originalArrayCopy, a, b, false, false);
+    private get sort(): Callable {
+        return new Callable("sort", {
+            signature: {
+                args: [new StdlibArgument("flags", ValueKind.String, new BrsString(""))],
+                returns: ValueKind.Void,
+            },
+            impl: (interpreter: Interpreter, flags: BrsString) => {
+                if (flags.toString().match(/([^ir])/g) == null) {
+                    const caseInsensitive = flags.toString().includes("i");
+                    const originalArrayCopy = [...this.elements];
+                    this.elements.sort((a, b) => {
+                        return sortCompare(originalArrayCopy, a, b, caseInsensitive);
+                    });
+                    if (flags.toString().includes("r")) {
+                        this.elements.reverse();
                     }
-                    return compare;
-                });
-                if (flags.toString().includes("r")) {
-                    this.elements.reverse();
+                } else if (BrsDevice.isDevMode) {
+                    BrsDevice.stderr.write(
+                        `warning,roArray.Sort: Flags contains invalid option(s). ${interpreter.formatLocation()}`
+                    );
                 }
-            } else if (BrsDevice.isDevMode) {
-                BrsDevice.stderr.write(
-                    `warning,roArray.SortBy: Flags contains invalid option(s). ${interpreter.formatLocation()}`
-                );
-            }
-            return BrsInvalid.Instance;
-        },
-    });
+                return BrsInvalid.Instance;
+            },
+        });
+    }
 
-    private readonly reverse = new Callable("reverse", {
-        signature: {
-            args: [],
-            returns: ValueKind.Void,
-        },
-        impl: (_: Interpreter, separator: BrsString) => {
-            this.elements.reverse();
-            return BrsInvalid.Instance;
-        },
-    });
+    private get sortBy(): Callable {
+        return new Callable("sortBy", {
+            signature: {
+                args: [
+                    new StdlibArgument("fieldName", ValueKind.String),
+                    new StdlibArgument("flags", ValueKind.String, new BrsString("")),
+                ],
+                returns: ValueKind.Void,
+            },
+            impl: (interpreter: Interpreter, fieldName: BrsString, flags: BrsString) => {
+                if (flags.toString().match(/([^ir])/g) == null) {
+                    const originalArrayCopy = [...this.elements];
+                    this.elements.sort((a, b) => {
+                        let compare = 0;
+                        if (a instanceof RoAssociativeArray && b instanceof RoAssociativeArray) {
+                            compare = this.aaCompare(fieldName, flags, a, b);
+                        } else if (a !== undefined && b !== undefined) {
+                            compare = sortCompare(originalArrayCopy, a, b, false, false);
+                        }
+                        return compare;
+                    });
+                    if (flags.toString().includes("r")) {
+                        this.elements.reverse();
+                    }
+                } else if (BrsDevice.isDevMode) {
+                    BrsDevice.stderr.write(
+                        `warning,roArray.SortBy: Flags contains invalid option(s). ${interpreter.formatLocation()}`
+                    );
+                }
+                return BrsInvalid.Instance;
+            },
+        });
+    }
+
+    private get reverse(): Callable {
+        return new Callable("reverse", {
+            signature: {
+                args: [],
+                returns: ValueKind.Void,
+            },
+            impl: (_: Interpreter, separator: BrsString) => {
+                this.elements.reverse();
+                return BrsInvalid.Instance;
+            },
+        });
+    }
 
     // ifArraySlice
 
     /** Returns a copy of a portion of an array into a new array selected from start to end (end not included) */
-    private readonly slice = new Callable("slice", {
-        signature: {
-            args: [
-                new StdlibArgument("start", ValueKind.Dynamic, new Int32(0)),
-                new StdlibArgument("end", ValueKind.Dynamic, omittedArg),
-            ],
-            returns: ValueKind.Object,
-        },
-        impl: (interpreter: Interpreter, start: BrsType, end: BrsType) => {
-            const from = toIntegerArg(interpreter, start);
-            const to = end === omittedArg ? undefined : toIntegerArg(interpreter, end);
-            return new RoArray(this.elements.slice(from, to));
-        },
-    });
+    private get slice(): Callable {
+        return new Callable("slice", {
+            signature: {
+                args: [
+                    new StdlibArgument("start", ValueKind.Dynamic, new Int32(0)),
+                    new StdlibArgument("end", ValueKind.Dynamic, omittedArg),
+                ],
+                returns: ValueKind.Object,
+            },
+            impl: (interpreter: Interpreter, start: BrsType, end: BrsType) => {
+                const from = toIntegerArg(interpreter, start);
+                const to = end === omittedArg ? undefined : toIntegerArg(interpreter, end);
+                return new RoArray(this.elements.slice(from, to));
+            },
+        });
+    }
 
     // ifArraySizeInfo
 
     /** Returns the maximum number of entries that can be stored in the array. */
-    private readonly capacity = new Callable("capacity", {
-        signature: {
-            args: [],
-            returns: ValueKind.Int32,
-        },
-        impl: (_: Interpreter) => {
-            return new Int32(this.maxSize);
-        },
-    });
+    private get capacity(): Callable {
+        return new Callable("capacity", {
+            signature: {
+                args: [],
+                returns: ValueKind.Int32,
+            },
+            impl: (_: Interpreter) => {
+                return new Int32(this.maxSize);
+            },
+        });
+    }
 
     /** Returns true if the array can be resized. */
-    private readonly isResizable = new Callable("isResizable", {
-        signature: {
-            args: [],
-            returns: ValueKind.Boolean,
-        },
-        impl: (_: Interpreter) => {
-            return BrsBoolean.from(this.resizable);
-        },
-    });
+    private get isResizable(): Callable {
+        return new Callable("isResizable", {
+            signature: {
+                args: [],
+                returns: ValueKind.Boolean,
+            },
+            impl: (_: Interpreter) => {
+                return BrsBoolean.from(this.resizable);
+            },
+        });
+    }
 
     /** Sends a request to allocate or increase storage capacity of the array to hold at least the specified number of items. */
-    private readonly reserve = new Callable("reserve", {
-        signature: {
-            args: [new StdlibArgument("minSize", ValueKind.Int32)],
-            returns: ValueKind.Boolean,
-        },
-        impl: (_: Interpreter, minSize: Int32) => {
-            if (this.resizable && minSize.getValue() > this.maxSize) {
-                this.maxSize = minSize.getValue();
-            }
-            return BrsBoolean.from(this.resizable || minSize.getValue() <= this.maxSize);
-        },
-    });
+    private get reserve(): Callable {
+        return new Callable("reserve", {
+            signature: {
+                args: [new StdlibArgument("minSize", ValueKind.Int32)],
+                returns: ValueKind.Boolean,
+            },
+            impl: (_: Interpreter, minSize: Int32) => {
+                if (this.resizable && minSize.getValue() > this.maxSize) {
+                    this.maxSize = minSize.getValue();
+                }
+                return BrsBoolean.from(this.resizable || minSize.getValue() <= this.maxSize);
+            },
+        });
+    }
 
     /** Request to free or decrease storage to the minimum needed to store the current number of items. */
-    private readonly shrinkToFit = new Callable("shrinkToFit", {
-        signature: {
-            args: [],
-            returns: ValueKind.Boolean,
-        },
-        impl: (_: Interpreter) => {
-            if (this.resizable) {
-                this.maxSize = this.elements.length;
-            }
-            // Currently Roku always returns true
-            return BrsBoolean.from(true);
-        },
-    });
+    private get shrinkToFit(): Callable {
+        return new Callable("shrinkToFit", {
+            signature: {
+                args: [],
+                returns: ValueKind.Boolean,
+            },
+            impl: (_: Interpreter) => {
+                if (this.resizable) {
+                    this.maxSize = this.elements.length;
+                }
+                // Currently Roku always returns true
+                return BrsBoolean.from(true);
+            },
+        });
+    }
 }
 
 /**
