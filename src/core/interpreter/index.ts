@@ -56,6 +56,7 @@ import { generateArgumentMismatchError } from "../error/ArgumentMismatch";
 import * as StdLib from "../stdlib";
 import Long from "long";
 import { Scope, Environment } from "./Environment";
+import { Compiled, compileExpression, compileStatement, valueSlot } from "./Compile";
 import { toCallable } from "./BrsFunction";
 import { runDebugger } from "./MicroDebugger";
 import { DataType, DebugCommand, DefaultSounds, LogLevel, numberToHex, parseTextFile } from "../common";
@@ -702,17 +703,22 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
     }
 
     visitBinary(expression: Expr.Binary) {
-        let lexeme = expression.token.kind;
-        let left = this.evaluate(expression.left);
-        let right: BrsType = BrsInvalid.Instance;
+        const lexeme = expression.token.kind;
+        const left = this.evaluate(expression.left);
+        // don't evaluate right-hand-side of boolean expressions, to preserve short-circuiting
+        // behavior found in other languages. e.g. `foo() && bar()` won't execute `bar()` if
+        // `foo()` returns `false`.
+        const right =
+            lexeme !== Lexeme.And && lexeme !== Lexeme.Or ? this.evaluate(expression.right) : BrsInvalid.Instance;
+        return this.binaryOp(expression, left, right);
+    }
 
-        if (lexeme !== Lexeme.And && lexeme !== Lexeme.Or) {
-            // don't evaluate right-hand-side of boolean expressions, to preserve short-circuiting
-            // behavior found in other languages. e.g. `foo() && bar()` won't execute `bar()` if
-            // `foo()` returns `false`.
-            right = this.evaluate(expression.right);
-        }
-
+    /**
+     * Applies a binary operator to operands already evaluated (`right` is `invalid` for `and`/`or`,
+     * which evaluate their right-hand side here, only when they need it).
+     */
+    binaryOp(expression: Expr.Binary, left: BrsType, right: BrsType): BrsType {
+        const lexeme = expression.token.kind;
         // Unbox Numeric and Boolean components to intrinsic types
         if (isUnboxable(left)) {
             left = left.unbox();
@@ -1301,8 +1307,12 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         }
         const callee = evaluated instanceof RoFunction ? evaluated.unbox() : evaluated;
         // evaluate all of the arguments as well (they could also be function calls)
-        let args = expression.args.map(this.evaluate, this);
+        const args = expression.args.map(this.evaluate, this);
+        return this.callEvaluated(expression, callee, args);
+    }
 
+    /** Calls `callee`, the evaluated callee of `expression`, with its evaluated `args`. */
+    private callEvaluated(expression: Expr.Call, callee: BrsType, args: BrsType[]): BrsType {
         if (!isBrsCallable(callee)) {
             if (isInvalid(callee) && expression.optional) {
                 return callee;
@@ -1345,7 +1355,16 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         if (expression.obj instanceof Expr.DottedGet) {
             this._dotLevel++;
         }
-        let source = this.evaluate(expression.obj);
+        return this.dottedGetFrom(expression, this.evaluate(expression.obj));
+    }
+
+    /** Counts one more level of a dotted chain (`a.b.c`), as `visitDottedGet` does before evaluating its object. */
+    enterDottedObject() {
+        this._dotLevel++;
+    }
+
+    /** Reads `expression.name` from `source`, the already evaluated object of a dotted get. */
+    dottedGetFrom(expression: Expr.DottedGet, source: BrsType): BrsType {
         let boxedSource = isBoxable(source) ? source.box() : source;
 
         if (boxedSource instanceof BrsComponent) {
@@ -1426,7 +1445,11 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
     }
 
     visitIndexedGet(expression: Expr.IndexedGet): BrsType {
-        let source = this.evaluate(expression.obj);
+        return this.indexedGetFrom(expression, this.evaluate(expression.obj));
+    }
+
+    /** Indexes `source`, the already evaluated object of an indexed get. */
+    indexedGetFrom(expression: Expr.IndexedGet, source: BrsType): BrsType {
         if (!isCollection(source)) {
             if (isInvalid(source) && expression.optional) {
                 return source;
@@ -1508,24 +1531,34 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
             increment = new Int32(Math.trunc(increment.getValue()));
         }
         const counterName = statement.counterDeclaration.name;
-        const step = new Stmt.Assignment(
-            { equals: statement.tokens.for },
-            counterName,
-            new Expr.Binary(
-                new Expr.Variable(counterName),
-                {
-                    kind: Lexeme.Plus,
-                    text: "+",
-                    isReserved: false,
-                    location: Interpreter.InternalLocation,
-                },
-                new Expr.Literal(increment, statement.increment.location)
-            )
-        );
+        // the nodes are kept on the statement, so they're compiled once, not on every run of the loop
+        const counterVariable = (statement.counterVariable ??= new Expr.Variable(counterName));
+        let step = statement.step;
+        if (step?.increment.kind !== increment.kind || step.increment.getValue() !== increment.getValue()) {
+            step = {
+                increment,
+                statement: new Stmt.Assignment(
+                    { equals: statement.tokens.for },
+                    counterName,
+                    new Expr.Binary(
+                        counterVariable,
+                        {
+                            kind: Lexeme.Plus,
+                            text: "+",
+                            isReserved: false,
+                            location: Interpreter.InternalLocation,
+                        },
+                        new Expr.Literal(increment, statement.increment.location)
+                    )
+                ),
+            };
+            statement.step = step;
+        }
+        const stepStatement = step.statement;
         let startValue: Int32 | Float;
         if (this.environment.continueFor) {
-            this.execute(step);
-            startValue = this.unboxIfNumber(this.evaluate(new Expr.Variable(counterName))) as Int32 | Float;
+            this.execute(stepStatement);
+            startValue = this.unboxIfNumber(this.evaluate(counterVariable)) as Int32 | Float;
             this.environment.continueFor = false;
         } else {
             this.execute(statement.counterDeclaration);
@@ -1545,7 +1578,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
 
         const ascending = increment.getValue() > 0;
         while (true) {
-            const counter = this.unboxIfNumber(this.evaluate(new Expr.Variable(counterName))) as Int32 | Float;
+            const counter = this.unboxIfNumber(this.evaluate(counterVariable)) as Int32 | Float;
             const pastEnd = ascending ? counter.greaterThan(finalValue) : counter.lessThan(finalValue);
             if (pastEnd.toBoolean()) {
                 break;
@@ -1566,7 +1599,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
             }
 
             // then increment the counter
-            this.execute(step);
+            this.execute(stepStatement);
         }
 
         return BrsInvalid.Instance;
@@ -1703,9 +1736,12 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
     }
 
     visitDottedSet(statement: Stmt.DottedSet) {
-        let value = this.evaluate(statement.value);
-        let source = this.evaluate(statement.obj);
+        const value = this.evaluate(statement.value);
+        return this.dottedSetOn(statement, this.evaluate(statement.obj), value);
+    }
 
+    /** Sets `statement.name` on `source`, the already evaluated object of a dotted set. */
+    dottedSetOn(statement: Stmt.DottedSet, source: BrsType, value: BrsType): BrsType {
         if (!isCollection(source)) {
             this.addError(new RuntimeError(RuntimeErrorDetail.BadLHS, statement.name.location));
         }
@@ -1842,24 +1878,20 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
             // store the result of the operation
             this.environment.define(Scope.Function, statement.value.name.text, result);
         } else if (statement.value instanceof Expr.DottedGet) {
-            // immediately execute a dotted "set" statement
-            this.execute(
-                new Stmt.DottedSet(
-                    statement.value.obj,
-                    statement.value.name,
-                    new Expr.Literal(result, statement.location)
-                )
-            );
+            // immediately execute a dotted "set" statement, kept on the statement with a slot for the value
+            statement.setter ??= new Stmt.DottedSet(statement.value.obj, statement.value.name, valueSlot(statement));
+            statement.slotValue = result;
+            this.execute(statement.setter);
         } else if (statement.value instanceof Expr.IndexedGet) {
             // immediately execute an indexed "set" statement
-            this.execute(
-                new Stmt.IndexedSet(
-                    statement.value.obj,
-                    statement.value.indexes,
-                    new Expr.Literal(result, statement.location),
-                    statement.value.closingSquare
-                )
+            statement.setter ??= new Stmt.IndexedSet(
+                statement.value.obj,
+                statement.value.indexes,
+                valueSlot(statement),
+                statement.value.closingSquare
             );
+            statement.slotValue = result;
+            this.execute(statement.setter);
         }
 
         // always return `invalid`, because ++/-- are purely side-effects in BrightScript
@@ -1867,7 +1899,11 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
     }
 
     visitUnary(expression: Expr.Unary) {
-        let right = this.evaluate(expression.right);
+        return this.unaryOp(expression, this.evaluate(expression.right));
+    }
+
+    /** Applies a unary operator to its already evaluated operand. */
+    unaryOp(expression: Expr.Unary, right: BrsType): BrsType {
         if (isUnboxable(right)) {
             right = right.unbox();
         }
@@ -1924,9 +1960,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
      * @returns The BrsType result of evaluating the expression
      */
     evaluate(this: Interpreter, expression: Expr.Expression): BrsType {
-        const location = expression.location;
-        if (location.start.line !== -1) this.location = location;
-        return expression.accept<BrsType>(this);
+        return (expression.compiled ?? compileExpression(expression))(this);
     }
 
     /**
@@ -1942,12 +1976,49 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         if (!(this._lastStmt instanceof Stmt.Stop)) {
             this.checkDebugger(statement);
         }
-        for (const ext of this.extensions.values()) {
-            ext.tick?.(this);
+        if (this.extensions.size !== this.tickedExtensions) {
+            this.refreshTicks();
         }
-        this.location = statement.location;
+        for (const ext of this.ticks) {
+            ext.tick!(this);
+        }
         this._lastStmt = statement;
-        return statement.accept<BrsType>(this);
+        // the compiled statement sets `this.location` to its own first
+        return (statement.compiled ?? compileStatement(statement))(this);
+    }
+
+    /** The extensions with a `tick` hook, gathered again whenever an extension is added. */
+    private ticks: BrsExtension[] = [];
+    private tickedExtensions = -1;
+    private refreshTicks() {
+        this.ticks = [...this.extensions.values()].filter((ext) => ext.tick !== undefined);
+        this.tickedExtensions = this.extensions.size;
+    }
+
+    /** Whether an evaluated `if`/`while` condition holds (see `evaluateCondition`). */
+    isTrue(value: BrsType): boolean {
+        // the common case: a comparison result, one of the two shared booleans
+        if (value === BrsBoolean.True) return true;
+        if (value === BrsBoolean.False) return false;
+        return this.unboxIfNumber(value).equalTo(BrsBoolean.True).toBoolean();
+    }
+
+    /** Runs a call whose callee and arguments are compiled (see `visitCall`, which this mirrors). */
+    callCompiled(expression: Expr.Call, calleeOf: Compiled, argsOf: Compiled[]): BrsType {
+        const prevCallee = this._activeCallee;
+        this._activeCallee = expression.callee;
+        let evaluated: BrsType;
+        try {
+            evaluated = calleeOf(this);
+        } finally {
+            this._activeCallee = prevCallee;
+        }
+        const callee = evaluated instanceof RoFunction ? evaluated.unbox() : evaluated;
+        const args = new Array<BrsType>(argsOf.length);
+        for (let i = 0; i < argsOf.length; i++) {
+            args[i] = argsOf[i](this);
+        }
+        return this.callEvaluated(expression, callee, args);
     }
 
     /**
@@ -2472,8 +2543,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
      * @returns The truthiness of the condition
      */
     private evaluateCondition(condition: Expr.Expression): boolean {
-        const value = this.unboxIfNumber(this.evaluate(condition));
-        return value.equalTo(BrsBoolean.True).toBoolean();
+        return this.isTrue(this.evaluate(condition));
     }
 }
 
