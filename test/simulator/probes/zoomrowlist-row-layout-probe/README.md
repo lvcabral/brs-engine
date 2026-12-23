@@ -67,9 +67,6 @@ The engine matches these, except for the parents of the items and the difference
   engine.
 - When an edit removes the row a scroll is heading to, the device publishes the landing on the next frame. The engine
   publishes it at the edit.
-- `insertChild` with a node that is already an earlier child: the device puts it at the given index, the engine one
-  before it (case `editMove`, `["move",0,4]`). This applies to any node, and is
-  fixed separately in #1420 (see `move-child-probe`).
 - `animateToRow` to the row that already has the focus publishes nothing on the device. The engine publishes
   `rowFocused` and `rowItemFocused`.
 - With a large enough negative `itemClippingRect` top, the device also draws the rows above the focus. The engine
