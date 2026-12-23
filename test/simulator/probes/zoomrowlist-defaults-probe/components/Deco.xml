@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="Deco" extends="Group">
+    <interface>
+        <field id="height" type="float" />
+        <field id="rowContent" type="node" />
+    </interface>
+    <children>
+        <Rectangle width="4" height="4" color="0xC02020FF" />
+    </children>
+    <script type="text/brightscript">
+    <![CDATA[
+    sub init()
+        m.top.getScene().callFunc("register", { kind: "deco", node: m.top })
+    end sub
+    ]]>
+    </script>
+</component>

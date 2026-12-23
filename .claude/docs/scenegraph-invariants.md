@@ -1457,11 +1457,20 @@ Row lists (RowList, ZoomRowList; `rowlist-focus-motion-probe`) reuse the same en
     -   Observers can move the focus while these paths publish. `rowItemFocused` is written from the live focus
         (`publishRowItemFocused`), so a move made on `rowFocused` stands. A move made before an edit has placed
         the focus is dropped along with its motion.
-    -   The row title reserves no space: items sit at the offset even when they overlap it.
-    -   With the row offsets unset, items sit at the bottom of the row. The counter shows by default and
-        reserves no space, or the focused row's items would move.
+    -   With `rowItemYOffset`/`rowItemZoomYOffset` set, the row title and counter reserve no space: items sit at
+        the offset even when they overlap them.
     -   `animateToRow` never wraps; a key does.
     -   Regression: `ZoomRowListDecoration.test.js`.
+-   **ZoomRowList default layout** (`zoomrowlist-defaults-probe`), for lists that leave the layout fields unset:
+    -   The title space comes from the default row **height**, not from the drawing: an unset `rowHeight` is the
+        item height plus `titleBand`, and an unset offset is `rowHeight - itemHeight`. Dropping the band puts the
+        posters over the titles. Adding it at draw time moves the items of lists that set their own layout.
+    -   The band is the tallest line of the title and counter the row shows, plus 6 px (14 zoomed) in HD or 9 px
+        (21 zoomed) in FHD. An empty title or a title offset doesn't change it.
+    -   Explicit heights are used as they are. Items taller than the row start above it (negative offset).
+    -   The space between items scales with the item height. 0 and negative values are valid. `spacingAfterRow`
+        defaults to 28 (HD) or 42 (FHD), also when it is 0.
+    -   Regression: "ZoomRowList zoom defaults" in `ZoomRowList.test.js`.
 -   A device ZoomRowList is not an ArrayGrid: it has no `vertFocusDirection`, `horizFocusDirection`,
     `skipFocusAnimations` or `numRows`. The engine keeps them, but doesn't emit the direction fields.
     `animateToRow` takes ~265 ms per row against ~330 ms for key steps.

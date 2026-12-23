@@ -4,7 +4,7 @@ const scenegraph = require("../../../packages/scenegraph/lib/brs-sg.node.js");
 const core = require("../../../packages/node/bin/brs.node.js");
 
 const { SGNodeFactory, sgRoot } = scenegraph;
-const { BrsDevice, BrsString, BrsBoolean } = core;
+const { BrsDevice, BrsString, BrsBoolean, Float, RoArray } = core;
 
 /** Builds root → rows → items so a ZoomRowList has the given row/column shape. */
 function buildContent(rows) {
@@ -26,7 +26,7 @@ function buildContent(rows) {
  * unfocused rows (which use `rowHeight`). When an app does not set these fields (as in the
  * living_room_devices sample), the node falls back to resolution-specific defaults. A regression
  * had the HD defaults swapped (base 214 / zoom 136), which made the focused row shrink instead of
- * grow. These defaults also back the item-height fallbacks in getRowMetrics.
+ * grow. These defaults are the item heights; a row adds its title band to them.
  */
 describe("ZoomRowList zoom defaults", () => {
     beforeAll(() => {
@@ -38,7 +38,64 @@ describe("ZoomRowList zoom defaults", () => {
     test("HD zoom-height default is larger than the base row-height default", () => {
         // A bare node defaults to HD resolution (Group falls back to "HD").
         const node = SGNodeFactory.createNode("ZoomRowList");
-        expect(node.defaultRowZoomHeight).toBeGreaterThan(node.defaultRowHeight);
+        expect(node.defaultItemZoomHeight).toBeGreaterThan(node.defaultItemHeight);
+    });
+
+    const floats = (...values) => new RoArray(values.map((value) => new Float(value)));
+    const flags = (...values) => new RoArray(values.map((value) => BrsBoolean.from(value)));
+
+    /** Row height and item offset of the focused row, then of an unfocused one. */
+    function layout(fields = {}) {
+        const list = SGNodeFactory.createNode("ZoomRowList");
+        for (const [name, value] of Object.entries(fields)) {
+            list.setValue(name, value);
+        }
+        list.setValue("content", buildContent([["A", "B"], ["C"], ["D"]]));
+        const line = list.fontLineHeight(list.getValue("rowTitleFont"));
+        const pick = ({ rowHeight, itemYOffset }) => [rowHeight, itemYOffset];
+        return { line, zoomed: pick(list.getRowMetrics(0)), base: pick(list.getRowMetrics(1)), list };
+    }
+
+    // Device values: zoomrowlist-defaults-probe, trace-hd.
+    test("a row without a height keeps a band above its items for the title and counter", () => {
+        const { line, zoomed, base } = layout();
+        expect(line).toBeGreaterThan(0);
+        expect(zoomed).toEqual([214 + line + 14, line + 14]);
+        expect(base).toEqual([136 + line + 6, line + 6]);
+
+        const titleOnly = layout({ showRowCounter: flags(false) });
+        expect(titleOnly.zoomed).toEqual(zoomed);
+        const neither = layout({ showRowCounter: flags(false), showRowTitle: flags(false) });
+        expect(neither.zoomed).toEqual([214, 0]);
+        expect(neither.base).toEqual([136, 0]);
+    });
+
+    test("the band follows the tallest font shown and the item heights", () => {
+        const small = layout().line;
+        const big = new BrsString("font:LargeBoldSystemFont");
+        const title = layout({ rowTitleFont: big });
+        expect(title.line).toBeGreaterThan(small);
+        expect(title.base).toEqual([136 + title.line + 6, title.line + 6]);
+        expect(layout({ rowTitleFont: big, showRowTitle: flags(false) }).base).toEqual([136 + small + 6, small + 6]);
+        expect(layout({ rowItemHeight: floats(100) }).base).toEqual([100 + small + 6, small + 6]);
+    });
+
+    test("explicit row heights are used as they are, even when the items are taller", () => {
+        const { zoomed, base } = layout({ rowHeight: floats(100), rowZoomHeight: floats(500) });
+        expect(zoomed).toEqual([500, 286]);
+        expect(base).toEqual([100, -36]);
+    });
+
+    test("the space between items grows with their height", () => {
+        const spacing = (fields) => {
+            const { list } = layout(fields);
+            return [list.getRowMetrics(0).spacingX, list.getRowMetrics(1).spacingX];
+        };
+        const heights = { rowItemHeight: floats(50), rowItemZoomHeight: floats(100) };
+        expect(spacing(heights)).toEqual([28, 14]);
+        expect(spacing({ ...heights, spacingAfterRowItem: floats(20) })).toEqual([40, 20]);
+        expect(spacing({ ...heights, spacingAfterRowItem: floats(0) })).toEqual([0, 0]);
+        expect(spacing({ ...heights, spacingAfterRowItem: floats(-10) })).toEqual([-20, -10]);
     });
 });
 
