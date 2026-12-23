@@ -706,8 +706,7 @@ export class ZoomRowList extends ArrayGrid {
         }
         // Items, titles and decorations are cut at the list top at rest too, or above it by a negative
         // `itemClippingRect` top (DEVICE-MEASURED, zoomrowlist-defaults-probe). A clip can't follow a rotation.
-        const clipTop = Number((this.getValueJS("itemClippingRect") as Rect | undefined)?.y ?? 0);
-        this.topCut = scrolling || rotation !== 0 ? undefined : rect.y + Math.min(0, clipTop);
+        this.topCut = scrolling || rotation !== 0 ? undefined : rect.y + Math.min(0, this.clippingTop());
         let rendered: { firstRenderedRow: number; lastRenderedRow: number; rowItemsRendered: Int32[] };
         try {
             rendered = this.renderRows(interpreter, rect, { firstRow, currentY, canWrap }, rotation, opacity, draw2D);
@@ -794,15 +793,18 @@ export class ZoomRowList extends ArrayGrid {
             const decoration = this.updateRowDecoration(interpreter, rowIndex, metrics);
             const decorationFirst = decoration?.getValueJS("drawBeforeItems") === true;
             const renderDecoration = () =>
-                this.withTopCut(displayIndex === 0, draw2D, () =>
-                    decoration?.renderNode(interpreter, [rowRect.x, rowRect.y], rotation, rowOpacity, draw2D)
-                );
-            if (decoration && decorationFirst) {
-                renderDecoration();
-            }
+                decoration?.renderNode(interpreter, [rowRect.x, rowRect.y], rotation, rowOpacity, draw2D);
+            const atTop = displayIndex === 0;
+            this.withTopCut(atTop, rowRect, draw2D, () => {
+                if (decorationFirst) {
+                    renderDecoration();
+                }
+                this.renderRowTitle(rowIndex, rowRect, this.nodeWidth, rowOpacity, draw2D);
+                this.renderRowCounter(rowIndex, rowRect, metrics, this.nodeWidth, rowOpacity, draw2D);
+            });
             const triple = this.renderRow(interpreter, rowIndex, rowRect, metrics, rotation, rowOpacity, draw2D);
             if (decoration && !decorationFirst) {
-                renderDecoration();
+                this.withTopCut(atTop, rowRect, draw2D, renderDecoration);
             }
 
             if (triple) {
@@ -821,13 +823,12 @@ export class ZoomRowList extends ArrayGrid {
     }
 
     /** Runs `draw` cut at `topCut` when `cut` is set: only the first row can reach above the list. */
-    private withTopCut(cut: boolean, draw2D: IfDraw2D | undefined, draw: () => void) {
+    private withTopCut(cut: boolean, row: Rect, draw2D: IfDraw2D | undefined, draw: () => void) {
         if (!cut || this.topCut === undefined) {
             draw();
             return;
         }
-        const screen = this.visibleSceneRect();
-        draw2D?.pushClip({ x: screen.x, y: this.topCut, width: screen.width, height: 100000 });
+        this.pushMotionClip({ ...row, y: this.topCut }, 100000, draw2D);
         try {
             draw();
         } finally {
@@ -910,6 +911,7 @@ export class ZoomRowList extends ArrayGrid {
         return freshContent ? Math.max(0, items - 1) : 0;
     }
 
+    /** Draws the row's items and returns the row and the first and last column drawn. */
     private renderRow(
         interpreter: Interpreter,
         rowIndex: number,
@@ -920,10 +922,6 @@ export class ZoomRowList extends ArrayGrid {
         draw2D?: IfDraw2D
     ): [number, number, number] | undefined {
         const rowContent = this.getRowContent(rowIndex);
-        this.withTopCut(rowIndex === this.focusIndex, draw2D, () => {
-            this.renderRowTitle(rowIndex, rect, this.nodeWidth, opacity, draw2D);
-            this.renderRowCounter(rowIndex, rect, metrics, this.nodeWidth, opacity, draw2D);
-        });
         // The title and counter draw at their own offsets and never move the items, even when they overlap
         // (DEVICE-MEASURED, zoomrowlist-row-layout-probe).
         const rowY = rect.y + metrics.itemYOffset;
@@ -935,29 +933,23 @@ export class ZoomRowList extends ArrayGrid {
             height: metrics.itemHeight,
         };
 
+        const canWrapItems = this.canWrapItems(rowContent.length, metrics, this.nodeWidth);
+        const focusCol = this.rowFocus[rowIndex] ?? 0;
+        let startCol = canWrapItems ? focusCol : 0;
+        if (rowIndex === this.focusIndex) {
+            // Before the clip below, which never cuts the focus ring. A row with no items shows it too.
+            const x = rect.x + (focusCol - startCol) * (metrics.itemWidth + metrics.spacingX);
+            this.placeSettledIndicator({ ...itemRect, x }, opacity, draw2D);
+        }
         if (rowContent.length === 0) {
-            if (rowIndex === this.focusIndex) {
-                this.placeSettledIndicator(itemRect, opacity, draw2D);
-            }
             return undefined;
         }
-
-        const canWrapItems = this.canWrapItems(rowContent.length, metrics, this.nodeWidth);
-        let startCol = canWrapItems ? this.rowFocus[rowIndex] ?? 0 : 0;
         if (this.motion && rowIndex === this.stepRow()) {
             const wrapCount = canWrapItems ? rowContent.length : 0;
             startCol = this.placeMotionRow(rect, itemRect, metrics, rowIndex, wrapCount, startCol);
         }
-        if (rowIndex === this.focusIndex) {
-            // Before the clip below, which never cuts the focus ring.
-            const x = rect.x + ((this.rowFocus[rowIndex] ?? 0) - startCol) * (metrics.itemWidth + metrics.spacingX);
-            if (x <= rect.x + this.nodeWidth) {
-                this.placeSettledIndicator({ ...itemRect, x }, opacity, draw2D);
-            }
-        }
-
-        let firstCol = -1;
-        let lastCol = -1;
+        const firstCol = startCol % rowContent.length;
+        let lastCol = firstCol;
 
         // The items are cut at the row's left edge, both while sliding under the fixed focus and when they
         // draw outside their own rect (DEVICE-MEASURED, rowlist-clip-probe and zoomrowlist-defaults-probe).
@@ -965,20 +957,11 @@ export class ZoomRowList extends ArrayGrid {
         if (clipLeft) {
             const screen = this.visibleSceneRect();
             const right = Math.max(screen.x + screen.width, rect.x + this.nodeWidth);
-            const top = this.topCut ?? screen.y;
-            const height = Math.max(0, screen.y + screen.height - top);
-            draw2D?.pushClip({ x: rect.x, y: top, width: right - rect.x, height });
+            draw2D?.pushClip({ x: rect.x, y: this.topCut ?? screen.y, width: right - rect.x, height: 100000 });
         }
         try {
             for (let c = 0; c < rowContent.length; c++) {
-                let colIndex = startCol + c;
-                if (canWrapItems && colIndex >= rowContent.length) {
-                    colIndex = colIndex % rowContent.length;
-                }
-                if (colIndex >= rowContent.length) {
-                    break;
-                }
-
+                const colIndex = (startCol + c) % rowContent.length;
                 this.renderRowItemComponent(
                     interpreter,
                     [rowIndex, colIndex],
@@ -990,7 +973,6 @@ export class ZoomRowList extends ArrayGrid {
                     draw2D
                 );
 
-                firstCol = firstCol === -1 ? colIndex : firstCol;
                 lastCol = colIndex;
 
                 itemRect.x += itemRect.width + metrics.spacingX;
@@ -1004,10 +986,7 @@ export class ZoomRowList extends ArrayGrid {
             }
         }
 
-        if (firstCol !== -1) {
-            return [rowIndex, firstCol, lastCol] as [number, number, number];
-        }
-        return undefined;
+        return [rowIndex, firstCol, lastCol];
     }
 
     /**
@@ -1109,7 +1088,7 @@ export class ZoomRowList extends ArrayGrid {
             this.rowWidth = configured;
             return configured;
         }
-        const itemHeight = this.resolveNumber(this.getValueJS("rowItemHeight"), 0, this.defaultItemHeight);
+        const [itemHeight] = this.itemHeights(0);
         const aspectRatio = this.resolveNumber(this.getValueJS("rowItemAspectRatio"), 0, this.defaultAspectRatio);
         const itemWidth = itemHeight * aspectRatio;
         // Spacing can be negative: keep the items at least a pixel apart, or the count is not finite.
@@ -1122,12 +1101,7 @@ export class ZoomRowList extends ArrayGrid {
     private getRowMetrics(rowIndex: number, zoom = this.rowZoomWeight(rowIndex)): RowMetrics {
         const [baseRowHeight, zoomRowHeight] = this.rowHeights(rowIndex);
         const rowHeight = this.lerp(baseRowHeight, zoomRowHeight, zoom);
-        const baseItemHeight = this.resolveNumber(this.getValueJS("rowItemHeight"), rowIndex, this.defaultItemHeight);
-        const zoomItemHeight = this.resolveNumber(
-            this.getValueJS("rowItemZoomHeight"),
-            rowIndex,
-            this.defaultItemZoomHeight
-        );
+        const [baseItemHeight, zoomItemHeight] = this.itemHeights(rowIndex);
         const itemHeight = this.lerp(baseItemHeight, zoomItemHeight, zoom);
         const safeItemHeight = itemHeight > 0 ? itemHeight : Math.max(baseItemHeight, 1);
         const aspectRatio = this.resolveNumber(
@@ -1171,16 +1145,22 @@ export class ZoomRowList extends ArrayGrid {
      * (DEVICE-MEASURED, zoomrowlist-defaults-probe).
      */
     private rowHeights(rowIndex: number): [number, number] {
-        const itemHeight = this.resolveNumber(this.getValueJS("rowItemHeight"), rowIndex, this.defaultItemHeight);
-        const itemZoomHeight = this.resolveNumber(
-            this.getValueJS("rowItemZoomHeight"),
-            rowIndex,
-            this.defaultItemZoomHeight
-        );
+        const height = this.resolveNumber(this.getValueJS("rowHeight"), rowIndex, 0);
+        const zoomHeight = this.resolveNumber(this.getValueJS("rowZoomHeight"), rowIndex, 0);
+        if (height && zoomHeight) {
+            // Runs for every row above the focus on each motion frame: skip the defaults when unused.
+            return [height, zoomHeight];
+        }
+        const [itemHeight, itemZoomHeight] = this.itemHeights(rowIndex);
         const [band, zoomBand] = this.titleBand(rowIndex);
+        return [height || itemHeight + band, zoomHeight || itemZoomHeight + zoomBand];
+    }
+
+    /** The unzoomed and zoomed heights of the row's items. */
+    private itemHeights(rowIndex: number): [number, number] {
         return [
-            this.resolveNumber(this.getValueJS("rowHeight"), rowIndex, itemHeight + band),
-            this.resolveNumber(this.getValueJS("rowZoomHeight"), rowIndex, itemZoomHeight + zoomBand),
+            this.resolveNumber(this.getValueJS("rowItemHeight"), rowIndex, this.defaultItemHeight),
+            this.resolveNumber(this.getValueJS("rowItemZoomHeight"), rowIndex, this.defaultItemZoomHeight),
         ];
     }
 
@@ -1235,7 +1215,12 @@ export class ZoomRowList extends ArrayGrid {
         if (mode === "always" || mode === "never") {
             return mode === "always";
         }
-        return ((this.getValueJS("itemClippingRect") as Rect | undefined)?.y ?? 0) === 0;
+        return this.clippingTop() === 0;
+    }
+
+    /** The top of `itemClippingRect`, from the list's own top. */
+    private clippingTop(): number {
+        return (this.getValueJS("itemClippingRect") as Rect | undefined)?.y ?? 0;
     }
 
     /**
@@ -1317,7 +1302,7 @@ export class ZoomRowList extends ArrayGrid {
             return;
         }
         if (this.focusFeedbackOnTop()) {
-            this.settledIndicator = { ...slot };
+            this.settledIndicator = slot;
         } else {
             this.renderFocus(slot, opacity, sgRoot.focused === this, draw2D);
         }

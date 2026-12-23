@@ -32,5 +32,3 @@ sub go()
         list.animateToRow = 50
     end for
 end sub
-sub register(entry as object)
-end sub
