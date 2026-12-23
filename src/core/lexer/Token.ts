@@ -15,6 +15,8 @@ export interface Token {
     literal?: BrsType;
     /** The starting and ending line/column pairs where the token was found. */
     location: Location;
+    /** `text` lowercased, cached by `lowerText` the first time it's needed. */
+    lower?: string;
 }
 
 /** Represents a BrightScript comment scanned by the lexer. */
@@ -89,4 +91,15 @@ export interface Identifier extends Token {
  */
 export function isToken(obj: Record<string, any>): obj is Token {
     return !!(obj.kind && obj.text && obj.location);
+}
+
+/**
+ * Returns a token's text lowercased, caching it on the token: variable and member names are looked up
+ * lowercased, and a camelCase name would otherwise allocate a new string on every read.
+ * @param token the token to get the lowercased text of
+ * @returns the token's text, lowercased
+ */
+export function lowerText(token: Token): string {
+    token.lower ??= token.text.toLowerCase();
+    return token.lower;
 }
