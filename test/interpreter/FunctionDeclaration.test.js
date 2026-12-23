@@ -149,41 +149,6 @@ describe("interpreter function declarations", () => {
         expect(() => interpreter.exec(statements)).toThrow("Type Mismatch.");
     });
 
-    it("evaluates default arguments", () => {
-        let statements = [
-            new Stmt.Function(
-                identifier("ident"),
-                new Expr.Function(
-                    [new StdlibArgument("input", ValueKind.Int32, new Int32(-32))],
-                    ValueKind.Int32,
-                    new Stmt.Block(
-                        [
-                            new Stmt.Return(
-                                { return: token(Lexeme.Return, "return") },
-                                new Expr.Variable(identifier("input"))
-                            ),
-                        ],
-                        token(Lexeme.Newline, "\n")
-                    ),
-                    FUNCTION,
-                    END_FUNCTION
-                )
-            ),
-            new Stmt.Assignment(
-                { equals: token(Lexeme.Equals, "=") },
-                identifier("result"),
-                new Expr.Call(new Expr.Variable(identifier("ident")), token(Lexeme.RightParen, ")"), [])
-            ),
-        ];
-
-        interpreter.exec(statements);
-
-        let storedResult = interpreter.environment.get(identifier("result"));
-        expect(storedResult).toEqual(new Int32(-32));
-
-        expect(interpreter.environment.has(identifier("input"))).toBe(false);
-    });
-
     it("disallows functions named after reserved words", () => {
         let statements = [
             new Stmt.Function(

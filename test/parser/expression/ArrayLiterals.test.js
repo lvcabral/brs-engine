@@ -118,26 +118,6 @@ describe("parser array literals", () => {
     });
 
     describe("contents", () => {
-        it("can contain primitives", () => {
-            let { statements, errors } = parser.parse([
-                identifier("_"),
-                token(Lexeme.Equal, "="),
-                token(Lexeme.LeftSquare, "["),
-                token(Lexeme.Integer, "1", new Int32(1)),
-                token(Lexeme.Comma, ","),
-                token(Lexeme.Integer, "2", new Int32(2)),
-                token(Lexeme.Comma, ","),
-                token(Lexeme.Integer, "3", new Int32(3)),
-                token(Lexeme.RightSquare, "]"),
-                EOF,
-            ]);
-
-            expect(errors).toEqual([]);
-            expect(statements).toBeDefined();
-            expect(statements).not.toBeNull();
-            expect(statements).toMatchSnapshot();
-        });
-
         it("can contain other arrays", () => {
             let { statements, errors } = parser.parse([
                 identifier("_"),

@@ -28,7 +28,7 @@ describe("Environment", () => {
         expect(env.get(identifier("foo"))).toBe(val);
     });
 
-    it("gets and sets from Module scope", () => {
+    it("gets and sets from Global scope", () => {
         let val = new BrsString("globalScope");
         env.define(Scope.Global, "foo", val);
 

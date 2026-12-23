@@ -6,6 +6,9 @@ const { exec, brsCliPath } = require("./cli-test-utils");
 // shares no in-process state, so they run concurrently (capped by `maxConcurrency` in
 // vitest.config.mts). See cli.test.js for non-SceneGraph CLI behavior, cli-bpk.test.js for `.bpk`
 // packaging/encryption, and cli-ecp.test.js for the ECP endpoints.
+//
+// Give each test app `splash_min_time=0` in its manifest: without it, the app starts after 1.6 s. End its main
+// loop once the result is in, as a waiting app keeps a core busy.
 describe.concurrent("cli scenegraph", () => {
     it("SceneGraph App Test", async () => {
         let command = ["node", brsCliPath, "-r scenegraph", "source/Poster.brs", "-c 0"].join(" ");

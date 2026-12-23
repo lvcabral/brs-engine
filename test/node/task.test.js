@@ -6,6 +6,7 @@
 import path from "node:path";
 import { initTaskModule, handleTaskData, resetTasks } from "../../src/node/task.ts";
 import { TaskState } from "../../src/core/common.ts";
+const { pollUntil } = require("../testUtils/pollUntil");
 
 const workerEntry = path.join(__dirname, "resources", "print-then-idle-worker.js");
 
@@ -35,11 +36,9 @@ describe("task worker teardown does not drop an in-flight print", () => {
         // Mirrors a different thread's `task.control = "stop"` landing the instant the task
         // launched, with no guaranteed gap after its print -- the regression this suite covers.
         handleTaskData({ id: 1, name: "PrintThenIdleTask", state: TaskState.STOP }, makeAppPayload());
-        // endTask() is async (it awaits the drain); give its microtask/timer chain a turn.
-        await new Promise((resolve) => setTimeout(resolve, 750));
-
-        const printed = events.some((e) => e.event === "message" && String(e.data).includes("TASK_PRINT_MARKER"));
-        expect(printed).toBe(true);
+        // endTask() is async: it waits for the worker's messages before stopping it.
+        const printed = () => events.some((e) => e.event === "message" && String(e.data).includes("TASK_PRINT_MARKER"));
+        expect(await pollUntil(printed)).toBe(true);
     });
 
     it("captures a task's print when the app ends and tears down all tasks (resetTasks)", async () => {

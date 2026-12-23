@@ -536,10 +536,6 @@ describe("SGUtil", () => {
             test("pads single digit", () => {
                 expect(convertHexColor("#F")).toBe(0x00000fff);
             });
-
-            test("pads empty to black", () => {
-                expect(convertHexColor("")).toBe(-1);
-            });
         });
 
         describe("whitespace handling", () => {

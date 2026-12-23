@@ -77,7 +77,7 @@ describe("BackgroundWorker", () => {
                 res.writeHead(200, { "Content-Type": "image/png" });
                 res.end(image);
             } else if (req.url === "/slow") {
-                setTimeout(() => res.end("late"), 2000);
+                setTimeout(() => res.end("late"), 300);
             } else {
                 res.writeHead(404, { "Content-Type": "text/plain" });
                 res.end("missing");
@@ -135,7 +135,7 @@ describe("BackgroundWorker", () => {
         await new Promise((resolve) => setTimeout(resolve, 50));
         handleBackgroundMessage({ bg: "release", thread: id });
         // The slow response would have arrived by now; the aborted job never publishes it
-        await new Promise((resolve) => setTimeout(resolve, 2300));
+        await new Promise((resolve) => setTimeout(resolve, 700));
         expect(Atomics.load(control, 0)).toBe(Running);
     });
 
@@ -220,7 +220,8 @@ describe("BackgroundWorker", () => {
             const params = { kind: "http", http: httpParams(`${baseUrl}/slow`) };
             thread.postMessage({ bg: "job", id, control: control.buffer, params });
             thread.postMessage({ bg: "cancel", id });
-            await new Promise((resolve) => setTimeout(resolve, 300));
+            // Longer than the slow response takes
+            await new Promise((resolve) => setTimeout(resolve, 700));
             expect(Atomics.load(control, 0)).toBe(Running);
         });
     });

@@ -284,6 +284,8 @@ describe("parser indexing", () => {
                 identifier("foo"),
                 token(Lexeme.Dot, "."),
                 identifier("bar"),
+                token(Lexeme.Dot, "."),
+                identifier("baz"),
                 EOF,
             ]);
 

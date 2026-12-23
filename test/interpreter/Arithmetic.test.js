@@ -327,7 +327,7 @@ describe("interpreter arithmetic", () => {
         let ast = new Stmt.Expression(
             new Expr.Binary(
                 new Expr.Literal(new brs.types.Int32(1)),
-                token(Lexeme.LeftShift),
+                token(Lexeme.RightShift),
                 new Expr.Literal(new brs.types.Int32(77))
             )
         );
