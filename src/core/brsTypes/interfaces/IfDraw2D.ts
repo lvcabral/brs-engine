@@ -442,7 +442,7 @@ export class IfDraw2D {
         ctx.fillStyle = rgbaIntToHex(rgba, this.component.getCanvasAlpha());
         ctx.font = font.toFontString();
         ctx.textBaseline = "alphabetic";
-        ctx.fillText(text, baseX + x, baseY + y + font.getBaselineOffset());
+        drawLaidOutText(ctx, font, text, baseX + x, baseY + y + font.getBaselineOffset());
         ctx.restore();
         this.component.makeDirty();
     }
@@ -471,7 +471,7 @@ export class IfDraw2D {
         ctx.fillStyle = rgbaIntToHex(rgba, this.component.getCanvasAlpha());
         ctx.font = font.toFontString();
         ctx.textBaseline = "alphabetic";
-        ctx.fillText(text, 0, font.getBaselineOffset());
+        drawLaidOutText(ctx, font, text, 0, font.getBaselineOffset());
         ctx.restore();
         this.component.makeDirty();
     }
@@ -1787,4 +1787,99 @@ type BlitStyle = {
 function resolveBlitStyle(rgba?: number, opacity?: number): BlitStyle {
     const factor = opacity === undefined || opacity < 0 || opacity >= 1 ? 1 : opacity;
     return { rgba: hasTint(rgba) ? rgba : undefined, alpha: Math.max(0, blitAlphaOf(rgba) * factor) };
+}
+
+/** One character's ink, drawn once in a color: `canvas` holds it with its pen origin at (`x`, `y`). */
+interface GlyphImage {
+    canvas: BrsCanvas;
+    x: number;
+    y: number;
+}
+
+/**
+ * Caps on the glyph images `drawLaidOutText` keeps, shared by all fonts: entries, and pixels
+ * (4 bytes each), about 16 MB at most.
+ */
+const GlyphImageLimit = 4096;
+const GlyphImagePixelLimit = 1 << 22;
+
+/** Glyph images keyed by font, fill style and character; null for a character without ink (a space). */
+const glyphImages = new Map<string, GlyphImage | null>();
+let glyphImagePixels = 0;
+
+/**
+ * The image of `cluster` drawn with `ctx`'s font and fill style, made on first use. `style` is the
+ * key of that font and fill style, read once per text.
+ */
+function glyphImageOf(ctx: BrsCanvasContext2D, style: string, cluster: string): GlyphImage | null {
+    const key = style + cluster;
+    let glyph = glyphImages.get(key);
+    if (glyph !== undefined) {
+        return glyph;
+    }
+    glyph = null;
+    const ink = ctx.measureText(cluster);
+    const left = Math.ceil(ink.actualBoundingBoxLeft) + 1;
+    const top = Math.ceil(ink.actualBoundingBoxAscent) + 1;
+    const width = left + Math.ceil(ink.actualBoundingBoxRight) + 1;
+    const height = top + Math.ceil(ink.actualBoundingBoxDescent) + 1;
+    if (ink.actualBoundingBoxLeft + ink.actualBoundingBoxRight > 0 && width > 0 && height > 0) {
+        const canvas = createNewCanvas(width, height);
+        const gctx = canvas.getContext("2d") as BrsCanvasContext2D;
+        gctx.font = ctx.font;
+        gctx.fillStyle = ctx.fillStyle;
+        gctx.textBaseline = "alphabetic";
+        gctx.fillText(cluster, left, top);
+        glyph = { canvas, x: left, y: top };
+    }
+    const pixels = glyph ? width * height : 0;
+    if (glyphImages.size >= GlyphImageLimit || glyphImagePixels + pixels > GlyphImagePixelLimit) {
+        for (const image of glyphImages.values()) {
+            if (image) {
+                releaseCanvas(image.canvas);
+            }
+        }
+        glyphImages.clear();
+        glyphImagePixels = 0;
+    }
+    glyphImages.set(key, glyph);
+    glyphImagePixels += pixels;
+    return glyph;
+}
+
+/**
+ * Draws `text` with its baseline at `y` and its characters at the whole-pixel pen positions of
+ * `RoFont.layoutGlyphs`, so it covers exactly the width it is measured with, as on a device. Text
+ * without a glyph layout is drawn by the canvas as a whole.
+ *
+ * Drawing each character with `fillText` would make text about 3x slower to draw, so on an
+ * unscaled, unrotated context each character is drawn once into a small image, kept per font,
+ * color and character, and copied to its whole-pixel position (which is pixel-identical to
+ * `fillText` there). The text's origin is rounded to whole pixels for that. On a scaled or rotated
+ * context, where those images would be resampled, the text is drawn whole, fitted to its laid-out
+ * width.
+ */
+function drawLaidOutText(ctx: BrsCanvasContext2D, font: RoFont, text: string, x: number, y: number) {
+    const m = ctx.getTransform();
+    if (m.a === 1 && m.b === 0 && m.c === 0 && m.d === 1) {
+        const left = Math.round(m.e + x) - m.e;
+        const baseline = Math.round(m.f + y) - m.f;
+        const style = `${ctx.font}\u0000${ctx.fillStyle}\u0000`;
+        const width = font.layoutGlyphs(text, ctx, (cluster, pen) => {
+            const glyph = glyphImageOf(ctx, style, cluster);
+            if (glyph) {
+                drawImageAtPos(glyph.canvas, ctx, left + pen - glyph.x, baseline - glyph.y);
+            }
+        });
+        if (width !== null) {
+            return;
+        }
+    } else {
+        const width = font.layoutGlyphs(text, ctx);
+        if (width !== null) {
+            ctx.fillText(text, x, y, Math.max(width, 1));
+            return;
+        }
+    }
+    ctx.fillText(text, x, y);
 }
