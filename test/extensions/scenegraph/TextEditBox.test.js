@@ -93,9 +93,10 @@ describe("TextEditBox sizes itself from the resolved font's real metrics", () =>
                 // No left chrome padding: the app already accounts for its own left margin via
                 // the box's own translation.x relative to its custom background.
                 expect(translation[0]).toBe(0);
-                // ...and is shifted up by half a line height, so it straddles the box's
-                // translation point instead of starting at it.
-                expect(translation[1]).toBe(-lineHeight / 2);
+                // ...and is shifted up by half the font size, so it straddles the box's
+                // translation point instead of starting at it (device: y=-18 h=38 at FHD,
+                // texteditbox-vertical-anchor-probe).
+                expect(translation[1]).toBe(-font.createDrawFont().getPointSize() / 2);
             });
         }
     );
@@ -109,7 +110,7 @@ describe("TextEditBox sizes itself from the resolved font's real metrics", () =>
 
             const rect = box.getBoundingRect("toParent", { environment: {}, inSubEnv: () => {} });
             // translation.y (40) is the vertical center of the reported rect, not its top.
-            expect(rect.y).toBeCloseTo(40 - rect.height / 2, 5);
+            expect(rect.y).toBeCloseTo(40 - 18, 5); // device case J: y=22 at translation.y=40
         });
     });
 
@@ -118,7 +119,7 @@ describe("TextEditBox sizes itself from the resolved font's real metrics", () =>
             const box = SGNodeFactory.createNode("TextEditBox");
             box.setValue("backgroundUri", new BrsString("pkg:/images/transparent.png"));
             render(box);
-            expect(box.getValueJS("height")).toBe(36); // hugging the FHD default line height
+            expect(box.getValueJS("height")).toBe(38); // hugging the FHD default line height (device: 38)
             const [textLabel] = box.getNodeChildren();
             expect(textLabel.getValueJS("translation")[0]).toBe(0); // no left chrome padding
 
@@ -155,7 +156,7 @@ describe("TextEditBox sizes itself from the resolved font's real metrics", () =>
             const box = SGNodeFactory.createNode("TextEditBox");
             box.setValue("backgroundUri", new BrsString("pkg:/images/transparent.png"));
             render(box);
-            expect(box.getValueJS("height")).toBe(36); // still the tight/centered default so far
+            expect(box.getValueJS("height")).toBe(38); // still the tight/centered default so far
 
             box.setValue("height", new Float(75));
             render(box);

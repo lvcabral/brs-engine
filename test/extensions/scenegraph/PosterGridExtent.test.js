@@ -259,12 +259,11 @@ describe("PosterGrid reports the extent a device reports", () => {
      *     gaps        = max(0,lines1-1) + max(0,lines2-1) + (both blocks present ? 1 : 0)
      *
      * The zero-caption cases are pinned exactly. The captioned ones are pinned RELATIVELY (as
-     * increments), because the engine's per-line term is currently 1-2px short of the device at
-     * every font size: `RoFont.measureTextHeight` returns the font's point size where a device
-     * returns its real line height (device `Label` heights: SmallerBold 21/31, Largest 61/91,
-     * Tiny 18/26; engine 20/30, 60/90, 16/24). That divergence is engine-wide — it moves every
-     * `Label` too, not just a caption — so it is NOT corrected here, and asserting absolute
-     * captioned heights would bake the wrong metric into this file. The increments below are
+     * increments), because the bundled font only approximates the device's system font: device
+     * `Label` heights SmallerBold 21/31, Largest 61/91, Tiny 18/26; `RoFont.measureTextHeight`
+     * (ceil(ascent) + ceil(descent) + 1) gives 22/32, 62/92, 18/26 — exact for Tiny, 1 px over for
+     * the others, where the point size it used to return was 1-2 px short. Asserting absolute
+     * captioned heights would bake that font difference into this file. The increments below are
      * font-metric-independent and hold either way.
      */
     describe("caption zone", () => {

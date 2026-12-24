@@ -1090,7 +1090,7 @@ describe.concurrent("cli scenegraph", () => {
         expect(lines).toContain("tiles =  70");
         // 70 tiles, each 60 (background) + label rows overflow = stacked LayoutGroup height;
         // proves all 70 laid out. Kept exact so tile-content changes are deliberate.
-        expect(lines).toContain("layout height =  15532");
+        expect(lines).toContain("layout height =  16652");
         expect(lines).toContain("=== Layout Perf Probe Complete ===");
         for (const marker of ["q1 tile ms = ", "q2 tile ms = ", "q3 tile ms = ", "q4 tile ms = ", "total ms = "]) {
             expect(lines.some((line) => line.startsWith(marker))).toBe(true);

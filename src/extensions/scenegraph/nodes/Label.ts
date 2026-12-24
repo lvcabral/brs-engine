@@ -17,6 +17,7 @@ interface TextSpec {
     lineSpacing: number;
     displayPartialLines: boolean;
     ellipsis: string;
+    ellipsizeOnBoundary: boolean;
 }
 
 /** The lines to draw and the size of the label. `textHeight` is the height of the lines alone. */
@@ -67,7 +68,17 @@ export class Label extends Group {
 
     setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind) {
         const fieldName = index.toLowerCase();
-        const resetFields = ["text", "font", "width", "height", "numlines", "maxlines", "wrap", "linespacing"];
+        const resetFields = [
+            "text",
+            "font",
+            "width",
+            "height",
+            "numlines",
+            "maxlines",
+            "wrap",
+            "linespacing",
+            "ellipsizeonboundary",
+        ];
         let setDirty = true;
         if (!this.isDirty && fieldName === "text" && this.getValueJS("text") === value.toString()) {
             setDirty = false;
@@ -144,6 +155,7 @@ export class Label extends Group {
             lineSpacing: this.getValueJS("lineSpacing") as number,
             displayPartialLines: this.getValueJS("displayPartialLines") as boolean,
             ellipsis: (this.getValueJS("ellipsisText") as string) || "...",
+            ellipsizeOnBoundary: this.getValueJS("ellipsizeOnBoundary") as boolean,
         });
         if (draw2D) {
             scale ??= this.getValueJS("scale") as number[];
@@ -207,15 +219,19 @@ export class Label extends Group {
     }
 
     /** Without wrap only the text before the first newline is drawn. */
-    private singleLine({ text, font, width, ellipsis }: TextSpec) {
+    private singleLine({ text, font, width, ellipsis, ellipsizeOnBoundary }: TextSpec) {
         const drawn = text.split("\n", 1)[0].trimEnd();
-        const line = width > 0 ? font.measureText(drawn, width, ellipsis) : font.measureText(drawn);
+        let line = width > 0 ? font.measureText(drawn, width, ellipsis) : font.measureText(drawn);
+        if (line.ellipsized && ellipsizeOnBoundary) {
+            line = cutOnBoundary(font, drawn, width, ellipsis, false);
+        }
         return { lines: [line], ellipsized: line.ellipsized };
     }
 
     /** Wraps the text and cuts the lines that `height`, or else `numLines` or `maxLines`, leaves out. */
     private wrapLines(spec: TextSpec) {
-        const { font, width, height, numLines, maxLines, lineSpacing, displayPartialLines, ellipsis } = spec;
+        const { font, width, height, numLines, maxLines, lineSpacing, displayPartialLines } = spec;
+        const { ellipsis, ellipsizeOnBoundary } = spec;
         const allLines = this.breakTextIntoLines(spec.text, font, width);
         const advance = font.measureTextHeight() + lineSpacing;
         let limit = Number.POSITIVE_INFINITY;
@@ -232,8 +248,9 @@ export class Label extends Group {
         const ellipsized = !displayPartialLines && allLines.length > 1;
         const last = lines.at(-1);
         if (ellipsized && last) {
-            const cut = font.fitPrefix(last.text, width, ellipsis).trimEnd() + ellipsis;
-            lines[lines.length - 1] = font.measureText(cut);
+            lines[lines.length - 1] = ellipsizeOnBoundary
+                ? cutOnBoundary(font, last.text, width, ellipsis, endsOnBoundary(spec.text, lines))
+                : font.measureText(font.fitPrefix(last.text, width, ellipsis).trimEnd() + ellipsis);
         }
         return { lines, ellipsized };
     }
@@ -241,4 +258,66 @@ export class Label extends Group {
     protected setEllipsized(ellipsized: boolean) {
         this.fields.get("istextellipsized")?.setValue(BrsBoolean.from(ellipsized));
     }
+}
+
+/** Whitespace, except a no-break space: a device doesn't cut on U+00A0. */
+const breakingSpace = /[^\S\u00a0]/;
+
+/**
+ * `text` cut at its last word boundary that fits `width` with `ellipsis`, for `ellipsizeOnBoundary`.
+ * DEVICE-MEASURED (Roku Express 4K+, an 80 px title in a 724 px label: "BIG CITY NIGHTS" becomes
+ * "BIG CITY ..."; text-metrics-probe on a Roku Express 4K, OS 16.0.4, MediumSystemFont):
+ * - a boundary is a space (not U+00A0), cut before it, or a hyphen, cut after it ("Well- ...");
+ *   a comma is not one;
+ * - the spaces before the cut become one space before the ellipsis ("BIG CITY    NIGHTS" gives
+ *   "BIG CITY ...");
+ * - with no boundary that fits, only the ellipsis is left, after the space (" ..."), also on the last
+ *   line of wrapped text that is part of a word too long for a line.
+ * The boundary is looked for in the text as it is, before spaces are trimmed, and includes the
+ * character after the longest prefix that fits, so a prefix that ends right before a space keeps its
+ * last word. `endsOnBoundary` tells that the text ends between words (a wrapped line that broke at a
+ * space or a hyphen, or at a newline).
+ */
+function cutOnBoundary(
+    font: RoFont,
+    text: string,
+    width: number,
+    ellipsis: string,
+    endsOnBoundary: boolean
+): MeasuredText {
+    const prefix = font.fitPrefix(text, width, ellipsis);
+    const next = prefix.length < text.length ? text.charAt(prefix.length) : endsOnBoundary ? " " : "";
+    const scanned = prefix + next;
+    let end = 0;
+    for (let i = scanned.length - 1; i >= 0; i--) {
+        if (breakingSpace.test(scanned[i])) {
+            end = i;
+            break;
+        }
+        if (scanned[i] === "-" && i < scanned.length - 1) {
+            end = i + 1;
+            break;
+        }
+    }
+    const kept = scanned.slice(0, end).replace(/[^\S\u00a0]+$/, "");
+    const spaced = `${kept} ${ellipsis}`;
+    const cut = font.measureTextWidth(spaced).width <= width ? spaced : kept + ellipsis;
+    return { ...font.measureText(cut), ellipsized: true };
+}
+
+/**
+ * Whether the last of `lines`, wrapped from `text`, ends between words: the text after it starts
+ * with a space or a newline, or the line ends with a hyphen it broke at. Otherwise it ends inside a
+ * word that was too long for a line.
+ */
+function endsOnBoundary(text: string, lines: MeasuredText[]) {
+    let pos = 0;
+    for (const line of lines) {
+        if (line.text !== "") {
+            const at = text.indexOf(line.text, pos);
+            pos = at < 0 ? pos : at + line.text.length;
+        }
+    }
+    const last = lines.at(-1)?.text ?? "";
+    return pos >= text.length || breakingSpace.test(text.charAt(pos)) || last.endsWith("-");
 }

@@ -126,7 +126,9 @@ describe("ScrollableText node scale", () => {
 
 /** Measured on a device: newlines and spaces at the end of the text are not lines to scroll to. */
 describe("ScrollableText with blank lines at the end", () => {
-    const LINE = 22; // SmallSystemFont in HD
+    // One line of SmallSystemFont in HD: the bundled 22 px font's ceil(ascent) + ceil(descent) + 1
+    // (RoFont.measureTextHeight). A box of one line holds the text without scrolling.
+    const LINE = 24;
 
     /** Whether the node takes a down key. It finds out what fits only when it is drawn. */
     function scrollsDown(node) {
