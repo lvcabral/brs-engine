@@ -10,13 +10,7 @@ const {
     AnalogAxis,
     analogSlotBase,
 } = brs;
-
-function newSharedArray() {
-    const length = DataBufferIndex + DataBufferSize;
-    const array = new Int32Array(new SharedArrayBuffer(length * Int32Array.BYTES_PER_ELEMENT));
-    array.fill(-1);
-    return array;
-}
+const { newSharedArray } = require("../testUtils/sharedArray");
 
 /** Writes a synthetic key event into ring-buffer slot `slot` (0-based), mirroring sendKey(). */
 function writeKeySlot(array, slot, remoteType, remoteIndex, code, mod) {
@@ -30,7 +24,7 @@ describe("BrsDevice controller support", () => {
     let sharedArray;
 
     beforeEach(() => {
-        sharedArray = newSharedArray();
+        sharedArray = newSharedArray(DataBufferIndex + DataBufferSize);
         BrsDevice.setSharedArray(sharedArray);
         BrsDevice.resetKeysBuffer();
         BrsDevice.multiControllers = false;

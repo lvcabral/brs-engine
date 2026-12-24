@@ -2,13 +2,7 @@ const brs = require("../../packages/node/bin/brs.node");
 const { Interpreter } = brs;
 const { RoUniversalControlEvent, Int32, Float } = brs.types;
 const { BrsDevice, DataBufferIndex, DataBufferSize, AnalogAxis, RemoteType, analogSlotBase } = brs;
-
-function newSharedArray() {
-    const length = DataBufferIndex + DataBufferSize;
-    const array = new Int32Array(new SharedArrayBuffer(length * Int32Array.BYTES_PER_ELEMENT));
-    array.fill(-1);
-    return array;
-}
+const { newSharedArray } = require("../testUtils/sharedArray");
 
 function getValue(event, interpreter, axis) {
     const method = event.getMethod("getvalue");
@@ -21,7 +15,7 @@ describe("roUniversalControlEvent GetValue() extension", () => {
 
     beforeEach(() => {
         interpreter = new Interpreter();
-        sharedArray = newSharedArray();
+        sharedArray = newSharedArray(DataBufferIndex + DataBufferSize);
         BrsDevice.setSharedArray(sharedArray);
         BrsDevice.multiControllers = false;
     });

@@ -813,6 +813,7 @@ export enum DataType {
     RDT, // Rendezvous Data Tracking (0/1), ECP `sgrendezvous` track/untrack state
     RDZ, // Rendezvous Logging (0/1), enable/disable logRendezvous console trace
     GPX, // Multiple Controllers Support (0/1), mirrors the `multi_controllers` manifest flag
+    MSE, // Mouse Controls Support (0/1), mirrors the `mouse_controls` manifest flag
     // Key Buffer starts here: KeyBufferSize * KeyArraySpots
     RID, // Remote Id
     KEY, // Key Code
@@ -846,11 +847,21 @@ export const MaxControllers = 4;
 export const AnalogAxesPerController = 6; // LeftX, LeftY, RightX, RightY, LeftTrigger, RightTrigger
 export const AnalogBufferIndex = DataType.RID + KeyBufferSize * KeyArraySpots;
 export const AnalogBufferSize = MaxControllers * AnalogAxesPerController;
+export const AxisFixedPoint = 1000; // Scale of the fixed-point ints in the analog and mouse buffers
+
+// Mouse Movement State - fixed block right after the analog buffer. Each slot accumulates the
+// relative mouse motion (fixed-point *AxisFixedPoint ints, summed with `Atomics.add` by the
+// main thread while the pointer is captured) until BrightScript reads it, which swaps it back
+// to 0 (`Atomics.exchange`), so no motion is lost between reads. Only populated when the
+// `mouse_controls` manifest flag is enabled - see `roRemoteInfo.GetMouseMovement()`.
+export const MouseBufferIndex = AnalogBufferIndex + AnalogBufferSize;
+export const MouseBufferSize = 4; // X, Y, Wheel, Captured
+export const MouseCapturedIndex = MouseBufferIndex + 3; // 1 while the display has captured the mouse
 
 // Index where the data buffer starts and the size of the data buffer.
-// Derived from the analog buffer so the data buffer always begins right after it, no matter how
-// many status/key/analog slots are added above it.
-export const DataBufferIndex = AnalogBufferIndex + AnalogBufferSize;
+// Derived from the mouse buffer so the data buffer always begins right after it, no matter how
+// many status/key/analog/mouse slots are added above it.
+export const DataBufferIndex = MouseBufferIndex + MouseBufferSize;
 export const DataBufferSize = 1024;
 
 // Remote control type
@@ -861,6 +872,7 @@ export enum RemoteType {
     SIM = 40, // Simulated
     ECP = 50, // External Control Protocol
     RMOB = 60, // Roku Mobile App (ECP2)
+    MS = 70, // Mouse (brs-engine extension, pointer-lock capture - see `mouse_controls`)
 }
 // Other RBI valid remote codes:
 // CEC - Consumer Electronics Control
@@ -884,6 +896,25 @@ export enum AnalogAxis {
     LeftTrigger = 4,
     RightTrigger = 5,
 }
+
+// brs-engine extension: mouse movement axes, offsets into the mouse buffer (MouseBufferIndex).
+// No equivalent on real Roku hardware - see docs/remote-control.md.
+export enum MouseAxis {
+    X = 0,
+    Y = 1,
+    Wheel = 2,
+}
+
+// brs-engine extension: key codes for the mouse buttons, delivered as `roUniversalControlEvent`s
+// from the `MS` remote. Kept above the Unicode range (0x10FFFF) so `GetChar()`/SceneGraph never
+// read them as characters, and above the channel/color keys (1114134-1114230).
+export const MouseButtonCodes: ReadonlyMap<string, number> = new Map([
+    ["mouseleft", 1114300],
+    ["mousemiddle", 1114301],
+    ["mouseright", 1114302],
+    ["mouseback", 1114303],
+    ["mouseforward", 1114304],
+]);
 
 /**
  * Shared-array base index for a remote's analog state slice, or -1 when not applicable (only
