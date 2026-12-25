@@ -1627,7 +1627,7 @@ export class Parser {
                     function key() {
                         let k;
                         if (check(Lexeme.Identifier, ...allowedProperties)) {
-                            k = new BrsString(advance().text!);
+                            k = new BrsString(advance().text!.toLowerCase());
                         } else if (check(Lexeme.String)) {
                             k = advance().literal! as BrsString;
                         } else {

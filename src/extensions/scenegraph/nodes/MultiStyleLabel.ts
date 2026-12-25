@@ -39,11 +39,7 @@ function isBlank(token?: Token) {
     return token?.text.trim() === "";
 }
 
-/**
- * Reads a property case-insensitively. BrightScript associative-array literals keep their
- * keys in the original case (the `RoAssociativeArray` constructor stores them case-sensitively),
- * so a `drawingStyles` entry exposes `fontUri`/`fontSize` — not the lowercased forms.
- */
+/** Reads a property case-insensitively to match BrightScript AA keys of any casing. */
 function ciGet(obj: Record<string, unknown>, key: string): unknown {
     if (key in obj) {
         return obj[key];

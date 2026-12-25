@@ -340,4 +340,130 @@ describe("parser associative array literals", () => {
             },
         ]);
     });
+
+    describe("key casing", () => {
+        test("lowercases unquoted identifier keys", () => {
+            let { statements, errors } = parser.parse([
+                identifier("_"),
+                token(Lexeme.Equal, "="),
+                token(Lexeme.LeftBrace, "{"),
+                identifier("camelCase"),
+                token(Lexeme.Colon, ":"),
+                token(Lexeme.Integer, "1", new Int32(1)),
+                token(Lexeme.Comma, ","),
+                identifier("ALL_CAPS"),
+                token(Lexeme.Colon, ":"),
+                token(Lexeme.Integer, "2", new Int32(2)),
+                token(Lexeme.Comma, ","),
+                identifier("PascalCase"),
+                token(Lexeme.Colon, ":"),
+                token(Lexeme.Integer, "3", new Int32(3)),
+                token(Lexeme.RightBrace, "}"),
+                EOF,
+            ]);
+
+            expect(errors).toEqual([]);
+            expect(statements[0].value.elements.map((e) => e.name.value)).toEqual([
+                "camelcase",
+                "all_caps",
+                "pascalcase",
+            ]);
+        });
+
+        test("preserves casing of quoted string keys", () => {
+            let { statements, errors } = parser.parse([
+                identifier("_"),
+                token(Lexeme.Equal, "="),
+                token(Lexeme.LeftBrace, "{"),
+                token(Lexeme.String, "camelCase", new BrsString("camelCase")),
+                token(Lexeme.Colon, ":"),
+                token(Lexeme.Integer, "1", new Int32(1)),
+                token(Lexeme.Comma, ","),
+                token(Lexeme.String, "ALL_CAPS", new BrsString("ALL_CAPS")),
+                token(Lexeme.Colon, ":"),
+                token(Lexeme.Integer, "2", new Int32(2)),
+                token(Lexeme.Comma, ","),
+                token(Lexeme.String, "Mixed-Key", new BrsString("Mixed-Key")),
+                token(Lexeme.Colon, ":"),
+                token(Lexeme.Integer, "3", new Int32(3)),
+                token(Lexeme.RightBrace, "}"),
+                EOF,
+            ]);
+
+            expect(errors).toEqual([]);
+            expect(statements[0].value.elements.map((e) => e.name.value)).toEqual([
+                "camelCase",
+                "ALL_CAPS",
+                "Mixed-Key",
+            ]);
+        });
+
+        test("handles mixed unquoted and quoted keys", () => {
+            let { statements, errors } = parser.parse([
+                identifier("_"),
+                token(Lexeme.Equal, "="),
+                token(Lexeme.LeftBrace, "{"),
+                identifier("UnquotedKey"),
+                token(Lexeme.Colon, ":"),
+                token(Lexeme.Integer, "1", new Int32(1)),
+                token(Lexeme.Comma, ","),
+                token(Lexeme.String, "QuotedKey", new BrsString("QuotedKey")),
+                token(Lexeme.Colon, ":"),
+                token(Lexeme.Integer, "2", new Int32(2)),
+                token(Lexeme.RightBrace, "}"),
+                EOF,
+            ]);
+
+            expect(errors).toEqual([]);
+            expect(statements[0].value.elements.map((e) => e.name.value)).toEqual(["unquotedkey", "QuotedKey"]);
+        });
+
+        test("lowercases unquoted reserved-word keys", () => {
+            let { statements, errors } = parser.parse([
+                identifier("_"),
+                token(Lexeme.Equal, "="),
+                token(Lexeme.LeftBrace, "{"),
+                token(Lexeme.CreateObject, "CreateObject"),
+                token(Lexeme.Colon, ":"),
+                token(Lexeme.Integer, "1", new Int32(1)),
+                token(Lexeme.Comma, ","),
+                token(Lexeme.Stop, "STOP"),
+                token(Lexeme.Colon, ":"),
+                token(Lexeme.Integer, "2", new Int32(2)),
+                token(Lexeme.Comma, ","),
+                token(Lexeme.Function, "Function"),
+                token(Lexeme.Colon, ":"),
+                token(Lexeme.Integer, "3", new Int32(3)),
+                token(Lexeme.RightBrace, "}"),
+                EOF,
+            ]);
+
+            expect(errors).toEqual([]);
+            expect(statements[0].value.elements.map((e) => e.name.value)).toEqual(["createobject", "stop", "function"]);
+        });
+
+        test("handles duplicate keys with differing casing", () => {
+            let { statements, errors } = parser.parse([
+                identifier("_"),
+                token(Lexeme.Equal, "="),
+                token(Lexeme.LeftBrace, "{"),
+                identifier("Foo"),
+                token(Lexeme.Colon, ":"),
+                token(Lexeme.Integer, "1", new Int32(1)),
+                token(Lexeme.Comma, ","),
+                identifier("FOO"),
+                token(Lexeme.Colon, ":"),
+                token(Lexeme.Integer, "2", new Int32(2)),
+                token(Lexeme.Comma, ","),
+                token(Lexeme.String, "Foo", new BrsString("Foo")),
+                token(Lexeme.Colon, ":"),
+                token(Lexeme.Integer, "3", new Int32(3)),
+                token(Lexeme.RightBrace, "}"),
+                EOF,
+            ]);
+
+            expect(errors).toEqual([]);
+            expect(statements[0].value.elements.map((e) => e.name.value)).toEqual(["foo", "foo", "Foo"]);
+        });
+    });
 });

@@ -927,6 +927,19 @@ const KindsSeenInValue: ReadonlySet<FieldKind> = new Set([
     FieldKind.Object,
 ]);
 
+/** Finds the m-scope key holding `observer` on `host`, if it is a message port in `host.m`. */
+function findPortKeyInM(host: Node, observer: unknown): string | undefined {
+    if (!(observer instanceof RoMessagePort)) {
+        return undefined;
+    }
+    for (const [key, value] of host.m.elements) {
+        if (value === observer) {
+            return key;
+        }
+    }
+    return undefined;
+}
+
 /**
  * Converts a RoSGNode to a JavaScript object, converting each field to the corresponding JavaScript type.
  * @param node The RoSGNode to convert.
@@ -972,11 +985,16 @@ export function fromSGNode(
             }
             if (host && field.isPortObserved(host)) {
                 const observers = field.getObserversWithPort(host);
-                const info = observers[0]?.eventParams.infoFields;
-                if (info) {
-                    observed.push({ name, info: jsValueOf(info) });
-                } else {
-                    observed.push({ name });
+                for (const obs of observers) {
+                    const entry: ObservedField = { name };
+                    if (obs.eventParams.infoFields) {
+                        entry.info = jsValueOf(obs.eventParams.infoFields);
+                    }
+                    const portKey = findPortKeyInM(host, obs.observer);
+                    if (portKey) {
+                        entry.port = portKey;
+                    }
+                    observed.push(entry);
                 }
             }
             if (fieldValue instanceof Node) {

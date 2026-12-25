@@ -1235,3 +1235,176 @@ describe("RowList title edge cases, wrap window and empty rows", () => {
         });
     });
 });
+
+describe("RowList rowLabelOffset vertical positioning", () => {
+    const { Group } = scenegraph;
+
+    beforeAll(() => {
+        const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
+        BrsDevice.fileSystem.setup(commonZip.buffer, new ArrayBuffer(1024 * 1024), new ArrayBuffer(1024 * 1024));
+        SGNodeFactory.addNodeTypes([
+            [
+                "testoffsettitle",
+                (name) => {
+                    const title = new Group([], name);
+                    const box = SGNodeFactory.createNode("Rectangle");
+                    box.setValue("width", new Float(400));
+                    box.setValue("height", new Float(80));
+                    title.appendChildToParent(box);
+                    title.addNodeField("content", "node", false);
+                    return title;
+                },
+            ],
+        ]);
+    });
+
+    afterEach(() => {
+        sgRoot.setFocused();
+    });
+
+    function offsetList(rowCount, rowLabelOffset) {
+        const list = SGNodeFactory.createNode("RowList");
+        const rows = [];
+        for (let r = 0; r < rowCount; r++) {
+            rows.push([`R${r}C0`, `R${r}C1`]);
+        }
+        const content = buildContent(rows);
+        content.getNodeChildren().forEach((row, r) => row.setValue("title", new BrsString(`row${r}`)));
+        list.setValue("content", content);
+        list.setValue("numRows", new Int32(rowCount));
+        list.setValue("itemSize", new RoArray([new Int32(1720), new Int32(230)]));
+        list.setValue("rowItemSize", new RoArray([new RoArray([new Int32(300), new Int32(170)])]));
+        list.setValue(
+            "rowLabelOffset",
+            new RoArray(rowLabelOffset.map(([x, y]) => new RoArray([new Int32(x), new Int32(y)])))
+        );
+        list.setValue("showRowLabel", new RoArray([core.BrsBoolean.True]));
+        list.setValue("showRowCounter", new RoArray([core.BrsBoolean.False]));
+        list.setValue("vertFocusAnimationStyle", new BrsString("floatingFocus"));
+        return list;
+    }
+
+    function recordLabels(list) {
+        const labels = [];
+        const draw2D = new Proxy(
+            {},
+            {
+                get: (_t, prop) =>
+                    prop === "doDrawRotatedText"
+                        ? (text, x, y) => labels.push({ text, x: Math.round(x), y: Math.round(y) })
+                        : () => undefined,
+            }
+        );
+        list.renderNode({}, [0, 0], 0, 1, draw2D);
+        return labels;
+    }
+
+    function recordTitles(list) {
+        const draws = [];
+        const original = list.rowTitleComp.bind(list);
+        list.rowTitleComp = (row, rowIndex, interpreter) => {
+            const title = original(row, rowIndex, interpreter);
+            if (title && !title.trackedOffsetRender) {
+                title.trackedOffsetRender = true;
+                const render = title.renderNode.bind(title);
+                title.renderNode = (i2, origin, angle, opacity, draw2D) => {
+                    draws.push({
+                        rowIndex,
+                        x: Math.round(origin[0]),
+                        y: Math.round(origin[1]),
+                    });
+                    return render(i2, origin, angle, opacity, draw2D);
+                };
+            }
+            return title;
+        };
+        const tops = itemTops(list);
+        list.renderNode({}, [0, 0], 0, 1, noopDraw2D);
+        return { draws, tops };
+    }
+
+    test("plain row label shifts up for negative Y and stays at the band top for zero or positive Y", () => {
+        const baselineList = offsetList(2, [[0, 0]]);
+        const baseline = recordLabels(baselineList);
+        const y0 = baseline.find((l) => l.text === "row0").y;
+        const y1 = baseline.find((l) => l.text === "row1").y;
+        const x0 = baseline.find((l) => l.text === "row0").x;
+
+        const negativeList = offsetList(2, [[10, -16]]);
+        const negativeTops = itemTops(negativeList);
+        const negative = recordLabels(negativeList);
+        expect(negative.find((l) => l.text === "row0")).toEqual({ text: "row0", x: x0 + 10, y: y0 - 16 });
+        expect(negative.find((l) => l.text === "row1")).toEqual({ text: "row1", x: x0 + 10, y: y1 - 16 });
+        expect(negativeTops.R0C0).toBe(Math.round(negativeList.titleHeight) - 16);
+        expect(negativeTops.R1C0).toBe(230 + Math.round(negativeList.titleHeight) - 16);
+
+        const positiveList = offsetList(2, [[10, 8]]);
+        const positiveTops = itemTops(positiveList);
+        const positive = recordLabels(positiveList);
+        expect(positive.find((l) => l.text === "row0")).toEqual({ text: "row0", x: x0 + 10, y: y0 });
+        expect(positive.find((l) => l.text === "row1")).toEqual({ text: "row1", x: x0 + 10, y: y1 });
+        expect(positiveTops.R0C0).toBe(Math.round(positiveList.titleHeight) + 8);
+    });
+
+    test("custom rowTitleComponentName shifts up for negative Y and stays at the band top for zero or positive Y", () => {
+        const negativeList = offsetList(2, [[15, -24]]);
+        negativeList.setValue("rowTitleComponentName", new BrsString("TestOffsetTitle"));
+        const negative = recordTitles(negativeList);
+        expect(negative.draws).toEqual([
+            { rowIndex: 0, x: 15, y: -24 },
+            { rowIndex: 1, x: 15, y: 230 - 24 },
+        ]);
+        expect(negative.tops.R0C0).toBe(56);
+        expect(negative.tops.R1C0).toBe(230 + 56);
+
+        const zeroList = offsetList(2, [[15, 0]]);
+        zeroList.setValue("rowTitleComponentName", new BrsString("TestOffsetTitle"));
+        const zero = recordTitles(zeroList);
+        expect(zero.draws).toEqual([
+            { rowIndex: 0, x: 15, y: 0 },
+            { rowIndex: 1, x: 15, y: 230 },
+        ]);
+        expect(zero.tops.R0C0).toBe(80);
+
+        const positiveList = offsetList(2, [[15, 8]]);
+        positiveList.setValue("rowTitleComponentName", new BrsString("TestOffsetTitle"));
+        const positive = recordTitles(positiveList);
+        expect(positive.draws).toEqual([
+            { rowIndex: 0, x: 15, y: 0 },
+            { rowIndex: 1, x: 15, y: 230 },
+        ]);
+        expect(positive.tops.R0C0).toBe(88);
+    });
+
+    test("mixed per-row rowLabelOffset applies negative Y only to rows with negative Y", () => {
+        const offsets = [
+            [12, -20],
+            [4, 8],
+            [0, 0],
+        ];
+        const baseline = recordLabels(offsetList(3, [[0, 0]]));
+        const yByRow = [0, 1, 2].map((r) => baseline.find((l) => l.text === `row${r}`).y);
+
+        const plainList = offsetList(3, offsets);
+        const plainTops = itemTops(plainList);
+        const plainLabels = recordLabels(plainList);
+        expect(plainLabels.find((l) => l.text === "row0")).toEqual({ text: "row0", x: 12, y: yByRow[0] - 20 });
+        expect(plainLabels.find((l) => l.text === "row1")).toEqual({ text: "row1", x: 4, y: yByRow[1] });
+        expect(plainLabels.find((l) => l.text === "row2")).toEqual({ text: "row2", x: 0, y: yByRow[2] });
+        expect(plainTops.R0C0).toBe(Math.round(plainList.titleHeight) - 20);
+        expect(plainTops.R1C0).toBe(230 + Math.round(plainList.titleHeight) + 8);
+        expect(plainTops.R2C0).toBe(460 + Math.round(plainList.titleHeight));
+
+        const titleList = offsetList(3, offsets);
+        titleList.setValue("rowTitleComponentName", new BrsString("TestOffsetTitle"));
+        const titles = recordTitles(titleList);
+        expect(titles.draws).toEqual([
+            { rowIndex: 0, x: 12, y: -20 },
+            { rowIndex: 1, x: 4, y: 230 },
+            { rowIndex: 2, x: 0, y: 460 },
+        ]);
+        expect(titles.tops.R0C0).toBe(60);
+        expect(titles.tops.R1C0).toBe(230 + 88);
+        expect(titles.tops.R2C0).toBe(460 + 80);
+    });
+});

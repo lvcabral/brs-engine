@@ -30,6 +30,8 @@ import {
     RuntimeError,
     BrsError,
     SyncType,
+    Scope,
+    resolveAnonymousCallable,
 } from "brs-engine";
 import {
     FieldAlias,
@@ -2543,7 +2545,7 @@ export class Node extends RoSGNode implements BrsValue {
     protected recordChildChange(operation: ChangeOperation, index1: number, index2?: number) {
         const mapKey = "change";
         const changeField = this.fields.get(mapKey);
-        if (!(changeField instanceof Field) || !changeField.isObserved()) {
+        if (!(changeField instanceof Field) || !changeField.hasObservers()) {
             return;
         }
 
@@ -2558,6 +2560,7 @@ export class Node extends RoSGNode implements BrsValue {
             }),
             true
         );
+        this.fanOutFieldToObservingTasks(mapKey);
     }
 
     /**
@@ -2614,10 +2617,21 @@ export class Node extends RoSGNode implements BrsValue {
         // We need to search the callee's environment for this function rather than the caller's.
         // Only allow public functions (defined in the interface) to be called.
         const name = functionName.getValue();
-        if (this.componentDef && this.funcNames.has(name.toLowerCase())) {
+        const lowerName = name.toLowerCase();
+        if (this.componentDef && this.funcNames.has(lowerName)) {
+            if (!this.componentDef.environment) {
+                BrsDevice.stderr.write(`warning,Ignoring attempt to call non-implemented function ${name}`);
+                return BrsInvalid.Instance;
+            }
             const m = mOverride ?? this.m;
             return interpreter.inSubEnv((subInterpreter) => {
-                let functionToCall = subInterpreter.getCallableFunction(name);
+                // Resolve strictly in component module scope to avoid global stdlib collisions.
+                let functionToCall: BrsType | undefined = subInterpreter.environment
+                    .getList(Scope.Module)
+                    .get(lowerName);
+                if (!(functionToCall instanceof Callable) && lowerName.startsWith("$anon_")) {
+                    functionToCall = resolveAnonymousCallable(name);
+                }
                 if (!(functionToCall instanceof Callable)) {
                     BrsDevice.stderr.write(`warning,Ignoring attempt to call non-implemented function ${name}`);
                     return BrsInvalid.Instance;

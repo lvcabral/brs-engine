@@ -41,7 +41,7 @@ describe("end to end iterables", () => {
             // iterate through keys
             "has-second-layer",
             "level",
-            "secondLayer",
+            "secondlayer",
 
             // twoDimensional.secondLayer.level
             " 2",
@@ -54,6 +54,29 @@ describe("end to end iterables", () => {
 
             // add `false` via expression to `empty`
             "false",
+        ]);
+    });
+
+    test("aa-literal-key-casing.brs", async () => {
+        await execute([resourceFile("aa-literal-key-casing.brs")], outputStreams);
+
+        expect(allArgs(outputStreams.stdout.write).map((arg) => arg.trimEnd())).toEqual([
+            "unquoted keys: all_caps,camelcase,pascalcase",
+            "unquoted foreach: camelcase,all_caps,pascalcase",
+            "unquoted eq exact: false",
+            "unquoted eq lower: true",
+            'unquoted json: {"all_caps":2,"camelcase":1,"pascalcase":3}',
+            "quoted keys: ALL_CAPS,PascalCase,camelCase",
+            "quoted foreach: camelCase,ALL_CAPS,PascalCase",
+            "quoted eq exact: true",
+            'quoted json: {"ALL_CAPS":2,"PascalCase":3,"camelCase":1}',
+            "mixed keys: QuotedKey,unquotedkey",
+            'mixed json: {"QuotedKey":2,"unquotedkey":1}',
+            "dup unquoted: itemkey=2",
+            "dup mixed: ItemKey=2",
+            "recase init: alphakey",
+            "recase bracket: AlphaKey=2",
+            "recase dot: alphakey=3",
         ]);
     });
 });

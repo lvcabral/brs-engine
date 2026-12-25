@@ -12,7 +12,7 @@ import {
     Rect,
     BrsDevice,
 } from "brs-engine";
-import { DeferredFieldWrites } from "./Field";
+import { DeferredFieldWrites, Field } from "./Field";
 import { Group } from "./Group";
 import { sgRoot } from "../SGRoot";
 import { brsValueOf, jsValueOf } from "../factory/Serializer";
@@ -53,6 +53,7 @@ export class Poster extends Group {
     protected uri: string = "";
     protected bitmap?: RoBitmap;
     noScaling: boolean = false;
+    private loadGeneration: number = 0;
     /** Commits `loadStatus`, queuing it instead when construction is in progress and no observer
      *  exists yet (e.g. `uri` set as an XML attribute, loaded before the owning component's
      *  `init()` can `observeField`) — see `DeferredFieldWrites`. An observer registered before the
@@ -97,17 +98,33 @@ export class Poster extends Group {
                 // clobbered by the deferred write and the real image would revert to a placeholder.
                 // Returning here avoids that trailing re-commit.
                 super.setValue(index, value, alwaysNotify, kind);
-                const loadStatus = this.loadUri(uri);
-                if (loadStatus !== "ready") {
-                    // The placeholder's size is not reported: the bitmap fields stay 0 after a failed load.
-                    this.bitmap = this.loadBitmap(this.getValueJS("failedBitmapUri") as string);
-                    super.setValue("bitmapMargins", margins);
+                const generation = ++this.loadGeneration;
+                if (/^https?:\/\//i.test(uri)) {
+                    // Defer remote image loads to the message loop so observers don't fire synchronously.
+                    this.bitmap = this.loadBitmap(this.getValueJS("loadingBitmapUri") as string);
+                    Field.runOnMessageLoop(() => {
+                        if (this.loadGeneration !== generation) {
+                            return;
+                        }
+                        this.finishLoad(uri, margins);
+                    });
+                    return;
                 }
-                this.loadStatusWrites.set(loadStatus);
+                this.finishLoad(uri, margins);
                 return;
             }
         }
         super.setValue(index, value, alwaysNotify, kind);
+    }
+
+    private finishLoad(uri: string, margins: BrsType) {
+        const loadStatus = this.loadUri(uri);
+        if (loadStatus !== "ready") {
+            // The placeholder's size is not reported: the bitmap fields stay 0 after a failed load.
+            this.bitmap = this.loadBitmap(this.getValueJS("failedBitmapUri") as string);
+            super.setValue("bitmapMargins", margins);
+        }
+        this.loadStatusWrites.set(loadStatus);
     }
 
     /**

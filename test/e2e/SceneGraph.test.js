@@ -300,11 +300,11 @@ describe("SceneGraph node tests", () => {
     focusable: false
     focusedChild: <Component: roInvalid>
     change: <Component: roAssociativeArray>
-    ABC: "abc"
+    abc: "abc"
     four: 4
     one: 1
     two: 2
-    XYZ: "xyz"
+    xyz: "xyz"
 }`,
             "TestNode",
             " 1",

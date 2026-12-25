@@ -864,14 +864,7 @@ function getCaptionArea(canvasW: number, canvasH: number) {
     return { raw, area };
 }
 
-/**
- * Sets the OS 15.3 `Video.captionRenderArea`, normalizing its attributes with the documented
- * per-mode defaults. `RoAssociativeArray` literals are case-preserving (see
- * `fromAssociativeArray`), so an app writing the documented camelCase keys (`scaleFonts`,
- * `overridePlacement`, `keepSafeMargins`) arrives here with that exact casing — keys are
- * looked up case-insensitively below rather than assumed lowercase.
- * @param area Render-area object posted from the worker (or a bare `{ mode }` reset)
- */
+// Sets OS 15.3 Video.captionRenderArea, normalizing keys case-insensitively.
 export function setCaptionRenderArea(area: { [key: string]: any }) {
     const normalized: { [key: string]: any } = {};
     for (const key of Object.keys(area ?? {})) {

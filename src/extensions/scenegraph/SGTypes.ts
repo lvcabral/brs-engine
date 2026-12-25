@@ -247,8 +247,8 @@ export function isTaskLike(value: any): value is TaskLike {
     );
 }
 
-/** Represents an observed field with optional info fields. */
-export type ObservedField = { name: string; info?: string[] };
+/** Represents an observed field with optional info fields and m-scope port key. */
+export type ObservedField = { name: string; info?: string[]; port?: string };
 
 // Thread information type
 export type ThreadInfo = {
