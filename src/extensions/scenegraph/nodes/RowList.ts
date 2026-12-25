@@ -1887,7 +1887,7 @@ export class RowList extends ArrayGrid {
         const titleComp = this.rowTitleComp(row, rowIndex, context.interpreter);
         if (titleComp) {
             const offset = this.resolveVector(this.getValueJS("rowLabelOffset"), rowIndex, [0, 0]);
-            const origin = [context.rect.x + (offset[0] ?? 0), topY];
+            const origin = [context.rect.x + (offset[0] ?? 0), topY + Math.min(0, offset[1] ?? 0)];
             const draw2D = showLabel ? context.draw2D : undefined;
             titleComp.renderNode(context.interpreter, origin, context.rotation, context.opacity, draw2D);
             return;
@@ -1933,6 +1933,7 @@ export class RowList extends ArrayGrid {
         const divRect = {
             ...itemRect,
             x: itemRect.x + (offset[0] ?? 0),
+            y: itemRect.y + Math.min(0, offset[1] ?? 0),
             height: this.titleHeight,
         };
 

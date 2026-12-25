@@ -382,6 +382,29 @@ export function addVideo(path: string, data: Blob) {
     packageVideos.set(path.toLowerCase(), data);
 }
 
+/** Resolves the stream format, inferring "hls" from a .m3u8 URL when none is set. */
+export function resolveStreamFormat(streamFormat: unknown, url?: unknown): string {
+    const explicit = typeof streamFormat === "string" ? streamFormat.trim() : "";
+    if (explicit.length > 0) {
+        return explicit;
+    }
+    if (typeof url === "string") {
+        const trimmedUrl = url.trim();
+        if (trimmedUrl.length > 0) {
+            let urlPath: string;
+            try {
+                urlPath = new URL(trimmedUrl).pathname;
+            } catch {
+                urlPath = trimmedUrl.split(/[?#]/, 1)[0];
+            }
+            if (urlPath.toLowerCase().endsWith(".m3u8")) {
+                return "hls";
+            }
+        }
+    }
+    return "";
+}
+
 /**
  * Sets a new video playlist, stopping any current playback.
  * @param newList Array of video objects with url and format properties
@@ -394,7 +417,7 @@ export function addVideoPlaylist(newList: any[]) {
     playIndex = 0;
     playNext = -1;
     startPosition = 0;
-    if (newList.some((item) => item.streamFormat === "dash")) {
+    if (newList.some((item) => resolveStreamFormat(item?.streamFormat, item?.url) === "dash")) {
         // Warm the dash.js import ahead of the play/prebuffer command that triggers loadDash(),
         // shortening the delay before it attaches to the video element. Failure is reported later
         // when loadDash() retries the same import.
@@ -790,13 +813,14 @@ function loadVideo(buffer = false) {
         let videoSrc = getVideoUrl(video);
         clearVideoTracking();
         bufferOnly = buffer;
-        if (["mp4", "mkv"].includes(video.streamFormat)) {
+        const streamFormat = resolveStreamFormat(video.streamFormat, video.url);
+        if (["mp4", "mkv"].includes(streamFormat)) {
             player.setAttribute("type", "video/mp4");
-        } else if (video.streamFormat === "hls") {
+        } else if (streamFormat === "hls") {
             if (!loadHls(videoSrc)) {
                 return;
             }
-        } else if (video.streamFormat === "dash") {
+        } else if (streamFormat === "dash") {
             loadDash(videoSrc);
             return; // dash.js owns the media source; never fall through to player.src = videoSrc
         } else {
