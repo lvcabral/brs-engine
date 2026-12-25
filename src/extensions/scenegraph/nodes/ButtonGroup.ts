@@ -11,7 +11,6 @@ import {
     IfDraw2D,
     Rect,
     BrsInvalid,
-    isBrsString,
 } from "brs-engine";
 import { sgRoot } from "../SGRoot";
 import { jsValueOf } from "../factory/Serializer";
@@ -20,7 +19,7 @@ import { Font } from "./Font";
 import { Label } from "./Label";
 import { Group } from "./Group";
 import { LayoutGroup } from "./LayoutGroup";
-import { Node } from "./Node";
+import { ChangeOperation, Node } from "./Node";
 import { RoSGNode } from "../components/RoSGNode";
 import { FieldKind, FieldModel } from "../SGTypes";
 import { SGNodeType } from ".";
@@ -51,8 +50,14 @@ export class ButtonGroup extends LayoutGroup {
     private readonly gap: number;
     private readonly vertOffset: number;
     private width: number;
+    private height: number;
     private iconSize: number[] = [0, 0];
     private lastPressHandled: string;
+    private readonly generatedButtons = new WeakSet<Button>();
+    private readonly baselineMinWidths = new WeakMap<Button, number>();
+    private readonly assignedMinWidths = new WeakMap<Button, number>();
+    private readonly baselineMaxWidths = new WeakMap<Button, number>();
+    private readonly assignedMaxWidths = new WeakMap<Button, number>();
 
     protected focusIndex: number = 0;
     protected wasFocused: boolean = false;
@@ -65,6 +70,7 @@ export class ButtonGroup extends LayoutGroup {
         this.registerInitializedFields(initializedFields);
 
         this.width = 0;
+        this.height = 0;
         if (this.resolution === "FHD") {
             this.margin = 36;
             this.gap = 18;
@@ -90,16 +96,13 @@ export class ButtonGroup extends LayoutGroup {
     setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind) {
         const fieldName = index.toLowerCase();
         if (fieldName === "focusbutton") {
-            const buttons = this.getValueJS("buttons");
+            const count = this.getButtonCount();
             const newIndex = jsValueOf(value);
-            if (typeof newIndex === "number" && newIndex >= 0 && newIndex < buttons.length) {
+            if (typeof newIndex === "number" && newIndex >= 0 && newIndex < count) {
                 this.focusIndex = newIndex;
                 super.setValue("buttonFocused", value);
-                // When key focus is already within the group, moving `focusButton` (via up/down
-                // navigation in handleKey, or app code) must move the actual focus to the target
-                // button. Otherwise refreshFocus would snap focusIndex back to the still-focused
-                // previous button and navigation would appear stuck.
-                const target = this.children[newIndex];
+                // Move live focus if the group already has focus so refreshFocus won't snap back.
+                const target = this.getManagedButtons()[newIndex];
                 if (this.hasKeyFocus() && target instanceof Node && sgRoot.focused !== target) {
                     target.setNodeFocus(true);
                 }
@@ -125,32 +128,37 @@ export class ButtonGroup extends LayoutGroup {
         return Array.isArray(current) && current.length === next.length && current.every((b, i) => b === next[i]);
     }
 
+    /** Mark dirty on child changes so managed Buttons re-layout without mutating `buttons`. */
+    protected recordChildChange(operation: ChangeOperation, index1: number, index2?: number) {
+        this.isDirty = true;
+        super.recordChildChange(operation, index1, index2);
+    }
+
+    /** Returns all Button / Button-subclass children managed by this group. */
+    protected getManagedButtons(): Button[] {
+        return this.children.filter((child): child is Button => child instanceof Button);
+    }
+
+    /** Returns `buttons.length` when non-empty, else the count of managed Button children. */
+    protected getButtonCount(): number {
+        const buttons = jsValueOf(this.getValue("buttons")) as string[] | undefined;
+        if (Array.isArray(buttons) && buttons.length > 0) {
+            return buttons.length;
+        }
+        return this.getManagedButtons().length;
+    }
+
     /** A managed Button gaining focus moves `buttonFocused` to it at once (buttongroup-shrink-probe). */
     private followFocusedButton(value: BrsType) {
         if (!(value instanceof Button)) {
             return;
         }
-        const index = this.children.indexOf(value);
+        const index = this.getManagedButtons().indexOf(value);
         if (index >= 0 && index !== this.focusIndex) {
             this.focusIndex = index;
             super.setValue("buttonFocused", new Int32(index));
             this.isDirty = true;
         }
-    }
-
-    appendChildToParent(child: BrsType): boolean {
-        // Only Button children are managed by the group; custom Group components keep their
-        // own text/size/position and are laid out by the inherited LayoutGroup behavior.
-        if (child instanceof Button && !child.isSelfOrAncestorOf(this)) {
-            const buttonText = child.getValue("text");
-            const buttons = this.getValue("buttons");
-            if (buttons instanceof RoArray && isBrsString(buttonText)) {
-                buttons.elements.push(buttonText);
-                this.setValueSilent("buttons", buttons);
-                this.isDirty = true;
-            }
-        }
-        return super.appendChildToParent(child);
     }
 
     /**
@@ -159,17 +167,17 @@ export class ButtonGroup extends LayoutGroup {
      * behaves as a plain LayoutGroup, as on Roku.
      */
     private isManagedMode(): boolean {
-        const buttons = jsValueOf(this.getValue("buttons")) as string[] | undefined;
-        if (buttons?.length) {
-            return true;
-        }
-        return this.children.some((child) => child instanceof Button);
+        return this.getButtonCount() > 0;
     }
 
     /** True when key focus is on the group itself or on one of its managed Button children. */
     private hasKeyFocus(): boolean {
         const focused = sgRoot.focused;
         return focused === this || (focused instanceof Button && focused.getNodeParent() === this);
+    }
+
+    private hasDirtyManagedButton(): boolean {
+        return this.getManagedButtons().some((button) => button.isDirty);
     }
 
     setNodeFocus(focusOn: boolean): boolean {
@@ -225,22 +233,16 @@ export class ButtonGroup extends LayoutGroup {
             return;
         }
         const drawTrans = this.getDrawTranslation(origin, angle);
-        // Refresh focus/buttons before building the bounding rect so `this.width` is current and
-        // the rect reflects the actual laid-out size (otherwise boundingRect() reports the stale
-        // width — 0 on the first pass — which breaks callers that center the group by its width).
+        // Refresh focus and buttons before building the bounding rect so width/height are current.
         this.refreshFocus();
-        if (this.isDirty) {
+        if (this.isDirty || this.hasDirtyManagedButton()) {
             this.refreshButtons();
         }
-        const buttons = jsValueOf(this.getValue("buttons")) as string[] | undefined;
-        const buttonsCount = buttons?.length ?? this.children.length;
-        const rowHeight = Math.max(this.getValueJS("buttonHeight") as number, this.iconSize[1]);
-        const height = buttonsCount > 0 ? (buttonsCount - 1) * (rowHeight - this.vertOffset) + rowHeight : 0;
         const boundingRect: Rect = {
             x: drawTrans[0],
             y: drawTrans[1],
             width: this.width,
-            height,
+            height: this.height,
         };
         const rotation = angle + this.getRotation();
         opacity = opacity * this.getOpacity();
@@ -250,53 +252,93 @@ export class ButtonGroup extends LayoutGroup {
     }
 
     private refreshButtons() {
-        const buttons = jsValueOf(this.getValue("buttons")) as string[];
-        if (!buttons?.length) {
-            return;
-        }
-        const buttonsCount = buttons.length;
-        const buttonHeight = this.getValueJS("buttonHeight") as number;
-        this.width = this.calculateButtonWidth(buttons, Font.drawFontOf(this.getValue("focusedTextFont")));
-        for (let i = 0; i < buttonsCount; i++) {
-            const buttonText = buttons[i];
-            if (buttonText) {
-                let button = this.children[i];
-                if (button instanceof Group && !(button instanceof Button)) {
-                    // Custom Group child: not managed — leave its text/size/position alone.
+        const buttons = jsValueOf(this.getValue("buttons")) as string[] | undefined;
+        const buttonTexts = Array.isArray(buttons) ? buttons : [];
+
+        if (buttonTexts.length > 0) {
+            for (let i = 0; i < buttonTexts.length; i++) {
+                const existing = this.children[i];
+                if (existing instanceof Group && !(existing instanceof Button)) {
                     continue;
                 }
-                if (!(button instanceof Button)) {
-                    button = this.createButton();
+                if (!(existing instanceof Button)) {
+                    this.createButton();
                 }
-                button.setValueSilent("text", new BrsString(buttonText));
-                button.setValueSilent("minWidth", new Float(this.width));
-                this.copyField(button, "textColor");
-                if (button instanceof Button) {
-                    button.iconSize = this.iconSize;
-                    this.copyField(button, "focusedTextColor");
-                    this.copyField(button, "textFont");
-                    this.copyField(button, "focusedTextFont");
-                    this.copyField(button, "focusBitmapUri");
-                    this.copyField(button, "focusFootprintBitmapUri");
-                    this.copyField(button, "focusBitmapBlendColor");
-                    this.copyField(button, "focusFootprintBlendColor");
-                    this.copyField(button, "iconUri");
-                    this.copyField(button, "focusedIconUri");
-                    this.copyField(button, "height", "buttonHeight");
-                    this.copyField(button, "maxWidth");
-                }
-                button.setValueSilent("showFocusFootprint", BrsBoolean.from(this.focusIndex === i));
-                const buttonY = i * (Math.max(buttonHeight, this.iconSize[1]) - this.vertOffset);
-                const offsetY = Math.max((this.iconSize[1] - buttonHeight) / 2, 0);
-                button.setValueSilent("translation", new RoArray([new Float(0), new Float(buttonY + offsetY)]));
-            } else {
-                break;
             }
         }
+
+        const managedButtons = this.getManagedButtons();
+        if (!managedButtons.length) {
+            this.width = 0;
+            this.height = 0;
+            return;
+        }
+
+        const groupButtonHeight = this.getValueJS("buttonHeight") as number;
+        const groupMinWidth = this.getValueJS("minWidth") as number;
+        const groupMaxWidth = this.getValueJS("maxWidth") as number;
+        const groupFont = Font.drawFontOf(this.getValue("focusedTextFont"));
+        this.iconSize = this.getIconSize(["iconUri", "focusedIconUri"]);
+        this.width = this.calculateButtonWidth(managedButtons, buttonTexts, groupFont, groupMinWidth, groupMaxWidth);
+
+        const spacings = this.getItemSpacingValues();
+        const hasExplicitSpacing = spacings.length > 0;
+        let currentY = 0;
+
+        for (let i = 0; i < managedButtons.length; i++) {
+            const button = managedButtons[i];
+            const isGenerated = this.generatedButtons.has(button);
+
+            if (isGenerated) {
+                const buttonText = i < buttonTexts.length ? buttonTexts[i] ?? "" : "";
+                button.setValueSilent("text", new BrsString(buttonText));
+                button.setValueSilent("minWidth", new Float(this.width));
+                button.iconSize = this.iconSize;
+                this.copyField(button, "textColor");
+                this.copyField(button, "focusedTextColor");
+                this.copyField(button, "textFont");
+                this.copyField(button, "focusedTextFont");
+                this.copyField(button, "focusBitmapUri");
+                this.copyField(button, "focusFootprintBitmapUri");
+                this.copyField(button, "focusBitmapBlendColor");
+                this.copyField(button, "focusFootprintBlendColor");
+                this.copyField(button, "iconUri");
+                this.copyField(button, "focusedIconUri");
+                this.copyField(button, "height", "buttonHeight");
+                this.copyField(button, "maxWidth");
+            } else {
+                // Preserve explicit Button styling/text; only sync uniform width bounds.
+                const baselineMax = this.getBaselineMaxWidth(button);
+                const effectiveMax = Math.min(groupMaxWidth, baselineMax);
+                const appliedMin = Math.min(this.width, effectiveMax);
+                this.setButtonWidthBounds(button, appliedMin, effectiveMax);
+            }
+
+            const showFootprint = this.focusIndex === i;
+            if (button.getValueJS("showFocusFootprint") !== showFootprint) {
+                button.setValueSilent("showFocusFootprint", BrsBoolean.from(showFootprint));
+                button.isDirty = true;
+            }
+
+            const btnHeight = isGenerated ? groupButtonHeight : this.getExplicitButtonHeight(button, groupButtonHeight);
+            const btnIconSize = isGenerated ? this.iconSize : button.getIconSize(["iconUri", "focusedIconUri"]);
+            const rowHeight = Math.max(btnHeight, btnIconSize[1]);
+            const offsetY = Math.max((btnIconSize[1] - btnHeight) / 2, 0);
+            button.setValueSilent("translation", new RoArray([new Float(0), new Float(currentY + offsetY)]));
+
+            if (i < managedButtons.length - 1) {
+                const gap = hasExplicitSpacing ? this.getSpacingValue(spacings, i) : -this.vertOffset;
+                currentY += rowHeight + gap;
+            } else {
+                currentY += rowHeight;
+            }
+        }
+        this.height = currentY;
     }
 
     private createButton(): Button {
         const button = new Button();
+        this.generatedButtons.add(button);
         for (let child of button.getNodeChildren()) {
             if (child instanceof Label) {
                 child.setValueSilent("horizAlign", new BrsString("left"));
@@ -307,14 +349,57 @@ export class ButtonGroup extends LayoutGroup {
         return button;
     }
 
+    private getExplicitButtonHeight(button: Button, fallback: number): number {
+        const height = Number(button.getValueJS("height"));
+        return Number.isFinite(height) && height > 0 ? height : fallback;
+    }
+
+    private getBaselineMinWidth(button: Button): number {
+        const current = Number(button.getValueJS("minWidth")) || 0;
+        const assigned = this.assignedMinWidths.get(button);
+        if (!this.baselineMinWidths.has(button) || assigned === undefined || current !== assigned) {
+            this.baselineMinWidths.set(button, current);
+            return current;
+        }
+        return this.baselineMinWidths.get(button)!;
+    }
+
+    private getBaselineMaxWidth(button: Button): number {
+        const current = Number(button.getValueJS("maxWidth")) || 0;
+        const assigned = this.assignedMaxWidths.get(button);
+        if (!this.baselineMaxWidths.has(button) || assigned === undefined || current !== assigned) {
+            this.baselineMaxWidths.set(button, current);
+            return current;
+        }
+        return this.baselineMaxWidths.get(button)!;
+    }
+
+    private setButtonWidthBounds(button: Button, minWidth: number, maxWidth: number) {
+        const currentMin = Number(button.getValueJS("minWidth")) || 0;
+        const currentMax = Number(button.getValueJS("maxWidth")) || 0;
+        this.assignedMinWidths.set(button, minWidth);
+        this.assignedMaxWidths.set(button, maxWidth);
+        if (currentMin !== minWidth) {
+            button.setValueSilent("minWidth", new Float(minWidth));
+            button.isDirty = true;
+        }
+        if (currentMax !== maxWidth) {
+            button.setValueSilent("maxWidth", new Float(maxWidth));
+            button.isDirty = true;
+        }
+    }
+
     private refreshFocus() {
         if (!this.isManagedMode()) {
             return;
         }
+        const managedButtons = this.getManagedButtons();
         const focusedNode = sgRoot.focused;
-        if (this.children.length && focusedNode === this) {
+        if (managedButtons.length && focusedNode === this) {
             // Per Roku: when the ButtonGroup itself has focus, key focus goes to one of its buttons.
-            const focusedButton = this.children[this.focusIndex];
+            const clampedIndex = Math.max(0, Math.min(this.focusIndex, managedButtons.length - 1));
+            this.focusIndex = clampedIndex;
+            const focusedButton = managedButtons[clampedIndex];
             if (focusedButton instanceof RoSGNode) {
                 sgRoot.setFocused(focusedButton);
             }
@@ -322,7 +407,7 @@ export class ButtonGroup extends LayoutGroup {
         } else if (
             focusedNode instanceof Button &&
             focusedNode.getNodeParent() === this &&
-            this.children.includes(focusedNode)
+            managedButtons.includes(focusedNode)
         ) {
             // A managed button was focused directly (e.g. by app code): follow it instead of
             // stealing focus back to the previously focused index.
@@ -334,27 +419,54 @@ export class ButtonGroup extends LayoutGroup {
         }
     }
 
-    private calculateButtonWidth(buttons: string[], font: RoFont | BrsInvalid): number {
-        const minWidth = this.getValueJS("minWidth") as number;
-        const maxWidth = this.getValueJS("maxWidth") as number;
-        this.iconSize = this.getIconSize(["iconUri", "focusedIconUri"]);
-        const iconGap = this.iconSize[0] > 0 ? this.iconSize[0] + this.gap : 0;
-        const labelMax = maxWidth - this.margin * 2 - iconGap;
-
-        let labelWidth = minWidth - this.margin * 2 - iconGap;
-        for (let button of buttons) {
-            const measured = font instanceof RoFont ? font.measureTextWidth(button, labelMax) : { width: 0, height: 0 };
-            labelWidth = Math.max(measured.width, labelWidth);
+    private calculateButtonWidth(
+        managedButtons: Button[],
+        buttonTexts: string[],
+        groupFont: RoFont | BrsInvalid,
+        groupMinWidth: number,
+        groupMaxWidth: number
+    ): number {
+        let width = groupMinWidth;
+        for (let i = 0; i < managedButtons.length; i++) {
+            const button = managedButtons[i];
+            if (this.generatedButtons.has(button)) {
+                const text = i < buttonTexts.length ? buttonTexts[i] ?? "" : "";
+                const iconGap = this.iconSize[0] > 0 ? this.iconSize[0] + this.gap : 0;
+                const labelMax = Math.max(0, groupMaxWidth - this.margin * 2 - iconGap);
+                const measured =
+                    groupFont instanceof RoFont ? groupFont.measureTextWidth(text, labelMax) : { width: 0, height: 0 };
+                width = Math.max(width, measured.width + this.margin * 2 + iconGap);
+            } else {
+                const text = String(button.getValueJS("text") ?? "");
+                const focusedFont = Font.drawFontOf(button.getValue("focusedTextFont"));
+                const font = focusedFont instanceof RoFont ? focusedFont : Font.drawFontOf(button.getValue("textFont"));
+                const iconSize = button.getIconSize(["iconUri", "focusedIconUri"]);
+                const iconGap = iconSize[0] > 0 ? iconSize[0] + this.gap : 0;
+                const baselineMin = this.getBaselineMinWidth(button);
+                const baselineMax = this.getBaselineMaxWidth(button);
+                const effectiveMax = Math.min(groupMaxWidth, baselineMax);
+                const labelMax = Math.max(0, effectiveMax - this.margin * 2 - iconGap);
+                const measured =
+                    font instanceof RoFont ? font.measureTextWidth(text, labelMax) : { width: 0, height: 0 };
+                const candidate = Math.min(
+                    effectiveMax,
+                    Math.max(baselineMin, measured.width + this.margin * 2 + iconGap)
+                );
+                width = Math.max(width, candidate);
+            }
         }
-        return Math.min(maxWidth, labelWidth + this.margin * 2 + iconGap);
+        return Math.min(groupMaxWidth, Math.max(groupMinWidth, width));
     }
 
     private getIndex(offset: number = 0) {
+        const count = this.getButtonCount();
+        if (count <= 0) {
+            return 0;
+        }
         const focused = this.getValueJS("buttonFocused") as number;
         const index = focused + offset;
-        const buttons = this.getValueJS("buttons") as string[];
-        if (index >= buttons.length) {
-            return buttons.length - 1;
+        if (index >= count) {
+            return count - 1;
         } else if (index < 0) {
             return 0;
         }

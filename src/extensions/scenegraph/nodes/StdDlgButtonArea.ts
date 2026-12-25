@@ -1,7 +1,6 @@
 import { AAMember, BrsString, Float, RoArray } from "brs-engine";
 import { SGNodeType } from ".";
 import { ButtonGroup } from "./ButtonGroup";
-import { jsValueOf } from "../factory/Serializer";
 
 /**
  * The button row positioned at the bottom of a StandardDialog. Extends ButtonGroup so it reuses the
@@ -16,15 +15,13 @@ export class StdDlgButtonArea extends ButtonGroup {
 
         this.registerInitializedFields(initializedFields);
 
-        // Standard dialog buttons show only their text — no generic button icon. ButtonGroup copies
-        // these onto every button (authored StdDlgButton children and `buttons`-array buttons alike).
+        // Standard dialog buttons show only their text — no generic button icon.
         this.setValueSilent("iconUri", new BrsString(""));
         this.setValueSilent("focusedIconUri", new BrsString(""));
     }
 
     get hasButtons(): boolean {
-        const buttons = jsValueOf(this.getValue("buttons")) as string[];
-        return Array.isArray(buttons) && buttons.length > 0;
+        return this.getButtonCount() > 0;
     }
 
     /** Replaces the displayed buttons; pass the dialog's `buttons` string array. */
@@ -39,8 +36,7 @@ export class StdDlgButtonArea extends ButtonGroup {
     layoutArea(width: number): number {
         this.setValueSilent("minWidth", new Float(width));
         this.setValueSilent("maxWidth", new Float(width));
-        const buttons = jsValueOf(this.getValue("buttons")) as string[];
-        const count = Array.isArray(buttons) ? buttons.length : 0;
+        const count = this.getButtonCount();
         const buttonHeight = this.getValueJS("buttonHeight") as number;
         return count > 0 ? count * buttonHeight : 0;
     }

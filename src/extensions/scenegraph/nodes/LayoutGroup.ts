@@ -691,7 +691,7 @@ export class LayoutGroup extends Group {
         return value !== false;
     }
 
-    private getItemSpacingValues() {
+    protected getItemSpacingValues() {
         const field = this.getValue("itemSpacings");
         if (!(field instanceof RoArray)) {
             return [] as number[];
@@ -702,7 +702,7 @@ export class LayoutGroup extends Group {
         });
     }
 
-    private getSpacingValue(spacings: number[], index: number) {
+    protected getSpacingValue(spacings: number[], index: number) {
         if (!spacings.length) {
             return 0;
         }

@@ -732,6 +732,7 @@ function registerSerializedAddress(nodeMap: Map<string, Node>, source: any, node
  */
 function loadTaskData(interpreter: Interpreter, node: Node, taskData: TaskData) {
     let port: RoMessagePort | undefined;
+    const ports = new Map<string, RoMessagePort>();
     // Restore `m` in the order the payload was written. `serializeTaskM` emits `top` and `global`
     // first and writes any node it has already emitted as a `_circular_` back-reference, so
     // replaying that order is what makes those back-references resolve: every one of them points
@@ -751,8 +752,9 @@ function loadTaskData(interpreter: Interpreter, node: Node, taskData: TaskData) 
                 restoreNodeFields(taskData.m.top, node, nodeMap);
             } else {
                 const brsValue = brsValueOf(value, undefined, nodeMap);
-                if (!port && brsValue instanceof RoMessagePort) {
-                    port = brsValue;
+                if (brsValue instanceof RoMessagePort) {
+                    ports.set(key.toLowerCase(), brsValue);
+                    port ||= brsValue;
                 }
                 node.m.set(new BrsString(key), brsValue);
             }
@@ -760,10 +762,10 @@ function loadTaskData(interpreter: Interpreter, node: Node, taskData: TaskData) 
         // Observers are attached in a second pass: they need the task's message port, and that
         // only turns up while restoring `m`'s other entries.
         if (taskData.m.global) {
-            restoreNodeObservers(interpreter, taskData.m.global, sgRoot.mGlobal, port);
+            restoreNodeObservers(interpreter, taskData.m.global, sgRoot.mGlobal, port, ports);
         }
         if (taskData.m.top) {
-            restoreNodeObservers(interpreter, taskData.m.top, node, port);
+            restoreNodeObservers(interpreter, taskData.m.top, node, port, ports);
         }
     }
     // Deliver events that were already queued on the task's ports before launch (a device task
@@ -836,19 +838,31 @@ function restoreNodeFields(source: any, node: Node, nodeMap?: Map<string, Node>)
  * @param node Node to attach the observers to
  * @param port Message port for the field observers; no-op when the task has none
  */
-function restoreNodeObservers(interpreter: Interpreter, source: any, node: Node, port?: RoMessagePort) {
+function restoreNodeObservers(
+    interpreter: Interpreter,
+    source: any,
+    node: Node,
+    port?: RoMessagePort,
+    ports?: Map<string, RoMessagePort>
+) {
     const observedFields = source["_observed_"];
-    if (!port || !Array.isArray(observedFields)) {
+    if ((!port && !ports?.size) || !Array.isArray(observedFields)) {
         return;
     }
-    for (const key of Object.keys(source)) {
-        if (key.startsWith("_") && key.endsWith("_") && key.length > 2) {
+    for (const observed of observedFields as ObservedField[]) {
+        if (!observed?.name) {
             continue;
         }
-        const observed = observedFields.find((field: ObservedField) => field.name === key);
-        if (observed) {
+        if (observed.name.startsWith("_") && observed.name.endsWith("_") && observed.name.length > 2) {
+            continue;
+        }
+        if (!(observed.name in source) && !node.hasNodeField(observed.name)) {
+            continue;
+        }
+        const targetPort = (observed.port ? ports?.get(observed.port.toLowerCase()) : undefined) ?? port;
+        if (targetPort) {
             const infoFields = observed.info ? brsValueOf(observed.info) : undefined;
-            node.addObserver(interpreter, "unscoped", new BrsString(key), port, infoFields);
+            node.addObserver(interpreter, "unscoped", new BrsString(observed.name), targetPort, infoFields);
         }
     }
 }
@@ -1280,53 +1294,327 @@ function parseFont(value?: string): BrsType {
     return font.setSystemFont(value.slice(5).toLowerCase()) ? font : BrsInvalid.Instance;
 }
 
-/**
- * Parses a string representation of an associative array into a RoAssociativeArray.
- * Roku only supports empty associative arrays: "{}"
- * @param value String representation of the associative array
- * @param defaultValue Optional default value to return if parsing fails
- * @returns RoAssociativeArray or BrsInvalid if parsing fails
- */
-function parseAA(value: string, defaultValue?: BrsType): BrsType {
-    const fallback = defaultValue instanceof RoAssociativeArray ? defaultValue : BrsInvalid.Instance;
-    let returnValue: BrsType;
-    const valueTrimmed = value?.trim() ?? "";
-    if (valueTrimmed.startsWith("{") && valueTrimmed.endsWith("}")) {
-        const inner = valueTrimmed.slice(1, -1).trim();
-        returnValue = inner === "" ? new RoAssociativeArray([]) : fallback;
-    } else {
-        returnValue = fallback;
+const MAX_LITERAL_DEPTH = 64;
+
+/** Bounded recursive-descent parser for BrightScript/JSON XML field literals. */
+class FieldLiteralParser {
+    private pos = 0;
+
+    constructor(private readonly input: string) {}
+
+    parseAssocArrayRoot(): RoAssociativeArray | undefined {
+        this.skipWhitespace();
+        if (this.peek() !== "{") {
+            return undefined;
+        }
+        const result = this.parseAssocArray(0);
+        if (!result) {
+            return undefined;
+        }
+        this.skipWhitespace();
+        return this.pos === this.input.length ? result : undefined;
     }
-    return returnValue;
+
+    parseArrayRoot(): RoArray | undefined {
+        this.skipWhitespace();
+        if (this.peek() !== "[") {
+            return undefined;
+        }
+        const result = this.parseArray(0);
+        if (!result) {
+            return undefined;
+        }
+        this.skipWhitespace();
+        return this.pos === this.input.length ? result : undefined;
+    }
+
+    private peek(): string | undefined {
+        return this.input[this.pos];
+    }
+
+    private skipWhitespace(): boolean {
+        let sawNewline = false;
+        while (this.pos < this.input.length) {
+            const ch = this.input[this.pos];
+            if (ch === "\n" || ch === "\r") {
+                sawNewline = true;
+                this.pos++;
+            } else if (ch === " " || ch === "\t") {
+                this.pos++;
+            } else {
+                break;
+            }
+        }
+        return sawNewline;
+    }
+
+    private isValueDelimiter(ch: string | undefined): boolean {
+        return (
+            ch === undefined ||
+            ch === " " ||
+            ch === "\t" ||
+            ch === "\r" ||
+            ch === "\n" ||
+            ch === "," ||
+            ch === "]" ||
+            ch === "}"
+        );
+    }
+
+    private parseValue(depth: number): BrsType | undefined {
+        if (depth > MAX_LITERAL_DEPTH) {
+            return undefined;
+        }
+        this.skipWhitespace();
+        const ch = this.peek();
+        if (ch === undefined) {
+            return undefined;
+        }
+        if (ch === "{") {
+            return this.parseAssocArray(depth + 1);
+        }
+        if (ch === "[") {
+            return this.parseArray(depth + 1);
+        }
+        if (ch === '"' || ch === "'") {
+            const str = this.parseString();
+            return str === undefined ? undefined : new BrsString(str);
+        }
+        if (ch === "-" || ch === "+" || ch === "&" || (ch >= "0" && ch <= "9")) {
+            return this.parseNumber();
+        }
+        return this.parseKeyword();
+    }
+
+    private parseAssocArray(depth: number): RoAssociativeArray | undefined {
+        if (depth > MAX_LITERAL_DEPTH || this.peek() !== "{") {
+            return undefined;
+        }
+        this.pos++;
+        this.skipWhitespace();
+        const aa = new RoAssociativeArray([]);
+        if (this.peek() === "}") {
+            this.pos++;
+            return aa;
+        }
+        while (this.pos < this.input.length) {
+            const key = this.parseKey();
+            if (key === undefined) {
+                return undefined;
+            }
+            this.skipWhitespace();
+            if (this.peek() !== ":") {
+                return undefined;
+            }
+            this.pos++;
+            const val = this.parseValue(depth);
+            if (val === undefined) {
+                return undefined;
+            }
+            aa.set(new BrsString(key), val, true);
+            const sawNewline = this.skipWhitespace();
+            const next = this.peek();
+            if (next === ",") {
+                this.pos++;
+                this.skipWhitespace();
+                if (this.peek() === "}") {
+                    this.pos++;
+                    return aa;
+                }
+            } else if (next === "}") {
+                this.pos++;
+                return aa;
+            } else if (!sawNewline) {
+                return undefined;
+            }
+        }
+        return undefined;
+    }
+
+    private parseArray(depth: number): RoArray | undefined {
+        if (depth > MAX_LITERAL_DEPTH || this.peek() !== "[") {
+            return undefined;
+        }
+        this.pos++;
+        this.skipWhitespace();
+        const items: BrsType[] = [];
+        if (this.peek() === "]") {
+            this.pos++;
+            return new RoArray(items);
+        }
+        while (this.pos < this.input.length) {
+            const val = this.parseValue(depth);
+            if (val === undefined) {
+                return undefined;
+            }
+            items.push(val);
+            const sawNewline = this.skipWhitespace();
+            const next = this.peek();
+            if (next === ",") {
+                this.pos++;
+                this.skipWhitespace();
+                if (this.peek() === "]") {
+                    this.pos++;
+                    return new RoArray(items);
+                }
+            } else if (next === "]") {
+                this.pos++;
+                return new RoArray(items);
+            } else if (!sawNewline) {
+                return undefined;
+            }
+        }
+        return undefined;
+    }
+
+    private parseKey(): string | undefined {
+        const ch = this.peek();
+        if (ch === '"' || ch === "'") {
+            return this.parseString();
+        }
+        const match = /^[A-Za-z_][A-Za-z0-9_]*/.exec(this.input.slice(this.pos));
+        if (!match) {
+            return undefined;
+        }
+        this.pos += match[0].length;
+        return match[0].toLowerCase();
+    }
+
+    private parseString(): string | undefined {
+        const quote = this.input[this.pos++];
+        let out = "";
+        while (this.pos < this.input.length) {
+            const ch = this.input[this.pos++];
+            if (ch === quote) {
+                return out;
+            }
+            if (ch === "\\") {
+                if (this.pos >= this.input.length) {
+                    return undefined;
+                }
+                const esc = this.input[this.pos++];
+                switch (esc) {
+                    case '"':
+                    case "'":
+                    case "\\":
+                    case "/":
+                        out += esc;
+                        break;
+                    case "b":
+                        out += "\b";
+                        break;
+                    case "f":
+                        out += "\f";
+                        break;
+                    case "n":
+                        out += "\n";
+                        break;
+                    case "r":
+                        out += "\r";
+                        break;
+                    case "t":
+                        out += "\t";
+                        break;
+                    case "u": {
+                        const hex = this.input.slice(this.pos, this.pos + 4);
+                        if (!/^[0-9a-fA-F]{4}$/.test(hex)) {
+                            return undefined;
+                        }
+                        out += String.fromCodePoint(Number.parseInt(hex, 16));
+                        this.pos += 4;
+                        break;
+                    }
+                    default:
+                        return undefined;
+                }
+            } else {
+                out += ch;
+            }
+        }
+        return undefined;
+    }
+
+    private parseNumber(): BrsType | undefined {
+        const rest = this.input.slice(this.pos);
+        const hexMatch = /^([+-]?)(?:0x|&h)([0-9a-fA-F]+)/i.exec(rest);
+        if (hexMatch) {
+            const endPos = this.pos + hexMatch[0].length;
+            if (!this.isValueDelimiter(this.input[endPos])) {
+                return undefined;
+            }
+            this.pos = endPos;
+            const sign = hexMatch[1] === "-" ? -1 : 1;
+            const parsed = sign * Number.parseInt(hexMatch[2], 16);
+            return this.makeInteger(parsed);
+        }
+        const decMatch = /^[+-]?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(rest);
+        if (!decMatch) {
+            return undefined;
+        }
+        const endPos = this.pos + decMatch[0].length;
+        if (!this.isValueDelimiter(this.input[endPos])) {
+            return undefined;
+        }
+        this.pos = endPos;
+        const num = Number(decMatch[0]);
+        if (!Number.isFinite(num)) {
+            return undefined;
+        }
+        if (decMatch[0].includes(".") || /[eE]/.test(decMatch[0])) {
+            return num >= -3.4e38 && num <= 3.4e38 ? new Float(num) : new Double(num);
+        }
+        return this.makeInteger(num);
+    }
+
+    private makeInteger(value: number): Int32 | Int64 {
+        const maxInt = 0x80000000;
+        return value >= -maxInt && value < maxInt ? new Int32(value) : new Int64(value);
+    }
+
+    private parseKeyword(): BrsType | undefined {
+        const match = /^[A-Za-z]+/.exec(this.input.slice(this.pos));
+        if (!match) {
+            return undefined;
+        }
+        const endPos = this.pos + match[0].length;
+        if (!this.isValueDelimiter(this.input[endPos])) {
+            return undefined;
+        }
+        const word = match[0].toLowerCase();
+        if (word === "true") {
+            this.pos = endPos;
+            return BrsBoolean.True;
+        }
+        if (word === "false") {
+            this.pos = endPos;
+            return BrsBoolean.False;
+        }
+        if (word === "invalid" || word === "null") {
+            this.pos = endPos;
+            return BrsInvalid.Instance;
+        }
+        return undefined;
+    }
 }
 
-/**
- * Parses a string representation of an array into a RoArray.
- * Supports JSON format including nested arrays.
- * @param value String representation of the array (JSON format)
- * @param defaultValue Optional default value to return if parsing fails
- * @returns RoArray with parsed values or empty array if parsing fails
- */
+// Parses a BrightScript/JSON associative array literal into a RoAssociativeArray.
+function parseAA(value: string, defaultValue?: BrsType): BrsType {
+    const fallback = defaultValue instanceof RoAssociativeArray ? defaultValue : BrsInvalid.Instance;
+    const trimmed = value?.trim();
+    if (!trimmed?.startsWith("{") || !trimmed.endsWith("}")) {
+        return fallback;
+    }
+    return new FieldLiteralParser(trimmed).parseAssocArrayRoot() ?? fallback;
+}
+
+// Parses a BrightScript/JSON array literal into a RoArray.
 function parseArray(value: string, defaultValue?: BrsType): RoArray {
     const fallback = defaultValue instanceof RoArray ? defaultValue : new RoArray([]);
     const trimmed = value?.trim();
     if (!trimmed?.startsWith("[") || !trimmed.endsWith("]")) {
         return fallback;
     }
-    try {
-        // Use JSON.parse to handle nested arrays
-        const parsed = JSON.parse(trimmed);
-        if (!Array.isArray(parsed)) {
-            return fallback;
-        }
-        return new RoArray(
-            parsed.map((v) => {
-                return brsValueOf(v);
-            })
-        );
-    } catch {
-        return fallback;
-    }
+    return new FieldLiteralParser(trimmed).parseArrayRoot() ?? fallback;
 }
 
 /**

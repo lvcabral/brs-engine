@@ -1,5 +1,6 @@
 import {
     AAMember,
+    BrsDevice,
     Interpreter,
     Float,
     RoBitmap,
@@ -104,6 +105,24 @@ export class MaskGroup extends Group {
         }
     }
 
+    /** Ratio from physical display pixels to the scene UI coordinate space. */
+    private getMaskSizeScale(sceneW: number, sceneH: number): [number, number] {
+        let displayW = 1280;
+        let displayH = 720;
+        const displayMode = BrsDevice.getDisplayMode();
+        if (displayMode === "FHD") {
+            displayW = 1920;
+            displayH = 1080;
+        } else if (displayMode === "SD") {
+            displayW = 720;
+            displayH = 480;
+        }
+        if (sceneW <= 0 || sceneH <= 0 || displayW <= 0 || displayH <= 0) {
+            return [1, 1];
+        }
+        return [sceneW / displayW, sceneH / displayH];
+    }
+
     /**
      * Multiplies the alpha of the already-rendered offscreen bitmap by the alpha of the mask bitmap.
      * The mask is scaled by maskSize (a 0 element means "use the bitmap's actual size in that
@@ -118,12 +137,13 @@ export class MaskGroup extends Group {
         if (bw <= 0 || bh <= 0) {
             return;
         }
-        const mw = maskSize[0] > 0 ? maskSize[0] : bw;
-        const mh = maskSize[1] > 0 ? maskSize[1] : bh;
-        const mx = originX + maskOffset[0];
-        const my = originY + maskOffset[1];
         const sceneW = offscreen.width;
         const sceneH = offscreen.height;
+        const [scaleX, scaleY] = this.getMaskSizeScale(sceneW, sceneH);
+        const mw = maskSize[0] > 0 ? maskSize[0] * scaleX : bw;
+        const mh = maskSize[1] > 0 ? maskSize[1] * scaleY : bh;
+        const mx = originX + maskOffset[0];
+        const my = originY + maskOffset[1];
 
         // Build the mask alpha layer, filling the whole scene with edge-clamping outside the mask rect.
         const maskLayer = createNewCanvas(sceneW, sceneH);

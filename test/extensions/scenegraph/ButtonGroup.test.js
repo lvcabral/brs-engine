@@ -3,7 +3,7 @@ const path = require("path");
 const scenegraph = require("../../../packages/scenegraph/lib/brs-sg.node.js");
 const core = require("../../../packages/node/bin/brs.node.js");
 
-const { SGNodeFactory, sgRoot } = scenegraph;
+const { SGNodeFactory, sgRoot, Button } = scenegraph;
 const { BrsDevice, BrsString, BrsBoolean, Float, Int32, RoArray } = core;
 
 /** Minimal interpreter accepted by renderNode → renderChildren (never dereferenced when draw2D is absent). */
@@ -314,5 +314,178 @@ describe("ButtonGroup buttons replacement", () => {
         const r = group.getNodeChildren()[2];
         expect(sgRoot.focused).toBe(r);
         expect(group.getValue("focusedChild")).toBe(r);
+    });
+});
+
+describe("ButtonGroup with explicit Button children", () => {
+    beforeAll(() => {
+        const commonZip = fs.readFileSync(path.join(__dirname, "../../../packages/scenegraph/assets/common.zip"));
+        BrsDevice.fileSystem.setup(commonZip.buffer, new ArrayBuffer(1024 * 1024), new ArrayBuffer(1024 * 1024));
+    });
+
+    afterEach(() => {
+        sgRoot.setFocused();
+    });
+
+    test("lays out explicit Button children with empty initial text at distinct Y positions", () => {
+        const group = SGNodeFactory.createNode("ButtonGroup");
+        const b1 = SGNodeFactory.createNode("Button");
+        const b2 = SGNodeFactory.createNode("Button");
+        const b3 = SGNodeFactory.createNode("Button");
+        group.appendChildToParent(b1);
+        group.appendChildToParent(b2);
+        group.appendChildToParent(b3);
+
+        expect(group.getValueJS("buttons")).toEqual([]);
+        group.renderNode(fakeInterpreter, [0, 0], 0, 1);
+
+        const y1 = b1.getValueJS("translation")[1];
+        const y2 = b2.getValueJS("translation")[1];
+        const y3 = b3.getValueJS("translation")[1];
+        expect(y1).toBe(0);
+        expect(y2).toBeGreaterThan(y1);
+        expect(y3).toBeGreaterThan(y2);
+        expect(group.rectToParent.height).toBeGreaterThan(y3);
+    });
+
+    test("updates layout width and preserves child text when text changes after render", () => {
+        const group = SGNodeFactory.createNode("ButtonGroup");
+        const b1 = SGNodeFactory.createNode("Button");
+        const b2 = SGNodeFactory.createNode("Button");
+        group.appendChildToParent(b1);
+        group.appendChildToParent(b2);
+
+        group.renderNode(fakeInterpreter, [0, 0], 0, 1);
+        const initialWidth = group.rectToParent.width;
+        // Simulate settled paint state before mutating child text.
+        group.isDirty = false;
+        b1.isDirty = false;
+        b2.isDirty = false;
+
+        const longLabel = "A Significantly Longer Explicit Button Label Text";
+        b1.setValue("text", new BrsString(longLabel));
+        group.renderNode(fakeInterpreter, [0, 0], 0, 1);
+
+        const expandedWidth = group.rectToParent.width;
+        expect(expandedWidth).toBeGreaterThan(initialWidth);
+        expect(b1.getValueJS("text")).toBe(longLabel);
+        expect(b2.getValueJS("minWidth")).toBeCloseTo(expandedWidth, 1);
+
+        // Shrinking text back restores the baseline width without sticking.
+        group.isDirty = false;
+        b1.isDirty = false;
+        b2.isDirty = false;
+        b1.setValue("text", new BrsString("OK"));
+        group.renderNode(fakeInterpreter, [0, 0], 0, 1);
+
+        expect(group.rectToParent.width).toBeCloseTo(initialWidth, 1);
+        expect(b1.getValueJS("text")).toBe("OK");
+    });
+
+    test("preserves per-child styling attributes on explicit Button children", () => {
+        const group = SGNodeFactory.createNode("ButtonGroup");
+        const button = SGNodeFactory.createNode("Button");
+        const customFont = SGNodeFactory.createNode("Font");
+        customFont.setValue("size", new Float(28));
+        const customFocusedFont = SGNodeFactory.createNode("Font");
+        customFocusedFont.setValue("size", new Float(32));
+
+        button.setValue("text", new BrsString("Styled"));
+        button.setValue("textColor", new Int32(0x112233ff));
+        button.setValue("textFont", customFont);
+        button.setValue("focusedTextFont", customFocusedFont);
+        button.setValue("iconUri", new BrsString(""));
+        group.appendChildToParent(button);
+
+        group.renderNode(fakeInterpreter, [0, 0], 0, 1);
+
+        expect(button.getValueJS("text")).toBe("Styled");
+        expect(button.getValueJS("textColor")).toBe(0x112233ff);
+        expect(button.getValue("textFont")).toBe(customFont);
+        expect(button.getValue("focusedTextFont")).toBe(customFocusedFont);
+        expect(button.getValueJS("iconUri")).toBe("");
+    });
+
+    test("positions custom Button subclass with its own child nodes vertically without clobbering", () => {
+        class CustomButton extends Button {
+            constructor() {
+                super([], "CustomButton");
+                this.setExtendsType("CustomButton", "Button");
+                this.badge = SGNodeFactory.createNode("Poster");
+                this.caption = SGNodeFactory.createNode("Label");
+                this.caption.setValue("text", new BrsString("Custom Caption"));
+                this.appendChildToParent(this.badge);
+                this.appendChildToParent(this.caption);
+            }
+        }
+
+        const group = SGNodeFactory.createNode("ButtonGroup");
+        const first = new CustomButton();
+        const second = new CustomButton();
+        group.appendChildToParent(first);
+        group.appendChildToParent(second);
+
+        group.renderNode(fakeInterpreter, [0, 0], 0, 1);
+
+        expect(first.getValueJS("text")).toBe("");
+        expect(second.getValueJS("text")).toBe("");
+        expect(first.caption.getValueJS("text")).toBe("Custom Caption");
+        expect(second.caption.getValueJS("text")).toBe("Custom Caption");
+        expect(first.getNodeChildren().includes(first.badge)).toBe(true);
+        expect(second.getNodeChildren().includes(second.caption)).toBe(true);
+        expect(second.getValueJS("translation")[1]).toBeGreaterThan(first.getValueJS("translation")[1]);
+    });
+
+    test("supports up/down/OK key navigation on explicit Button children", () => {
+        const group = SGNodeFactory.createNode("ButtonGroup");
+        const first = SGNodeFactory.createNode("Button");
+        const second = SGNodeFactory.createNode("Button");
+        const third = SGNodeFactory.createNode("Button");
+        first.setValue("text", new BrsString("One"));
+        second.setValue("text", new BrsString("Two"));
+        third.setValue("text", new BrsString("Three"));
+        group.appendChildToParent(first);
+        group.appendChildToParent(second);
+        group.appendChildToParent(third);
+
+        group.setNodeFocus(true);
+        expect(sgRoot.focused).toBe(first);
+
+        expect(group.handleKey("down", true)).toBe(true);
+        group.handleKey("down", false);
+        expect(sgRoot.focused).toBe(second);
+        expect(group.getValueJS("focusButton")).toBe(1);
+        expect(group.getValueJS("buttonFocused")).toBe(1);
+
+        expect(group.handleKey("down", true)).toBe(true);
+        group.handleKey("down", false);
+        expect(sgRoot.focused).toBe(third);
+        expect(group.getValueJS("buttonFocused")).toBe(2);
+
+        expect(group.handleKey("OK", true)).toBe(true);
+        group.handleKey("OK", false);
+        expect(group.getValueJS("buttonSelected")).toBe(2);
+
+        expect(group.handleKey("up", true)).toBe(true);
+        group.handleKey("up", false);
+        expect(sgRoot.focused).toBe(second);
+        expect(group.getValueJS("buttonFocused")).toBe(1);
+    });
+
+    test("setting buttons replaces explicit Button children and lays out generated ones", () => {
+        const group = SGNodeFactory.createNode("ButtonGroup");
+        const explicit = SGNodeFactory.createNode("Button");
+        explicit.setValue("text", new BrsString("Explicit"));
+        group.appendChildToParent(explicit);
+        group.renderNode(fakeInterpreter, [0, 0], 0, 1);
+
+        group.setValue("buttons", new RoArray([new BrsString("Gen A"), new BrsString("Gen B")]));
+        group.renderNode(fakeInterpreter, [0, 0], 0, 1);
+
+        const children = group.getNodeChildren();
+        expect(children.length).toBe(2);
+        expect(children.map((c) => c.getValueJS("text"))).toEqual(["Gen A", "Gen B"]);
+        expect(explicit.getNodeParent()).toBe(core.BrsInvalid.Instance);
+        expect(children[1].getValueJS("translation")[1]).toBeGreaterThan(children[0].getValueJS("translation")[1]);
     });
 });

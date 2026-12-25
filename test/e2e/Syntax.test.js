@@ -527,7 +527,7 @@ describe("end to end syntax", () => {
         await execute([resourceFile("reserved-words.brs")], outputStreams);
 
         expect(allArgs(outputStreams.stdout.write).map((arg) => arg.trimEnd())).toEqual([
-            "createObject",
+            "createobject",
             "in",
             "stop",
             "run",
