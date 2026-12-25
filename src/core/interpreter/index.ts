@@ -2052,7 +2052,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
      * @param signatureKind The declared return type of the function
      * @returns The (possibly coerced) value to hand back to the caller
      */
-    private resolveReturn(reason: Stmt.ReturnValue, signatureKind: ValueKind) {
+    public resolveReturn(reason: Stmt.ReturnValue, signatureKind: ValueKind): BrsType {
         let returnedValue = reason.value;
         let returnLocation = reason.location;
 

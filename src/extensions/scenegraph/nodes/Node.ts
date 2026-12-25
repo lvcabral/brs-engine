@@ -30,6 +30,7 @@ import {
     RuntimeError,
     BrsError,
     SyncType,
+    Stmt,
 } from "brs-engine";
 import {
     FieldAlias,
@@ -2650,7 +2651,11 @@ export class Node extends RoSGNode implements BrsValue {
                             }
                             return arg;
                         });
-                        const returnValue = functionToCall.call(subInterpreter, ...boxedArgs);
+                        const rawResult = functionToCall.callRaw(subInterpreter, boxedArgs);
+                        const returnValue =
+                            rawResult instanceof Stmt.ReturnValue
+                                ? subInterpreter.resolveReturn(rawResult, satisfiedSignature.signature.returns)
+                                : rawResult;
                         interpreter.popFromStack();
                         interpreter.location = originalLocation;
                         return returnValue;
