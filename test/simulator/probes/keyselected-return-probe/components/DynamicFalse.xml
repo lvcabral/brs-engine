@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="DynamicFalse" extends="DynamicCustomKeyboard">
+<interface>
+    <function name="keySelected" />
+</interface>
+<script type="text/brightscript"><![CDATA[
+sub init()
+    m.top.keyGrid.keyDefinitionUri = "pkg:/data/kdf.json"
+end sub
+
+function keySelected(key as string) as dynamic
+    print "PROBE|handler|DynamicFalse|" + key
+    return false
+end function
+]]></script>
+</component>
