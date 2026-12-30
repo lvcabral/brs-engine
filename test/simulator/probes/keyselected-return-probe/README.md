@@ -13,8 +13,8 @@ Device: Roku Express 4K+, OS 16.1.4 (`device-trace.txt`). Engine: `engine-trace.
   handler. The engine matches.
 - The device never calls `keySelected` on a component extending `DynamicKeyboard` or `DynamicMiniKeyboard`,
   so the key is typed. **The engine still calls it**: known difference.
-- `callFunc` hands the caller a boxed value (`roBoolean`, `roInt`, `roInvalid`) for every declared type. **The
-  engine boxes only `as object` results**: known difference.
+- `callFunc` reports the same `ro*` type names whatever return type is declared (see
+  `callfunc-result-type-probe`). The engine matches.
 
 ## Running
 

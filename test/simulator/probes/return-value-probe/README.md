@@ -18,9 +18,8 @@ Device: Roku Express 4K+, OS 16.0 (`device-trace-os16.0.txt`). Engine: `engine-t
 
 - `init()` returns the node in both forms. Before PR #1336, the engine crashed on any `return` in
   `init()` (`Return must return a value`); with the PR alone, the `goto` form still crashed.
-- `callFunc` converts the returned value to the declared return type, and the caller gets it boxed
-  (`roFloat`, `roBoolean`). **The engine still returns the raw `Integer`**: this is the one known
-  difference, left for a separate fix.
+- `callFunc` converts the returned value to the declared return type, and the caller gets it as `roFloat` or
+  `roBoolean`. The engine matches since PR #1428; `callfunc-result-type-probe` covers the other types.
 
 ## Running
 

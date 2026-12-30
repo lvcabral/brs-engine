@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ProbeScene" extends="Scene">
+<script type="text/brightscript" uri="pkg:/components/checks.brs"/>
+<script type="text/brightscript"><![CDATA[
+sub init()
+    print "PROBE|start"
+    m.callee = createObject("roSGNode", "Callee")
+    runChecks("render", m.callee)
+    m.task = createObject("roSGNode", "ProbeTask")
+    m.task.callee = m.callee
+    m.task.control = "run"
+end sub
+]]></script>
+</component>

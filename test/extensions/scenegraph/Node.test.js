@@ -14,11 +14,7 @@ const {
     Int32,
     Int64,
     Interpreter,
-    RoBoolean,
-    RoFloat,
     RoInt,
-    RoInvalid,
-    RoString,
     RuntimeError,
     SharedObject,
     TypeMismatch,
@@ -41,7 +37,13 @@ const COMPONENTS = {
         <function name="boolAsObject" />
         <function name="stringAsObject" />
         <function name="invalidAsObject" />
-        <function name="dynamicValue" />
+        <function name="dynamicInt" />
+        <function name="dynamicFloat" />
+        <function name="dynamicString" />
+        <function name="boxedAsObject" />
+        <function name="trueAsBool" />
+        <function name="typeNames" />
+        <function name="useResult" />
         <function name="voidSub" />
         <function name="voidFunc" />
         <function name="voidReturnValue" />
@@ -101,11 +103,58 @@ function invalidAsObject() as object
     return invalid
 end function
 
-function dynamicValue(kind as string) as dynamic
-    if kind = "int" then return 10
-    if kind = "float" then return 1.25!
-    if kind = "string" then return "raw"
-    return invalid
+function dynamicInt() as dynamic
+    return 10
+end function
+
+function dynamicFloat() as dynamic
+    return 1.25!
+end function
+
+function dynamicString() as dynamic
+    return "raw"
+end function
+
+function boxedAsObject() as object
+    return Box(1.5!)
+end function
+
+function trueAsBool() as boolean
+    return true
+end function
+
+function names(x) as string
+    return type(x) + "/" + type(x, 3)
+end function
+
+function typeNames(name as string) as string
+    return names(m.top.callFunc(name))
+end function
+
+function floatParam(x as float) as string
+    return names(x)
+end function
+
+function boolParam(x as boolean) as string
+    return names(x)
+end function
+
+function floatReturn(x) as float
+    return x
+end function
+
+function boolReturn(x) as boolean
+    return x
+end function
+
+function useResult(name as string) as string
+    x = m.top.callFunc(name)
+    list = [0]
+    list[0] = x
+    result = names(list[0])
+    if type(x) = "roFloat" then return result + "|" + floatParam(x) + "|" + names(floatReturn(x))
+    if type(x) = "roBoolean" then return result + "|" + boolParam(x) + "|" + names(boolReturn(x))
+    return result
 end function
 
 sub voidSub()
@@ -219,15 +268,13 @@ describe("callFunc return-type coercion", () => {
         expect(fromFloat.getValue()).toBe(1.5);
     });
 
-    test("as Integer returning Float truncates to Int32", () => {
+    test("as Integer returning Float truncates to a boxed Integer", () => {
         const pos = callFunc(node, "floatAsInt");
-        expect(pos).toBeInstanceOf(Int32);
-        expect(pos.kind).toBe(ValueKind.Int32);
+        expect(pos).toBeInstanceOf(RoInt);
         expect(pos.getValue()).toBe(3);
 
         const neg = callFunc(node, "negFloatAsInt");
-        expect(neg).toBeInstanceOf(Int32);
-        expect(neg.kind).toBe(ValueKind.Int32);
+        expect(neg).toBeInstanceOf(RoInt);
         expect(neg.getValue()).toBe(-1);
     });
 
@@ -250,61 +297,47 @@ describe("callFunc return-type coercion", () => {
         expect(falsy.toBoolean()).toBe(false);
     });
 
-    test("as Object returning primitives boxes them into wrapper components", () => {
-        const intObj = callFunc(node, "intAsObject");
-        expect(intObj).toBeInstanceOf(RoInt);
-        expect(intObj.getComponentName()).toBe("roInt");
-        expect(intObj.unbox().getValue()).toBe(7);
-
-        const floatObj = callFunc(node, "floatAsObject");
-        expect(floatObj).toBeInstanceOf(RoFloat);
-        expect(floatObj.getComponentName()).toBe("roFloat");
-        expect(floatObj.unbox().getValue()).toBe(2.5);
-
-        const boolObj = callFunc(node, "boolAsObject");
-        expect(boolObj).toBeInstanceOf(RoBoolean);
-        expect(boolObj.getComponentName()).toBe("roBoolean");
-        expect(boolObj.unbox().toBoolean()).toBe(true);
-
-        const strObj = callFunc(node, "stringAsObject");
-        expect(strObj).toBeInstanceOf(RoString);
-        expect(strObj.getComponentName()).toBe("roString");
-        expect(strObj.unbox().getValue()).toBe("abc");
-
-        const invObj = callFunc(node, "invalidAsObject");
-        expect(invObj).toBeInstanceOf(RoInvalid);
-        expect(invObj.getComponentName()).toBe("roInvalid");
-        expect(invObj.unbox()).toBe(BrsInvalid.Instance);
+    test("results report the device's type names, whatever return type is declared", () => {
+        // [function, type(x), type(x, 3)]
+        const cases = [
+            ["floatAsInt", "roInt", "roInt"],
+            ["intAsObject", "roInt", "roInt"],
+            ["dynamicInt", "roInt", "roInt"],
+            ["intAsFloat", "roFloat", "Float"],
+            ["floatAsObject", "roFloat", "Float"],
+            ["dynamicFloat", "roFloat", "Float"],
+            ["boxedAsObject", "roFloat", "Float"],
+            ["trueAsBool", "roBoolean", "Boolean"],
+            ["boolAsObject", "roBoolean", "Boolean"],
+            ["stringAsObject", "roString", "roString"],
+            ["dynamicString", "roString", "roString"],
+            ["invalidAsObject", "roInvalid", "Invalid"],
+            ["voidSub", "roInvalid", "Invalid"],
+            ["intAsDouble", "Double", "Double"],
+            ["intAsLong", "LongInteger", "LongInteger"],
+            ["notDeclared", "Invalid", "Invalid"],
+        ];
+        for (const [name, plain, version3] of cases) {
+            const names = callFunc(node, "typeNames", new BrsString(name)).unbox().getValue();
+            expect(`${name}: ${names}`).toBe(`${name}: ${plain}/${version3}`);
+        }
     });
 
-    test("as Dynamic preserves the original value type", () => {
-        const intVal = callFunc(node, "dynamicValue", new BrsString("int"));
-        expect(intVal).toBeInstanceOf(Int32);
-        expect(intVal.kind).toBe(ValueKind.Int32);
-        expect(intVal.getValue()).toBe(10);
-
-        const floatVal = callFunc(node, "dynamicValue", new BrsString("float"));
-        expect(floatVal).toBeInstanceOf(Float);
-        expect(floatVal.kind).toBe(ValueKind.Float);
-        expect(floatVal.getValue()).toBe(1.25);
-
-        const strVal = callFunc(node, "dynamicValue", new BrsString("string"));
-        expect(strVal).toBeInstanceOf(BrsString);
-        expect(strVal.kind).toBe(ValueKind.String);
-        expect(strVal.getValue()).toBe("raw");
-
-        const invVal = callFunc(node, "dynamicValue", new BrsString("other"));
-        expect(invVal).toBe(BrsInvalid.Instance);
-        expect(invVal.kind).toBe(ValueKind.Invalid);
+    test("a result keeps its type name in a list, and drops it in a typed parameter or return", () => {
+        const use = (name) => callFunc(node, "useResult", new BrsString(name)).unbox().getValue();
+        // assigned by index | typed parameter | typed return
+        expect(use("intAsFloat")).toBe("roFloat/Float|Float/Float|Float/Float");
+        expect(use("trueAsBool")).toBe("roBoolean/Boolean|Boolean/Boolean|Boolean/Boolean");
+        expect(use("invalidAsObject")).toBe("roInvalid/Invalid");
     });
 
     test("sub and as Void return Invalid and reject returning a value", () => {
         const subResult = callFunc(node, "voidSub");
-        expect(subResult).toBe(BrsInvalid.Instance);
+        expect(subResult).toBe(BrsInvalid.Legacy);
         expect(subResult.kind).toBe(ValueKind.Invalid);
 
         const funcResult = callFunc(node, "voidFunc");
-        expect(funcResult).toBe(BrsInvalid.Instance);
+        expect(funcResult).toBe(BrsInvalid.Legacy);
         expect(funcResult.kind).toBe(ValueKind.Invalid);
 
         expect(() => callFunc(node, "voidReturnValue")).toThrow(RuntimeError);

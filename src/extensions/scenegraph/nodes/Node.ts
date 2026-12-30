@@ -31,6 +31,7 @@ import {
     BrsError,
     SyncType,
     Stmt,
+    callFuncResult,
 } from "brs-engine";
 import {
     FieldAlias,
@@ -2658,7 +2659,7 @@ export class Node extends RoSGNode implements BrsValue {
                                 : rawResult;
                         interpreter.popFromStack();
                         interpreter.location = originalLocation;
-                        return returnValue;
+                        return callFuncResult(returnValue);
                     } else {
                         return interpreter.addError(
                             generateArgumentMismatchError(
