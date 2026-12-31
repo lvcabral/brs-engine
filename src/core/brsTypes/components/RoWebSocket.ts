@@ -9,6 +9,7 @@ import {
     Uninitialized,
     RoByteArray,
     FlexObject,
+    isBrsString,
     toAssociativeArray,
 } from "..";
 import { BrsComponent } from "./BrsComponent";
@@ -631,8 +632,8 @@ function controlFrameInfo(dataBase64?: string): FlexObject {
 
 /** Extracts the (text, bytes) pair `SendPing`/`SendPong` accept as a String or `roByteArray`. */
 function controlFramePayload(data: BrsType): [string | undefined, Uint8Array | undefined] {
-    if (data instanceof BrsString) {
-        return [data.value, undefined];
+    if (isBrsString(data)) {
+        return [data.getValue(), undefined];
     }
     if (data instanceof RoByteArray) {
         return [undefined, data.getByteArray()];
@@ -649,8 +650,8 @@ function sendControlFrame(data: BrsType, send: (text?: string, bytes?: Uint8Arra
 
 /** Sends a String or `roByteArray` payload via the transport, returning the assigned message id. */
 function sendPayload(transport: WebSocketTransport, data: BrsType): number | undefined {
-    if (data instanceof BrsString) {
-        return transport.send(data.value);
+    if (isBrsString(data)) {
+        return transport.send(data.getValue());
     }
     if (data instanceof RoByteArray) {
         return transport.sendData(data.getByteArray());

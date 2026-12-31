@@ -22,6 +22,7 @@ import {
     isAnyNumber,
     isStringComp,
     isBoxedNumber,
+    RoInt,
     PrimitiveKinds,
     Callable,
     Int32,
@@ -1239,6 +1240,9 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         throw new RuntimeError(errDetail, statement.location, this._stack.slice(), extraFields);
         // Validation Functions
         function validateErrorNumber(element: BrsType, errDetail: ErrorDetail): ErrorDetail {
+            if (element instanceof RoInt) {
+                element = element.unbox();
+            }
             if (element instanceof Int32) {
                 errDetail.errno = element.getValue();
                 if (errDetail.message === "") {
@@ -1254,7 +1258,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
             return errDetail;
         }
         function validateErrorMessage(element: BrsType, errDetail: ErrorDetail): ErrorDetail {
-            if (element instanceof BrsString) {
+            if (isBrsString(element)) {
                 errDetail.message = element.toString();
             } else if (!isInvalid(element)) {
                 return {

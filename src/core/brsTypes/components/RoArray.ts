@@ -1,13 +1,13 @@
 import {
     BrsType,
     isBrsString,
-    isBrsNumber,
     Int32,
     Float,
     isBoxable,
     isUnboxable,
     isBrsBoolean,
     isAnyNumber,
+    isBoxedNumber,
     jsValueOf,
     toArrayIndex,
     toIntegerArg,
@@ -488,7 +488,7 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
  * everything else in original order
  */
 function getTypeSortIndex(a: BrsType): number {
-    if (isBrsNumber(a)) {
+    if (isAnyNumber(a)) {
         return 0;
     } else if (isBrsString(a)) {
         return 1;
@@ -522,9 +522,11 @@ function sortCompare(
             compare = -1;
         } else if (bSortOrder < aSortOrder) {
             compare = 1;
-        } else if (sortInsideTypes && isBrsNumber(a)) {
+        } else if (sortInsideTypes && isAnyNumber(a)) {
             // two numbers are in numeric order
-            compare = (a as Comparable).greaterThan(b).toBoolean() ? 1 : -1;
+            const aNumber = isBoxedNumber(a) ? a.unbox() : a;
+            const bNumber = isBoxedNumber(b) ? b.unbox() : b;
+            compare = (aNumber as Comparable).greaterThan(bNumber).toBoolean() ? 1 : -1;
         } else if (sortInsideTypes && isBrsString(a)) {
             // two strings are in alphabetical order
             let aStr = a.toString();

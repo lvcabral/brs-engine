@@ -4,7 +4,7 @@ const scenegraph = require("../../../packages/scenegraph/lib/brs-sg.node.js");
 const core = require("../../../packages/node/bin/brs.node.js");
 
 const { SGNodeFactory, sgRoot } = scenegraph;
-const { BrsDevice, BrsString, Int32, Float, BrsBoolean, RoArray, RoAssociativeArray } = core;
+const { BrsDevice, BrsString, Int32, Float, BrsBoolean, RoArray, RoAssociativeArray, RoString } = core;
 
 /** Builds an RSGPalette node with the given name→hex color map. */
 function makePalette(colors) {
@@ -488,6 +488,23 @@ describe("Standard Dialog Framework nodes", () => {
             const contentArea = dialog.getNodeChildren().find((c) => c.constructor.name === "StdDlgContentArea");
             expect(contentArea.getNodeChildren().map((c) => c.constructor.name)).toEqual(["StdDlgProgressItem"]);
             expect(dialog.getValueJS("height")).toBeGreaterThan(0);
+        });
+
+        test("applies palette colors stored as boxed strings", () => {
+            const dialog = SGNodeFactory.createNode("StandardProgressDialog");
+            dialog.setValue("message", new BrsString("Loading..."));
+            const palette = SGNodeFactory.createNode("RSGPalette");
+            const boxed = (hex) => new RoString(new BrsString(hex));
+            const colors = new RoAssociativeArray([
+                { name: new BrsString("DialogItemColor"), value: boxed("0x11223344") },
+                { name: new BrsString("DialogTextColor"), value: boxed("0x55667788") },
+            ]);
+            palette.setValue("colors", colors);
+            dialog.setValue("palette", palette);
+            dialog.renderNode(fakeInterpreter, [0, 0], 0, 1);
+            const item = findDescendant(dialog, "StdDlgProgressItem");
+            expect(item.label.getValueJS("color")).toBe(0x55667788);
+            expect(item.spinner.poster.getValueJS("blendColor")).toBe(0x11223344);
         });
 
         test("sizes to its content — narrower and shorter than a fuller dialog", () => {

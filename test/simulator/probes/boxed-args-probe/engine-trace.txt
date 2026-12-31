@@ -1,0 +1,100 @@
+PROBE|start
+PROBE|throwNumber|plain|ERR 5 
+PROBE|throwNumber|boxed|ERR 5 
+PROBE|throwMessage|plain|ERR 5 abc
+PROBE|throwMessage|boxed|ERR 5 abc
+PROBE|throwBoth|plain|ERR 5 abc
+PROBE|throwBoth|boxed|ERR 5 abc
+PROBE|throwString|plain|ERR 5 abc
+PROBE|throwString|boxed|ERR 5 abc
+PROBE|sort|plain|[5,7,9]
+PROBE|sort|boxed|[5,7,9]
+PROBE|sortAll|plain|[3,4,5]
+PROBE|sortAll|boxed|[3,4,5]
+PROBE|sortStrings|plain|["a","abc","b"]
+PROBE|sortStrings|boxed|["a","abc","b"]
+PROBE|sortMixed|plain|[5,7,"abc","b",{"k":1},true]
+PROBE|sortMixed|boxed|[5,7,"abc","b",{"k":1},true]
+PROBE|sortReverse|plain|[7,5,4,3]
+PROBE|sortReverse|boxed|[7,5,4,3]
+PROBE|sortBy|plain|[{"k":5},{"k":7},{"k":9}]
+PROBE|sortBy|boxed|[{"k":5},{"k":7},{"k":9}]
+PROBE|sortByString|plain|[{"k":"a"},{"k":"abc"},{"k":"b"}]
+PROBE|sortByString|boxed|[{"k":"a"},{"k":"abc"},{"k":"b"}]
+PROBE|join|plain|x,abc
+PROBE|join|boxed|x,abc
+PROBE|slice|plain|[6,7]
+PROBE|slice|boxed|[6,7]
+PROBE|entries|plain|[1,2,3,4,5,7]7
+PROBE|entries|boxed|[1,2,3,4,5,7]7
+PROBE|dimArray|plain|6,0
+PROBE|dimArray|boxed|6,0
+PROBE|byteWrite|plain|05
+PROBE|byteWrite|boxed|05
+PROBE|byteUnshift|plain|0501
+PROBE|byteUnshift|boxed|0501
+PROBE|byteIndex|plain|0005
+PROBE|byteIndex|boxed|0005
+PROBE|byteSetEntry|plain|0005
+PROBE|byteSetEntry|boxed|0005
+PROBE|byteAppend|plain|
+PROBE|byteAppend|boxed|
+PROBE|bitmapSize|plain|5x5
+PROBE|bitmapSize|boxed|5x5
+PROBE|bitmapName|plain|abc
+PROBE|bitmapName|boxed|abc
+PROBE|region|plain|5x5
+PROBE|region|boxed|5x5
+PROBE|newArray|plain|5
+PROBE|newArray|boxed|5
+PROBE|newRegex|plain|true
+PROBE|newRegex|boxed|true
+PROBE|newSection|plain|v
+PROBE|newSection|boxed|v
+PROBE|newPath|plain|{}
+PROBE|newPath|boxed|{}
+PROBE|newNode|plain|ContentNode
+PROBE|newNode|boxed|ContentNode
+PROBE|bitmapFile|plain|100x60
+PROBE|bitmapFile|boxed|100x60
+PROBE|decodeVideo|plain|false
+PROBE|decodeVideo|boxed|false
+PROBE|decodeVideoContainer|plain|false
+PROBE|decodeVideoContainer|boxed|false
+PROBE|decodeAudio|plain|false
+PROBE|decodeAudio|boxed|false
+PROBE|aaKey|plain|hit
+PROBE|aaKey|boxed|hit
+PROBE|aaLookup|plain|hittrue
+PROBE|aaLookup|boxed|hittrue
+PROBE|aaFromKeys|plain|{"abc":5}
+PROBE|aaFromKeys|boxed|{"abc":5}
+PROBE|list|plain|["abc",5]
+PROBE|list|boxed|["abc",5]
+PROBE|listSort|plain|[0,2,5]
+PROBE|listSort|boxed|[0,2,5]
+PROBE|format|plain|5-abc
+PROBE|format|boxed|5-abc
+PROBE|json|plain|5"abc"null
+PROBE|json|boxed|5"abc"null
+PROBE|jsonFlags|plain|{"k":"abc"}
+PROBE|jsonFlags|boxed|{"k":"abc"}
+PROBE|toStrFormat|plain|0005
+PROBE|toStrFormat|boxed|0005
+PROBE|isoFormat|plain|24
+PROBE|isoFormat|boxed|24
+PROBE|xmlAttr|plain|<a abc="abc">abc</a>abc
+PROBE|xmlAttr|boxed|<a abc="abc">abc</a>abc
+PROBE|writeMulti|plain|abc
+PROBE|writeMulti|boxed|abc
+PROBE|animated|plain|5x5
+PROBE|animated|boxed|5x5
+PROBE|drawColor|plain|true
+PROBE|drawColor|boxed|true
+PROBE|textureRequest|plain|roTextureRequest
+PROBE|textureRequest|boxed|roTextureRequest
+PROBE|urlHeaders|plain|trueabc
+PROBE|urlHeaders|boxed|trueabc
+PROBE|strings|plain|ERR 244 Member function not found in BrightScript Component or interface.
+PROBE|strings|boxed|ERR 244 Member function not found in BrightScript Component or interface.
+PROBE|done

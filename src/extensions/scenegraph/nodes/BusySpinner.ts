@@ -1,4 +1,4 @@
-import { AAMember, Interpreter, BrsString, BrsType, RoArray, Float, IfDraw2D, Rect } from "brs-engine";
+import { AAMember, Interpreter, BrsString, BrsType, RoArray, Float, IfDraw2D, isBrsString, Rect } from "brs-engine";
 import { sgClock } from "../SGClock";
 import { sgRoot } from "../SGRoot";
 import { FieldKind, FieldModel } from "../SGTypes";
@@ -61,7 +61,7 @@ export class BusySpinner extends Group {
     }
 
     setBlendColor(color: BrsType) {
-        if (color instanceof BrsString) {
+        if (isBrsString(color)) {
             this.poster.setValue("blendColor", color);
         }
     }
