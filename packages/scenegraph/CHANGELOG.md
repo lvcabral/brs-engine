@@ -2,6 +2,33 @@
 
 All notable changes to `brs-scenegraph` extension will be documented in this file.
 
+<a name="v0.7.4"></a>
+
+## [v0.7.4 (beta) - Field Conversion, Text Layout and ZoomRowList](https://github.com/lvcabral/brs-engine/releases/tag/brs-sg-v0.7.4) - 31 December 2026
+
+This release brings SceneGraph fields, text and `ZoomRowList` closer to a real Roku device, with most of the behavior measured by probe apps under `test/simulator/probes/`. A value of another type, or `invalid`, written to a field is now converted, reset or rejected by the device's rules, `addFields` and `append` never overwrite an existing field, and moving a child places it at the given index. `Label` and `MultiStyleLabel` lay out newlines, `numLines`, partial lines, alignment and rotation as on a device, system font names work in a `Font` uri, and text is never cut inside an emoji or accented character. `ZoomRowList` draws row decorations and matches the device's row zoom, focus and default layout. Bitmaps stored in `m` during `init()` are no longer released, and two memory leaks are fixed. **Apps may notice:** `setField` returns `false` on a type mismatch, `append` no longer overwrites fields, an app that added one to the `insertChild` index to work around the old behavior is now off by one, and labels using `numLines`, newlines or wrapped `MultiStyleLabel` text can measure larger, all as on a device. Requires `brs-engine` v2.7.4 or later.
+
+### Release Changes
+
+* (rsg) A value of another type written to a field is converted or rejected as on the device, and `setField` returns `false` on a type mismatch by [@lvcabral](https://github.com/lvcabral) in [#1414](https://github.com/lvcabral/brs-engine/pull/1414)
+* (rsg) Assigning `invalid` to a field resets it to its type's default, or is rejected, as on the device by [@Ramon-Lobo](https://github.com/Ramon-Lobo) in [#1381](https://github.com/lvcabral/brs-engine/pull/1381)
+* (rsg) `addFields` and `append` only add the fields a node lacks, and never overwrite an existing one by [@lvcabral](https://github.com/lvcabral) in [#1416](https://github.com/lvcabral/brs-engine/pull/1416)
+* (rsg) The elements of `rect2d`, `vector2d`, `vector2darray` and `floatarray` fields are always `Float` by [@Ramon-Lobo](https://github.com/Ramon-Lobo) in [#1380](https://github.com/lvcabral/brs-engine/pull/1380)
+* (rsg) `callFunc` return values are converted to the function's declared return type by [@priscila225](https://github.com/priscila225) in [#1428](https://github.com/lvcabral/brs-engine/pull/1428)
+* (rsg) `insertChild`, `replaceChild` and their array versions place a child that is already in the parent at the given index by [@lvcabral](https://github.com/lvcabral) in [#1420](https://github.com/lvcabral/brs-engine/pull/1420)
+* (rsg) `Poster.loadDisplayMode` reads back in lowercase by [@Ramon-Lobo](https://github.com/Ramon-Lobo) in [#1382](https://github.com/lvcabral/brs-engine/pull/1382)
+* (rsg) `Label` size, alignment, partial lines, trailing blanks and rotation match the device by [@lvcabral](https://github.com/lvcabral) in [#1401](https://github.com/lvcabral/brs-engine/pull/1401)
+* (rsg) `MultiStyleLabel` starts a new line at every newline, with the device's line gap, `numLines`/`maxLines`, partial lines and rotation by [@lvcabral](https://github.com/lvcabral) in [#1399](https://github.com/lvcabral/brs-engine/pull/1399)
+* (rsg) `font:SystemFontFile`, `font:BoldSystemFontFile` and the other system font names are drawn as on the device in `Font`, `SimpleLabel` and `MultiStyleLabel` by [@lvcabral](https://github.com/lvcabral) in [#1397](https://github.com/lvcabral/brs-engine/pull/1397)
+* (rsg) Text is cut between whole characters, so emoji and accents are never split, and `ScrollingLabel` at rest is cut like a `Label` by [@lvcabral](https://github.com/lvcabral) in [#1391](https://github.com/lvcabral/brs-engine/pull/1391)
+* (rsg) A very long text in a narrow `Label` is ellipsized in milliseconds instead of seconds by [@Ramon-Lobo](https://github.com/Ramon-Lobo) in [#1378](https://github.com/lvcabral/brs-engine/pull/1378)
+* (rsg) `ZoomRowList` now draws `rowDecorationComponentName` components by [@KonstantinChu](https://github.com/KonstantinChu) in [#1404](https://github.com/lvcabral/brs-engine/pull/1404)
+* (rsg) `ZoomRowList` row zoom and fade, focus after content changes, row counter and default layout match the device by [@lvcabral](https://github.com/lvcabral) in [#1419](https://github.com/lvcabral/brs-engine/pull/1419) and [#1422](https://github.com/lvcabral/brs-engine/pull/1422)
+* (rsg) A bitmap or other component stored in `m` during `init()` is no longer released after the call by [@lvcabral](https://github.com/lvcabral) in [#1385](https://github.com/lvcabral/brs-engine/pull/1385)
+* (rsg) Fixed two memory leaks: events queued on a `Task`'s port, and lists focused before being mounted and then dropped by [@lvcabral](https://github.com/lvcabral) in [#1387](https://github.com/lvcabral/brs-engine/pull/1387)
+
+[Full Changelog][v0.7.4]
+
 <a name="v0.7.3"></a>
 
 ## [v0.7.3 (beta) - Detached Focus and LayoutGroup Re-entry](https://github.com/lvcabral/brs-engine/releases/tag/brs-sg-v0.7.3) - 27 November 2026
@@ -541,6 +568,7 @@ This first alpha delivers the **SceneGraph** runtime as a standalone extension t
   * Media + utility nodes: `Audio`, `Video`, `SoundEffect`, `Task`, `Timer`, `ChannelStore`.
 * Published merged `assets/common.zip` so SceneGraph fonts, locale data, dialogs, and imagery are available through the simulated `common:/` volume in both `brs-engine` and `brs-node` packages.
 
+[v0.7.4]: https://github.com/lvcabral/brs-engine/compare/brs-sg-v0.7.3...brs-sg-v0.7.4
 [v0.7.3]: https://github.com/lvcabral/brs-engine/compare/brs-sg-v0.7.2...brs-sg-v0.7.3
 [v0.7.2]: https://github.com/lvcabral/brs-engine/compare/brs-sg-v0.7.1...brs-sg-v0.7.2
 [v0.7.1]: https://github.com/lvcabral/brs-engine/compare/brs-sg-v0.7.0...brs-sg-v0.7.1

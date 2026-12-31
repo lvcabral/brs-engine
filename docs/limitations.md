@@ -19,6 +19,17 @@ The **BrightScript Engine** implements the BrightScript language specification u
     * A dialog shown through `scene.dialog` joins the scene's focus chain instead of forming its own modal layer, so focusing a node behind it sends the keys to the scene ([#1309](https://github.com/lvcabral/brs-engine/issues/1309)).
     * On a list `jumpToItem`, a device creates the target item component at once and sets its `itemHasFocus` before `itemContent`; the engine creates it at the next render.
     * A focus taken in a tree not yet attached to the scene follows the device rules measured on Roku OS 16.1 (probes: `test/simulator/probes/detached-init-focus-probe`, `detached-focus-adoption-probe`), except: a device notifies the focus observers leaf-first, the engine root-first; on startup, with nothing focused yet, the engine makes a detached focus live; and `reparent` keeps a mounted view's links to its focused child, which a device drops.
+    * A node inside a displayed plain `Dialog` can't take the focus while a scene node holds it, for example before the dialog is first rendered or when it has no buttons ([#1388](https://github.com/lvcabral/brs-engine/issues/1388)).
+  * **Field values** of another type are converted or rejected as measured on Roku OS 16.1 (probes: `test/simulator/probes/field-coercion-probe`, `field-append-probe`). Known differences from a device:
+    * A `color` field doesn't take an associative array or an array ([#1413](https://github.com/lvcabral/brs-engine/issues/1413)).
+    * Writing an equal value to a typed array field notifies its observers ([#1412](https://github.com/lvcabral/brs-engine/issues/1412)).
+    * `addFields`/`append` convert or reject a value of another type for a `ContentNode`'s unset metadata, where a device creates the field with the value's type; and `removeFields` doesn't remove a `ContentNode`'s metadata.
+  * **Text layout** in `Label`, `MultiStyleLabel` and `ScrollableText` follows the device rules measured on Roku OS 16.1 (probes: `test/simulator/probes/label-newline-probe`, `text-fitting-probe`), but glyphs can be 1 to 3 px wider than on a device, so a line can break or be cut one character earlier. A tab character draws nothing, where a device draws a box.
+  * **`ZoomRowList`** follows the device's row zoom, focus and default layout (probes: `test/simulator/probes/zoomrowlist-row-layout-probe`, `zoomrowlist-defaults-probe`). Known differences from a device:
+    * Row decorations are created when their row is first drawn, where a device also creates them for rows below the visible ones.
+    * `jumpToRowItem` publishes `rowItemFocused` once, where a device publishes it twice; and `animateToRow` to the row already focused publishes the focus fields, where a device publishes nothing.
+    * The default `rowWidth` differs, and only the left and top sides of the list cut its rows.
+  * Nodes exchanged between a `Task` and the render thread are not released until the app ends, so memory grows in apps that keep exchanging new nodes ([#1386](https://github.com/lvcabral/brs-engine/issues/1386)).
   * **`renderTracking`** changes only when a frame is painted, as measured on Roku OS 16.1 (probe: `test/simulator/probes/render-tracking-detached-probe`). Known differences from a device:
     * Within one frame, a device notifies a parent's `renderTracking` change before its children's; the engine notifies the children's first.
     * When a `Task`'s node-typed field holds a node, a device sends that field again each time the node's `renderTracking` changes; the engine does not.
@@ -60,6 +71,7 @@ The **BrightScript Engine** implements the BrightScript language specification u
   * Custom/Self-Signed SSL certificates are not supported, the engine will use default browser client certificate database.
   * As custom certificates are not supported these methods are just mocked and do nothing: `EnablePeerVerification`, `EnableHostVerification`, `SetCertificatesDepth`.
   * Cookies are only partially supported, if `EnableCookies` is called and `EnableFreshConnection` is set to `false`, then Cookies from previous calls will be preserved.
+  * A `Cookie` header set with `AddHeader()` is sent, and `Set-Cookie` response headers are returned, only on the Node.js/CLI package: browsers don't let scripts access either.
   * The other Cookies related methods are just mocked and do nothing: `GetCookies`, `AddCookies`, `ClearCookies`.
   * The following methods are also only mocked but do nothing: `EnableResume`, `SetHttpVersion` and `SetMinimumTransferRate`.
   * **Server-Sent Events (SSE)** (Roku OS 16.0) are supported via `AsyncGetSSEvents()`, delivering real streaming `roSSEvent`s on **both** packages: on Node.js/CLI the request runs in a small per-transfer helper process, and on the browser package the `fetch()` runs on the main thread, bridged to the worker via shared memory (so the CORS limitation above applies too). On the browser package, request headers that browsers forbid script to set (see `AddHeader()`) are silently dropped.
@@ -84,6 +96,7 @@ The **BrightScript Engine** implements the BrightScript language specification u
 * The **`roAnimatedImage`** (BrightScript component) and **`AnimatedImage`** (SceneGraph node), added by Roku OS 15.3, follow Roku's published specification (field names, defaults, and the `control`/`state` vocabulary). Their interface, states and error events match a device on Roku OS 16.0 (probes: `test/simulator/probes/animated-image-surface-probe`, `animated-image-node-probe`).
   * A device needs an `roScreen` to decode an `roAnimatedImage`: without one, automatic mode fails with `"Failed to create screen"` and manual mode draws nothing. The engine draws without one.
   * On a device a new frame appears one draw late (after `Update()` moves to a new frame, the next draw still shows the old one), and in automatic mode only the first draw before playing shows a frame. The engine always draws the current frame.
+  * `loadWidth`/`loadHeight` resize the image, while a device keeps reporting the image's own size ([#1432](https://github.com/lvcabral/brs-engine/issues/1432)).
   * An `AnimatedImage` node with `control = "play"` stops holding its second frame on a device; the engine holds the last frame.
   * Animated WebP frames are decoded and composited (including `dispose`/`blend` semantics) directly by the engine.
   * Lottie/Bodymovin JSON is rendered via the third-party [`lottie.js`](https://lottie.js.org) library (pre-1.0, "covers a growing subset of the format" per its own documentation) — not every Lottie feature (precomps, mattes, masks, expressions) is confirmed supported.
