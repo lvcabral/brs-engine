@@ -18,7 +18,6 @@ const {
     RuntimeError,
     SharedObject,
     TypeMismatch,
-    ValueKind,
 } = core;
 
 const COMPONENTS = {
@@ -212,7 +211,6 @@ end function`,
 
 describe("callFunc return-type coercion", () => {
     let interpreter;
-    let definitions;
     let node;
 
     beforeAll(() => {
@@ -226,7 +224,7 @@ describe("callFunc return-type coercion", () => {
 
     beforeEach(() => {
         interpreter = new Interpreter();
-        definitions = getComponentDefinitionMap(BrsDevice.fileSystem);
+        const definitions = getComponentDefinitionMap(BrsDevice.fileSystem);
         setupInterpreterWithSubEnvs(interpreter, definitions, new Map());
         sgRoot.setNodeDefMap(definitions);
         sgRoot.setInterpreter(interpreter);
@@ -235,7 +233,6 @@ describe("callFunc return-type coercion", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
         sgRoot.setNodeDefMap(new Map());
         sgRoot.setCurrentThread(0);
     });
@@ -252,19 +249,16 @@ describe("callFunc return-type coercion", () => {
     test("as Float returning an Integer literal returns Float", () => {
         const result = callFunc(node, "intAsFloat");
         expect(result).toBeInstanceOf(Float);
-        expect(result.kind).toBe(ValueKind.Float);
         expect(result.getValue()).toBe(5);
     });
 
     test("as Double returning Integer and Float returns Double", () => {
         const fromInt = callFunc(node, "intAsDouble");
         expect(fromInt).toBeInstanceOf(Double);
-        expect(fromInt.kind).toBe(ValueKind.Double);
         expect(fromInt.getValue()).toBe(5);
 
         const fromFloat = callFunc(node, "floatAsDouble");
         expect(fromFloat).toBeInstanceOf(Double);
-        expect(fromFloat.kind).toBe(ValueKind.Double);
         expect(fromFloat.getValue()).toBe(1.5);
     });
 
@@ -281,19 +275,16 @@ describe("callFunc return-type coercion", () => {
     test("as LongInteger returning Integer returns Int64", () => {
         const result = callFunc(node, "intAsLong");
         expect(result).toBeInstanceOf(Int64);
-        expect(result.kind).toBe(ValueKind.Int64);
         expect(result.getValue().toString()).toBe("42");
     });
 
     test("as Boolean returning a number returns BrsBoolean", () => {
         const truthy = callFunc(node, "numAsBool", new Int32(1));
         expect(truthy).toBeInstanceOf(BrsBoolean);
-        expect(truthy.kind).toBe(ValueKind.Boolean);
         expect(truthy.toBoolean()).toBe(true);
 
         const falsy = callFunc(node, "numAsBool", new Int32(0));
         expect(falsy).toBeInstanceOf(BrsBoolean);
-        expect(falsy.kind).toBe(ValueKind.Boolean);
         expect(falsy.toBoolean()).toBe(false);
     });
 
@@ -334,11 +325,9 @@ describe("callFunc return-type coercion", () => {
     test("sub and as Void return Invalid and reject returning a value", () => {
         const subResult = callFunc(node, "voidSub");
         expect(subResult).toBe(BrsInvalid.Legacy);
-        expect(subResult.kind).toBe(ValueKind.Invalid);
 
         const funcResult = callFunc(node, "voidFunc");
         expect(funcResult).toBe(BrsInvalid.Legacy);
-        expect(funcResult.kind).toBe(ValueKind.Invalid);
 
         expect(() => callFunc(node, "voidReturnValue")).toThrow(RuntimeError);
     });
@@ -346,22 +335,18 @@ describe("callFunc return-type coercion", () => {
     test("return inside if, for, and while branches is coerced", () => {
         const ifTrue = callFunc(node, "branchReturn", BrsBoolean.True);
         expect(ifTrue).toBeInstanceOf(Float);
-        expect(ifTrue.kind).toBe(ValueKind.Float);
         expect(ifTrue.getValue()).toBe(3);
 
         const ifFalse = callFunc(node, "branchReturn", BrsBoolean.False);
         expect(ifFalse).toBeInstanceOf(Float);
-        expect(ifFalse.kind).toBe(ValueKind.Float);
         expect(ifFalse.getValue()).toBe(9);
 
         const fromFor = callFunc(node, "forReturn");
         expect(fromFor).toBeInstanceOf(Double);
-        expect(fromFor.kind).toBe(ValueKind.Double);
         expect(fromFor.getValue()).toBe(2);
 
         const fromWhile = callFunc(node, "whileReturn");
         expect(fromWhile).toBeInstanceOf(BrsBoolean);
-        expect(fromWhile.kind).toBe(ValueKind.Boolean);
         expect(fromWhile.toBoolean()).toBe(true);
     });
 
@@ -376,7 +361,6 @@ describe("callFunc return-type coercion", () => {
 
         const wasCaught = caught.get(new BrsString("caught"));
         expect(wasCaught).toBeInstanceOf(BrsBoolean);
-        expect(wasCaught.kind).toBe(ValueKind.Boolean);
         expect(wasCaught.toBoolean()).toBe(true);
         expect(caught.get(new BrsString("message")).getValue()).toMatch(/Type Mismatch/i);
         expect(interpreter.stackCopy.length).toBe(stackDepthBefore);
@@ -392,20 +376,12 @@ describe("callFunc return-type coercion", () => {
         task.setCallBackBuffer(callBack.getBuffer());
 
         const cases = [
-            { fn: "floatAsInt", expectedClass: Int32, expectedKind: ValueKind.Int32, expectedValue: 3 },
-            {
-                fn: "numAsBool",
-                args: [1],
-                expectedClass: BrsBoolean,
-                expectedKind: ValueKind.Boolean,
-                expectedValue: true,
-            },
-            { fn: "intAsFloat", expectedClass: Int32, expectedKind: ValueKind.Int32, expectedValue: 5 },
+            { args: ["floatAsInt"], type: Int32, value: 3 },
+            { args: ["numAsBool", 1], type: BrsBoolean, value: true },
+            { args: ["intAsFloat"], type: Int32, value: 5 },
         ];
-
-        for (let i = 0; i < cases.length; i++) {
-            const c = cases[i];
-            const requestId = 20 + i;
+        for (const [index, { args, type, value }] of cases.entries()) {
+            const requestId = 20 + index;
             task.handleMethodCallRequest(node, {
                 id: 0,
                 action: "call",
@@ -414,7 +390,7 @@ describe("callFunc return-type coercion", () => {
                 key: "callFunc",
                 value: {
                     host: node.address,
-                    args: c.args ? [c.fn, ...c.args] : [c.fn],
+                    args,
                 },
                 requestId,
                 direct: true,
@@ -426,13 +402,8 @@ describe("callFunc return-type coercion", () => {
             const result = task.requestTaskMethodCall(node.syncType, node.address, "callFunc", { args: [] });
             task.inThread = true;
 
-            expect(result).toBeInstanceOf(c.expectedClass);
-            expect(result.kind).toBe(c.expectedKind);
-            if (c.expectedClass === BrsBoolean) {
-                expect(result.toBoolean()).toBe(c.expectedValue);
-            } else {
-                expect(result.getValue()).toBe(c.expectedValue);
-            }
+            expect(result).toBeInstanceOf(type);
+            expect(result.getValue()).toBe(value);
         }
     });
 });

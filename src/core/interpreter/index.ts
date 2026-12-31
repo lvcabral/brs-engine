@@ -22,7 +22,7 @@ import {
     isAnyNumber,
     isStringComp,
     isBoxedNumber,
-    RoInt,
+    unboxIfNumber,
     PrimitiveKinds,
     Callable,
     Int32,
@@ -1240,13 +1240,11 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         throw new RuntimeError(errDetail, statement.location, this._stack.slice(), extraFields);
         // Validation Functions
         function validateErrorNumber(element: BrsType, errDetail: ErrorDetail): ErrorDetail {
-            if (element instanceof RoInt) {
-                element = element.unbox();
-            }
-            if (element instanceof Int32) {
-                errDetail.errno = element.getValue();
+            const errno = unboxIfNumber(element);
+            if (errno instanceof Int32) {
+                errDetail.errno = errno.getValue();
                 if (errDetail.message === "") {
-                    const foundErr = findErrorDetail(element.getValue());
+                    const foundErr = findErrorDetail(errno.getValue());
                     errDetail.message = foundErr ? foundErr.message : "UNKNOWN ERROR";
                 }
             } else if (!isInvalid(element)) {
@@ -1514,7 +1512,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         // Boxed numbers (roInt/roFloat/…) are valid in every numeric slot, matching Roku — e.g. a
         // SceneGraph field read returns a boxed value, and `for i = node.maxLines to 0 step -1`
         // must not crash. Unbox them up front so the comparisons below see intrinsic types.
-        let increment = this.unboxIfNumber(this.evaluate(statement.increment)) as Int32 | Float;
+        let increment = unboxIfNumber(this.evaluate(statement.increment)) as Int32 | Float;
         if (increment instanceof Float) {
             increment = new Int32(Math.trunc(increment.getValue()));
         }
@@ -1536,16 +1534,16 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         let startValue: Int32 | Float;
         if (this.environment.continueFor) {
             this.execute(step);
-            startValue = this.unboxIfNumber(this.evaluate(new Expr.Variable(counterName))) as Int32 | Float;
+            startValue = unboxIfNumber(this.evaluate(new Expr.Variable(counterName))) as Int32 | Float;
             this.environment.continueFor = false;
         } else {
             this.execute(statement.counterDeclaration);
-            startValue = this.unboxIfNumber(this.evaluate(statement.counterDeclaration.value)) as Int32 | Float;
+            startValue = unboxIfNumber(this.evaluate(statement.counterDeclaration.value)) as Int32 | Float;
             // Keep the loop variable intrinsic even when the initial value was boxed, so the body
             // and the comparisons below always see the same numeric type.
             this.environment.define(Scope.Function, counterName.text, startValue, counterName.location);
         }
-        const finalValue = this.unboxIfNumber(this.evaluate(statement.finalValue)) as Int32 | Float;
+        const finalValue = unboxIfNumber(this.evaluate(statement.finalValue)) as Int32 | Float;
         if (
             (startValue.getValue() > finalValue.getValue() && increment.getValue() > 0) ||
             (startValue.getValue() < finalValue.getValue() && increment.getValue() < 0)
@@ -1556,7 +1554,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
 
         const ascending = increment.getValue() > 0;
         while (true) {
-            const counter = this.unboxIfNumber(this.evaluate(new Expr.Variable(counterName))) as Int32 | Float;
+            const counter = unboxIfNumber(this.evaluate(new Expr.Variable(counterName))) as Int32 | Float;
             const pastEnd = ascending ? counter.greaterThan(finalValue) : counter.lessThan(finalValue);
             if (pastEnd.toBoolean()) {
                 break;
@@ -2464,16 +2462,6 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
     }
 
     /**
-     * Unboxes boxed numeric components (roInt, roFloat, …) to their intrinsic value;
-     * returns any other value unchanged.
-     * @param value Value to unbox
-     * @returns The intrinsic number, or the original value
-     */
-    private unboxIfNumber(value: BrsType): BrsType {
-        return isBoxedNumber(value) ? value.unbox() : value;
-    }
-
-    /**
      * Evaluates an `if`/`while` condition expression to a JS boolean. Boxed numbers
      * (roInt, roFloat, …) are unboxed first so they truth-test like their intrinsic
      * values, matching Roku (e.g. `if node.someIntField` where the field read returns
@@ -2483,7 +2471,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
      * @returns The truthiness of the condition
      */
     private evaluateCondition(condition: Expr.Expression): boolean {
-        const value = this.unboxIfNumber(this.evaluate(condition));
+        const value = unboxIfNumber(this.evaluate(condition));
         return value.equalTo(BrsBoolean.True).toBoolean();
     }
 }

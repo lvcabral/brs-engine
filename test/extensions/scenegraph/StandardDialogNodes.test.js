@@ -7,11 +7,11 @@ const { SGNodeFactory, sgRoot } = scenegraph;
 const { BrsDevice, BrsString, Int32, Float, BrsBoolean, RoArray, RoAssociativeArray, RoString } = core;
 
 /** Builds an RSGPalette node with the given name→hex color map. */
-function makePalette(colors) {
+function makePalette(colors, toValue = (hex) => new BrsString(hex)) {
     const palette = SGNodeFactory.createNode("RSGPalette");
     const members = Object.entries(colors).map(([name, hex]) => ({
         name: new BrsString(name),
-        value: new BrsString(hex),
+        value: toValue(hex),
     }));
     palette.setValue("colors", new RoAssociativeArray(members));
     return palette;
@@ -493,14 +493,11 @@ describe("Standard Dialog Framework nodes", () => {
         test("applies palette colors stored as boxed strings", () => {
             const dialog = SGNodeFactory.createNode("StandardProgressDialog");
             dialog.setValue("message", new BrsString("Loading..."));
-            const palette = SGNodeFactory.createNode("RSGPalette");
-            const boxed = (hex) => new RoString(new BrsString(hex));
-            const colors = new RoAssociativeArray([
-                { name: new BrsString("DialogItemColor"), value: boxed("0x11223344") },
-                { name: new BrsString("DialogTextColor"), value: boxed("0x55667788") },
-            ]);
-            palette.setValue("colors", colors);
-            dialog.setValue("palette", palette);
+            const colors = { DialogItemColor: "0x11223344", DialogTextColor: "0x55667788" };
+            dialog.setValue(
+                "palette",
+                makePalette(colors, (hex) => new RoString(new BrsString(hex)))
+            );
             dialog.renderNode(fakeInterpreter, [0, 0], 0, 1);
             const item = findDescendant(dialog, "StdDlgProgressItem");
             expect(item.label.getValueJS("color")).toBe(0x55667788);

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <component name="ProbeTask" extends="Task">
-<interface><field id="callee" type="node"/><field id="finished" type="boolean"/></interface>
+<interface><field id="callee" type="node"/></interface>
 <script type="text/brightscript" uri="pkg:/components/checks.brs"/>
 <script type="text/brightscript"><![CDATA[
 sub init()

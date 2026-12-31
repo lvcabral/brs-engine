@@ -1,4 +1,4 @@
-import { BrsType, Int32, isAnyNumber, isBoxedNumber, jsValueOf, omittedArg, toArrayIndex, toIntegerArg } from "..";
+import { BrsType, Int32, isAnyNumber, jsValueOf, omittedArg, toArrayIndex, toIntegerArg, unboxIfNumber } from "..";
 import { BrsValue, ValueKind, BrsBoolean, BrsInvalid, BrsString } from "../BrsType";
 import { BrsComponent, BrsIterable } from "./BrsComponent";
 import { Callable, StdlibArgument } from "../Callable";
@@ -105,9 +105,7 @@ export class RoByteArray extends BrsComponent implements BrsValue, BrsIterable {
 
     set(index: BrsType, value: BrsType) {
         const idx = toArrayIndex(index);
-        if (isBoxedNumber(value)) {
-            value = value.unbox();
-        }
+        value = unboxIfNumber(value);
         if (idx !== undefined && idx >= 0 && value.kind === ValueKind.Int32) {
             // Expand the array if the index is out of bounds
             if (idx >= this.elements.length) {

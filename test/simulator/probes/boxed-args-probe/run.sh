@@ -22,7 +22,6 @@ else
     nc "$IP" 8085 <&3 > "$RAW" & RUN=$!
 fi
 lines() { tr -d '\r' < "$RAW" | awk '/^PROBE\|start/{b=""} {b=b $0 "\n"} END{printf "%s", b}' | grep "^PROBE|"; }
-key() { curl -s -m 5 -d '' "http://$IP:8060/keypress/$1"; }
 # The console replays earlier runs on connect, so skip whatever is there before this run starts.
 nap 1; SKIP=$(grep -c "^PROBE|start" "$RAW")
 for _ in $(seq 1 60); do [ "$(grep -c "^PROBE|start" "$RAW")" -gt "$SKIP" ] && break; nap 0.25; done

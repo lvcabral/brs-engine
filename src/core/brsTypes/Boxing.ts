@@ -46,17 +46,12 @@ export type MemberStore = "build" | "add" | "assign";
  * @returns The member to store.
  */
 export function containerMember<T extends BrsType>(value: T, store: MemberStore = "build", legacyInvalid = false): T {
-    if (store === "build" || !isBoxable(value)) {
-        return value;
-    }
-    if (store === "assign" && value.legacy && value.kind !== ValueKind.Invalid) {
+    if (store === "build" || !isBoxable(value) || (store === "assign" && value.legacy)) {
         return value;
     }
     switch (value.kind) {
         case ValueKind.Invalid:
-            return (legacyInvalid && (store === "add" || value.legacy)
-                ? BrsInvalid.Legacy
-                : BrsInvalid.Instance) as unknown as T;
+            return (store === "add" && legacyInvalid ? BrsInvalid.Legacy : BrsInvalid.Instance) as unknown as T;
         case ValueKind.Boolean:
         case ValueKind.Int32:
         case ValueKind.Int64:
@@ -133,7 +128,8 @@ function asPlain<T extends BrsType>(value: T & Boxable): T {
  * @returns `value` when it has no legacy name, otherwise an unflagged copy.
  */
 export function asDeclaredType(value: BrsType): BrsType {
-    if (!isBoxable(value) || !value.legacy) {
+    // The flag is read first: this runs for every typed argument and return, and few values have it.
+    if (!(value as Partial<Boxable>).legacy || !isBoxable(value)) {
         return value;
     }
     return value.kind === ValueKind.String ? new BrsString(value.value, true) : asPlain(value);

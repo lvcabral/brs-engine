@@ -76,7 +76,7 @@ function testCase(name as string, i as dynamic, s as dynamic) as string
         t = "ContentNode" : if type(s) = "roString" and type(i) = "roInt" then t = Box(t)
         return CreateObject("roSGNode", t).subtype()
     else if name = "bitmapFile"
-        f = "pkg:/images/anim.webp" : if type(i) = "roInt" then f = Box("pkg:/images/probe.png") else f = "pkg:/images/probe.png"
+        f = "pkg:/images/probe.png" : if type(i) = "roInt" then f = Box(f)
         return dims(CreateObject("roBitmap", f))
     else if name = "decodeVideo"
         return CreateObject("roDeviceInfo").canDecodeVideo({ codec: s }).result.toStr()
