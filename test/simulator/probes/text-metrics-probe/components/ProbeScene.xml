@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ProbeScene" extends="Scene">
+    <script type="text/brightscript" uri="pkg:/source/common.brs" />
+    <script type="text/brightscript" uri="ProbeScene.brs" />
+    <children>
+        <Rectangle width="1920" height="1080" color="0x202020FF" />
+        <Group id="measure" translation="[0, 2000]" />
+        <Group id="page" />
+    </children>
+</component>
