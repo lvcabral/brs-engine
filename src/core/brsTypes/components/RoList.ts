@@ -134,11 +134,9 @@ export class RoList extends BrsComponent implements BrsValue, BrsList {
         this.enumIndex = this.elements.length > 0 ? 0 : -1;
     }
 
+    /** Ends the enumeration if it is out of range. Only `Reset` starts one: adding entries doesn't. */
     updateNext() {
-        const hasItems = this.elements.length > 0;
-        if (this.enumIndex === -1 && hasItems) {
-            this.enumIndex = 0;
-        } else if (this.enumIndex >= this.elements.length || !hasItems) {
+        if (this.enumIndex >= this.elements.length) {
             this.enumIndex = -1;
         }
     }

@@ -26,7 +26,7 @@ lines() { tr -d '\r' < "$RAW" | awk '/^PROBE\|start/{b=""} {b=b $0 "\n"} END{pri
 nap 1; SKIP=$(grep -c "^PROBE|start" "$RAW")
 for _ in $(seq 1 60); do [ "$(grep -c "^PROBE|start" "$RAW")" -gt "$SKIP" ] && break; nap 0.25; done
 nap 1
-for _ in $(seq 1 60); do
+for _ in $(seq 1 100); do
     lines | grep -q "PROBE|done" && break
     nap 0.2
 done

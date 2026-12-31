@@ -31,7 +31,8 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
     readonly resizable: boolean = true;
     maxSize = 0;
     elements: BrsType[];
-    enumIndex: number;
+    /** Position of the enumeration; it ends at the length of the array, so entries added there resume it. */
+    enumIndex = 0;
 
     constructor(elements: BrsType[], store?: MemberStore);
     constructor(capacity: Int32 | Float, resizable: BrsBoolean);
@@ -49,7 +50,6 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
         } else {
             throw new Error(`BRIGHTSCRIPT: ERROR: Runtime: "roArray": invalid number of parameters:`);
         }
-        this.enumIndex = this.elements.length ? 0 : -1;
     }
 
     /**
@@ -118,11 +118,11 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
             this.elements.push(element);
             this.updateNext(true);
         } else {
-            // The enumeration stays on the same element, and an ended one stays ended.
-            this.elements.unshift(element);
-            if (this.enumIndex >= 0) {
+            // The enumeration stays on the same element, except on the last of several: there a device keeps the index.
+            if (this.enumIndex === 0 || this.enumIndex !== this.tail()) {
                 this.enumIndex++;
             }
+            this.elements.unshift(element);
             this.updateCapacity(1.25);
         }
     }
@@ -140,10 +140,6 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
         if (keepPosition && this.enumIndex > index) {
             this.enumIndex--;
         }
-        // An ended enumeration stays ended.
-        if (this.enumIndex >= this.elements.length) {
-            this.enumIndex = -1;
-        }
         this.removeChildRef(removed);
         return removed;
     }
@@ -153,7 +149,7 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
             this.removeChildRef(element);
         }
         this.elements.length = 0;
-        this.enumIndex = -1;
+        this.enumIndex = 0;
     }
 
     tail() {
@@ -222,42 +218,30 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
         if (idx !== undefined && idx >= 0) {
             value = this.addChildRef(value, store);
             this.removeChildRef(this.elements[idx]);
-            const oldLength = this.elements.length;
             this.elements[idx] = value;
-            // Growing the array resumes an ended (or never started) enumeration at the first new entry.
-            if (this.enumIndex < 0 && idx >= oldLength) {
-                this.enumIndex = oldLength;
-            }
         }
         return BrsInvalid.Instance;
     }
 
     hasNext() {
-        return BrsBoolean.from(this.enumIndex >= 0);
+        return BrsBoolean.from(this.enumIndex < this.elements.length);
     }
 
     getNext() {
-        const index = this.enumIndex;
-        if (index >= 0) {
-            this.enumIndex++;
-            if (this.enumIndex >= this.elements.length) {
-                this.enumIndex = -1;
-            }
+        if (this.enumIndex >= this.elements.length) {
+            return BrsInvalid.Instance;
         }
-        return this.elements[index] ?? BrsInvalid.Instance;
+        const element = this.elements[this.enumIndex];
+        this.enumIndex++;
+        return element ?? BrsInvalid.Instance;
     }
 
     resetNext() {
-        this.enumIndex = this.elements.length > 0 ? 0 : -1;
+        this.enumIndex = 0;
     }
 
+    /** Updates the capacity after entries were added; the enumeration needs no change (see `enumIndex`). */
     updateNext(grow?: boolean, factor?: number) {
-        const hasItems = this.elements.length > 0;
-        if (this.enumIndex === -1 && hasItems) {
-            this.enumIndex = 0;
-        } else if (this.enumIndex >= this.elements.length || !hasItems) {
-            this.enumIndex = -1;
-        }
         if (grow) {
             this.updateCapacity(factor ?? 1.25);
         }

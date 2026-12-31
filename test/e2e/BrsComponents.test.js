@@ -1,5 +1,7 @@
 const { execute, createMockStreams, resourceFile, allArgs } = require("./E2ETests");
 const fakeTimer = require("@sinonjs/fake-timers");
+const fs = require("fs");
+const path = require("path");
 
 describe("end to end brightscript functions", () => {
     let outputStreams;
@@ -96,7 +98,7 @@ describe("end to end brightscript functions", () => {
             "a",
             "b",
             "c",
-            "d",
+            "c", // read again: Unshift with the enumeration on the last entry (dim-probe, unshiftPushed)
             "testing Linked List",
             "isEmpty = true",
             "isNext Empty = false",
@@ -632,30 +634,10 @@ describe("end to end brightscript functions", () => {
     test("components/dim-array.brs", async () => {
         await execute([resourceFile("components", "dim-array.brs")], outputStreams);
 
-        // Device trace: test/simulator/probes/dim-probe/device-trace.txt
-        expect(allArgs(outputStreams.stdout.write).map((arg) => arg.trimEnd())).toEqual([
-            "PROBE|start",
-            "PROBE|empty|0/6|Invalid|[]|true|false",
-            "PROBE|nested|3/3|0/4|Invalid|true",
-            "PROBE|nestedSet|[[],[null,null,7],[]]",
-            "PROBE|fraction|0/3",
-            "PROBE|fractionOuter|3/3",
-            "PROBE|minusHalf|0/1",
-            "PROBE|minusOne|8:Invalid parameter passed to function/array (e.g neg matrix dim or sqr root).",
-            "PROBE|minusTwo|8:Invalid parameter passed to function/array (e.g neg matrix dim or sqr root).",
-            "PROBE|dimSet|<1,2,3,>",
-            "PROBE|literalSet|<1,2,>",
-            "PROBE|setEntry|<1,2,>",
-            "PROBE|holeSet|<invalid,invalid,3,>",
-            "PROBE|endedGrow|<3,>",
-            "PROBE|endedOverwrite|<>",
-            "PROBE|clearedSet|<1,>",
-            "PROBE|listSet|<>|1",
-            "PROBE|joinHole|<>",
-            "PROBE|joinFull|<a,b>",
-            "PROBE|joinMiddle|<>",
-            "PROBE|done",
-        ]);
+        const trace = path.join(__dirname, "../simulator/probes/dim-probe/device-trace.txt");
+        expect(allArgs(outputStreams.stdout.write).map((arg) => arg.trimEnd())).toEqual(
+            fs.readFileSync(trace, "utf8").trimEnd().split("\n")
+        );
     });
 
     test("components/boxed-args.brs", async () => {
