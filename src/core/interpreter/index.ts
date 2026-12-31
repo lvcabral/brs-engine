@@ -680,8 +680,12 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
             if (val.kind !== ValueKind.Int32 && val.kind !== ValueKind.Float) {
                 this.addError(new RuntimeError(RuntimeErrorDetail.NonNumericArrayIndex, expr.location));
             }
+            const maxIndex = Math.trunc(val.getValue());
+            if (maxIndex < 0) {
+                this.addError(new RuntimeError(RuntimeErrorDetail.BadFunctionOrArrayParam, expr.location));
+            }
             // dim takes max-index, so +1 to get the actual array size
-            dimensionValues.push(Math.max(Math.trunc(val.getValue()) + 1, 0));
+            dimensionValues.push(maxIndex + 1);
         }
 
         // Only the outer dimensions are filled, with nested arrays; the last one just reserves its capacity.

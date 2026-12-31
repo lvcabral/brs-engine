@@ -222,7 +222,12 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
         if (idx !== undefined && idx >= 0) {
             value = this.addChildRef(value, store);
             this.removeChildRef(this.elements[idx]);
+            const oldLength = this.elements.length;
             this.elements[idx] = value;
+            // Growing the array resumes an ended (or never started) enumeration at the first new entry.
+            if (this.enumIndex < 0 && idx >= oldLength) {
+                this.enumIndex = oldLength;
+            }
         }
         return BrsInvalid.Instance;
     }
@@ -322,11 +327,8 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
             returns: ValueKind.String,
         },
         impl: (interpreter: Interpreter, separator: BrsString) => {
-            if (
-                this.elements.some(function (element) {
-                    return !isBrsString(element);
-                })
-            ) {
+            // Array.from visits the holes (entries never set) that some() would skip: they are not strings.
+            if (Array.from(this.elements).some((element) => !isBrsString(element))) {
                 if (BrsDevice.isDevMode) {
                     BrsDevice.stderr.write(
                         `warning,roArray.Join: Array contains non-string value(s). ${interpreter.formatLocation()}`
