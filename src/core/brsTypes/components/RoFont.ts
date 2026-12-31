@@ -150,8 +150,32 @@ export class RoFont extends BrsComponent implements BrsValue {
         this.canvas = getFontRegistry().canvas;
     }
 
+    /**
+     * One line's height, also what `GetOneLineHeight()` returns: the ascent and the descent each
+     * rounded up to whole pixels, plus one. A line gap is not counted. DEVICE-MEASURED (Label
+     * `boundingRect()` on a Roku Express 4K+, Product Sans 80/26/22 px: 99/33/29, a 2-line 22 px label
+     * with lineSpacing 12: 70; text-metrics-probe, Roku Express 4K, OS 16.0.4: Roboto, Metropolis,
+     * DejaVu Sans Condensed and the line-gap fonts Colon W01, Komika Text and SF Cartoonist Hand at
+     * 24 and 40 px, in Label and in `GetOneLineHeight()`), where `round(lineHeight * size)` was 1-2 px
+     * short without a line gap and 4-7 px over with one.
+     */
     measureTextHeight() {
-        return Math.round(this.metrics.lineHeight * this.size);
+        return this.ascentPx() + this.descentPx() + 1;
+    }
+
+    /** The font's nominal size in pixels. */
+    getPointSize() {
+        return this.size;
+    }
+
+    /** The ascent rounded up to whole pixels: where a device puts the baseline below the line's top. */
+    private ascentPx() {
+        return Math.ceil(this.metrics.ascent * this.size - 1e-6);
+    }
+
+    /** The descent rounded up to whole pixels. */
+    private descentPx() {
+        return Math.ceil(this.metrics.descent * this.size - 1e-6);
     }
 
     measureTextWidth(text: string, maxWidth?: number, ellipsis?: string) {
@@ -242,16 +266,13 @@ export class RoFont extends BrsComponent implements BrsValue {
      * heights in the same row (real ink ascent for a 20px "0"/"g" pair differs by several px), and
      * two sibling components with/without a descender would visibly drift apart.
      *
-     * The ascent is not clamped to a minimum of `size`: `RoFontRegistry` derives `lineHeight` as
-     * `ascent + descent (+ lineGap)`, so the raw pair fits it exactly (`topSlack` is half the line gap),
-     * while a clamp would push the baseline low enough to clip descenders in a tight box.
+     * The ascent is not clamped to a minimum of `size`: the line is ceil(ascent) + ceil(descent) + 1
+     * tall, so a clamp would push the baseline low enough to clip descenders in a tight box.
      */
     getBaselineOffset(): number {
-        const lineHeight = this.metrics.lineHeight * this.size;
-        const ascent = this.metrics.ascent * this.size;
-        const descent = this.metrics.descent * this.size;
-        const topSlack = Math.max(0, (lineHeight - ascent - descent) / 2);
-        return topSlack + ascent;
+        // DEVICE-MEASURED with `measureTextHeight()`: the baseline sits ceil(ascent) below the top
+        // (80/26/22 px Product Sans labels land within 0.2 px of the device).
+        return this.ascentPx();
     }
 
     /**
@@ -313,7 +334,8 @@ export class RoFont extends BrsComponent implements BrsValue {
             returns: ValueKind.Int32,
         },
         impl: (_: Interpreter) => {
-            return new Int32(Math.round(this.metrics.ascent * this.size));
+            // DEVICE-MEASURED (text-metrics-probe): rounded up, like the line height.
+            return new Int32(this.ascentPx());
         },
     });
 
@@ -324,7 +346,7 @@ export class RoFont extends BrsComponent implements BrsValue {
             returns: ValueKind.Int32,
         },
         impl: (_: Interpreter) => {
-            return new Int32(Math.round(this.metrics.descent * this.size));
+            return new Int32(this.descentPx());
         },
     });
 

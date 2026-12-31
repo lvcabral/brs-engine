@@ -237,8 +237,10 @@ describe("MultiStyleLabel node", () => {
 
 /** Line layout measured on a device with test/simulator/probes/label-newline-probe (#1398). */
 describe("MultiStyleLabel lines", () => {
-    const LINE = 22; // SmallSystemFont in HD
-    const BIG = 30; // LargeSystemFont in HD
+    // ceil(ascent) + ceil(descent) + 1 of the bundled font (RoFont.measureTextHeight): the FHD
+    // SmallSystemFont gives the device's 35 / 82 / 129 for 1 / 2 / 3 lines in the probe.
+    const LINE = 24; // SmallSystemFont in HD
+    const BIG = 32; // LargeSystemFont in HD
     const GAP = 8;
     const LONG = "A line that is far too long to fit the width";
 
