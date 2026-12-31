@@ -112,7 +112,7 @@ export type SignatureAndImplementation = {
 };
 
 type SignatureMismatch = AnonymousMismatch | ArgumentMismatch;
-type SignatureSatisfaction = SignatureAndImplementation & {
+export type SignatureSatisfaction = SignatureAndImplementation & {
     readonly coercedArgs: Brs.BrsType[];
     mismatches: SignatureMismatch[];
 };
@@ -166,6 +166,11 @@ export type SignatureAndMismatches = SignatureAndImplementation & {
 /** The function type required for all concrete Callables to provide. */
 export type CallableImplementation = (interpreter: Interpreter, ...args: any[]) => Brs.BrsType | ReturnValue;
 
+/** Required (no default value) argument count per signature, computed once. */
+const requiredArgCounts = new WeakMap<Signature, number>();
+/** The shared, frozen mismatch list of a satisfied signature. */
+const NO_MISMATCHES: SignatureMismatch[] = Object.freeze([]) as unknown as SignatureMismatch[];
+
 /** A `function` or `sub` (either "native" or implemented in BrightScript) that can be called in a BrightScript file. */
 export class Callable implements Brs.BrsValue, Brs.Boxable {
     readonly kind = Brs.ValueKind.Callable;
@@ -211,8 +216,13 @@ export class Callable implements Brs.BrsValue, Brs.Boxable {
      * @param args the arguments to pass to the callable routine.
      * @returns the return value, or the `ReturnValue` produced by the function body
      */
-    callRaw(interpreter: Interpreter, args: Brs.BrsType[]): Brs.BrsType | ReturnValue {
-        let satisfiedSignature = this.getFirstSatisfiedSignature(args);
+    callRaw(
+        interpreter: Interpreter,
+        args: Brs.BrsType[],
+        satisfied?: SignatureSatisfaction
+    ): Brs.BrsType | ReturnValue {
+        // The interpreter has already matched (and coerced, boxing "object" arguments) these arguments
+        let satisfiedSignature = satisfied ?? this.getFirstSatisfiedSignature(args);
         if (satisfiedSignature == null) {
             interpreter.addError(generateArgumentMismatchError(this, args, interpreter.location));
         }
@@ -392,39 +402,52 @@ export class Callable implements Brs.BrsValue, Brs.Boxable {
     }
 
     private trySatisfySignature(sigAndImpl: SignatureAndImplementation, args: Brs.BrsType[]): SignatureSatisfaction {
-        let { signature, impl } = sigAndImpl;
-        let reasons: SignatureMismatch[] = [];
-        let requiredArgCount = signature.args.filter((arg) => !arg.defaultValue).length;
-
-        if (args.length < requiredArgCount) {
-            reasons.push({
-                reason: MismatchReason.TooFewArguments,
-                expected: signature.args.length.toString(),
-                received: args.length.toString(),
-            });
-        } else if (!signature.variadic && args.length > signature.args.length) {
-            reasons.push({
-                reason: MismatchReason.TooManyArguments,
-                expected: signature.args.length.toString(),
-                received: args.length.toString(),
-            });
+        const { signature, impl } = sigAndImpl;
+        const sigArgs = signature.args;
+        let reasons: SignatureMismatch[] | undefined;
+        let requiredArgCount = requiredArgCounts.get(signature);
+        if (requiredArgCount === undefined) {
+            requiredArgCount = sigArgs.filter((arg) => !arg.defaultValue).length;
+            requiredArgCounts.set(signature, requiredArgCount);
         }
 
-        let coercedArgs = [...args];
-        const argsToCheck = signature.args.slice(0, Math.min(signature.args.length, args.length));
-        for (const [index, _value] of argsToCheck.entries()) {
-            let expected = signature.args[index];
-            let received = args[index];
+        if (args.length < requiredArgCount) {
+            reasons = [
+                {
+                    reason: MismatchReason.TooFewArguments,
+                    expected: sigArgs.length.toString(),
+                    received: args.length.toString(),
+                },
+            ];
+        } else if (!signature.variadic && args.length > sigArgs.length) {
+            reasons = [
+                {
+                    reason: MismatchReason.TooManyArguments,
+                    expected: sigArgs.length.toString(),
+                    received: args.length.toString(),
+                },
+            ];
+        }
 
-            let coercedValue = tryCoerce(received, expected.type.kind);
+        // Copied only when an argument is coerced into a different value
+        let coercedArgs = args;
+        const checkCount = Math.min(sigArgs.length, args.length);
+        for (let index = 0; index < checkCount; index++) {
+            const expected = sigArgs[index];
+            const received = args[index];
+            const coercedValue = tryCoerce(received, expected.type.kind);
             if (coercedValue === undefined) {
+                reasons ??= [];
                 reasons.push({
                     reason: MismatchReason.ArgumentTypeMismatch,
                     expected: Brs.ValueKind.toString(expected.type.kind),
                     received: Brs.ValueKind.toString(received.kind),
                     argName: expected.name.text,
                 });
-            } else {
+            } else if (coercedValue !== received) {
+                if (coercedArgs === args) {
+                    coercedArgs = args.slice();
+                }
                 coercedArgs[index] = coercedValue;
             }
         }
@@ -433,7 +456,7 @@ export class Callable implements Brs.BrsValue, Brs.Boxable {
             signature,
             impl,
             coercedArgs,
-            mismatches: reasons,
+            mismatches: reasons ?? NO_MISMATCHES,
         };
     }
 
