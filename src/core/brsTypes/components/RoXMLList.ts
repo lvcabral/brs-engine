@@ -131,10 +131,6 @@ export class RoXMLList extends BrsComponent implements BrsValue, BrsList {
         this.roList.resetNext();
     }
 
-    updateNext(): void {
-        this.roList.updateNext();
-    }
-
     add(element: BrsType, onTail: boolean = true, store: MemberStore = "build") {
         this.roList.add(element, onTail, store);
     }

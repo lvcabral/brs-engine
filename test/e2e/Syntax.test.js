@@ -413,11 +413,21 @@ describe("end to end syntax", () => {
 
         expect(allArgs(outputStreams.stdout.write).map((arg) => arg.trimEnd())).toEqual([
             " 4",
-            " 5",
-            " 5",
+            " 0",
+            " 0",
             "hello",
             "invalid",
             "invalid",
+            " 0 6truetrue", // one dimension: empty, with the capacity reserved
+            "Invalid",
+            "[]",
+            " 0",
+            "x 1 6",
+            " 3 3 0 4", // two dimensions: only the outer one is filled
+            "Invalid",
+            "[[],[null,null,7],[]]",
+            " 0 3", // fractional max index
+            "[[[],[],[]],[[],[],[]]]", // three dimensions
         ]);
     });
 

@@ -27,8 +27,8 @@ PROBE|slice|plain|[6,7]
 PROBE|slice|boxed|[6,7]
 PROBE|entries|plain|[1,2,3,4,5,7]7
 PROBE|entries|boxed|[1,2,3,4,5,7]7
-PROBE|dimArray|plain|6,0
-PROBE|dimArray|boxed|6,0
+PROBE|dimArray|plain|0,6
+PROBE|dimArray|boxed|0,6
 PROBE|byteWrite|plain|05
 PROBE|byteWrite|boxed|05
 PROBE|byteUnshift|plain|0501

@@ -31,7 +31,8 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
     readonly resizable: boolean = true;
     maxSize = 0;
     elements: BrsType[];
-    enumIndex: number;
+    /** Position of the enumeration; it ends at the length of the array, so entries added there resume it. */
+    enumIndex = 0;
 
     constructor(elements: BrsType[], store?: MemberStore);
     constructor(capacity: Int32 | Float, resizable: BrsBoolean);
@@ -49,7 +50,6 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
         } else {
             throw new Error(`BRIGHTSCRIPT: ERROR: Runtime: "roArray": invalid number of parameters:`);
         }
-        this.enumIndex = this.elements.length ? 0 : -1;
     }
 
     /**
@@ -116,15 +116,14 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
         element = this.addChildRef(element, store);
         if (onTail) {
             this.elements.push(element);
-            this.updateNext(true);
         } else {
-            // The enumeration stays on the same element, and an ended one stays ended.
-            this.elements.unshift(element);
-            if (this.enumIndex >= 0) {
+            // The enumeration stays on the same element, except on the last of several: there a device keeps the index.
+            if (this.enumIndex === 0 || this.enumIndex !== this.tail()) {
                 this.enumIndex++;
             }
-            this.updateCapacity(1.25);
+            this.elements.unshift(element);
         }
+        this.updateCapacity(1.25);
     }
 
     /** With `keepPosition` (`Delete`), the enumeration stays on the same element; `Pop` and `Shift` keep the index. */
@@ -140,10 +139,6 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
         if (keepPosition && this.enumIndex > index) {
             this.enumIndex--;
         }
-        // An ended enumeration stays ended.
-        if (this.enumIndex >= this.elements.length) {
-            this.enumIndex = -1;
-        }
         this.removeChildRef(removed);
         return removed;
     }
@@ -153,7 +148,7 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
             this.removeChildRef(element);
         }
         this.elements.length = 0;
-        this.enumIndex = -1;
+        this.enumIndex = 0;
     }
 
     tail() {
@@ -228,37 +223,23 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
     }
 
     hasNext() {
-        return BrsBoolean.from(this.enumIndex >= 0);
+        return BrsBoolean.from(this.enumIndex < this.elements.length);
     }
 
     getNext() {
-        const index = this.enumIndex;
-        if (index >= 0) {
-            this.enumIndex++;
-            if (this.enumIndex >= this.elements.length) {
-                this.enumIndex = -1;
-            }
+        if (this.enumIndex >= this.elements.length) {
+            return BrsInvalid.Instance;
         }
-        return this.elements[index] ?? BrsInvalid.Instance;
+        const element = this.elements[this.enumIndex];
+        this.enumIndex++;
+        return element ?? BrsInvalid.Instance;
     }
 
     resetNext() {
-        this.enumIndex = this.elements.length > 0 ? 0 : -1;
+        this.enumIndex = 0;
     }
 
-    updateNext(grow?: boolean, factor?: number) {
-        const hasItems = this.elements.length > 0;
-        if (this.enumIndex === -1 && hasItems) {
-            this.enumIndex = 0;
-        } else if (this.enumIndex >= this.elements.length || !hasItems) {
-            this.enumIndex = -1;
-        }
-        if (grow) {
-            this.updateCapacity(factor ?? 1.25);
-        }
-    }
-
-    private updateCapacity(growthFactor = 0) {
+    updateCapacity(growthFactor = 0) {
         if (this.resizable && growthFactor > 0) {
             if (this.elements.length > 0 && this.elements.length > this.maxSize) {
                 let count = this.elements.length - 1;
@@ -322,11 +303,8 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
             returns: ValueKind.String,
         },
         impl: (interpreter: Interpreter, separator: BrsString) => {
-            if (
-                this.elements.some(function (element) {
-                    return !isBrsString(element);
-                })
-            ) {
+            // Array.from visits the holes (entries never set) that some() would skip: they are not strings.
+            if (Array.from(this.elements).some((element) => !isBrsString(element))) {
                 if (BrsDevice.isDevMode) {
                     BrsDevice.stderr.write(
                         `warning,roArray.Join: Array contains non-string value(s). ${interpreter.formatLocation()}`

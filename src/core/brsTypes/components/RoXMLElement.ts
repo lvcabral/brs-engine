@@ -170,10 +170,6 @@ export class RoXMLElement extends BrsComponent implements BrsValue, BrsIterable 
         this.childElements().resetNext();
     }
 
-    updateNext() {
-        this.childElements().updateNext();
-    }
-
     getAttribute(index: BrsType) {
         if (!isBrsString(index)) {
             throw new Error("XML Element attribute must be strings");
