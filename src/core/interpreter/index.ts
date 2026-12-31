@@ -681,24 +681,22 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
                 this.addError(new RuntimeError(RuntimeErrorDetail.NonNumericArrayIndex, expr.location));
             }
             // dim takes max-index, so +1 to get the actual array size
-            dimensionValues.push(val.getValue() + 1);
+            dimensionValues.push(Math.max(Math.trunc(val.getValue()) + 1, 0));
         }
 
-        let createArrayTree = (dimIndex: number = 0): RoArray => {
-            let children: RoArray[] = [];
-            let size = dimensionValues[dimIndex];
-            for (let i = 0; i < size; i++) {
-                if (dimIndex < dimensionValues.length) {
-                    let subChildren = createArrayTree(dimIndex + 1);
-                    if (subChildren !== undefined) children.push(subChildren);
+        // Only the outer dimensions are filled, with nested arrays; the last one just reserves its capacity.
+        const createArrayTree = (dimIndex: number = 0): RoArray => {
+            const size = dimensionValues[dimIndex];
+            const array = new RoArray(new Int32(size), BrsBoolean.True);
+            if (dimIndex < dimensionValues.length - 1) {
+                for (let i = 0; i < size; i++) {
+                    array.add(createArrayTree(dimIndex + 1));
                 }
             }
-            let child = new RoArray(children);
-
-            return child;
+            return array;
         };
 
-        let array = createArrayTree();
+        const array = createArrayTree();
 
         try {
             this.environment.define(Scope.Function, statement.name.text, array, statement.name.location);

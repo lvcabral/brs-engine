@@ -47,13 +47,10 @@ describe("creating arrays using dim", () => {
         interpreter.exec(statements);
         expect(interpreter.environment.get(identifier("result"))).toEqual(new BrsString("new index4"));
 
-        // NOTE: Roku's dim implementation creates a resizeable, empty array for the
-        //   bottom children. Resizeable arrays aren't implemented yet (issue #530),
-        //   so when that's added this code should be updated so the final array size
-        //   matches the index of what it expanded to after assignment
+        // The array starts empty and grows up to the index assigned
         let arr = interpreter.environment.get(identifier("array"));
         let count = arr.getMethod("count");
-        expect(count.call(interpreter)).toEqual(new Int32(maxIndex + 1));
+        expect(count.call(interpreter)).toEqual(new Int32(5));
     });
 
     test("multi-dimensional creation", () => {
@@ -97,10 +94,7 @@ describe("creating arrays using dim", () => {
         expect(interpreter.environment.has(identifier("baseArray"))).toBe(true);
         expect(interpreter.environment.get(identifier("result"))).toEqual(new BrsString("new (2,1)"));
 
-        // NOTE: Roku's dim implementation creates a resizeable, empty array for the
-        //   bottom children. Resizeable arrays aren't implemented yet (issue #530),
-        //   so when that's added this code should be updated so the final array size
-        //   matches the index of what it expanded to after assignment
+        // The outer dimension is filled with nested arrays
         let arr = interpreter.environment.get(identifier("baseArray"));
         let count = arr.getMethod("count");
         expect(count.call(interpreter)).toEqual(new Int32(maxIndex1 + 1));

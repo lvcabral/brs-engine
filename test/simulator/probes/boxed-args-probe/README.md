@@ -9,9 +9,8 @@ Device: Roku Express 4K+, OS 16.1.4 (`device-trace.txt`). Engine: `engine-trace.
 
 - On the device, the `plain` and `boxed` lines are identical in every case. The engine matches since PR #1428.
 - Older engine differences, the same for plain and boxed values: the number of an error thrown with only a message
-  (the device gives 40) and the message of one thrown with an unknown number, `count()`/`capacity()` of a `dim`
-  array, `roBitmap.getName()` (engine only), the size of this image with `loadWidth`/`loadHeight`, and the codec list
-  of the CLI.
+  (the device gives 40) and the message of one thrown with an unknown number, `roBitmap.getName()`
+  (engine only), the size of this image with `loadWidth`/`loadHeight`, and the codec list of the CLI.
 
 ## Running
 
