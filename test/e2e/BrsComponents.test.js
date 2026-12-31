@@ -629,6 +629,33 @@ describe("end to end brightscript functions", () => {
         ]);
     });
 
+    test("components/boxed-args.brs", async () => {
+        await execute([resourceFile("components", "boxed-args.brs")], outputStreams);
+
+        // Device trace: test/simulator/probes/boxed-args-probe/device-trace.txt
+        const expected = [
+            "5 abc",
+            "abc",
+            "[5,7,9]",
+            "[3,4,5,5]",
+            '[5,7,"abc","b",true]',
+            "[7,5,4,3]",
+            '[{"k":5},{"k":7},{"k":9}]',
+            "05",
+            "0501",
+            "0005",
+            "0005",
+            "5x5",
+            "abc",
+            "false",
+            "false",
+            "true",
+        ];
+        expect(allArgs(outputStreams.stdout.write).map((arg) => arg.trimEnd())).toEqual(
+            expected.map((result) => `${result}|${result}`)
+        );
+    });
+
     test("components/numeric-args.brs", async () => {
         await execute([resourceFile("components", "numeric-args.brs")], outputStreams);
 

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="DynamicKeyboardTrue" extends="DynamicKeyboard">
+<interface>
+    <function name="keySelected" />
+</interface>
+<script type="text/brightscript"><![CDATA[
+function keySelected(key as string) as boolean
+    print "PROBE|handler|DynamicKeyboardTrue|" + key
+    return true
+end function
+]]></script>
+</component>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="Callee" extends="Node">
+<interface>
+<function name="fInt"/><function name="fFloat"/><function name="fDouble"/><function name="fLong"/><function name="fBool"/><function name="fFalse"/><function name="fStr"/><function name="fInv"/><function name="fDyn"/><function name="fDynStr"/><function name="fVoid"/><function name="fArr"/><function name="fAA"/><function name="fNode"/>
+<function name="fObjInt"/><function name="fObjFloat"/><function name="fObjDouble"/><function name="fObjBool"/><function name="fObjStr"/><function name="fObjInv"/><function name="fDynFloat"/><function name="fDynBool"/><function name="fRoInt"/><function name="fRoFloat"/><function name="fRoBool"/><function name="fRoStr"/><function name="fRoInv"/><function name="fDynRoFloat"/><function name="fDynRoBool"/><function name="fFltRoFloat"/><function name="fBoolRoBool"/>
+</interface>
+<script type="text/brightscript"><![CDATA[
+function fInt() as integer
+    return 5
+end function
+function fFloat() as float
+    return 5
+end function
+function fDouble() as double
+    return 5
+end function
+function fLong() as longinteger
+    return 5
+end function
+function fBool() as boolean
+    return true
+end function
+function fFalse() as boolean
+    return false
+end function
+function fStr() as string
+    return "abc"
+end function
+function fInv() as dynamic
+    return invalid
+end function
+function fDyn()
+    return 5
+end function
+function fDynStr()
+    return ucase("abc")
+end function
+sub fVoid()
+end sub
+function fArr() as object
+    return [1, "s", true, invalid]
+end function
+function fAA() as object
+    return { a: 1, b: "s", c: true }
+end function
+function fNode() as object
+    return m.top
+end function
+function fObjInt() as object
+    return 7
+end function
+function fObjFloat() as object
+    return 2.5
+end function
+function fObjDouble() as object
+    return 2.5#
+end function
+function fObjBool() as object
+    return true
+end function
+function fObjStr() as object
+    return "abc"
+end function
+function fObjInv() as object
+    return invalid
+end function
+function fDynFloat() as dynamic
+    return 2.5
+end function
+function fDynBool() as dynamic
+    return true
+end function
+function fRoInt() as object
+    return Box(7)
+end function
+function fRoFloat() as object
+    return Box(2.5)
+end function
+function fRoBool() as object
+    return Box(true)
+end function
+function fRoStr() as object
+    return Box("abc")
+end function
+function fRoInv() as object
+    return CreateObject("roInvalid")
+end function
+function fDynRoFloat() as dynamic
+    return Box(2.5)
+end function
+function fDynRoBool() as dynamic
+    return Box(true)
+end function
+function fFltRoFloat() as float
+    return Box(2.5)
+end function
+function fBoolRoBool() as boolean
+    return Box(true)
+end function
+]]></script>
+</component>

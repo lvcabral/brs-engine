@@ -1,4 +1,4 @@
-import { AAMember, Interpreter, RoAssociativeArray, BrsString, Float, IfDraw2D, Rect } from "brs-engine";
+import { AAMember, Interpreter, RoAssociativeArray, BrsString, Float, IfDraw2D, isBrsString, Rect } from "brs-engine";
 import { FieldModel } from "../SGTypes";
 import { SGNodeType } from ".";
 import { Group } from "./Group";
@@ -69,11 +69,11 @@ export class StdDlgProgressItem extends Group implements StdDlgItem {
         };
         const colors = this.getPaletteColors();
         const itemColor = colors.get(new BrsString("DialogItemColor"));
-        if (itemColor instanceof BrsString) {
+        if (isBrsString(itemColor)) {
             this.spinner.setBlendColor(itemColor);
         }
         const textColor = colors.get(new BrsString("DialogTextColor"));
-        if (textColor instanceof BrsString) {
+        if (isBrsString(textColor)) {
             this.label.setValueSilent("color", textColor);
         }
         const spinnerSize = this.spinner.getDimensions();

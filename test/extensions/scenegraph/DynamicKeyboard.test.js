@@ -227,6 +227,22 @@ describe("Dynamic voice keyboards", () => {
             expect(textOf(kbd)).toBe("a");
         });
 
+        test.each([
+            ["boxed true", () => new core.RoBoolean(core.BrsBoolean.True), ""],
+            ["boxed false", () => new core.RoBoolean(core.BrsBoolean.False), "a"],
+            ["integer 1", () => new Int32(1), ""],
+            ["boxed integer 1", () => new core.RoInt(new Int32(1)), ""],
+            ["invalid", () => core.BrsInvalid.Instance, "a"],
+        ])("a declared keySelected() returning %s matches the device", (_name, result, expected) => {
+            const kbd = SGNodeFactory.createNode("DynamicKeyboard");
+            kbd.funcNames.add("keyselected");
+            sgRoot._interpreter = fakeInterpreter;
+            kbd.callFunction = result;
+            kbd.keyGrid.setValue("jumpToKey", coords(1, 0, 0)); // "a"
+            kbd.handleKey("OK", true);
+            expect(textOf(kbd)).toBe(expected);
+        });
+
         test("no keySelected() declared never calls callFunction and applies the default handler", () => {
             const kbd = SGNodeFactory.createNode("DynamicKeyboard");
             sgRoot._interpreter = fakeInterpreter;

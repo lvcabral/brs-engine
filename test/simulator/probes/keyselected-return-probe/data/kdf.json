@@ -1,0 +1,5 @@
+{
+  "keyboardWidthFHD": 600,
+  "keyboardHeightFHD": 160,
+  "sections": [{ "grids": [{ "rows": [{ "keys": [{ "label": "a" }, { "label": "b" }] }] }] }]
+}

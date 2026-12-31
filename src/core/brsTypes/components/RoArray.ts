@@ -1,20 +1,21 @@
 import {
     BrsType,
     isBrsString,
-    isBrsNumber,
     Int32,
     Float,
     isBoxable,
     isUnboxable,
     isBrsBoolean,
     isAnyNumber,
+    unboxIfNumber,
+    BrsNumber,
     jsValueOf,
     toArrayIndex,
     toIntegerArg,
     omittedArg,
 } from "..";
 import { containerMember, CopyVisited, fieldCopyMember, MemberStore } from "../Boxing";
-import { BrsValue, ValueKind, BrsString, BrsBoolean, BrsInvalid, Comparable } from "../BrsType";
+import { BrsValue, ValueKind, BrsString, BrsBoolean, BrsInvalid } from "../BrsType";
 import { BrsComponent } from "./BrsComponent";
 import { Callable, StdlibArgument } from "../Callable";
 import { Interpreter } from "../../interpreter";
@@ -488,10 +489,10 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
  * everything else in original order
  */
 function getTypeSortIndex(a: BrsType): number {
-    if (isBrsNumber(a)) {
-        return 0;
-    } else if (isBrsString(a)) {
+    if (isBrsString(a)) {
         return 1;
+    } else if (isAnyNumber(a)) {
+        return 0;
     } else if (a instanceof RoAssociativeArray) {
         return 2;
     }
@@ -522,10 +523,10 @@ function sortCompare(
             compare = -1;
         } else if (bSortOrder < aSortOrder) {
             compare = 1;
-        } else if (sortInsideTypes && isBrsNumber(a)) {
+        } else if (sortInsideTypes && aSortOrder === 0) {
             // two numbers are in numeric order
-            compare = (a as Comparable).greaterThan(b).toBoolean() ? 1 : -1;
-        } else if (sortInsideTypes && isBrsString(a)) {
+            compare = (unboxIfNumber(a) as BrsNumber).greaterThan(unboxIfNumber(b)).toBoolean() ? 1 : -1;
+        } else if (sortInsideTypes && aSortOrder === 1) {
             // two strings are in alphabetical order
             let aStr = a.toString();
             let bStr = b.toString();

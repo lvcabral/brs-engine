@@ -29,8 +29,8 @@ export function isBoxable(value: BrsType): value is BrsType & Boxable {
  *   the member keeps the type it reports.
  * - `add`: a container literal or an add (`Push`, `Unshift`, `AddTail`, `AddHead`, any associative array
  *   assignment, `SetEntry`): numbers and booleans report their legacy name (`roInteger`, `roBoolean`, …).
- * - `assign`: an array or list index assignment (`a[i] = x`): numbers, booleans and strings report their plain
- *   name.
+ * - `assign`: an array or list index assignment (`a[i] = x`): a value that already reports its legacy name (a
+ *   member of another container, a `callFunc` result) keeps it, any other reports its plain name.
  *
  * Otherwise a literal string reports `roString` and a computed string `String`.
  */
@@ -46,7 +46,7 @@ export type MemberStore = "build" | "add" | "assign";
  * @returns The member to store.
  */
 export function containerMember<T extends BrsType>(value: T, store: MemberStore = "build", legacyInvalid = false): T {
-    if (store === "build" || !isBoxable(value)) {
+    if (store === "build" || !isBoxable(value) || (store === "assign" && value.legacy)) {
         return value;
     }
     switch (value.kind) {
@@ -119,6 +119,46 @@ function asPlain<T extends BrsType>(value: T & Boxable): T {
             return BrsBoolean.from(value.toBoolean()) as T;
         default:
             return value;
+    }
+}
+
+/**
+ * `value` as a parameter or a return declared with its own type receives it: it no longer reports the legacy name.
+ * @param value Value whose kind is the declared type.
+ * @returns `value` when it has no legacy name, otherwise an unflagged copy.
+ */
+export function asDeclaredType(value: BrsType): BrsType {
+    // The flag is read first: this runs for every typed argument and return, and few values have it.
+    if (!(value as Partial<Boxable>).legacy || !isBoxable(value)) {
+        return value;
+    }
+    return value.kind === ValueKind.String ? new BrsString(value.value, true) : asPlain(value);
+}
+
+/**
+ * The value `callFunc` hands to its caller, whatever return type the function declares (device-verified in
+ * `test/simulator/probes/callfunc-result-type-probe`): integers and strings are boxed (`roInt`, `roString`);
+ * floats, booleans and `invalid` report their legacy name (`roFloat`, `roBoolean`, `roInvalid`) but their plain
+ * one to `type(x, 3)`; doubles and long integers stay plain.
+ * @param result Value returned by the function.
+ * @returns The value the caller receives.
+ */
+export function callFuncResult(result: BrsType): BrsType {
+    const value = isUnboxable(result) ? result.unbox() : result;
+    switch (value.kind) {
+        case ValueKind.Int32:
+        case ValueKind.String:
+            return value === result ? value.box() : result;
+        case ValueKind.Float:
+        case ValueKind.Boolean:
+            return asLegacyLiteral(value);
+        case ValueKind.Invalid:
+            return BrsInvalid.Legacy;
+        case ValueKind.Double:
+        case ValueKind.Int64:
+            return asPlain(value);
+        default:
+            return result;
     }
 }
 

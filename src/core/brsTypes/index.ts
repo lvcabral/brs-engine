@@ -257,6 +257,15 @@ export function isAnyNumber(value: BrsType): value is BrsNumber | BoxedNumber {
 }
 
 /**
+ * Unboxes a boxed number (roInt/roFloat/roDouble/roLongInteger) to its intrinsic value.
+ * @param value the BrightScript value in question.
+ * @returns the intrinsic number, or `value` when it is not a boxed number.
+ */
+export function unboxIfNumber(value: BrsType): BrsType {
+    return value.kind === ValueKind.Object && isBoxedNumber(value) ? value.unbox() : value;
+}
+
+/**
  * The result of a numeric operation with the NaN sign a Roku device gives: a NaN that an operation creates from
  * non-NaN operands (`Sqr(-1)`, `inf - inf`) has no sign, while the host CPU may set it (x86 does); a NaN operand's
  * sign carries through, as on the device.

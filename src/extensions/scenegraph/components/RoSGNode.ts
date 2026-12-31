@@ -20,6 +20,7 @@ import {
     Interpreter,
     BrsDevice,
     Rect,
+    callFuncResult,
 } from "brs-engine";
 import { sgRoot } from "../SGRoot";
 import { createNode, getNodeType, isSubtypeCheck, subtypeHierarchy } from "../factory/NodeFactory";
@@ -303,7 +304,8 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                 impl: (interpreter: Interpreter, functionName: BrsString, ...functionArgs: BrsType[]) => {
                     const remote = this.rendezvousCallFunc(interpreter, functionName, functionArgs);
                     if (remote !== undefined) {
-                        return remote;
+                        // The transport between threads drops how the result reports its type.
+                        return callFuncResult(remote);
                     }
                     return this.callFunction(
                         interpreter,

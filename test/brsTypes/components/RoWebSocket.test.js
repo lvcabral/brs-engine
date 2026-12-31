@@ -2,7 +2,7 @@ const { fork } = require("child_process");
 const path = require("path");
 const brs = require("../../../packages/node/bin/brs.node");
 const { Interpreter } = brs;
-const { RoWebSocket, RoMessagePort, BrsBoolean, BrsString, BrsInvalid, Int32, RoByteArray } = brs.types;
+const { RoWebSocket, RoMessagePort, BrsBoolean, BrsString, BrsInvalid, Int32, RoByteArray, RoString } = brs.types;
 const { pollUntil } = require("../../testUtils/pollUntil");
 
 // Real WebSocket loopback I/O backed by a helper child process (see src/core/device/WebSocketNodeBridge.ts),
@@ -111,6 +111,10 @@ describe("RoWebSocket", () => {
 
             const sendResult = socket.getMethod("send").call(interpreter, new BrsString("hello from client"));
             expect(sendResult).not.toBe(BrsInvalid.Instance);
+
+            expect(socket.getMethod("send").call(interpreter, new RoString(new BrsString("boxed")))).not.toBe(
+                BrsInvalid.Instance
+            );
 
             // The server always greets with a binary message first, then echoes text as
             // "hello from server" — drain until the TextReceived reply shows up.

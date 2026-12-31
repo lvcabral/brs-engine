@@ -1,6 +1,6 @@
 import { BrsValue, ValueKind, BrsString, BrsInvalid, BrsBoolean } from "../BrsType";
 import { BrsComponent } from "./BrsComponent";
-import { BrsType, isBrsNumber, isStringComp } from "..";
+import { BrsType, isAnyNumber, isStringComp } from "..";
 import { Callable, StdlibArgument } from "../Callable";
 import { Interpreter } from "../../interpreter";
 import { Int32 } from "../Int32";
@@ -291,8 +291,8 @@ export class RoAnimatedImage extends BrsComponent implements BrsValue, BrsDraw2D
         const strategyField = content.get(new BrsString("animationStrategy"));
         const uri = isStringComp(uriField) ? uriField.getValue() : "";
         const mimeType = isStringComp(mimeField) ? mimeField.getValue() : "";
-        const loadWidth = isBrsNumber(loadWidthField) ? Number(loadWidthField.getValue()) : 0;
-        const loadHeight = isBrsNumber(loadHeightField) ? Number(loadHeightField.getValue()) : 0;
+        const loadWidth = isAnyNumber(loadWidthField) ? Number(loadWidthField.getValue()) : 0;
+        const loadHeight = isAnyNumber(loadHeightField) ? Number(loadHeightField.getValue()) : 0;
         this.animationStrategy =
             isStringComp(strategyField) && strategyField.getValue().toLowerCase() === "manual" ? "manual" : "automatic";
         if (uri === "") {

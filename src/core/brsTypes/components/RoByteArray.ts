@@ -1,4 +1,4 @@
-import { BrsType, Float, Int32, isBrsNumber, jsValueOf, omittedArg, toArrayIndex, toIntegerArg } from "..";
+import { BrsType, Int32, isAnyNumber, jsValueOf, omittedArg, toArrayIndex, toIntegerArg, unboxIfNumber } from "..";
 import { BrsValue, ValueKind, BrsBoolean, BrsInvalid, BrsString } from "../BrsType";
 import { BrsComponent, BrsIterable } from "./BrsComponent";
 import { Callable, StdlibArgument } from "../Callable";
@@ -105,6 +105,7 @@ export class RoByteArray extends BrsComponent implements BrsValue, BrsIterable {
 
     set(index: BrsType, value: BrsType) {
         const idx = toArrayIndex(index);
+        value = unboxIfNumber(value);
         if (idx !== undefined && idx >= 0 && value.kind === ValueKind.Int32) {
             // Expand the array if the index is out of bounds
             if (idx >= this.elements.length) {
@@ -485,12 +486,12 @@ export class RoByteArray extends BrsComponent implements BrsValue, BrsIterable {
             args: [new StdlibArgument("byte", ValueKind.Dynamic)],
             returns: ValueKind.Void,
         },
-        impl: (interpreter: Interpreter, byte: Int32 | Float | BrsInvalid) => {
-            if (isBrsNumber(byte)) {
+        impl: (interpreter: Interpreter, byte: BrsType) => {
+            if (isAnyNumber(byte)) {
                 if (this.resizable || this.elements.length < this.maxSize) {
                     let array = new Uint8Array(this.elements.length + 1);
                     array.set(this.elements, 0);
-                    array[this.elements.length] = byte.getValue();
+                    array[this.elements.length] = jsValueOf(byte);
                     this.elements = array;
                     this.updateNext();
                     this.updateCapacity(1.5);
@@ -534,7 +535,7 @@ export class RoByteArray extends BrsComponent implements BrsValue, BrsIterable {
             returns: ValueKind.Void,
         },
         impl: (interpreter: Interpreter, byte: BrsType) => {
-            if (isBrsNumber(byte)) {
+            if (isAnyNumber(byte)) {
                 if (this.resizable || this.elements.length < this.maxSize) {
                     let array = new Uint8Array(this.elements.length + 1);
                     array[0] = jsValueOf(byte);
@@ -632,7 +633,7 @@ export class RoByteArray extends BrsComponent implements BrsValue, BrsIterable {
         },
         impl: (interpreter: Interpreter, index: BrsType, value: BrsType) => {
             const writable = isWritableIndex(interpreter, this, index);
-            if (!isBrsNumber(value)) {
+            if (!isAnyNumber(value)) {
                 BrsDevice.stderr.write(
                     `warning,BRIGHTSCRIPT: ERROR: roByteArray.SetEntry: set ignored for non-numeric value: ${interpreter.formatLocation()}`
                 );
