@@ -1203,16 +1203,18 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
     }
 
     visitThrow(statement: Stmt.Throw): never {
-        let errDetail = RuntimeErrorDetail.UserDefined;
-        errDetail.message = "";
+        // `RuntimeErrorDetail` entries are shared by every error, so only copies can be changed.
+        let errDetail: ErrorDetail = { ...RuntimeErrorDetail.UserDefined, message: "" };
         let toThrow = this.evaluate(statement.value);
         if (isStringComp(toThrow)) {
             errDetail.message = toThrow.getValue();
             throw new RuntimeError(errDetail, statement.location, this._stack.slice());
         }
         if (!(toThrow instanceof RoAssociativeArray)) {
-            errDetail = RuntimeErrorDetail.MalformedThrow;
-            errDetail.message = "Thrown value neither string nor roAssociativeArray.";
+            errDetail = {
+                errno: RuntimeErrorDetail.MalformedThrow.errno,
+                message: "Thrown value neither string nor roAssociativeArray.",
+            };
             throw new RuntimeError(errDetail, statement.location, this._stack.slice());
         }
         const extraFields: Map<string, BrsType> = new Map<string, BrsType>();
@@ -1226,8 +1228,10 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
                     extraFields.set("backtrace", element);
                     extraFields.set("rethrown", BrsBoolean.True);
                 } else {
-                    errDetail = RuntimeErrorDetail.MalformedThrow;
-                    errDetail.message = `Thrown "backtrace" is not an object.`;
+                    errDetail = {
+                        errno: RuntimeErrorDetail.MalformedThrow.errno,
+                        message: `Thrown "backtrace" is not an object.`,
+                    };
                 }
             } else if (key.toLowerCase() !== "rethrown") {
                 extraFields.set(key, element);

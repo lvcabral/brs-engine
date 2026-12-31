@@ -582,6 +582,20 @@ describe("end to end syntax", () => {
         ]);
     });
 
+    test("throw-sequence.brs", async () => {
+        await execute([resourceFile("throw-sequence.brs")], outputStreams);
+        expect(allArgs(outputStreams.stdout.write).join("").trimEnd().split("\r\n")).toEqual([
+            "40 abc",
+            "5 UNKNOWN ERROR",
+            "40 abc",
+            "40 abc",
+            "38 Thrown value neither string nor roAssociativeArray.",
+            `38 Thrown "backtrace" is not an object.`,
+            "38 Invalid argument to Throw",
+            "40 abc",
+        ]);
+    });
+
     test("try-catch-control-flow.brs", async () => {
         await execute([resourceFile("try-catch-control-flow.brs")], outputStreams);
         expect(allArgs(outputStreams.stdout.write).map((arg) => arg.trimEnd())).toEqual([
