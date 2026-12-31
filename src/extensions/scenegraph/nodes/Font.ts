@@ -47,7 +47,12 @@ export class Font extends Node {
 
     setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind) {
         const fieldName = index.toLowerCase();
-        if (fieldName === "uri" && isBrsString(value) && !hasSystemFontPrefix(value.getValue())) {
+        if (
+            fieldName === "uri" &&
+            isBrsString(value) &&
+            !hasSystemFontPrefix(value.getValue()) &&
+            this.canAcceptValue(fieldName, value)
+        ) {
             this.fontRegistry.registerFont(value.getValue(), true);
         }
         super.setValue(index, value, alwaysNotify, kind);

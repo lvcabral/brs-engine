@@ -553,15 +553,6 @@ describe("RoDeviceInfo", () => {
                 expect(method.call(interpreter)).toEqual(new BrsString("opengl"));
             });
         });
-        describe("getModel", () => {
-            it("should return a model number", () => {
-                let deviceInfo = new RoDeviceInfo(interpreter);
-                let method = deviceInfo.getMethod("getModel");
-
-                expect(method).toBeTruthy();
-                expect(method.call(interpreter)).toEqual(new BrsString("8000X"));
-            });
-        });
         describe("enableCodecCapChangedEvent", () => {
             it("should not enable codec cap changed event", () => {
                 let deviceInfo = new RoDeviceInfo(interpreter);

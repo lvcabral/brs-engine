@@ -14,6 +14,7 @@ import {
     isBrsBoolean,
     isBrsCallable,
     isIterable,
+    toArrayIndex,
     isInvalid,
     isComparable,
     isBoxable,
@@ -22,6 +23,7 @@ import {
     isAnyNumber,
     isStringComp,
     isBoxedNumber,
+    unboxIfNumber,
     PrimitiveKinds,
     Callable,
     Int32,
@@ -45,7 +47,7 @@ import {
 import { BrsExtension, ISGNode, isSceneGraphNode } from "../extensions";
 import { tryCoerce } from "../brsTypes/Coercion";
 import { isWritableIndex } from "../brsTypes/interfaces/IfArray";
-import { Lexeme, GlobalFunctions } from "../lexer";
+import { Lexeme, GlobalFunctions, lowerText } from "../lexer";
 import { isToken, Location } from "../lexer/Token";
 import { Expr, Stmt } from "../parser";
 import { BrsDevice } from "../device/BrsDevice";
@@ -113,6 +115,36 @@ const POLL_INTERVAL_MS = 5;
 
 /** The main environment that contains the scope for Main thread */
 const MainEnvironment: Environment = new Environment(new RoAssociativeArray([]));
+
+/**
+ * Determines whether or not the provided pair of values are allowed to be compared to each other.
+ * @param left the left-hand side of a comparison operator
+ * @param operator the operator to use when comparing `left` and `right`
+ * @param right the right-hand side of a comparison operator
+ * @returns `true` if `left` and `right` are allowed to be compared to each other with `operator`,
+ *          otherwise `false`.
+ */
+function canCheckEquality(left: BrsType, operator: Lexeme, right: BrsType): boolean {
+    if (left.kind === ValueKind.Invalid || right.kind === ValueKind.Invalid) {
+        // anything can be checked for *equality* with `invalid`, but greater than / less than comparisons
+        // are type mismatches
+        return operator === Lexeme.Equal || operator === Lexeme.LessGreater;
+    }
+
+    return (
+        (left.kind < ValueKind.Dynamic || isUnboxable(left) || isComparable(left)) &&
+        (right.kind < ValueKind.Dynamic || isUnboxable(right) || isComparable(right))
+    );
+}
+
+/** The variable-name suffixes that pin a variable's type. */
+const TYPE_DESIGNATORS: Record<string, ValueKind> = {
+    $: ValueKind.String,
+    "%": ValueKind.Int32,
+    "!": ValueKind.Float,
+    "#": ValueKind.Double,
+    "&": ValueKind.Int64,
+};
 
 /**
  * The Interpreter is responsible for executing statements and expressions
@@ -239,6 +271,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         BrsDevice.singleKeyEvents = true;
         BrsDevice.useCORSProxy = true;
         BrsDevice.multiControllers = false;
+        BrsDevice.mouseControls = false;
         BrsDevice.perRemoteState.clear();
         // Load manifest entries
         for (const [key, value] of manifest.entries()) {
@@ -250,12 +283,18 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
                 BrsDevice.useCORSProxy = value.trim() !== "0";
             } else if (key.toLowerCase() === "multi_controllers") {
                 BrsDevice.multiControllers = value.trim() === "1";
+            } else if (key.toLowerCase() === "mouse_controls") {
+                BrsDevice.mouseControls = value.trim() === "1";
             }
         }
         // Mirror the flag to the shared array so the browser/API thread (a separate JS realm
         // with no access to BrsDevice statics) can gate gamepad button/axis remapping.
         if (BrsDevice.sharedArray.length > DataType.GPX) {
             Atomics.store(BrsDevice.sharedArray, DataType.GPX, BrsDevice.multiControllers ? 1 : 0);
+        }
+        // Same for mouse capture: the main thread only grabs the pointer for apps that opt in.
+        if (BrsDevice.sharedArray.length > DataType.MSE) {
+            Atomics.store(BrsDevice.sharedArray, DataType.MSE, BrsDevice.mouseControls ? 1 : 0);
         }
         // Reset sound effects
         BrsDevice.sfx.length = 0;
@@ -603,14 +642,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
 
         let name = statement.name.text;
 
-        const typeDesignators: Record<string, ValueKind> = {
-            $: ValueKind.String,
-            "%": ValueKind.Int32,
-            "!": ValueKind.Float,
-            "#": ValueKind.Double,
-            "&": ValueKind.Int64,
-        };
-        const requiredType = typeDesignators[name.at(-1) ?? ""];
+        const requiredType = TYPE_DESIGNATORS[name.at(-1) ?? ""];
         if (requiredType) {
             const coercedValue = tryCoerce(value, requiredType);
             if (coercedValue) {
@@ -648,7 +680,13 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
             );
         }
         try {
-            this.environment.define(Scope.Function, statement.name.text, value, statement.name.location);
+            this.environment.define(
+                Scope.Function,
+                statement.name.text,
+                value,
+                statement.name.location,
+                lowerText(statement.name)
+            );
         } catch (err: any) {
             this.addError(err);
         }
@@ -672,25 +710,27 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
             if (val.kind !== ValueKind.Int32 && val.kind !== ValueKind.Float) {
                 this.addError(new RuntimeError(RuntimeErrorDetail.NonNumericArrayIndex, expr.location));
             }
+            const maxIndex = toArrayIndex(val) ?? 0;
+            if (maxIndex < 0) {
+                this.addError(new RuntimeError(RuntimeErrorDetail.BadFunctionOrArrayParam, expr.location));
+            }
             // dim takes max-index, so +1 to get the actual array size
-            dimensionValues.push(val.getValue() + 1);
+            dimensionValues.push(maxIndex + 1);
         }
 
-        let createArrayTree = (dimIndex: number = 0): RoArray => {
-            let children: RoArray[] = [];
-            let size = dimensionValues[dimIndex];
-            for (let i = 0; i < size; i++) {
-                if (dimIndex < dimensionValues.length) {
-                    let subChildren = createArrayTree(dimIndex + 1);
-                    if (subChildren !== undefined) children.push(subChildren);
+        // Only the outer dimensions are filled, with nested arrays; the last one just reserves its capacity.
+        const createArrayTree = (dimIndex: number = 0): RoArray => {
+            const size = dimensionValues[dimIndex];
+            const array = new RoArray(new Int32(size), BrsBoolean.True);
+            if (dimIndex < dimensionValues.length - 1) {
+                for (let i = 0; i < size; i++) {
+                    array.add(createArrayTree(dimIndex + 1));
                 }
             }
-            let child = new RoArray(children);
-
-            return child;
+            return array;
         };
 
-        let array = createArrayTree();
+        const array = createArrayTree();
 
         try {
             this.environment.define(Scope.Function, statement.name.text, array, statement.name.location);
@@ -719,27 +759,6 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         }
         if (isUnboxable(right)) {
             right = right.unbox();
-        }
-
-        /**
-         * Determines whether or not the provided pair of values are allowed to be compared to each other.
-         * @param left the left-hand side of a comparison operator
-         * @param operator the operator to use when comparing `left` and `right`
-         * @param right the right-hand side of a comparison operator
-         * @returns `true` if `left` and `right` are allowed to be compared to each other with `operator`,
-         *          otherwise `false`.
-         */
-        function canCheckEquality(left: BrsType, operator: Lexeme, right: BrsType): boolean {
-            if (left.kind === ValueKind.Invalid || right.kind === ValueKind.Invalid) {
-                // anything can be checked for *equality* with `invalid`, but greater than / less than comparisons
-                // are type mismatches
-                return operator === Lexeme.Equal || operator === Lexeme.LessGreater;
-            }
-
-            return (
-                (left.kind < ValueKind.Dynamic || isUnboxable(left) || isComparable(left)) &&
-                (right.kind < ValueKind.Dynamic || isUnboxable(right) || isComparable(right))
-            );
         }
 
         switch (lexeme) {
@@ -1195,16 +1214,18 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
     }
 
     visitThrow(statement: Stmt.Throw): never {
-        let errDetail = RuntimeErrorDetail.UserDefined;
-        errDetail.message = "";
+        // `RuntimeErrorDetail` entries are shared by every error, so only copies can be changed.
+        let errDetail: ErrorDetail = { ...RuntimeErrorDetail.UserDefined, message: "" };
         let toThrow = this.evaluate(statement.value);
         if (isStringComp(toThrow)) {
             errDetail.message = toThrow.getValue();
             throw new RuntimeError(errDetail, statement.location, this._stack.slice());
         }
         if (!(toThrow instanceof RoAssociativeArray)) {
-            errDetail = RuntimeErrorDetail.MalformedThrow;
-            errDetail.message = "Thrown value neither string nor roAssociativeArray.";
+            errDetail = {
+                errno: RuntimeErrorDetail.MalformedThrow.errno,
+                message: "Thrown value neither string nor roAssociativeArray.",
+            };
             throw new RuntimeError(errDetail, statement.location, this._stack.slice());
         }
         const extraFields: Map<string, BrsType> = new Map<string, BrsType>();
@@ -1218,8 +1239,10 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
                     extraFields.set("backtrace", element);
                     extraFields.set("rethrown", BrsBoolean.True);
                 } else {
-                    errDetail = RuntimeErrorDetail.MalformedThrow;
-                    errDetail.message = `Thrown "backtrace" is not an object.`;
+                    errDetail = {
+                        errno: RuntimeErrorDetail.MalformedThrow.errno,
+                        message: `Thrown "backtrace" is not an object.`,
+                    };
                 }
             } else if (key.toLowerCase() !== "rethrown") {
                 extraFields.set(key, element);
@@ -1232,10 +1255,11 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         throw new RuntimeError(errDetail, statement.location, this._stack.slice(), extraFields);
         // Validation Functions
         function validateErrorNumber(element: BrsType, errDetail: ErrorDetail): ErrorDetail {
-            if (element instanceof Int32) {
-                errDetail.errno = element.getValue();
+            const errno = unboxIfNumber(element);
+            if (errno instanceof Int32) {
+                errDetail.errno = errno.getValue();
                 if (errDetail.message === "") {
-                    const foundErr = findErrorDetail(element.getValue());
+                    const foundErr = findErrorDetail(errno.getValue());
                     errDetail.message = foundErr ? foundErr.message : "UNKNOWN ERROR";
                 }
             } else if (!isInvalid(element)) {
@@ -1247,7 +1271,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
             return errDetail;
         }
         function validateErrorMessage(element: BrsType, errDetail: ErrorDetail): ErrorDetail {
-            if (element instanceof BrsString) {
+            if (isBrsString(element)) {
                 errDetail.message = element.toString();
             } else if (!isInvalid(element)) {
                 return {
@@ -1379,7 +1403,10 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
 
         if (isCollection(source)) {
             try {
-                const target = source.get(new BrsString(expression.name.text));
+                const target =
+                    source instanceof RoAssociativeArray
+                        ? source.getMember(lowerText(expression.name))
+                        : source.get(new BrsString(expression.name.text));
                 if (isBrsCallable(target) && source instanceof RoAssociativeArray) {
                     target.setContext(source);
                 }
@@ -1503,7 +1530,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         // Boxed numbers (roInt/roFloat/…) are valid in every numeric slot, matching Roku — e.g. a
         // SceneGraph field read returns a boxed value, and `for i = node.maxLines to 0 step -1`
         // must not crash. Unbox them up front so the comparisons below see intrinsic types.
-        let increment = this.unboxIfNumber(this.evaluate(statement.increment)) as Int32 | Float;
+        let increment = unboxIfNumber(this.evaluate(statement.increment)) as Int32 | Float;
         if (increment instanceof Float) {
             increment = new Int32(Math.trunc(increment.getValue()));
         }
@@ -1525,16 +1552,16 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         let startValue: Int32 | Float;
         if (this.environment.continueFor) {
             this.execute(step);
-            startValue = this.unboxIfNumber(this.evaluate(new Expr.Variable(counterName))) as Int32 | Float;
+            startValue = unboxIfNumber(this.evaluate(new Expr.Variable(counterName))) as Int32 | Float;
             this.environment.continueFor = false;
         } else {
             this.execute(statement.counterDeclaration);
-            startValue = this.unboxIfNumber(this.evaluate(statement.counterDeclaration.value)) as Int32 | Float;
+            startValue = unboxIfNumber(this.evaluate(statement.counterDeclaration.value)) as Int32 | Float;
             // Keep the loop variable intrinsic even when the initial value was boxed, so the body
             // and the comparisons below always see the same numeric type.
             this.environment.define(Scope.Function, counterName.text, startValue, counterName.location);
         }
-        const finalValue = this.unboxIfNumber(this.evaluate(statement.finalValue)) as Int32 | Float;
+        const finalValue = unboxIfNumber(this.evaluate(statement.finalValue)) as Int32 | Float;
         if (
             (startValue.getValue() > finalValue.getValue() && increment.getValue() > 0) ||
             (startValue.getValue() < finalValue.getValue() && increment.getValue() < 0)
@@ -1545,7 +1572,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
 
         const ascending = increment.getValue() > 0;
         while (true) {
-            const counter = this.unboxIfNumber(this.evaluate(new Expr.Variable(counterName))) as Int32 | Float;
+            const counter = unboxIfNumber(this.evaluate(new Expr.Variable(counterName))) as Int32 | Float;
             const pastEnd = ascending ? counter.greaterThan(finalValue) : counter.lessThan(finalValue);
             if (pastEnd.toBoolean()) {
                 break;
@@ -1977,13 +2004,6 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
         if (satisfiedSignature) {
             try {
                 let signature = satisfiedSignature.signature;
-                args = args.map((arg, index) => {
-                    // any arguments of type "object" must be automatically boxed
-                    if (signature.args[index]?.type.kind === ValueKind.Object && isBoxable(arg)) {
-                        return arg.box();
-                    }
-                    return arg;
-                });
                 const result = this.inSubEnv((subInterpreter): BrsType | Stmt.ReturnValue => {
                     if (hostNode) {
                         subInterpreter.environment.hostNode = hostNode;
@@ -1998,7 +2018,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
                         });
                     }
                     try {
-                        const returnValue = callee.callRaw(this, args);
+                        const returnValue = callee.callRaw(this, args, satisfiedSignature);
                         if (callee.isUserDefined()) this.popFromStack();
                         return returnValue;
                     } catch (err: any) {
@@ -2045,7 +2065,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
      * @param signatureKind The declared return type of the function
      * @returns The (possibly coerced) value to hand back to the caller
      */
-    private resolveReturn(reason: Stmt.ReturnValue, signatureKind: ValueKind) {
+    public resolveReturn(reason: Stmt.ReturnValue, signatureKind: ValueKind): BrsType {
         let returnedValue = reason.value;
         let returnLocation = reason.location;
 
@@ -2453,16 +2473,6 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
     }
 
     /**
-     * Unboxes boxed numeric components (roInt, roFloat, …) to their intrinsic value;
-     * returns any other value unchanged.
-     * @param value Value to unbox
-     * @returns The intrinsic number, or the original value
-     */
-    private unboxIfNumber(value: BrsType): BrsType {
-        return isBoxedNumber(value) ? value.unbox() : value;
-    }
-
-    /**
      * Evaluates an `if`/`while` condition expression to a JS boolean. Boxed numbers
      * (roInt, roFloat, …) are unboxed first so they truth-test like their intrinsic
      * values, matching Roku (e.g. `if node.someIntField` where the field read returns
@@ -2472,7 +2482,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
      * @returns The truthiness of the condition
      */
     private evaluateCondition(condition: Expr.Expression): boolean {
-        const value = this.unboxIfNumber(this.evaluate(condition));
+        const value = unboxIfNumber(this.evaluate(condition));
         return value.equalTo(BrsBoolean.True).toBoolean();
     }
 }
@@ -2484,7 +2494,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
  */
 export function throwIfReturn(result: Stmt.ExecResult): BrsType {
     if (result instanceof Stmt.ReturnValue) {
-        throw result;
+        throw new Stmt.ThrownReturn(result.location, result.value);
     }
     return result;
 }

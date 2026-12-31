@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="AddTask" extends="Task">
+    <script type="text/brightscript" uri="AddTask.brs" />
+    <interface>
+        <field id="node" type="node" />
+        <field id="content" type="node" />
+        <field id="ready" type="boolean" />
+        <field id="go" type="boolean" />
+        <field id="finished" type="boolean" />
+    </interface>
+</component>

@@ -125,7 +125,8 @@ export class RoUniversalControlEvent extends BrsEvent implements Comparable {
         },
         impl: (_: Interpreter) => {
             let char = this.event.key - this.event.mod;
-            if (char < 32) {
+            if (char < 32 || char > 0x10ffff) {
+                // Remote buttons, and the codes above the Unicode range (channel, color and mouse buttons)
                 char = 0;
             }
             return new Int32(char);

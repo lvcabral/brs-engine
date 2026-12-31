@@ -82,7 +82,6 @@ The engine matches all of the above (`valueForInvalid` in `Field.ts`, `assignVal
   string, ...), so they reset to that type's default. `streamFormat` and `contentType` reset to "" and not to the
   device's "NONE" and 0.
 - The observer of `numRows`/`numColumns` runs once.
-- `setField()` with a value of another type: a device converts a numeric string for an integer field and returns
-  `false` for a real mismatch. The engine rejects numeric strings too, and returns `true`. See #1389.
-- `Poster.uri = ""` goes through "loading" to "failed" on a device, and to "none" in the engine. See #1389.
 - Text sizes, grid outsets, and the `itemFocused` event a device repeats when a list's layout fields change.
+
+Values of another type and `Poster.uri = ""` (#1389) are covered by `field-coercion-probe`.

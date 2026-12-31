@@ -44,7 +44,7 @@ export class SoundEffect extends Node {
             } else if (control === "stop") {
                 this.stop();
             }
-        } else if (fieldName === "uri" && isBrsString(value)) {
+        } else if (fieldName === "uri" && isBrsString(value) && this.canAcceptValue(fieldName, value)) {
             if (this.state === "playing") {
                 this.stop();
             }

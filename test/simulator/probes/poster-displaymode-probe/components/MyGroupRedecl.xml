@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MyGroupRedecl" extends="Group">
+    <interface>
+        <field id="opacity" type="float" value="0.5" />
+        <field id="visible" type="boolean" value="false" />
+        <field id="translation" type="vector2d" value="[10, 20]" />
+        <field id="inheritParentOpacity" type="string" value="nope" />
+        <field id="rotation" type="float" onChange="onRotation" />
+        <field id="rotationCalls" type="integer" />
+        <field id="control" type="float" onChange="onControl" />
+        <field id="controlCalls" type="integer" />
+        <field id="customField" type="string" value="hello" />
+    </interface>
+    <script type="text/brightscript">
+        <![CDATA[
+        sub onRotation()
+            m.top.rotationCalls = m.top.rotationCalls + 1
+        end sub
+
+        sub onControl()
+            m.top.controlCalls = m.top.controlCalls + 1
+        end sub
+        ]]>
+    </script>
+</component>

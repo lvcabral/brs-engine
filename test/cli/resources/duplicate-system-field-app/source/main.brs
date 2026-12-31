@@ -1,13 +1,11 @@
 sub Main()
     print "=== Duplicate System Field Repro ==="
 
-    ' Redeclaring a field inherited from a built-in base type (a "system" field) is
-    ' allowed on a real Roku: the XML declaration re-applies its default and any fields
-    ' declared after it are still added. Before the fix, the duplicate-field guard fired
-    ' for the inherited "opacity" field, aborting addFields early so both the new default
-    ' and the trailing "customField" were lost.
+    ' A device ignores a redeclared system field (no error), and still adds the fields declared after it.
     sysNode = CreateObject("roSGNode", "SystemFieldGroup")
     print "opacity = "; sysNode.opacity
+    sysNode.rotation = 1.5
+    print "rotationCalls = "; sysNode.rotationCalls
     print "customField = "; sysNode.customField
 
     ' Redeclaring a field defined in an ANCESTOR XML component is still a duplicate error:
@@ -15,6 +13,24 @@ sub Main()
     xmlNode = CreateObject("roSGNode", "XmlChildComp")
     print "sharedField = "; xmlNode.sharedField
     print "afterField type = "; type(xmlNode.afterField)
+
+    ' A ContentNode's metadata is redeclared once: the XML type, value and onChange apply, and addFields finds it.
+    content = CreateObject("roSGNode", "ContentBase")
+    print "types = "; content.getFieldTypes().title; " "; content.getFieldTypes().length
+    content.addFields({ title: "new", length: "new" })
+    print "title = "; content.title; ", length = "; content.length
+    content.title = "written"
+    print "changedBy = "; content.changedBy
+
+    ' Redeclaring it again in a derived component is a duplicate.
+    derived = CreateObject("roSGNode", "ContentDerived")
+    print "derived title = "; derived.title
+
+    ' An alias to a child's metadata makes it a field both nodes have.
+    aliased = CreateObject("roSGNode", "ContentAlias")
+    aliased.addFields({ aliasTitle: "new" })
+    aliased.findNode("item").append({ title: "new" })
+    print "aliasTitle = ["; aliased.aliasTitle; "]"
 
     print "=== Duplicate System Field Repro Complete ==="
 end sub

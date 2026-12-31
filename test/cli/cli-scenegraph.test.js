@@ -6,6 +6,9 @@ const { exec, brsCliPath } = require("./cli-test-utils");
 // shares no in-process state, so they run concurrently (capped by `maxConcurrency` in
 // vitest.config.mts). See cli.test.js for non-SceneGraph CLI behavior, cli-bpk.test.js for `.bpk`
 // packaging/encryption, and cli-ecp.test.js for the ECP endpoints.
+//
+// Give each test app `splash_min_time=0` in its manifest: without it, the app starts after 1.6 s. End its main
+// loop once the result is in, as a waiting app keeps a core busy.
 describe.concurrent("cli scenegraph", () => {
     it("SceneGraph App Test", async () => {
         let command = ["node", brsCliPath, "-r scenegraph", "source/Poster.brs", "-c 0"].join(" ");
@@ -219,6 +222,26 @@ describe.concurrent("cli scenegraph", () => {
         // The device-style warnings are still written for each unresolvable target.
         expect(stderr).toContain("-- Interface field alias failed: No node named ghost");
         expect(stderr).toContain('-- Interface field alias failed: Node "label1" has no field named "nosuchfield"');
+    }, 30000);
+
+    test("ZoomRowList creates a rowDecorationComponentName instance per row and feeds its fields", async () => {
+        // Roku docs (ZoomRowList.rowDecorationComponentName): one instance per visible row, sized to the
+        // row width and the ZoomRowItem height, its declared fields set in the documented order.
+        let command = ["node", brsCliPath, "-r zoomrowlist-decoration-app", "source/main.brs", "-c 0"].join(" ");
+
+        let { stdout } = await exec(command, {
+            cwd: path.join(__dirname, "resources"),
+        });
+
+        expect(stdout.split("\n").map((line) => line.trimEnd())).toEqual([
+            "=== ZoomRowList Row Decoration ===",
+            "decoration Row 0: width= 1200 height= 260 focused= 0 counter=1 of 3",
+            "decoration Row 1: width= 1200 height= 200 focused= 0 counter=1 of 3",
+            "=== Test Complete ===",
+            "------ Finished 'main.brs' execution [EXIT_USER_NAV] ------",
+            "",
+            "",
+        ]);
     }, 30000);
 
     it("SceneGraph Observers Test", async () => {
@@ -635,22 +658,26 @@ describe.concurrent("cli scenegraph", () => {
         ]);
     }, 30000);
 
-    it("Allows redeclaring an inherited system field but still blocks XML duplicate fields", async () => {
+    it("Ignores a redeclared inherited system field but still blocks XML duplicate fields", async () => {
         let command = ["node", brsCliPath, "-r duplicate-system-field-app", "source/main.brs", "-c 0"].join(" ");
 
         let { stdout, stderr } = await exec(command, {
             cwd: path.join(__dirname, "resources"),
         });
-        // A field inherited from a built-in base type (a "system" field) may be redeclared in
-        // XML: the redeclared default is re-applied (opacity -> 0.5) and any field declared after
-        // it (customField) is still added. Before the fix the duplicate-field guard fired on the
-        // inherited "opacity", aborting addFields so both were lost.
+        // A device ignores a <field> that redeclares a field inherited from a built-in base type: its
+        // value (opacity stays 1) and its onChange (never runs). A field declared after it is still added.
         expect(stdout.split("\n").map((line) => line.trimEnd())).toEqual([
             "=== Duplicate System Field Repro ===",
-            "opacity =  0.5",
+            "opacity =  1",
+            "rotationCalls =  0",
             "customField = hello",
             "sharedField = base",
             "afterField type = Invalid",
+            "types = string string",
+            "title = base, length = long",
+            "changedBy = written",
+            "derived title = base",
+            "aliasTitle = []",
             "=== Duplicate System Field Repro Complete ===",
             "------ Finished 'main.brs' execution [EXIT_USER_NAV] ------",
             "",
@@ -660,6 +687,35 @@ describe.concurrent("cli scenegraph", () => {
         expect(stderr).not.toContain('duplicate field "opacity"');
         // ...but redeclaring a field defined in an ancestor XML component still must.
         expect(stderr).toContain('Attempt to add duplicate field "sharedField" to RokuML component "XmlChildComp"');
+        // The same goes for a ContentNode's metadata an ancestor redeclared.
+        expect(stderr).toContain('Attempt to add duplicate field "title" to RokuML component "ContentDerived"');
+        expect(stderr).not.toContain('to RokuML component "ContentBase"');
+    }, 30000);
+
+    it("Normalizes Poster loadDisplayMode on alias, XML and redeclared paths like a device", async () => {
+        let command = ["node", brsCliPath, "-r poster-display-mode-app", "source/main.brs", "-c 0"].join(" ");
+
+        let { stdout } = await exec(command, {
+            cwd: path.join(__dirname, "resources"),
+        });
+        // DEVICE-MEASURED: the same app printed these lines on a Roku (OS 16.1).
+        expect(stdout.split("\n").map((line) => line.trimEnd())).toEqual([
+            "=== Poster Display Mode ===",
+            "modeFit = scaletofit thumbFit = scaletofit",
+            "modeBogus = [] thumbBogus = []",
+            "xmlFill = scaletofill",
+            "redeclared = noscale",
+            "ScaleToFit -> mode=[scaletofit] loadDisplayMode=[scaletofit]",
+            "SCALETOFIT ->",
+            "scale to fit ->",
+            "Bogus -> mode=[] loadDisplayMode=[]",
+            "Other ->",
+            "noScale -> mode=[noscale] loadDisplayMode=[noscale]",
+            "=== Poster Display Mode Complete ===",
+            "------ Finished 'main.brs' execution [EXIT_USER_NAV] ------",
+            "",
+            "",
+        ]);
     }, 30000);
 
     it("Restores the m context on a rebuilt custom component so callFunc sees m.top/m.global", async () => {
@@ -1188,6 +1244,23 @@ describe.concurrent("cli scenegraph", () => {
             expect(lines).toContain(`${where} after the task: [-1,"pkg:/a.png",3,[],0.5]`);
             expect(lines).toContain(`${where} after render: [-1,"pkg:/a.png",3,[],3]`);
         }
+        expect(lines).toContain("=== Complete ===");
+    }, 30000);
+
+    it("Keeps the owner's value and type of a field a Task adds again", async () => {
+        let command = ["node", brsCliPath, "-r task-added-existing-field-app", "source/main.brs", "-c 0"].join(" ");
+
+        let { stdout } = await exec(command, {
+            cwd: path.join(__dirname, "resources"),
+        });
+        // As on a device (field-append-probe).
+        const lines = stdout.split("\n").map((line) => line.trimEnd());
+        expect(lines).toContain("same = 5 roInt");
+        expect(lines).toContain("other = 5 roInt");
+        expect(lines).toContain("fresh = 0 roInt");
+        expect(lines).toContain("viaFields = 5 roInt");
+        expect(lines).toContain("viaAppend = 5 roInt");
+        expect(lines).toContain("written = 7 roInt");
         expect(lines).toContain("=== Complete ===");
     }, 30000);
 

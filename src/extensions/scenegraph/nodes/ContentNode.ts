@@ -161,12 +161,6 @@ export class ContentNode extends Node {
         this.registerDefaultFields(this.defaultFields);
     }
 
-    /** @override — registers the base node methods, then overrides the AA-style introspection ones. */
-    protected buildMethods() {
-        super.buildMethods();
-        this.overrideMethods([this.count, this.keys, this.items, this.hasField]);
-    }
-
     private getVisibleFields() {
         let fields = this.getNodeFields();
         return Array.from(fields).filter(([key, value]) => !value.isHidden());
@@ -184,47 +178,20 @@ export class ContentNode extends Node {
 
     /** @override */
     appendChildToParent(child: BrsType): boolean {
-        let success = false;
-        let added = false;
-        let appendedIndex: number | null = null;
-        if (child instanceof Node && child.isSelfOrAncestorOf(this)) {
+        if (child instanceof ContentNode) {
+            if (!super.appendChildToParent(child)) {
+                return false;
+            }
+        } else if (child instanceof BrsInvalid || (child instanceof Node && !child.isSelfOrAncestorOf(this))) {
+            this.children.push(BrsInvalid.Instance);
+            this.makeDirty();
+            this.recordChildChange("add", this.children.length - 1);
+        } else {
             return false;
         }
-        if (child instanceof ContentNode) {
-            success = true;
-            const existingIndex = this.children.indexOf(child);
-            if (existingIndex >= 0) {
-                // Re-appending an existing child MOVES it to the end (device behavior): apps
-                // reorder list content this way — e.g. append a new entry, then re-append an
-                // existing one so it becomes the last option.
-                if (existingIndex !== this.children.length - 1) {
-                    this.children.splice(existingIndex, 1);
-                    this.recordChildChange("remove", existingIndex, existingIndex);
-                    appendedIndex = this.children.length;
-                    this.children.push(child);
-                    added = true;
-                }
-            } else {
-                this.detachFromCurrentParent(child);
-                appendedIndex = this.children.length;
-                this.children.push(child);
-                child.setNodeParent(this);
-                added = true;
-            }
-        } else if (child instanceof Node || child instanceof BrsInvalid) {
-            success = true;
-            appendedIndex = this.children.length;
-            this.children.push(BrsInvalid.Instance);
-            added = true;
-        }
-        this.changed ||= success;
-        if (added && appendedIndex !== null) {
-            this.makeDirty();
-            this.recordChildChange("add", appendedIndex);
-            // Propagate changes notification to parent fields
-            this.notifyParentFields();
-        }
-        return success;
+        // Propagate changes notification to parent fields
+        this.notifyParentFields();
+        return true;
     }
 
     /**
@@ -274,7 +241,7 @@ export class ContentNode extends Node {
     protected recordChildChange(operation: ChangeOperation, index1: number, index2?: number) {
         super.recordChildChange(operation, index1, index2);
         for (const field of this.parentFields) {
-            field.getContainer()?.contentChildrenChanged(field);
+            field.getContainer()?.contentChildrenChanged(field, operation, index1, index2);
         }
     }
 
@@ -284,17 +251,6 @@ export class ContentNode extends Node {
 
     removeParentField(parentField: Field) {
         this.parentFields.delete(parentField);
-    }
-
-    replaceField(fieldName: string, type: string, defaultValue?: BrsType, alwaysNotify: boolean = false) {
-        if (this.fields.has(fieldName.toLowerCase())) {
-            this.fields.delete(fieldName.toLowerCase());
-            this.addNodeField(fieldName, type, alwaysNotify, false);
-            // set default value if it was specified in xml
-            if (defaultValue) {
-                this.setValueSilent(fieldName, defaultValue);
-            }
-        }
     }
 
     /** @override */
@@ -384,26 +340,18 @@ export class ContentNode extends Node {
      * @override
      * Returns true if the field exists. Marks the field as not hidden.
      */
-    protected get hasField(): Callable {
-        return new Callable("hasField", {
+    protected get doesExist(): Callable {
+        return new Callable("doesExist", {
             signature: {
-                args: [new StdlibArgument("fieldname", ValueKind.String)],
+                args: [new StdlibArgument("str", ValueKind.String)],
                 returns: ValueKind.Boolean,
             },
-            impl: (interpreter: Interpreter, fieldname: BrsString) => {
-                const remote = this.rendezvousCall(interpreter, "hasField", [fieldname]);
+            impl: (interpreter: Interpreter, str: BrsString) => {
+                const remote = this.rendezvousCall(interpreter, "doesExist", [str]);
                 if (remote !== undefined) {
                     return remote;
                 }
-                // resolveField materializes a not-yet-touched hidden default from the class spec, so a
-                // ContentNode metadata field (e.g. "title") reports as present and becomes visible.
-                const field = this.resolveField(fieldname.value.toLowerCase());
-                if (field) {
-                    field.setHidden(false);
-                    return BrsBoolean.True;
-                } else {
-                    return BrsBoolean.False;
-                }
+                return BrsBoolean.from(this.exposeField(str.getValue()));
             },
         });
     }

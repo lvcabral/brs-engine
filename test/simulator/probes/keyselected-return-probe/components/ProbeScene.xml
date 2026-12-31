@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Each "Play" reports the previous case and focuses the next keyboard; the host then
+     sends "Select". An empty text means the default key handler was skipped. -->
+<component name="ProbeScene" extends="Scene">
+<script type="text/brightscript"><![CDATA[
+sub init()
+    m.cases = ["BooleanTrue", "BooleanFalse", "BooleanOne", "ObjectTrue", "ObjectFalse", "ObjectOne", "DynamicTrue", "DynamicFalse", "DynamicOne", "DynamicInvalid", "IntegerOne", "DynamicKeyboardTrue", "DynamicMiniKeyboardTrue"]
+    m.index = -1
+    m.top.setFocus(true)
+    print "PROBE|start"
+end sub
+
+function onKeyEvent(key as string, press as boolean) as boolean
+    if not press or key <> "play" then return false
+    if m.kb <> invalid
+        print "PROBE|result|" + m.cases[m.index] + "|key=" + m.kb.keyGrid.keySelected + "|text=[" + m.kb.text + "]"
+        print "PROBE|callFunc|" + m.cases[m.index] + "|" + type(m.kb.callFunc("keySelected", "x"))
+        m.top.removeChild(m.kb)
+        m.kb = invalid
+    end if
+    m.index++
+    if m.index >= m.cases.Count()
+        m.top.setFocus(true)
+        print "PROBE|done"
+        return true
+    end if
+    m.kb = m.top.createChild(m.cases[m.index])
+    m.kb.setFocus(true)
+    if m.cases[m.index] = "DynamicKeyboardTrue" then m.kb.keyGrid.jumpToKey = [1, 0, 0]
+    print "PROBE|ready|" + m.cases[m.index]
+    return true
+end function
+]]></script>
+</component>

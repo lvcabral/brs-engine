@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- A device ignores a redeclared built-in field, so loadDisplayMode keeps its noscale default. -->
+<component name="RedeclaredPoster" extends="Poster">
+  <interface>
+    <field id="loadDisplayMode" type="string" value="scaleToFit" />
+  </interface>
+</component>

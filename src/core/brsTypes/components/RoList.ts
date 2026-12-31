@@ -12,6 +12,7 @@ export class RoList extends BrsComponent implements BrsValue, BrsList {
     maxSize = 0;
     elements: BrsType[];
     listIndex: number;
+    /** Position of the enumeration, or -1 when there is none. Only `Reset` starts one: adding entries doesn't. */
     enumIndex: number;
 
     constructor(elements?: BrsType[]) {
@@ -132,15 +133,6 @@ export class RoList extends BrsComponent implements BrsValue, BrsList {
 
     resetNext() {
         this.enumIndex = this.elements.length > 0 ? 0 : -1;
-    }
-
-    updateNext() {
-        const hasItems = this.elements.length > 0;
-        if (this.enumIndex === -1 && hasItems) {
-            this.enumIndex = 0;
-        } else if (this.enumIndex >= this.elements.length || !hasItems) {
-            this.enumIndex = -1;
-        }
     }
 
     add(element: BrsType, onTail: boolean = true, store: MemberStore = "build") {

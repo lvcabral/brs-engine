@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MyPosterMixed" extends="Poster">
+    <interface>
+        <field id="opacity" type="float" value="0.5" />
+        <field id="loadDisplayMode" type="string" value="scaleToFit" />
+        <field id="width" type="float" value="77" />
+        <field id="after" type="string" value="yes" />
+    </interface>
+</component>

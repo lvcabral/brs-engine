@@ -15,7 +15,7 @@ export class RoInt extends BrsComponent implements BrsValue, Unboxable {
         this.intrinsic = new Int32(isBrsNumber(initialValue) ? initialValue.getValue() : 0);
     }
 
-    /** Built on the first method access: boxing a value (e.g. an "object" argument) allocates one of these. */
+    /** Built on first method access rather than in the constructor: every integer `callFunc` returns is boxed. */
     protected buildMethods() {
         const toStr = new IfToStr(this).toStr;
         this.registerMethods({

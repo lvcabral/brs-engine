@@ -1,2 +1,3 @@
 name=Case insensitivity test
 bs_const=DEBUG=true
+splash_min_time=0

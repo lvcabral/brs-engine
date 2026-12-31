@@ -204,8 +204,7 @@ export function isIterable(value: BrsType): value is BrsType & BrsIterable {
         "set" in value &&
         "hasNext" in value &&
         "getNext" in value &&
-        "resetNext" in value &&
-        "updateNext" in value
+        "resetNext" in value
     );
 }
 
@@ -254,6 +253,15 @@ export type BoxedNumber = RoInt | RoFloat | RoDouble | RoLongInteger;
  */
 export function isAnyNumber(value: BrsType): value is BrsNumber | BoxedNumber {
     return isBrsNumber(value) || isBoxedNumber(value);
+}
+
+/**
+ * Unboxes a boxed number (roInt/roFloat/roDouble/roLongInteger) to its intrinsic value.
+ * @param value the BrightScript value in question.
+ * @returns the intrinsic number, or `value` when it is not a boxed number.
+ */
+export function unboxIfNumber(value: BrsType): BrsType {
+    return value.kind === ValueKind.Object && isBoxedNumber(value) ? value.unbox() : value;
 }
 
 /**

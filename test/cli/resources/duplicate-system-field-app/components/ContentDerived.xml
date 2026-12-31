@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ContentDerived" extends="ContentBase">
+    <interface>
+        <field id="title" type="string" value="derived" />
+    </interface>
+</component>

@@ -413,11 +413,21 @@ describe("end to end syntax", () => {
 
         expect(allArgs(outputStreams.stdout.write).map((arg) => arg.trimEnd())).toEqual([
             " 4",
-            " 5",
-            " 5",
+            " 0",
+            " 0",
             "hello",
             "invalid",
             "invalid",
+            " 0 6truetrue", // one dimension: empty, with the capacity reserved
+            "Invalid",
+            "[]",
+            " 0",
+            "x 1 6",
+            " 3 3 0 4", // two dimensions: only the outer one is filled
+            "Invalid",
+            "[[],[null,null,7],[]]",
+            " 0 3", // fractional max index
+            "[[[],[],[]],[[],[],[]]]", // three dimensions
         ]);
     });
 
@@ -579,6 +589,20 @@ describe("end to end syntax", () => {
             "Error # = 24",
             `Error message = Type Mismatch. Operator "*" can't be applied to "Integer" and "String".`,
             "[return in try] = success",
+        ]);
+    });
+
+    test("throw-sequence.brs", async () => {
+        await execute([resourceFile("throw-sequence.brs")], outputStreams);
+        expect(allArgs(outputStreams.stdout.write).join("").trimEnd().split("\r\n")).toEqual([
+            "40 abc",
+            "5 UNKNOWN ERROR",
+            "40 abc",
+            "40 abc",
+            "38 Thrown value neither string nor roAssociativeArray.",
+            `38 Thrown "backtrace" is not an object.`,
+            "38 Invalid argument to Throw",
+            "40 abc",
         ]);
     });
 

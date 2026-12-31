@@ -1,7 +1,33 @@
-import { AAMember, Interpreter, BrsBoolean, BrsType, Float, IfDraw2D, MeasuredText, Rect } from "brs-engine";
+import { AAMember, Interpreter, BrsBoolean, BrsType, Float, IfDraw2D, MeasuredText, Rect, RoFont } from "brs-engine";
+import { Font } from "./Font";
 import { Group } from "./Group";
 import { FieldKind, FieldModel } from "../SGTypes";
+import { alignOffset, drawTranslationOf } from "../SGUtil";
 import { SGNodeType } from ".";
+
+/** Everything the layout of a label's text depends on. */
+interface TextSpec {
+    text: string;
+    font: RoFont;
+    width: number;
+    height: number;
+    wrap: boolean;
+    numLines: number;
+    maxLines: number;
+    lineSpacing: number;
+    displayPartialLines: boolean;
+    ellipsis: string;
+}
+
+/** The lines to draw and the size of the label. `textHeight` is the height of the lines alone. */
+interface TextLayout {
+    spec: TextSpec;
+    lines: MeasuredText[];
+    textHeight: number;
+    width: number;
+    height: number;
+    ellipsized: boolean;
+}
 
 export class Label extends Group {
     readonly defaultFields: FieldModel[] = [
@@ -24,6 +50,7 @@ export class Label extends Group {
         { name: "isTextEllipsized", type: "boolean", value: "false" },
     ];
     protected measured?: MeasuredText;
+    private textLayout?: TextLayout;
 
     constructor(initializedFields: AAMember[] = [], readonly name: string = SGNodeType.Label) {
         super([], name);
@@ -93,61 +120,122 @@ export class Label extends Group {
         this.nodeRenderingDone(origin, angle, opacity, draw2D);
     }
 
-    protected renderLabel(rect: Rect, rotation: number, opacity: number, draw2D?: IfDraw2D, scale?: number[]) {
-        const font = this.getValue("font");
-        const color = this.getValueJS("color") as number;
-        const textField = this.getValueJS("text") as string;
-        const horizAlign = this.getValueJS("horizAlign") || "left";
-        const vertAlign = this.getValueJS("vertAlign") || "top";
-        const ellipsis = this.getValueJS("ellipsisText") || "...";
-        const wrap = this.getValueJS("wrap") as boolean;
-        const numLines = this.getValueJS("numLines") as number;
-        const maxLines = this.getValueJS("maxLines") as number;
-        const displayPartialLines = this.getValueJS("displayPartialLines") as boolean;
-        const lineSpacing = this.getValueJS("lineSpacing") as number;
-
-        let measured;
-        if (wrap) {
-            if (rect.width > 0) {
-                measured = this.drawTextWrap(
-                    textField,
-                    font,
-                    color,
-                    opacity,
-                    rect,
-                    horizAlign,
-                    vertAlign,
-                    rotation,
-                    ellipsis,
-                    numLines,
-                    maxLines,
-                    lineSpacing,
-                    displayPartialLines,
-                    draw2D,
-                    scale
-                );
-            } else {
-                measured = { text: "", width: 0, height: 0, ellipsized: false };
-            }
-        } else {
-            // Without wrap only the text before the first newline is drawn.
-            measured = this.drawText(
-                textField.split("\n", 1)[0],
-                font,
-                color,
-                opacity,
-                rect,
-                horizAlign,
-                vertAlign,
-                rotation,
-                draw2D,
-                ellipsis,
-                0,
-                scale
-            );
+    protected renderLabel(
+        rect: Rect,
+        rotation: number,
+        opacity: number,
+        draw2D?: IfDraw2D,
+        scale?: number[]
+    ): MeasuredText {
+        const text = this.getValueJS("text") as string;
+        const font = Font.drawFontOf(this.getValue("font"));
+        if (!(font instanceof RoFont)) {
+            this.setEllipsized(false);
+            return { text, width: 0, height: 0, ellipsized: false };
         }
-        this.setEllipsized(measured.ellipsized);
-        return measured;
+        const layout = this.layoutText({
+            text,
+            font,
+            width: rect.width,
+            height: rect.height,
+            wrap: this.getValueJS("wrap") as boolean,
+            numLines: this.getValueJS("numLines") as number,
+            maxLines: this.getValueJS("maxLines") as number,
+            lineSpacing: this.getValueJS("lineSpacing") as number,
+            displayPartialLines: this.getValueJS("displayPartialLines") as boolean,
+            ellipsis: (this.getValueJS("ellipsisText") as string) || "...",
+        });
+        if (draw2D) {
+            scale ??= this.getValueJS("scale") as number[];
+            this.withTextBox(draw2D, rect, rotation, scale, layout.spec.displayPartialLines, () => {
+                this.drawLines(draw2D, layout, rect, rotation, opacity);
+            });
+        }
+        this.setEllipsized(layout.ellipsized);
+        const { wrap } = layout.spec;
+        return {
+            text: wrap ? text : layout.lines[0].text,
+            width: layout.width,
+            height: layout.height,
+            ellipsized: layout.ellipsized,
+        };
+    }
+
+    /** Draws the lines of the layout, aligned in its box and rotated around the corner of `rect` as one block. */
+    private drawLines(draw2D: IfDraw2D, layout: TextLayout, rect: Rect, rotation: number, opacity: number) {
+        const { font, lineSpacing } = layout.spec;
+        const color = this.getValueJS("color") as number;
+        const horizAlign = this.getValueJS("horizAlign") as string;
+        const vertAlign = this.getValueJS("vertAlign") as string;
+        const origin = [rect.x, rect.y];
+        // Text taller than the box is aligned too, and starts above it.
+        let top = alignOffset(vertAlign, layout.height - layout.textHeight);
+        for (const line of layout.lines) {
+            const left = Math.max(0, alignOffset(horizAlign, rect.width - line.width));
+            const [x, y] = drawTranslationOf([left, top], origin, rotation);
+            draw2D.doDrawRotatedText(line.text, x, y, color, opacity, font, rotation);
+            top += font.measureTextHeight() + lineSpacing;
+        }
+    }
+
+    /** Lays out the text, or returns the last layout when nothing it depends on changed. */
+    private layoutText(spec: TextSpec): TextLayout {
+        const last = this.textLayout;
+        if (last && (Object.keys(spec) as (keyof TextSpec)[]).every((key) => spec[key] === last.spec[key])) {
+            return last;
+        }
+        const { text, font, width, height, wrap, numLines, lineSpacing } = spec;
+        const { lines, ellipsized } = wrap ? this.wrapLines(spec) : this.singleLine(spec);
+        const stackHeight = (count: number) => count * (font.measureTextHeight() + lineSpacing) - lineSpacing;
+        let boxWidth = width;
+        if (width <= 0) {
+            // Without a width a label is as wide as its whole text, with the parts that are not drawn.
+            boxWidth = text.split("\n").reduce((total, part) => total + font.measureTextWidth(part).width, 0);
+        } else if (!wrap) {
+            boxWidth = lines[0].width;
+        }
+        this.textLayout = {
+            spec,
+            lines,
+            textHeight: stackHeight(lines.length),
+            width: boxWidth,
+            // numLines reserves the height of its missing lines, and a label is at least one line tall.
+            height: height > 0 ? height : stackHeight(Math.max(1, numLines, lines.length)),
+            ellipsized,
+        };
+        return this.textLayout;
+    }
+
+    /** Without wrap only the text before the first newline is drawn. */
+    private singleLine({ text, font, width, ellipsis }: TextSpec) {
+        const drawn = text.split("\n", 1)[0].trimEnd();
+        const line = width > 0 ? font.measureText(drawn, width, ellipsis) : font.measureText(drawn);
+        return { lines: [line], ellipsized: line.ellipsized };
+    }
+
+    /** Wraps the text and cuts the lines that `height`, or else `numLines` or `maxLines`, leaves out. */
+    private wrapLines(spec: TextSpec) {
+        const { font, width, height, numLines, maxLines, lineSpacing, displayPartialLines, ellipsis } = spec;
+        const allLines = this.breakTextIntoLines(spec.text, font, width);
+        const advance = font.measureTextHeight() + lineSpacing;
+        let limit = Number.POSITIVE_INFINITY;
+        if (height > 0) {
+            limit = displayPartialLines ? Math.ceil(height / advance) : Math.floor((height + lineSpacing) / advance);
+        } else if (numLines > 0 || maxLines > 0) {
+            limit = numLines > 0 ? numLines : maxLines;
+        }
+        if (advance <= 0 || allLines.length <= limit) {
+            return { lines: allLines, ellipsized: false };
+        }
+        const lines = allLines.slice(0, limit);
+        // Partial lines are clipped instead, and a single line that doesn't fit is not an ellipsized text.
+        const ellipsized = !displayPartialLines && allLines.length > 1;
+        const last = lines.at(-1);
+        if (ellipsized && last) {
+            const cut = font.fitPrefix(last.text, width, ellipsis).trimEnd() + ellipsis;
+            lines[lines.length - 1] = font.measureText(cut);
+        }
+        return { lines, ellipsized };
     }
 
     protected setEllipsized(ellipsized: boolean) {

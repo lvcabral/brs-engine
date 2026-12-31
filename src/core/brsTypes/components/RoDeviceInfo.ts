@@ -1,6 +1,6 @@
 import { BrsValue, ValueKind, BrsString, BrsBoolean, BrsInvalid } from "../BrsType";
 import { BrsComponent } from "./BrsComponent";
-import { BrsType, RoMessagePort, Int32, FlexObject, toAssociativeArray, BrsEvent, Int64 } from "..";
+import { BrsType, RoMessagePort, Int32, FlexObject, toAssociativeArray, BrsEvent, Int64, isBrsString } from "..";
 import { Callable, StdlibArgument } from "../Callable";
 import { Interpreter } from "../../interpreter";
 import { RoDeviceInfoEvent } from "../events/RoDeviceInfoEvent";
@@ -723,7 +723,7 @@ export class RoDeviceInfo extends BrsComponent implements BrsValue {
                 const decode: FlexObject = {};
                 const codecs = BrsDevice.deviceInfo.audioCodecs as string[];
                 const codec = options.get(new BrsString("codec"));
-                if (codec instanceof BrsString && codecs?.includes(codec.value.toLowerCase())) {
+                if (isBrsString(codec) && codecs?.includes(codec.getValue().toLowerCase())) {
                     decode.result = true;
                 } else {
                     decode.result = false;
@@ -826,15 +826,11 @@ export class RoDeviceInfo extends BrsComponent implements BrsValue {
                 const decode: FlexObject = {};
                 let canDecode = true;
                 let updated = "";
-                if (codec instanceof BrsString && !codecs.includes(codec.value.toLowerCase())) {
+                if (isBrsString(codec) && !codecs.includes(codec.getValue().toLowerCase())) {
                     canDecode = false;
                     updated = "codec";
                 }
-                if (
-                    canDecode &&
-                    container instanceof BrsString &&
-                    !containers.includes(container.value.toLowerCase())
-                ) {
+                if (canDecode && isBrsString(container) && !containers.includes(container.getValue().toLowerCase())) {
                     canDecode = false;
                     updated = "container";
                 }

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="WriterTask" extends="Task">
+    <interface>
+        <field id="target" type="node" />
+        <field id="result" type="string" />
+    </interface>
+    <script type="text/brightscript">
+        <![CDATA[
+        sub init()
+            m.top.functionName = "work"
+        end sub
+
+        sub work()
+            t = m.top.target
+            res = ""
+            for each v in ["ScaleToFit", " scaleToZoom", "Bogus", "LimitSize"]
+                t.loadDisplayMode = v
+                res = res + "[" + v + "]->[" + t.loadDisplayMode + "];"
+            end for
+            t.loadDisplayMode = "ScaleToFill"
+            m.top.result = res
+        end sub
+        ]]>
+    </script>
+</component>

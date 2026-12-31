@@ -9,6 +9,8 @@ import {
     FlexObject,
     getTextureManager,
     isBoxable,
+    isAnyNumber,
+    isBrsBoolean,
     isBrsString,
     isInvalid,
     isUnboxable,
@@ -28,6 +30,8 @@ import {
     RuntimeError,
     BrsError,
     SyncType,
+    Stmt,
+    callFuncResult,
 } from "brs-engine";
 import {
     FieldAlias,
@@ -43,7 +47,13 @@ import {
     MethodCallPayload,
 } from "../SGTypes";
 import { RoSGNode, SubRectSpace } from "../components/RoSGNode";
-import { createFlatNode, createNode, getBrsValueFromFieldType, subtypeHierarchy } from "../factory/NodeFactory";
+import {
+    createFlatNode,
+    createNode,
+    getBrsValueFromFieldType,
+    readFieldLiteral,
+    subtypeHierarchy,
+} from "../factory/NodeFactory";
 import { Field } from "../nodes/Field";
 import { toAssociativeArray, jsValueOf, fromSGNode } from "../factory/Serializer";
 import { sgRoot } from "../SGRoot";
@@ -118,6 +128,8 @@ export class Node extends RoSGNode implements BrsValue {
     private static readonly detachedFocus = new WeakMap<Node, DetachedFocus>();
     /** Number of focus claims made; while 0, attaching a subtree has none to look for. */
     private static focusClaimCount = 0;
+    /** The write `setFields` or `update` is making, whose type mismatch a device doesn't log. */
+    private static quietWrite: { node: Node; field: string } | undefined;
     /** Field registry keyed by lowercase name. */
     protected readonly fields: Map<string, Field>;
     /** Alias definitions pointing to fields on child nodes. */
@@ -351,6 +363,26 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
+     * Whether `addFields` and `append` find the field on the node, and so leave it alone. A `hidden` default (a
+     * ContentNode's metadata) doesn't count until the app names it: reads, writes, observes or asks for it.
+     * DEVICE-MEASURED, `field-append-probe`.
+     * @param fieldName Name of the field to test.
+     */
+    private hasExposedField(fieldName: string): boolean {
+        return this.fields.get(fieldName.toLowerCase())?.isHidden() === false;
+    }
+
+    /**
+     * Whether the node has the field, for an app that names it: a `hidden` default becomes one the node has.
+     * @param fieldName Name of the field.
+     */
+    protected exposeField(fieldName: string): boolean {
+        const field = this.resolveField(fieldName.toLowerCase());
+        field?.setHidden(false);
+        return field !== undefined;
+    }
+
+    /**
      * Validates whether the specified field can accept the supplied value.
      * @param fieldName Field to validate against.
      * @param value BrightScript value candidate.
@@ -358,10 +390,28 @@ export class Node extends RoSGNode implements BrsValue {
      */
     protected canAcceptValue(fieldName: string, value: BrsType): boolean {
         const field = this.resolveField(fieldName.toLowerCase());
-        if (!field?.canAcceptValue(value)) {
+        if (!field) {
             return false;
         }
-        return true;
+        // A font field takes any string, so the Font isn't built just to check it.
+        return field.canAcceptValue(field.getType() === FieldKind.Font ? value : Node.fromLiteral(field, value));
+    }
+
+    /**
+     * Reads a string written to a field whose type has a literal form (`"[1, 2]"` for a `vector2d`, `"{}"` for an
+     * `assocarray`, `"font:..."` for a `font`). Any other value, or a string that is not such a literal, comes back
+     * as it is, so a string is rejected as a type mismatch. The types that read a number from a string do that in
+     * `Field`.
+     * @param field Field being written.
+     * @param value Value the app wrote.
+     * @returns The value to write.
+     */
+    private static fromLiteral(field: Field, value: BrsType): BrsType {
+        const type = field.getType();
+        if (!isBrsString(value) || Field.readsStrings(type) || FieldKind.holdsString(type)) {
+            return value;
+        }
+        return readFieldLiteral(type, value.getValue()) ?? value;
     }
 
     /**
@@ -374,13 +424,16 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
-     * Writes a field on behalf of the app. `invalid` is replaced here with the value it stands for, so each
-     * node's `setValue` reacts to what the field ends up holding, or rejected if the field doesn't take it.
+     * Writes a field on behalf of the app. `invalid` is replaced here with the value it stands for, or rejected
+     * if the field doesn't take it, and a value of another type written to a number or boolean field with the
+     * converted one, so each node's `setValue` reacts to what the field ends up holding.
      * @param fieldName Field to write.
      * @param value Value the app assigned.
      * @param alwaysNotify When defined, a missing field is created (see `setValue`).
+     * @param quiet Whether a type mismatch other than `invalid` goes unlogged, as `setFields` and `update` do on a
+     *        device (field-coercion-probe).
      */
-    assignValue(fieldName: string, value: BrsType, alwaysNotify?: boolean) {
+    assignValue(fieldName: string, value: BrsType, alwaysNotify?: boolean, quiet = false) {
         if (isInvalid(value)) {
             const field = this.resolveField(fieldName.toLowerCase());
             const stored = field ? field.valueForInvalid() : value;
@@ -390,12 +443,24 @@ export class Node extends RoSGNode implements BrsValue {
                 return;
             }
             value = stored;
+        } else if (isBrsString(value) || isBrsBoolean(value) || isAnyNumber(value)) {
+            value = this.resolveField(fieldName.toLowerCase())?.scalarValueFor(value) ?? value;
         }
-        this.setValue(fieldName, value, alwaysNotify);
+        if (!quiet) {
+            this.setValue(fieldName, value, alwaysNotify);
+            return;
+        }
+        const outer = Node.quietWrite;
+        Node.quietWrite = { node: this, field: fieldName.toLowerCase() };
+        try {
+            this.setValue(fieldName, value, alwaysNotify);
+        } finally {
+            Node.quietWrite = outer;
+        }
     }
 
     private typeMismatchMessage(fieldName: string): string {
-        return `BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "${this.nodeSubtype}.${fieldName}": Type mismatch!`;
+        return `BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "${fieldName}": Type mismatch:`;
     }
 
     /**
@@ -461,6 +526,7 @@ export class Node extends RoSGNode implements BrsValue {
         }
         const field = this.resolveField(key);
         if (field) {
+            field.setHidden(false);
             const value = field.getValue();
             if (value instanceof RoAssociativeArray || value instanceof RoArray) {
                 // Reading an `assocarray`/`array` field hands back a copy of the *container* (Roku
@@ -521,8 +587,8 @@ export class Node extends RoSGNode implements BrsValue {
         const mapKey = index.toLowerCase();
         const fieldType = kind ?? FieldKind.fromBrsType(value);
         let field = this.resolveField(mapKey);
-        if (field && !FieldKind.holdsString(field.getType()) && isBrsString(value)) {
-            value = getBrsValueFromFieldType(field.getType(), value.getValue(), field.getValue());
+        if (field) {
+            value = Node.fromLiteral(field, value);
         }
         let errorMsg = "";
         try {
@@ -539,7 +605,7 @@ export class Node extends RoSGNode implements BrsValue {
                 // A `focusedChild` write made while a focus transaction is staging is applied now
                 // but notified later, once the whole chain is committed — see stageFocusedChild.
                 const sink = mapKey === "focusedchild" ? Node.focusStagingSink : undefined;
-                const staged = sink ? field.getValue(false) : undefined;
+                const staged = sink ? field.getValue() : undefined;
                 this.notified = field.setValue(value, sink === undefined);
                 if (sink) {
                     sink.push(field);
@@ -563,7 +629,7 @@ export class Node extends RoSGNode implements BrsValue {
                 if (changed || this.shouldRendezvous()) {
                     this.makeDirty();
                 }
-            } else {
+            } else if (Node.quietWrite?.node !== this || Node.quietWrite.field !== mapKey) {
                 errorMsg = this.typeMismatchMessage(index);
             }
         } catch (err: any) {
@@ -755,16 +821,39 @@ export class Node extends RoSGNode implements BrsValue {
      *        (used to mirror a field already added authoritatively on the owning thread).
      */
     addNodeField(fieldName: string, type: string, alwaysNotify: boolean, sync?: boolean, silent = false) {
-        let defaultValue = getBrsValueFromFieldType(type);
-        let fieldKind = FieldKind.fromString(type);
-
-        if (defaultValue !== Uninitialized.Instance && !this.hasNodeField(fieldName.toLowerCase())) {
+        if (this.exposeField(fieldName)) {
+            return;
+        }
+        const defaultValue = getBrsValueFromFieldType(type);
+        const fieldKind = FieldKind.fromString(type);
+        if (defaultValue !== Uninitialized.Instance) {
             if (silent) {
-                this.setValueSilent(fieldName, defaultValue, undefined, fieldKind);
+                this.mirrorField(fieldName, defaultValue, fieldKind);
             } else {
                 this.setValue(fieldName, defaultValue, alwaysNotify, fieldKind, sync);
             }
             this.makeDirty();
+        }
+    }
+
+    /**
+     * Adds a field an XML interface declares. It replaces a `hidden` default of that name with a field of the
+     * declared type that isn't built-in, so a derived component declaring it again is a duplicate
+     * (`field-append-probe`).
+     * @param fieldName Name of the field.
+     * @param type Declared type.
+     * @param alwaysNotify Whether observers should always fire for the field.
+     */
+    declareField(fieldName: string, type: string, alwaysNotify: boolean) {
+        if (this.hasExposedField(fieldName) || !this.hasNodeField(fieldName)) {
+            this.addNodeField(fieldName, type, alwaysNotify, false);
+            return;
+        }
+        const kind = FieldKind.fromString(type);
+        if (kind) {
+            const field = new Field(fieldName, getBrsValueFromFieldType(type), kind, alwaysNotify);
+            field.setContainer(this);
+            this.fields.set(fieldName.toLowerCase(), field);
         }
     }
 
@@ -777,43 +866,69 @@ export class Node extends RoSGNode implements BrsValue {
     addNodeFieldAlias(aliasName: string, targets: FieldAliasTarget[], sharedField: Field) {
         // Use the first target's field as the primary field for type checking and reading
         if (targets.length > 0) {
+            // Naming a ContentNode's metadata makes it a field both nodes have (field-append-probe).
+            sharedField.setHidden(false);
             this.fields.set(aliasName.toLowerCase(), sharedField);
             this.aliases.set(aliasName.toLowerCase(), { aliasName, targets });
         }
     }
 
     /**
-     * Appends field definitions from another node or associative array.
-     * @param fieldsToAppend Field source.
+     * Adds the fields of an associative array the node doesn't have (see `hasExposedField`), as `addFields` and
+     * `append` do. The ones it has keep their value. DEVICE-MEASURED, `field-append-probe`.
+     * @param fields Data source.
      */
-    protected appendNodeFields(fieldsToAppend: BrsType) {
-        if (fieldsToAppend instanceof RoAssociativeArray) {
-            for (const [key, value] of fieldsToAppend.elements) {
-                this.setValueSilent(key, value);
-            }
-        } else if (fieldsToAppend instanceof Node) {
-            for (const [key, value] of fieldsToAppend.getNodeFields()) {
-                this.fields.set(key, value);
-                this.makeDirty();
+    protected addMissingFields(fields: RoAssociativeArray) {
+        for (const [key, value] of fields.elements) {
+            if (!this.hasExposedField(key)) {
+                this.assignValue(key, value, false);
             }
         }
     }
 
     /**
-     * Sets one or more fields from an associative array.
-     * @param fieldsToSet Data source.
-     * @param addFields If true, missing fields are created.
-     * @param silent When true the fields are set without notifying observers or rendezvousing
-     *        (used to mirror fields already added authoritatively on the owning thread).
+     * Mirrors on this thread's copy the fields the owning thread added, without notifying or rendezvousing. The
+     * copy may lack a field the owner has, whose value it kept, so the next read still asks the owner.
+     * @param fields Fields sent to the owner.
      */
-    protected setNodeFields(fieldsToSet: RoAssociativeArray, addFields: boolean, silent = false) {
+    protected mirrorMissingFields(fields: RoAssociativeArray) {
+        for (const [key, value] of fields.elements) {
+            if (this.hasExposedField(key) || (this.hasNodeField(key) && !this.canAcceptValue(key, value))) {
+                continue;
+            }
+            this.mirrorField(key, value);
+        }
+    }
+
+    /** Adds a field to this thread's copy after the owner did, leaving the next read to ask the owner. */
+    private mirrorField(fieldName: string, value: BrsType, kind?: FieldKind) {
+        this.setValueSilent(fieldName, value, undefined, kind);
+        this.freshFields.delete(fieldName.toLowerCase());
+    }
+
+    /**
+     * Stores on this thread's copy the value the owner answered a read with. A field this thread added too may
+     * have another type there, which wins (DEVICE-MEASURED, `field-append-probe`).
+     * @param fieldName Field read.
+     * @param value The owner's value.
+     * @param kind The owner's type, when the field isn't built-in.
+     */
+    mirrorOwnerValue(fieldName: string, value: BrsType, kind?: FieldKind) {
+        const field = this.fields.get(fieldName.toLowerCase());
+        if (kind && field && field.getType() !== kind) {
+            field.setType(kind);
+        }
+        this.setValueSilent(fieldName, value, undefined, kind);
+    }
+
+    /**
+     * Writes the fields of an associative array the node has.
+     * @param fieldsToSet Data source.
+     */
+    protected setNodeFields(fieldsToSet: RoAssociativeArray) {
         for (const [key, value] of fieldsToSet.elements) {
-            if (addFields || (!addFields && this.hasNodeField(key.toLowerCase()))) {
-                if (silent) {
-                    this.setValueSilent(key, value);
-                } else {
-                    this.assignValue(key, value, false);
-                }
+            if (this.hasNodeField(key)) {
+                this.assignValue(key, value, false, true);
             }
         }
     }
@@ -2261,7 +2376,7 @@ export class Node extends RoSGNode implements BrsValue {
             }
             // Set all other fields, respecting the createFields parameter
             else if (node.hasNodeField(fieldName) || (createFields && !isInvalid(value))) {
-                node.assignValue(key, value, false);
+                node.assignValue(key, value, false, true);
             }
         }
     }
@@ -2322,13 +2437,14 @@ export class Node extends RoSGNode implements BrsValue {
     }
 
     /**
-     * Detaches a child from its current parent before attaching it elsewhere.
-     * Roku nodes have exactly one parent: appendChild/insertChild/replaceChild reparent implicitly.
+     * Detaches a child from its current parent before attaching it to this node. Moving it within this node
+     * works the same: it is removed first, losing the focus, and the target index counts the children left
+     * (DEVICE-MEASURED, move-child-probe).
      * @param child Child about to be attached to this node.
      */
     protected detachFromCurrentParent(child: Node) {
         const oldParent = child.getNodeParent();
-        if (oldParent instanceof RoSGNode && oldParent !== this) {
+        if (oldParent instanceof RoSGNode) {
             oldParent.removeChildByReference(child);
         }
     }
@@ -2362,32 +2478,12 @@ export class Node extends RoSGNode implements BrsValue {
      * @returns True when the child was appended.
      */
     appendChildToParent(child: BrsType): boolean {
-        if (child instanceof Node && !child.isSelfOrAncestorOf(this)) {
-            const existingIndex = this.children.indexOf(child);
-            if (existingIndex >= 0) {
-                if (existingIndex === this.children.length - 1) {
-                    return true;
-                }
-                this.children.splice(existingIndex, 1);
-                this.recordChildChange("remove", existingIndex, existingIndex);
-                this.children.push(child);
-                this.makeDirty();
-                this.recordChildChange("add", this.children.length - 1);
-                return true;
-            }
-            this.detachFromCurrentParent(child);
-            const insertionIndex = this.children.length;
-            this.children.push(child);
-            child.setNodeParent(this);
-            this.makeDirty();
-            this.recordChildChange("add", insertionIndex);
-            return true;
-        }
-        return false;
+        return this.insertChildAtIndex(child, -1);
     }
 
     /**
-     * Replaces the child at the provided index with a new node.
+     * Replaces the child at the provided index with a new node. A node that is already a child is taken out
+     * first, so the index counts the remaining children; one past the last of them appends it.
      * @param newChild Node to insert.
      * @param index index indicating the desired position.
      * @returns True when replacement succeeded.
@@ -2396,66 +2492,46 @@ export class Node extends RoSGNode implements BrsValue {
         if (index < 0 || index >= this.children.length || newChild.isSelfOrAncestorOf(this)) {
             return false;
         }
-        const existingIndex = this.children.indexOf(newChild);
-        if (existingIndex >= 0) {
-            this.children.splice(existingIndex, 1);
-            if (existingIndex < index) {
-                index -= 1;
-            }
-        }
-        if (this.children.length === 0) {
-            index = 0;
-        } else if (index >= this.children.length) {
-            index = this.children.length - 1;
-        }
-        const oldChild = this.children[index];
-        if (oldChild instanceof Node) {
-            this.detachChild(oldChild);
-        }
         this.detachFromCurrentParent(newChild);
-        newChild.setNodeParent(this);
-        this.children.splice(index, 1, newChild);
-        this.makeDirty();
-        this.recordChildChange("set", index);
+        this.setChildAt(newChild, index);
         return true;
     }
 
     /**
-     * Inserts a child node at the specified index, shifting subsequent entries.
+     * Puts a node in the place of the child at an index, without taking it out of where it was.
+     * @param newChild Node to place.
+     * @param index Index of the child it replaces, or one past the last to append it.
+     */
+    protected setChildAt(newChild: Node, index: number) {
+        const oldChild = this.children[index];
+        if (oldChild instanceof Node) {
+            this.detachChild(oldChild);
+        }
+        newChild.setNodeParent(this);
+        this.children.splice(index, 1, newChild);
+        this.makeDirty();
+        this.recordChildChange("set", index);
+    }
+
+    /**
+     * Inserts a child node at the specified index, shifting subsequent entries. A node that is already a
+     * child is moved, and ends up at that index.
      * @param child Node to insert.
-     * @param index Target index.
+     * @param index Target index; negative or past the last child, it goes at the end.
      * @returns True when insertion occurred.
      */
     insertChildAtIndex(child: BrsType, index: number): boolean {
         if (!(child instanceof Node) || child.isSelfOrAncestorOf(this)) {
             return false;
         }
-        const childrenSize = this.children.length;
-        if (index < 0) {
-            index = childrenSize;
-        } else if (index > childrenSize) {
-            index = childrenSize;
-        }
-        const existingIndex = this.children.indexOf(child);
-        if (existingIndex >= 0) {
-            if (existingIndex === index) {
-                return true;
-            }
-            this.children.splice(existingIndex, 1);
-            this.recordChildChange("remove", existingIndex, existingIndex);
-            if (existingIndex < index) {
-                index -= 1;
-            }
-            this.children.splice(index, 0, child);
-            this.makeDirty();
-            this.recordChildChange("insert", index, index);
-            return true;
-        }
         this.detachFromCurrentParent(child);
+        const childrenSize = this.children.length;
+        const atEnd = index < 0 || index >= childrenSize;
+        const position = atEnd ? childrenSize : index;
+        this.children.splice(position, 0, child);
         child.setNodeParent(this);
-        this.children.splice(index, 0, child);
         this.makeDirty();
-        this.recordChildChange("insert", index);
+        this.recordChildChange(atEnd ? "add" : "insert", position);
         return true;
     }
 
@@ -2576,10 +2652,14 @@ export class Node extends RoSGNode implements BrsValue {
                             }
                             return arg;
                         });
-                        const returnValue = functionToCall.call(subInterpreter, ...boxedArgs);
+                        const rawResult = functionToCall.callRaw(subInterpreter, boxedArgs);
+                        const returnValue =
+                            rawResult instanceof Stmt.ReturnValue
+                                ? subInterpreter.resolveReturn(rawResult, satisfiedSignature.signature.returns)
+                                : rawResult;
                         interpreter.popFromStack();
                         interpreter.location = originalLocation;
-                        return returnValue;
+                        return callFuncResult(returnValue);
                     } else {
                         return interpreter.addError(
                             generateArgumentMismatchError(
@@ -2713,7 +2793,7 @@ export class Node extends RoSGNode implements BrsValue {
     /** Builds the system field a built-in default declares. */
     private fieldFromModel(model: FieldModel, kind: FieldKind): Field {
         const value = getBrsValueFromFieldType(model.type, model.value);
-        return new Field(model.name, value, kind, !!model.alwaysNotify, true, !!model.hidden);
+        return new Field(model.name, value, kind, !!model.alwaysNotify, true, !!model.hidden, false, model.normalize);
     }
 
     /**
@@ -2728,7 +2808,13 @@ export class Node extends RoSGNode implements BrsValue {
             const fieldType = FieldKind.fromBrsType(field.value);
             if (fieldType) {
                 const fieldName = field.name.value;
-                this.fields.set(fieldName.toLowerCase(), new Field(fieldName, field.value, fieldType, false));
+                // A built-in field keeps its Field, with its flags and normalizer.
+                const existing = this.resolveField(fieldName.toLowerCase());
+                if (existing?.canAcceptValue(field.value)) {
+                    existing.setValue(field.value, false);
+                } else {
+                    this.fields.set(fieldName.toLowerCase(), new Field(fieldName, field.value, fieldType, false));
+                }
             }
         }
     }
@@ -2746,8 +2832,11 @@ export class Node extends RoSGNode implements BrsValue {
      * Called when the children of a ContentNode held by one of this node's fields are added, removed or
      * replaced in place. Lists and grids override it to republish their focus.
      * @param _field The field holding the ContentNode.
+     * @param _operation What happened to the children.
+     * @param _index1 First child index affected.
+     * @param _index2 Last child index affected, when more than one was.
      */
-    contentChildrenChanged(_field: Field) {
+    contentChildrenChanged(_field: Field, _operation: ChangeOperation, _index1: number, _index2?: number) {
         // Only nodes that present content react.
     }
 
@@ -2936,7 +3025,7 @@ export class Node extends RoSGNode implements BrsValue {
         if (!this.changed) {
             return undefined;
         }
-        const value = field.getValue(false);
+        const value = field.getValue();
         if (this.shouldRendezvous()) {
             const task = sgRoot.getCurrentThreadTask();
             task?.syncRemoteField(fieldName, value, this.syncType, this.address);
@@ -2962,7 +3051,7 @@ export class Node extends RoSGNode implements BrsValue {
         if (!field) {
             return;
         }
-        const value = field.getValue(false);
+        const value = field.getValue();
         for (const task of sgRoot.threadTasks) {
             // Deliver only to the threads that actually registered a port observer. `isPortObserved`
             // cannot distinguish them (see `Field.remotePortObservers`) — using it here broadcast

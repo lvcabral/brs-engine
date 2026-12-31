@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="DeclaredContent" extends="ContentNode">
+    <interface>
+        <field id="extra" type="string" />
+    </interface>
+</component>

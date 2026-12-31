@@ -223,7 +223,7 @@ export class ChannelStore extends Node {
         // needs from this node's own fields. That matters because `setValueSilent` writes a field
         // WITHOUT going through setValue() above — a cross-thread copy (Serializer's
         // `toSGNode`/`updateSGNode`), a Task read-reply, an XML `<interface>` default and
-        // `appendNodeFields` all take that path, so anything pushed from setValue() may be stale.
+        // `mirrorMissingFields` all take that path, so anything pushed from setValue() may be stale.
         this.channelStore.setFakeServer(this.getValueJS("fakeServer") === true);
 
         switch (command) {

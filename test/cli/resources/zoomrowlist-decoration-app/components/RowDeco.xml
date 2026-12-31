@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component name="RowDeco" extends="Group">
+    <interface>
+        <field id="width" type="float" />
+        <field id="height" type="float" />
+        <field id="rowFocused" type="integer" />
+        <field id="rowCounterText" type="string" />
+        <field id="rowContent" type="node" onChange="onRowContent" />
+        <field id="rowFocusPercent" type="float" />
+    </interface>
+    <children>
+        <Label id="title" />
+    </children>
+    <script type="text/brightscript"><![CDATA[
+sub onRowContent()
+    m.top.findNode("title").text = m.top.rowContent.title
+    print "decoration "; m.top.rowContent.title; ": width="; m.top.width; " height="; m.top.height; " focused="; m.top.rowFocused; " counter="; m.top.rowCounterText
+end sub
+]]></script>
+</component>

@@ -1,4 +1,4 @@
-import { AAMember, BrsBoolean, BrsString, Float, IfDraw2D, Int32, Interpreter } from "brs-engine";
+import { AAMember, BrsBoolean, BrsString, Float, IfDraw2D, Int32, Interpreter, tryCoerce, ValueKind } from "brs-engine";
 import { FieldModel } from "../SGTypes";
 import { SGNodeType } from ".";
 import { Group } from "./Group";
@@ -142,7 +142,9 @@ export class DynamicKeyboardBase extends Group {
                 undefined,
                 new BrsString(out)
             );
-            if (handled instanceof BrsBoolean && handled.toBoolean()) {
+            // Boxed booleans and numbers count too, whatever return type the function declares.
+            const result = tryCoerce(handled, ValueKind.Boolean);
+            if (result instanceof BrsBoolean && result.toBoolean()) {
                 return;
             }
         }

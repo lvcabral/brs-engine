@@ -41,7 +41,7 @@ describe("appendChild moves an existing child to the end", () => {
         expect(guest.getNodeParent()).toBe(parent);
     });
 
-    test("re-appending the last ContentNode child is a no-op", () => {
+    test("re-appending the last ContentNode child keeps the order", () => {
         const parent = buildParent("ContentNode", "ContentNode", 3);
         const last = parent.getNodeChildren()[2];
 
@@ -60,7 +60,7 @@ describe("appendChild moves an existing child to the end", () => {
         expect(first.getNodeParent()).toBe(parent);
     });
 
-    test("re-appending the last Group child is a no-op", () => {
+    test("re-appending the last Group child keeps the order", () => {
         const parent = buildParent("Group", "Group", 2);
         const last = parent.getNodeChildren()[1];
 

@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <component name="MainScene" extends="Scene">
+    <interface>
+        <field id="done" type="boolean" value="false" />
+    </interface>
     <script type="text/brightscript"><![CDATA[
     sub init()
         m.task = createObject("roSGNode", "UdpTask")
@@ -9,6 +12,7 @@
 
     sub onTaskContent(event as object)
         print "CONTENT: "; event.getData()
+        m.top.done = true
     end sub
     ]]></script>
 </component>

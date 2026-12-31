@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MyPosterBogus" extends="Poster">
+    <interface>
+        <field id="loadDisplayMode" type="string" value="Bogus" />
+    </interface>
+</component>

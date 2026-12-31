@@ -1,10 +1,8 @@
 import { BrsValue, ValueKind, BrsString, BrsInvalid, BrsBoolean } from "../BrsType";
 import { BrsComponent } from "./BrsComponent";
-import { BrsType, Double, isStringComp } from "..";
+import { BrsType, isAnyNumber, isBrsBoolean, isBrsString, isStringComp } from "..";
 import { Callable } from "../Callable";
 import { Interpreter } from "../../interpreter";
-import { Int32 } from "../Int32";
-import { Float } from "../Float";
 import { RoAssociativeArray } from "./RoAssociativeArray";
 import {
     BrsCanvas,
@@ -471,19 +469,19 @@ function bitmapSource(param: BrsType | ArrayBuffer | Buffer | DecodedImage, name
         }
     } else if (param instanceof RoAssociativeArray) {
         const width = param.get(new BrsString("width"));
-        if (width instanceof Int32 || width instanceof Float || width instanceof Double) {
-            source.width = Math.trunc(width.getValue());
+        if (isAnyNumber(width)) {
+            source.width = Math.trunc(Number(width.getValue()));
         }
         const height = param.get(new BrsString("height"));
-        if (height instanceof Int32 || height instanceof Float || height instanceof Double) {
-            source.height = Math.trunc(height.getValue());
+        if (isAnyNumber(height)) {
+            source.height = Math.trunc(Number(height.getValue()));
         }
         const paramName = param.get(new BrsString("name"));
-        if (paramName instanceof BrsString) {
-            source.name = paramName.value;
+        if (isBrsString(paramName)) {
+            source.name = paramName.getValue();
         }
         const alphaEnable = param.get(new BrsString("alphaEnable"));
-        if (alphaEnable instanceof BrsBoolean) {
+        if (isBrsBoolean(alphaEnable)) {
             source.alphaEnable = alphaEnable.toBoolean();
         }
         return source;

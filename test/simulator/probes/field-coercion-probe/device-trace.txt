@@ -1,0 +1,2920 @@
+PROBE|start
+PROBE|cv|integer|index|"1"|ret=-|1 roInt|n= 1
+PROBE|cv|integer|setField|"1"|ret=true|1 roInt|n= 1
+PROBE|cv|integer|setFields|"1"|ret=true|1 roInt|n= 1
+PROBE|cv|integer|update|"1"|ret=-|1 roInt|n= 1
+PROBE|cv|integer|index|"-2"|ret=-|-2 roInt|n= 1
+PROBE|cv|integer|setField|"-2"|ret=true|-2 roInt|n= 1
+PROBE|cv|integer|setFields|"-2"|ret=true|-2 roInt|n= 1
+PROBE|cv|integer|update|"-2"|ret=-|-2 roInt|n= 1
+PROBE|cv|integer|index|"1.5"|ret=-|1 roInt|n= 1
+PROBE|cv|integer|setField|"1.5"|ret=true|1 roInt|n= 1
+PROBE|cv|integer|setFields|"1.5"|ret=true|1 roInt|n= 1
+PROBE|cv|integer|update|"1.5"|ret=-|1 roInt|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|integer|index|" 1"|ret=-|5 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|integer|setField|" 1"|ret=false|5 roInt|n= 0
+PROBE|cv|integer|setFields|" 1"|ret=true|5 roInt|n= 0
+PROBE|cv|integer|update|" 1"|ret=-|5 roInt|n= 0
+PROBE|cv|integer|index|"1 "|ret=-|1 roInt|n= 1
+PROBE|cv|integer|setField|"1 "|ret=true|1 roInt|n= 1
+PROBE|cv|integer|setFields|"1 "|ret=true|1 roInt|n= 1
+PROBE|cv|integer|update|"1 "|ret=-|1 roInt|n= 1
+PROBE|cv|integer|index|"0x10"|ret=-|16 roInt|n= 1
+PROBE|cv|integer|setField|"0x10"|ret=true|16 roInt|n= 1
+PROBE|cv|integer|setFields|"0x10"|ret=true|16 roInt|n= 1
+PROBE|cv|integer|update|"0x10"|ret=-|16 roInt|n= 1
+PROBE|cv|integer|index|"&h10"|ret=-|16 roInt|n= 1
+PROBE|cv|integer|setField|"&h10"|ret=true|16 roInt|n= 1
+PROBE|cv|integer|setFields|"&h10"|ret=true|16 roInt|n= 1
+PROBE|cv|integer|update|"&h10"|ret=-|16 roInt|n= 1
+PROBE|cv|integer|index|"1e2"|ret=-|100 roInt|n= 1
+PROBE|cv|integer|setField|"1e2"|ret=true|100 roInt|n= 1
+PROBE|cv|integer|setFields|"1e2"|ret=true|100 roInt|n= 1
+PROBE|cv|integer|update|"1e2"|ret=-|100 roInt|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|integer|index|""|ret=-|5 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|integer|setField|""|ret=false|5 roInt|n= 0
+PROBE|cv|integer|setFields|""|ret=true|5 roInt|n= 0
+PROBE|cv|integer|update|""|ret=-|5 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|integer|index|"abc"|ret=-|5 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|integer|setField|"abc"|ret=false|5 roInt|n= 0
+PROBE|cv|integer|setFields|"abc"|ret=true|5 roInt|n= 0
+PROBE|cv|integer|update|"abc"|ret=-|5 roInt|n= 0
+PROBE|cv|integer|index|"12abc"|ret=-|12 roInt|n= 1
+PROBE|cv|integer|setField|"12abc"|ret=true|12 roInt|n= 1
+PROBE|cv|integer|setFields|"12abc"|ret=true|12 roInt|n= 1
+PROBE|cv|integer|update|"12abc"|ret=-|12 roInt|n= 1
+PROBE|cv|integer|index|"true"|ret=-|1 roInt|n= 1
+PROBE|cv|integer|setField|"true"|ret=true|1 roInt|n= 1
+PROBE|cv|integer|setFields|"true"|ret=true|1 roInt|n= 1
+PROBE|cv|integer|update|"true"|ret=-|1 roInt|n= 1
+PROBE|cv|integer|index|"TRUE"|ret=-|1 roInt|n= 1
+PROBE|cv|integer|setField|"TRUE"|ret=true|1 roInt|n= 1
+PROBE|cv|integer|setFields|"TRUE"|ret=true|1 roInt|n= 1
+PROBE|cv|integer|update|"TRUE"|ret=-|1 roInt|n= 1
+PROBE|cv|integer|index|"True"|ret=-|1 roInt|n= 1
+PROBE|cv|integer|setField|"True"|ret=true|1 roInt|n= 1
+PROBE|cv|integer|setFields|"True"|ret=true|1 roInt|n= 1
+PROBE|cv|integer|update|"True"|ret=-|1 roInt|n= 1
+PROBE|cv|integer|index|"false"|ret=-|0 roInt|n= 1
+PROBE|cv|integer|setField|"false"|ret=true|0 roInt|n= 1
+PROBE|cv|integer|setFields|"false"|ret=true|0 roInt|n= 1
+PROBE|cv|integer|update|"false"|ret=-|0 roInt|n= 1
+PROBE|cv|integer|index|"0"|ret=-|0 roInt|n= 1
+PROBE|cv|integer|setField|"0"|ret=true|0 roInt|n= 1
+PROBE|cv|integer|setFields|"0"|ret=true|0 roInt|n= 1
+PROBE|cv|integer|update|"0"|ret=-|0 roInt|n= 1
+PROBE|cv|integer|index|"#FF0000"|ret=-|16711680 roInt|n= 1
+PROBE|cv|integer|setField|"#FF0000"|ret=true|16711680 roInt|n= 1
+PROBE|cv|integer|setFields|"#FF0000"|ret=true|16711680 roInt|n= 1
+PROBE|cv|integer|update|"#FF0000"|ret=-|16711680 roInt|n= 1
+PROBE|cv|integer|index|7|ret=-|7 roInt|n= 1
+PROBE|cv|integer|setField|7|ret=true|7 roInt|n= 1
+PROBE|cv|integer|setFields|7|ret=true|7 roInt|n= 1
+PROBE|cv|integer|update|7|ret=-|7 roInt|n= 1
+PROBE|cv|integer|index|7.5|ret=-|7 roInt|n= 1
+PROBE|cv|integer|setField|7.5|ret=true|7 roInt|n= 1
+PROBE|cv|integer|setFields|7.5|ret=true|7 roInt|n= 1
+PROBE|cv|integer|update|7.5|ret=-|7 roInt|n= 1
+PROBE|cv|integer|index|7.5|ret=-|7 roInt|n= 1
+PROBE|cv|integer|setField|7.5|ret=true|7 roInt|n= 1
+PROBE|cv|integer|setFields|7.5|ret=true|7 roInt|n= 1
+PROBE|cv|integer|update|7.5|ret=-|7 roInt|n= 1
+PROBE|cv|integer|index|7|ret=-|7 roInt|n= 1
+PROBE|cv|integer|setField|7|ret=true|7 roInt|n= 1
+PROBE|cv|integer|setFields|7|ret=true|7 roInt|n= 1
+PROBE|cv|integer|update|7|ret=-|7 roInt|n= 1
+PROBE|cv|integer|index|true|ret=-|1 roInt|n= 1
+PROBE|cv|integer|setField|true|ret=true|1 roInt|n= 1
+PROBE|cv|integer|setFields|true|ret=true|1 roInt|n= 1
+PROBE|cv|integer|update|true|ret=-|1 roInt|n= 1
+PROBE|cv|integer|index|false|ret=-|0 roInt|n= 1
+PROBE|cv|integer|setField|false|ret=true|0 roInt|n= 1
+PROBE|cv|integer|setFields|false|ret=true|0 roInt|n= 1
+PROBE|cv|integer|update|false|ret=-|0 roInt|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|integer|index|{}|ret=-|5 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|integer|setField|{}|ret=false|5 roInt|n= 0
+PROBE|cv|integer|setFields|{}|ret=true|5 roInt|n= 0
+PROBE|cv|integer|update|{}|ret=-|5 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|integer|index|[1,2]|ret=-|5 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|integer|setField|[1,2]|ret=false|5 roInt|n= 0
+PROBE|cv|integer|setFields|[1,2]|ret=true|5 roInt|n= 0
+PROBE|cv|integer|update|[1,2]|ret=-|5 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|integer|index|[]|ret=-|5 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|integer|setField|[]|ret=false|5 roInt|n= 0
+PROBE|cv|integer|setFields|[]|ret=true|5 roInt|n= 0
+PROBE|cv|integer|update|[]|ret=-|5 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|integer|index|<Node>|ret=-|5 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|integer|setField|<Node>|ret=false|5 roInt|n= 0
+PROBE|cv|integer|setFields|<Node>|ret=true|5 roInt|n= 0
+PROBE|cv|integer|update|<Node>|ret=-|5 roInt|n= 0
+PROBE|cv|longinteger|index|"1"|ret=-|1 LongInteger|n= 1
+PROBE|cv|longinteger|setField|"1"|ret=true|1 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|"1"|ret=true|1 LongInteger|n= 1
+PROBE|cv|longinteger|update|"1"|ret=-|1 LongInteger|n= 1
+PROBE|cv|longinteger|index|"-2"|ret=-|-2 LongInteger|n= 1
+PROBE|cv|longinteger|setField|"-2"|ret=true|-2 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|"-2"|ret=true|-2 LongInteger|n= 1
+PROBE|cv|longinteger|update|"-2"|ret=-|-2 LongInteger|n= 1
+PROBE|cv|longinteger|index|"1.5"|ret=-|1 LongInteger|n= 1
+PROBE|cv|longinteger|setField|"1.5"|ret=true|1 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|"1.5"|ret=true|1 LongInteger|n= 1
+PROBE|cv|longinteger|update|"1.5"|ret=-|1 LongInteger|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|longinteger|index|" 1"|ret=-|5 LongInteger|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|longinteger|setField|" 1"|ret=false|5 LongInteger|n= 0
+PROBE|cv|longinteger|setFields|" 1"|ret=true|5 LongInteger|n= 0
+PROBE|cv|longinteger|update|" 1"|ret=-|5 LongInteger|n= 0
+PROBE|cv|longinteger|index|"1 "|ret=-|1 LongInteger|n= 1
+PROBE|cv|longinteger|setField|"1 "|ret=true|1 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|"1 "|ret=true|1 LongInteger|n= 1
+PROBE|cv|longinteger|update|"1 "|ret=-|1 LongInteger|n= 1
+PROBE|cv|longinteger|index|"0x10"|ret=-|16 LongInteger|n= 1
+PROBE|cv|longinteger|setField|"0x10"|ret=true|16 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|"0x10"|ret=true|16 LongInteger|n= 1
+PROBE|cv|longinteger|update|"0x10"|ret=-|16 LongInteger|n= 1
+PROBE|cv|longinteger|index|"&h10"|ret=-|16 LongInteger|n= 1
+PROBE|cv|longinteger|setField|"&h10"|ret=true|16 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|"&h10"|ret=true|16 LongInteger|n= 1
+PROBE|cv|longinteger|update|"&h10"|ret=-|16 LongInteger|n= 1
+PROBE|cv|longinteger|index|"1e2"|ret=-|100 LongInteger|n= 1
+PROBE|cv|longinteger|setField|"1e2"|ret=true|100 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|"1e2"|ret=true|100 LongInteger|n= 1
+PROBE|cv|longinteger|update|"1e2"|ret=-|100 LongInteger|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|longinteger|index|""|ret=-|5 LongInteger|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|longinteger|setField|""|ret=false|5 LongInteger|n= 0
+PROBE|cv|longinteger|setFields|""|ret=true|5 LongInteger|n= 0
+PROBE|cv|longinteger|update|""|ret=-|5 LongInteger|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|longinteger|index|"abc"|ret=-|5 LongInteger|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|longinteger|setField|"abc"|ret=false|5 LongInteger|n= 0
+PROBE|cv|longinteger|setFields|"abc"|ret=true|5 LongInteger|n= 0
+PROBE|cv|longinteger|update|"abc"|ret=-|5 LongInteger|n= 0
+PROBE|cv|longinteger|index|"12abc"|ret=-|12 LongInteger|n= 1
+PROBE|cv|longinteger|setField|"12abc"|ret=true|12 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|"12abc"|ret=true|12 LongInteger|n= 1
+PROBE|cv|longinteger|update|"12abc"|ret=-|12 LongInteger|n= 1
+PROBE|cv|longinteger|index|"true"|ret=-|1 LongInteger|n= 1
+PROBE|cv|longinteger|setField|"true"|ret=true|1 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|"true"|ret=true|1 LongInteger|n= 1
+PROBE|cv|longinteger|update|"true"|ret=-|1 LongInteger|n= 1
+PROBE|cv|longinteger|index|"TRUE"|ret=-|1 LongInteger|n= 1
+PROBE|cv|longinteger|setField|"TRUE"|ret=true|1 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|"TRUE"|ret=true|1 LongInteger|n= 1
+PROBE|cv|longinteger|update|"TRUE"|ret=-|1 LongInteger|n= 1
+PROBE|cv|longinteger|index|"True"|ret=-|1 LongInteger|n= 1
+PROBE|cv|longinteger|setField|"True"|ret=true|1 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|"True"|ret=true|1 LongInteger|n= 1
+PROBE|cv|longinteger|update|"True"|ret=-|1 LongInteger|n= 1
+PROBE|cv|longinteger|index|"false"|ret=-|0 LongInteger|n= 1
+PROBE|cv|longinteger|setField|"false"|ret=true|0 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|"false"|ret=true|0 LongInteger|n= 1
+PROBE|cv|longinteger|update|"false"|ret=-|0 LongInteger|n= 1
+PROBE|cv|longinteger|index|"0"|ret=-|0 LongInteger|n= 1
+PROBE|cv|longinteger|setField|"0"|ret=true|0 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|"0"|ret=true|0 LongInteger|n= 1
+PROBE|cv|longinteger|update|"0"|ret=-|0 LongInteger|n= 1
+PROBE|cv|longinteger|index|"#FF0000"|ret=-|16711680 LongInteger|n= 1
+PROBE|cv|longinteger|setField|"#FF0000"|ret=true|16711680 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|"#FF0000"|ret=true|16711680 LongInteger|n= 1
+PROBE|cv|longinteger|update|"#FF0000"|ret=-|16711680 LongInteger|n= 1
+PROBE|cv|longinteger|index|7|ret=-|7 LongInteger|n= 1
+PROBE|cv|longinteger|setField|7|ret=true|7 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|7|ret=true|7 LongInteger|n= 1
+PROBE|cv|longinteger|update|7|ret=-|7 LongInteger|n= 1
+PROBE|cv|longinteger|index|7.5|ret=-|7 LongInteger|n= 1
+PROBE|cv|longinteger|setField|7.5|ret=true|7 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|7.5|ret=true|7 LongInteger|n= 1
+PROBE|cv|longinteger|update|7.5|ret=-|7 LongInteger|n= 1
+PROBE|cv|longinteger|index|7.5|ret=-|7 LongInteger|n= 1
+PROBE|cv|longinteger|setField|7.5|ret=true|7 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|7.5|ret=true|7 LongInteger|n= 1
+PROBE|cv|longinteger|update|7.5|ret=-|7 LongInteger|n= 1
+PROBE|cv|longinteger|index|7|ret=-|7 LongInteger|n= 1
+PROBE|cv|longinteger|setField|7|ret=true|7 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|7|ret=true|7 LongInteger|n= 1
+PROBE|cv|longinteger|update|7|ret=-|7 LongInteger|n= 1
+PROBE|cv|longinteger|index|true|ret=-|1 LongInteger|n= 1
+PROBE|cv|longinteger|setField|true|ret=true|1 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|true|ret=true|1 LongInteger|n= 1
+PROBE|cv|longinteger|update|true|ret=-|1 LongInteger|n= 1
+PROBE|cv|longinteger|index|false|ret=-|0 LongInteger|n= 1
+PROBE|cv|longinteger|setField|false|ret=true|0 LongInteger|n= 1
+PROBE|cv|longinteger|setFields|false|ret=true|0 LongInteger|n= 1
+PROBE|cv|longinteger|update|false|ret=-|0 LongInteger|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|longinteger|index|{}|ret=-|5 LongInteger|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|longinteger|setField|{}|ret=false|5 LongInteger|n= 0
+PROBE|cv|longinteger|setFields|{}|ret=true|5 LongInteger|n= 0
+PROBE|cv|longinteger|update|{}|ret=-|5 LongInteger|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|longinteger|index|[1,2]|ret=-|5 LongInteger|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|longinteger|setField|[1,2]|ret=false|5 LongInteger|n= 0
+PROBE|cv|longinteger|setFields|[1,2]|ret=true|5 LongInteger|n= 0
+PROBE|cv|longinteger|update|[1,2]|ret=-|5 LongInteger|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|longinteger|index|[]|ret=-|5 LongInteger|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|longinteger|setField|[]|ret=false|5 LongInteger|n= 0
+PROBE|cv|longinteger|setFields|[]|ret=true|5 LongInteger|n= 0
+PROBE|cv|longinteger|update|[]|ret=-|5 LongInteger|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|longinteger|index|<Node>|ret=-|5 LongInteger|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|longinteger|setField|<Node>|ret=false|5 LongInteger|n= 0
+PROBE|cv|longinteger|setFields|<Node>|ret=true|5 LongInteger|n= 0
+PROBE|cv|longinteger|update|<Node>|ret=-|5 LongInteger|n= 0
+PROBE|cv|float|index|"1"|ret=-|1 roFloat|n= 1
+PROBE|cv|float|setField|"1"|ret=true|1 roFloat|n= 1
+PROBE|cv|float|setFields|"1"|ret=true|1 roFloat|n= 1
+PROBE|cv|float|update|"1"|ret=-|1 roFloat|n= 1
+PROBE|cv|float|index|"-2"|ret=-|-2 roFloat|n= 1
+PROBE|cv|float|setField|"-2"|ret=true|-2 roFloat|n= 1
+PROBE|cv|float|setFields|"-2"|ret=true|-2 roFloat|n= 1
+PROBE|cv|float|update|"-2"|ret=-|-2 roFloat|n= 1
+PROBE|cv|float|index|"1.5"|ret=-|1.5 roFloat|n= 1
+PROBE|cv|float|setField|"1.5"|ret=true|1.5 roFloat|n= 1
+PROBE|cv|float|setFields|"1.5"|ret=true|1.5 roFloat|n= 1
+PROBE|cv|float|update|"1.5"|ret=-|1.5 roFloat|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|float|index|" 1"|ret=-|2.5 roFloat|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|float|setField|" 1"|ret=false|2.5 roFloat|n= 0
+PROBE|cv|float|setFields|" 1"|ret=true|2.5 roFloat|n= 0
+PROBE|cv|float|update|" 1"|ret=-|2.5 roFloat|n= 0
+PROBE|cv|float|index|"1 "|ret=-|1 roFloat|n= 1
+PROBE|cv|float|setField|"1 "|ret=true|1 roFloat|n= 1
+PROBE|cv|float|setFields|"1 "|ret=true|1 roFloat|n= 1
+PROBE|cv|float|update|"1 "|ret=-|1 roFloat|n= 1
+PROBE|cv|float|index|"0x10"|ret=-|16 roFloat|n= 1
+PROBE|cv|float|setField|"0x10"|ret=true|16 roFloat|n= 1
+PROBE|cv|float|setFields|"0x10"|ret=true|16 roFloat|n= 1
+PROBE|cv|float|update|"0x10"|ret=-|16 roFloat|n= 1
+PROBE|cv|float|index|"&h10"|ret=-|16 roFloat|n= 1
+PROBE|cv|float|setField|"&h10"|ret=true|16 roFloat|n= 1
+PROBE|cv|float|setFields|"&h10"|ret=true|16 roFloat|n= 1
+PROBE|cv|float|update|"&h10"|ret=-|16 roFloat|n= 1
+PROBE|cv|float|index|"1e2"|ret=-|100 roFloat|n= 1
+PROBE|cv|float|setField|"1e2"|ret=true|100 roFloat|n= 1
+PROBE|cv|float|setFields|"1e2"|ret=true|100 roFloat|n= 1
+PROBE|cv|float|update|"1e2"|ret=-|100 roFloat|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|float|index|""|ret=-|2.5 roFloat|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|float|setField|""|ret=false|2.5 roFloat|n= 0
+PROBE|cv|float|setFields|""|ret=true|2.5 roFloat|n= 0
+PROBE|cv|float|update|""|ret=-|2.5 roFloat|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|float|index|"abc"|ret=-|2.5 roFloat|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|float|setField|"abc"|ret=false|2.5 roFloat|n= 0
+PROBE|cv|float|setFields|"abc"|ret=true|2.5 roFloat|n= 0
+PROBE|cv|float|update|"abc"|ret=-|2.5 roFloat|n= 0
+PROBE|cv|float|index|"12abc"|ret=-|12 roFloat|n= 1
+PROBE|cv|float|setField|"12abc"|ret=true|12 roFloat|n= 1
+PROBE|cv|float|setFields|"12abc"|ret=true|12 roFloat|n= 1
+PROBE|cv|float|update|"12abc"|ret=-|12 roFloat|n= 1
+PROBE|cv|float|index|"true"|ret=-|1 roFloat|n= 1
+PROBE|cv|float|setField|"true"|ret=true|1 roFloat|n= 1
+PROBE|cv|float|setFields|"true"|ret=true|1 roFloat|n= 1
+PROBE|cv|float|update|"true"|ret=-|1 roFloat|n= 1
+PROBE|cv|float|index|"TRUE"|ret=-|1 roFloat|n= 1
+PROBE|cv|float|setField|"TRUE"|ret=true|1 roFloat|n= 1
+PROBE|cv|float|setFields|"TRUE"|ret=true|1 roFloat|n= 1
+PROBE|cv|float|update|"TRUE"|ret=-|1 roFloat|n= 1
+PROBE|cv|float|index|"True"|ret=-|1 roFloat|n= 1
+PROBE|cv|float|setField|"True"|ret=true|1 roFloat|n= 1
+PROBE|cv|float|setFields|"True"|ret=true|1 roFloat|n= 1
+PROBE|cv|float|update|"True"|ret=-|1 roFloat|n= 1
+PROBE|cv|float|index|"false"|ret=-|0 roFloat|n= 1
+PROBE|cv|float|setField|"false"|ret=true|0 roFloat|n= 1
+PROBE|cv|float|setFields|"false"|ret=true|0 roFloat|n= 1
+PROBE|cv|float|update|"false"|ret=-|0 roFloat|n= 1
+PROBE|cv|float|index|"0"|ret=-|0 roFloat|n= 1
+PROBE|cv|float|setField|"0"|ret=true|0 roFloat|n= 1
+PROBE|cv|float|setFields|"0"|ret=true|0 roFloat|n= 1
+PROBE|cv|float|update|"0"|ret=-|0 roFloat|n= 1
+PROBE|cv|float|index|"#FF0000"|ret=-|1.67117e+07 roFloat|n= 1
+PROBE|cv|float|setField|"#FF0000"|ret=true|1.67117e+07 roFloat|n= 1
+PROBE|cv|float|setFields|"#FF0000"|ret=true|1.67117e+07 roFloat|n= 1
+PROBE|cv|float|update|"#FF0000"|ret=-|1.67117e+07 roFloat|n= 1
+PROBE|cv|float|index|7|ret=-|7 roFloat|n= 1
+PROBE|cv|float|setField|7|ret=true|7 roFloat|n= 1
+PROBE|cv|float|setFields|7|ret=true|7 roFloat|n= 1
+PROBE|cv|float|update|7|ret=-|7 roFloat|n= 1
+PROBE|cv|float|index|7.5|ret=-|7.5 roFloat|n= 1
+PROBE|cv|float|setField|7.5|ret=true|7.5 roFloat|n= 1
+PROBE|cv|float|setFields|7.5|ret=true|7.5 roFloat|n= 1
+PROBE|cv|float|update|7.5|ret=-|7.5 roFloat|n= 1
+PROBE|cv|float|index|7.5|ret=-|7.5 roFloat|n= 1
+PROBE|cv|float|setField|7.5|ret=true|7.5 roFloat|n= 1
+PROBE|cv|float|setFields|7.5|ret=true|7.5 roFloat|n= 1
+PROBE|cv|float|update|7.5|ret=-|7.5 roFloat|n= 1
+PROBE|cv|float|index|7|ret=-|7 roFloat|n= 1
+PROBE|cv|float|setField|7|ret=true|7 roFloat|n= 1
+PROBE|cv|float|setFields|7|ret=true|7 roFloat|n= 1
+PROBE|cv|float|update|7|ret=-|7 roFloat|n= 1
+PROBE|cv|float|index|true|ret=-|1 roFloat|n= 1
+PROBE|cv|float|setField|true|ret=true|1 roFloat|n= 1
+PROBE|cv|float|setFields|true|ret=true|1 roFloat|n= 1
+PROBE|cv|float|update|true|ret=-|1 roFloat|n= 1
+PROBE|cv|float|index|false|ret=-|0 roFloat|n= 1
+PROBE|cv|float|setField|false|ret=true|0 roFloat|n= 1
+PROBE|cv|float|setFields|false|ret=true|0 roFloat|n= 1
+PROBE|cv|float|update|false|ret=-|0 roFloat|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|float|index|{}|ret=-|2.5 roFloat|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|float|setField|{}|ret=false|2.5 roFloat|n= 0
+PROBE|cv|float|setFields|{}|ret=true|2.5 roFloat|n= 0
+PROBE|cv|float|update|{}|ret=-|2.5 roFloat|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|float|index|[1,2]|ret=-|2.5 roFloat|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|float|setField|[1,2]|ret=false|2.5 roFloat|n= 0
+PROBE|cv|float|setFields|[1,2]|ret=true|2.5 roFloat|n= 0
+PROBE|cv|float|update|[1,2]|ret=-|2.5 roFloat|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|float|index|[]|ret=-|2.5 roFloat|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|float|setField|[]|ret=false|2.5 roFloat|n= 0
+PROBE|cv|float|setFields|[]|ret=true|2.5 roFloat|n= 0
+PROBE|cv|float|update|[]|ret=-|2.5 roFloat|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|float|index|<Node>|ret=-|2.5 roFloat|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|float|setField|<Node>|ret=false|2.5 roFloat|n= 0
+PROBE|cv|float|setFields|<Node>|ret=true|2.5 roFloat|n= 0
+PROBE|cv|float|update|<Node>|ret=-|2.5 roFloat|n= 0
+PROBE|cv|double|index|"1"|ret=-|1 Double|n= 1
+PROBE|cv|double|setField|"1"|ret=true|1 Double|n= 1
+PROBE|cv|double|setFields|"1"|ret=true|1 Double|n= 1
+PROBE|cv|double|update|"1"|ret=-|1 Double|n= 1
+PROBE|cv|double|index|"-2"|ret=-|-2 Double|n= 1
+PROBE|cv|double|setField|"-2"|ret=true|-2 Double|n= 1
+PROBE|cv|double|setFields|"-2"|ret=true|-2 Double|n= 1
+PROBE|cv|double|update|"-2"|ret=-|-2 Double|n= 1
+PROBE|cv|double|index|"1.5"|ret=-|1.5 Double|n= 1
+PROBE|cv|double|setField|"1.5"|ret=true|1.5 Double|n= 1
+PROBE|cv|double|setFields|"1.5"|ret=true|1.5 Double|n= 1
+PROBE|cv|double|update|"1.5"|ret=-|1.5 Double|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|double|index|" 1"|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|double|setField|" 1"|ret=false|2.5 Double|n= 0
+PROBE|cv|double|setFields|" 1"|ret=true|2.5 Double|n= 0
+PROBE|cv|double|update|" 1"|ret=-|2.5 Double|n= 0
+PROBE|cv|double|index|"1 "|ret=-|1 Double|n= 1
+PROBE|cv|double|setField|"1 "|ret=true|1 Double|n= 1
+PROBE|cv|double|setFields|"1 "|ret=true|1 Double|n= 1
+PROBE|cv|double|update|"1 "|ret=-|1 Double|n= 1
+PROBE|cv|double|index|"0x10"|ret=-|16 Double|n= 1
+PROBE|cv|double|setField|"0x10"|ret=true|16 Double|n= 1
+PROBE|cv|double|setFields|"0x10"|ret=true|16 Double|n= 1
+PROBE|cv|double|update|"0x10"|ret=-|16 Double|n= 1
+PROBE|cv|double|index|"&h10"|ret=-|16 Double|n= 1
+PROBE|cv|double|setField|"&h10"|ret=true|16 Double|n= 1
+PROBE|cv|double|setFields|"&h10"|ret=true|16 Double|n= 1
+PROBE|cv|double|update|"&h10"|ret=-|16 Double|n= 1
+PROBE|cv|double|index|"1e2"|ret=-|100 Double|n= 1
+PROBE|cv|double|setField|"1e2"|ret=true|100 Double|n= 1
+PROBE|cv|double|setFields|"1e2"|ret=true|100 Double|n= 1
+PROBE|cv|double|update|"1e2"|ret=-|100 Double|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|double|index|""|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|double|setField|""|ret=false|2.5 Double|n= 0
+PROBE|cv|double|setFields|""|ret=true|2.5 Double|n= 0
+PROBE|cv|double|update|""|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|double|index|"abc"|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|double|setField|"abc"|ret=false|2.5 Double|n= 0
+PROBE|cv|double|setFields|"abc"|ret=true|2.5 Double|n= 0
+PROBE|cv|double|update|"abc"|ret=-|2.5 Double|n= 0
+PROBE|cv|double|index|"12abc"|ret=-|12 Double|n= 1
+PROBE|cv|double|setField|"12abc"|ret=true|12 Double|n= 1
+PROBE|cv|double|setFields|"12abc"|ret=true|12 Double|n= 1
+PROBE|cv|double|update|"12abc"|ret=-|12 Double|n= 1
+PROBE|cv|double|index|"true"|ret=-|1 Double|n= 1
+PROBE|cv|double|setField|"true"|ret=true|1 Double|n= 1
+PROBE|cv|double|setFields|"true"|ret=true|1 Double|n= 1
+PROBE|cv|double|update|"true"|ret=-|1 Double|n= 1
+PROBE|cv|double|index|"TRUE"|ret=-|1 Double|n= 1
+PROBE|cv|double|setField|"TRUE"|ret=true|1 Double|n= 1
+PROBE|cv|double|setFields|"TRUE"|ret=true|1 Double|n= 1
+PROBE|cv|double|update|"TRUE"|ret=-|1 Double|n= 1
+PROBE|cv|double|index|"True"|ret=-|1 Double|n= 1
+PROBE|cv|double|setField|"True"|ret=true|1 Double|n= 1
+PROBE|cv|double|setFields|"True"|ret=true|1 Double|n= 1
+PROBE|cv|double|update|"True"|ret=-|1 Double|n= 1
+PROBE|cv|double|index|"false"|ret=-|0 Double|n= 1
+PROBE|cv|double|setField|"false"|ret=true|0 Double|n= 1
+PROBE|cv|double|setFields|"false"|ret=true|0 Double|n= 1
+PROBE|cv|double|update|"false"|ret=-|0 Double|n= 1
+PROBE|cv|double|index|"0"|ret=-|0 Double|n= 1
+PROBE|cv|double|setField|"0"|ret=true|0 Double|n= 1
+PROBE|cv|double|setFields|"0"|ret=true|0 Double|n= 1
+PROBE|cv|double|update|"0"|ret=-|0 Double|n= 1
+PROBE|cv|double|index|"#FF0000"|ret=-|1.67117e+07 Double|n= 1
+PROBE|cv|double|setField|"#FF0000"|ret=true|1.67117e+07 Double|n= 1
+PROBE|cv|double|setFields|"#FF0000"|ret=true|1.67117e+07 Double|n= 1
+PROBE|cv|double|update|"#FF0000"|ret=-|1.67117e+07 Double|n= 1
+PROBE|cv|double|index|7|ret=-|7 Double|n= 1
+PROBE|cv|double|setField|7|ret=true|7 Double|n= 1
+PROBE|cv|double|setFields|7|ret=true|7 Double|n= 1
+PROBE|cv|double|update|7|ret=-|7 Double|n= 1
+PROBE|cv|double|index|7.5|ret=-|7.5 Double|n= 1
+PROBE|cv|double|setField|7.5|ret=true|7.5 Double|n= 1
+PROBE|cv|double|setFields|7.5|ret=true|7.5 Double|n= 1
+PROBE|cv|double|update|7.5|ret=-|7.5 Double|n= 1
+PROBE|cv|double|index|7.5|ret=-|7.5 Double|n= 1
+PROBE|cv|double|setField|7.5|ret=true|7.5 Double|n= 1
+PROBE|cv|double|setFields|7.5|ret=true|7.5 Double|n= 1
+PROBE|cv|double|update|7.5|ret=-|7.5 Double|n= 1
+PROBE|cv|double|index|7|ret=-|7 Double|n= 1
+PROBE|cv|double|setField|7|ret=true|7 Double|n= 1
+PROBE|cv|double|setFields|7|ret=true|7 Double|n= 1
+PROBE|cv|double|update|7|ret=-|7 Double|n= 1
+PROBE|cv|double|index|true|ret=-|1 Double|n= 1
+PROBE|cv|double|setField|true|ret=true|1 Double|n= 1
+PROBE|cv|double|setFields|true|ret=true|1 Double|n= 1
+PROBE|cv|double|update|true|ret=-|1 Double|n= 1
+PROBE|cv|double|index|false|ret=-|0 Double|n= 1
+PROBE|cv|double|setField|false|ret=true|0 Double|n= 1
+PROBE|cv|double|setFields|false|ret=true|0 Double|n= 1
+PROBE|cv|double|update|false|ret=-|0 Double|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|double|index|{}|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|double|setField|{}|ret=false|2.5 Double|n= 0
+PROBE|cv|double|setFields|{}|ret=true|2.5 Double|n= 0
+PROBE|cv|double|update|{}|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|double|index|[1,2]|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|double|setField|[1,2]|ret=false|2.5 Double|n= 0
+PROBE|cv|double|setFields|[1,2]|ret=true|2.5 Double|n= 0
+PROBE|cv|double|update|[1,2]|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|double|index|[]|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|double|setField|[]|ret=false|2.5 Double|n= 0
+PROBE|cv|double|setFields|[]|ret=true|2.5 Double|n= 0
+PROBE|cv|double|update|[]|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|double|index|<Node>|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|double|setField|<Node>|ret=false|2.5 Double|n= 0
+PROBE|cv|double|setFields|<Node>|ret=true|2.5 Double|n= 0
+PROBE|cv|double|update|<Node>|ret=-|2.5 Double|n= 0
+PROBE|cv|time|index|"1"|ret=-|1 Double|n= 1
+PROBE|cv|time|setField|"1"|ret=true|1 Double|n= 1
+PROBE|cv|time|setFields|"1"|ret=true|1 Double|n= 1
+PROBE|cv|time|update|"1"|ret=-|1 Double|n= 1
+PROBE|cv|time|index|"-2"|ret=-|0 Double|n= 1
+PROBE|cv|time|setField|"-2"|ret=true|0 Double|n= 1
+PROBE|cv|time|setFields|"-2"|ret=true|0 Double|n= 1
+PROBE|cv|time|update|"-2"|ret=-|0 Double|n= 1
+PROBE|cv|time|index|"1.5"|ret=-|1.5 Double|n= 1
+PROBE|cv|time|setField|"1.5"|ret=true|1.5 Double|n= 1
+PROBE|cv|time|setFields|"1.5"|ret=true|1.5 Double|n= 1
+PROBE|cv|time|update|"1.5"|ret=-|1.5 Double|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|time|index|" 1"|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|time|setField|" 1"|ret=false|2.5 Double|n= 0
+PROBE|cv|time|setFields|" 1"|ret=true|2.5 Double|n= 0
+PROBE|cv|time|update|" 1"|ret=-|2.5 Double|n= 0
+PROBE|cv|time|index|"1 "|ret=-|1 Double|n= 1
+PROBE|cv|time|setField|"1 "|ret=true|1 Double|n= 1
+PROBE|cv|time|setFields|"1 "|ret=true|1 Double|n= 1
+PROBE|cv|time|update|"1 "|ret=-|1 Double|n= 1
+PROBE|cv|time|index|"0x10"|ret=-|16 Double|n= 1
+PROBE|cv|time|setField|"0x10"|ret=true|16 Double|n= 1
+PROBE|cv|time|setFields|"0x10"|ret=true|16 Double|n= 1
+PROBE|cv|time|update|"0x10"|ret=-|16 Double|n= 1
+PROBE|cv|time|index|"&h10"|ret=-|16 Double|n= 1
+PROBE|cv|time|setField|"&h10"|ret=true|16 Double|n= 1
+PROBE|cv|time|setFields|"&h10"|ret=true|16 Double|n= 1
+PROBE|cv|time|update|"&h10"|ret=-|16 Double|n= 1
+PROBE|cv|time|index|"1e2"|ret=-|100 Double|n= 1
+PROBE|cv|time|setField|"1e2"|ret=true|100 Double|n= 1
+PROBE|cv|time|setFields|"1e2"|ret=true|100 Double|n= 1
+PROBE|cv|time|update|"1e2"|ret=-|100 Double|n= 1
+PROBE|cv|time|index|""|ret=-|0 Double|n= 1
+PROBE|cv|time|setField|""|ret=true|0 Double|n= 1
+PROBE|cv|time|setFields|""|ret=true|0 Double|n= 1
+PROBE|cv|time|update|""|ret=-|0 Double|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|time|index|"abc"|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|time|setField|"abc"|ret=false|2.5 Double|n= 0
+PROBE|cv|time|setFields|"abc"|ret=true|2.5 Double|n= 0
+PROBE|cv|time|update|"abc"|ret=-|2.5 Double|n= 0
+PROBE|cv|time|index|"12abc"|ret=-|12 Double|n= 1
+PROBE|cv|time|setField|"12abc"|ret=true|12 Double|n= 1
+PROBE|cv|time|setFields|"12abc"|ret=true|12 Double|n= 1
+PROBE|cv|time|update|"12abc"|ret=-|12 Double|n= 1
+PROBE|cv|time|index|"true"|ret=-|1 Double|n= 1
+PROBE|cv|time|setField|"true"|ret=true|1 Double|n= 1
+PROBE|cv|time|setFields|"true"|ret=true|1 Double|n= 1
+PROBE|cv|time|update|"true"|ret=-|1 Double|n= 1
+PROBE|cv|time|index|"TRUE"|ret=-|1 Double|n= 1
+PROBE|cv|time|setField|"TRUE"|ret=true|1 Double|n= 1
+PROBE|cv|time|setFields|"TRUE"|ret=true|1 Double|n= 1
+PROBE|cv|time|update|"TRUE"|ret=-|1 Double|n= 1
+PROBE|cv|time|index|"True"|ret=-|1 Double|n= 1
+PROBE|cv|time|setField|"True"|ret=true|1 Double|n= 1
+PROBE|cv|time|setFields|"True"|ret=true|1 Double|n= 1
+PROBE|cv|time|update|"True"|ret=-|1 Double|n= 1
+PROBE|cv|time|index|"false"|ret=-|0 Double|n= 1
+PROBE|cv|time|setField|"false"|ret=true|0 Double|n= 1
+PROBE|cv|time|setFields|"false"|ret=true|0 Double|n= 1
+PROBE|cv|time|update|"false"|ret=-|0 Double|n= 1
+PROBE|cv|time|index|"0"|ret=-|0 Double|n= 1
+PROBE|cv|time|setField|"0"|ret=true|0 Double|n= 1
+PROBE|cv|time|setFields|"0"|ret=true|0 Double|n= 1
+PROBE|cv|time|update|"0"|ret=-|0 Double|n= 1
+PROBE|cv|time|index|"#FF0000"|ret=-|1.67117e+07 Double|n= 1
+PROBE|cv|time|setField|"#FF0000"|ret=true|1.67117e+07 Double|n= 1
+PROBE|cv|time|setFields|"#FF0000"|ret=true|1.67117e+07 Double|n= 1
+PROBE|cv|time|update|"#FF0000"|ret=-|1.67117e+07 Double|n= 1
+PROBE|cv|time|index|7|ret=-|7 Double|n= 1
+PROBE|cv|time|setField|7|ret=true|7 Double|n= 1
+PROBE|cv|time|setFields|7|ret=true|7 Double|n= 1
+PROBE|cv|time|update|7|ret=-|7 Double|n= 1
+PROBE|cv|time|index|7.5|ret=-|7.5 Double|n= 1
+PROBE|cv|time|setField|7.5|ret=true|7.5 Double|n= 1
+PROBE|cv|time|setFields|7.5|ret=true|7.5 Double|n= 1
+PROBE|cv|time|update|7.5|ret=-|7.5 Double|n= 1
+PROBE|cv|time|index|7.5|ret=-|7.5 Double|n= 1
+PROBE|cv|time|setField|7.5|ret=true|7.5 Double|n= 1
+PROBE|cv|time|setFields|7.5|ret=true|7.5 Double|n= 1
+PROBE|cv|time|update|7.5|ret=-|7.5 Double|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|time|index|7|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|time|setField|7|ret=false|2.5 Double|n= 0
+PROBE|cv|time|setFields|7|ret=true|2.5 Double|n= 0
+PROBE|cv|time|update|7|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|time|index|true|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|time|setField|true|ret=false|2.5 Double|n= 0
+PROBE|cv|time|setFields|true|ret=true|2.5 Double|n= 0
+PROBE|cv|time|update|true|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|time|index|false|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|time|setField|false|ret=false|2.5 Double|n= 0
+PROBE|cv|time|setFields|false|ret=true|2.5 Double|n= 0
+PROBE|cv|time|update|false|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|time|index|{}|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|time|setField|{}|ret=false|2.5 Double|n= 0
+PROBE|cv|time|setFields|{}|ret=true|2.5 Double|n= 0
+PROBE|cv|time|update|{}|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|time|index|[1,2]|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|time|setField|[1,2]|ret=false|2.5 Double|n= 0
+PROBE|cv|time|setFields|[1,2]|ret=true|2.5 Double|n= 0
+PROBE|cv|time|update|[1,2]|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|time|index|[]|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|time|setField|[]|ret=false|2.5 Double|n= 0
+PROBE|cv|time|setFields|[]|ret=true|2.5 Double|n= 0
+PROBE|cv|time|update|[]|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|time|index|<Node>|ret=-|2.5 Double|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|time|setField|<Node>|ret=false|2.5 Double|n= 0
+PROBE|cv|time|setFields|<Node>|ret=true|2.5 Double|n= 0
+PROBE|cv|time|update|<Node>|ret=-|2.5 Double|n= 0
+PROBE|cv|boolean|index|"1"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|setField|"1"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|"1"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|"1"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|index|"-2"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|setField|"-2"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|"-2"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|"-2"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|index|"1.5"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|setField|"1.5"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|"1.5"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|"1.5"|ret=-|true roBoolean|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|boolean|index|" 1"|ret=-|true roBoolean|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|boolean|setField|" 1"|ret=false|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|" 1"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|" 1"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|index|"1 "|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|setField|"1 "|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|"1 "|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|"1 "|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|index|"0x10"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|setField|"0x10"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|"0x10"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|"0x10"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|index|"&h10"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|setField|"&h10"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|"&h10"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|"&h10"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|index|"1e2"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|setField|"1e2"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|"1e2"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|"1e2"|ret=-|true roBoolean|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|boolean|index|""|ret=-|true roBoolean|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|boolean|setField|""|ret=false|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|""|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|""|ret=-|true roBoolean|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|boolean|index|"abc"|ret=-|true roBoolean|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|boolean|setField|"abc"|ret=false|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|"abc"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|"abc"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|index|"12abc"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|setField|"12abc"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|"12abc"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|"12abc"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|index|"true"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|setField|"true"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|"true"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|"true"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|index|"TRUE"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|setField|"TRUE"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|"TRUE"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|"TRUE"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|index|"True"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|setField|"True"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|"True"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|"True"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|index|"false"|ret=-|false roBoolean|n= 1
+PROBE|cv|boolean|setField|"false"|ret=true|false roBoolean|n= 1
+PROBE|cv|boolean|setFields|"false"|ret=true|false roBoolean|n= 1
+PROBE|cv|boolean|update|"false"|ret=-|false roBoolean|n= 1
+PROBE|cv|boolean|index|"0"|ret=-|false roBoolean|n= 1
+PROBE|cv|boolean|setField|"0"|ret=true|false roBoolean|n= 1
+PROBE|cv|boolean|setFields|"0"|ret=true|false roBoolean|n= 1
+PROBE|cv|boolean|update|"0"|ret=-|false roBoolean|n= 1
+PROBE|cv|boolean|index|"#FF0000"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|setField|"#FF0000"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|"#FF0000"|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|"#FF0000"|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|index|7|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|setField|7|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|7|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|7|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|index|7.5|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|setField|7.5|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|7.5|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|7.5|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|index|7.5|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|setField|7.5|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|7.5|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|7.5|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|index|7|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|setField|7|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|7|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|7|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|index|true|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|setField|true|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|true|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|true|ret=-|true roBoolean|n= 0
+PROBE|cv|boolean|index|false|ret=-|false roBoolean|n= 1
+PROBE|cv|boolean|setField|false|ret=true|false roBoolean|n= 1
+PROBE|cv|boolean|setFields|false|ret=true|false roBoolean|n= 1
+PROBE|cv|boolean|update|false|ret=-|false roBoolean|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|boolean|index|{}|ret=-|true roBoolean|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|boolean|setField|{}|ret=false|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|{}|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|{}|ret=-|true roBoolean|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|boolean|index|[1,2]|ret=-|true roBoolean|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|boolean|setField|[1,2]|ret=false|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|[1,2]|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|[1,2]|ret=-|true roBoolean|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|boolean|index|[]|ret=-|true roBoolean|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|boolean|setField|[]|ret=false|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|[]|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|[]|ret=-|true roBoolean|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|boolean|index|<Node>|ret=-|true roBoolean|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|boolean|setField|<Node>|ret=false|true roBoolean|n= 0
+PROBE|cv|boolean|setFields|<Node>|ret=true|true roBoolean|n= 0
+PROBE|cv|boolean|update|<Node>|ret=-|true roBoolean|n= 0
+PROBE|cv|string|index|"1"|ret=-|"1" roString|n= 1
+PROBE|cv|string|setField|"1"|ret=true|"1" roString|n= 1
+PROBE|cv|string|setFields|"1"|ret=true|"1" roString|n= 1
+PROBE|cv|string|update|"1"|ret=-|"1" roString|n= 1
+PROBE|cv|string|index|"-2"|ret=-|"-2" roString|n= 1
+PROBE|cv|string|setField|"-2"|ret=true|"-2" roString|n= 1
+PROBE|cv|string|setFields|"-2"|ret=true|"-2" roString|n= 1
+PROBE|cv|string|update|"-2"|ret=-|"-2" roString|n= 1
+PROBE|cv|string|index|"1.5"|ret=-|"1.5" roString|n= 1
+PROBE|cv|string|setField|"1.5"|ret=true|"1.5" roString|n= 1
+PROBE|cv|string|setFields|"1.5"|ret=true|"1.5" roString|n= 1
+PROBE|cv|string|update|"1.5"|ret=-|"1.5" roString|n= 1
+PROBE|cv|string|index|" 1"|ret=-|" 1" roString|n= 1
+PROBE|cv|string|setField|" 1"|ret=true|" 1" roString|n= 1
+PROBE|cv|string|setFields|" 1"|ret=true|" 1" roString|n= 1
+PROBE|cv|string|update|" 1"|ret=-|" 1" roString|n= 1
+PROBE|cv|string|index|"1 "|ret=-|"1 " roString|n= 1
+PROBE|cv|string|setField|"1 "|ret=true|"1 " roString|n= 1
+PROBE|cv|string|setFields|"1 "|ret=true|"1 " roString|n= 1
+PROBE|cv|string|update|"1 "|ret=-|"1 " roString|n= 1
+PROBE|cv|string|index|"0x10"|ret=-|"0x10" roString|n= 1
+PROBE|cv|string|setField|"0x10"|ret=true|"0x10" roString|n= 1
+PROBE|cv|string|setFields|"0x10"|ret=true|"0x10" roString|n= 1
+PROBE|cv|string|update|"0x10"|ret=-|"0x10" roString|n= 1
+PROBE|cv|string|index|"&h10"|ret=-|"&h10" roString|n= 1
+PROBE|cv|string|setField|"&h10"|ret=true|"&h10" roString|n= 1
+PROBE|cv|string|setFields|"&h10"|ret=true|"&h10" roString|n= 1
+PROBE|cv|string|update|"&h10"|ret=-|"&h10" roString|n= 1
+PROBE|cv|string|index|"1e2"|ret=-|"1e2" roString|n= 1
+PROBE|cv|string|setField|"1e2"|ret=true|"1e2" roString|n= 1
+PROBE|cv|string|setFields|"1e2"|ret=true|"1e2" roString|n= 1
+PROBE|cv|string|update|"1e2"|ret=-|"1e2" roString|n= 1
+PROBE|cv|string|index|""|ret=-|"" roString|n= 1
+PROBE|cv|string|setField|""|ret=true|"" roString|n= 1
+PROBE|cv|string|setFields|""|ret=true|"" roString|n= 1
+PROBE|cv|string|update|""|ret=-|"" roString|n= 1
+PROBE|cv|string|index|"abc"|ret=-|"abc" roString|n= 0
+PROBE|cv|string|setField|"abc"|ret=true|"abc" roString|n= 0
+PROBE|cv|string|setFields|"abc"|ret=true|"abc" roString|n= 0
+PROBE|cv|string|update|"abc"|ret=-|"abc" roString|n= 0
+PROBE|cv|string|index|"12abc"|ret=-|"12abc" roString|n= 1
+PROBE|cv|string|setField|"12abc"|ret=true|"12abc" roString|n= 1
+PROBE|cv|string|setFields|"12abc"|ret=true|"12abc" roString|n= 1
+PROBE|cv|string|update|"12abc"|ret=-|"12abc" roString|n= 1
+PROBE|cv|string|index|"true"|ret=-|"true" roString|n= 1
+PROBE|cv|string|setField|"true"|ret=true|"true" roString|n= 1
+PROBE|cv|string|setFields|"true"|ret=true|"true" roString|n= 1
+PROBE|cv|string|update|"true"|ret=-|"true" roString|n= 1
+PROBE|cv|string|index|"TRUE"|ret=-|"TRUE" roString|n= 1
+PROBE|cv|string|setField|"TRUE"|ret=true|"TRUE" roString|n= 1
+PROBE|cv|string|setFields|"TRUE"|ret=true|"TRUE" roString|n= 1
+PROBE|cv|string|update|"TRUE"|ret=-|"TRUE" roString|n= 1
+PROBE|cv|string|index|"True"|ret=-|"True" roString|n= 1
+PROBE|cv|string|setField|"True"|ret=true|"True" roString|n= 1
+PROBE|cv|string|setFields|"True"|ret=true|"True" roString|n= 1
+PROBE|cv|string|update|"True"|ret=-|"True" roString|n= 1
+PROBE|cv|string|index|"false"|ret=-|"false" roString|n= 1
+PROBE|cv|string|setField|"false"|ret=true|"false" roString|n= 1
+PROBE|cv|string|setFields|"false"|ret=true|"false" roString|n= 1
+PROBE|cv|string|update|"false"|ret=-|"false" roString|n= 1
+PROBE|cv|string|index|"0"|ret=-|"0" roString|n= 1
+PROBE|cv|string|setField|"0"|ret=true|"0" roString|n= 1
+PROBE|cv|string|setFields|"0"|ret=true|"0" roString|n= 1
+PROBE|cv|string|update|"0"|ret=-|"0" roString|n= 1
+PROBE|cv|string|index|"#FF0000"|ret=-|"#FF0000" roString|n= 1
+PROBE|cv|string|setField|"#FF0000"|ret=true|"#FF0000" roString|n= 1
+PROBE|cv|string|setFields|"#FF0000"|ret=true|"#FF0000" roString|n= 1
+PROBE|cv|string|update|"#FF0000"|ret=-|"#FF0000" roString|n= 1
+PROBE|cv|string|index|7|ret=-|"7" roString|n= 1
+PROBE|cv|string|setField|7|ret=true|"7" roString|n= 1
+PROBE|cv|string|setFields|7|ret=true|"7" roString|n= 1
+PROBE|cv|string|update|7|ret=-|"7" roString|n= 1
+PROBE|cv|string|index|7.5|ret=-|"7.5" roString|n= 1
+PROBE|cv|string|setField|7.5|ret=true|"7.5" roString|n= 1
+PROBE|cv|string|setFields|7.5|ret=true|"7.5" roString|n= 1
+PROBE|cv|string|update|7.5|ret=-|"7.5" roString|n= 1
+PROBE|cv|string|index|7.5|ret=-|"7.5" roString|n= 1
+PROBE|cv|string|setField|7.5|ret=true|"7.5" roString|n= 1
+PROBE|cv|string|setFields|7.5|ret=true|"7.5" roString|n= 1
+PROBE|cv|string|update|7.5|ret=-|"7.5" roString|n= 1
+PROBE|cv|string|index|7|ret=-|"7" roString|n= 1
+PROBE|cv|string|setField|7|ret=true|"7" roString|n= 1
+PROBE|cv|string|setFields|7|ret=true|"7" roString|n= 1
+PROBE|cv|string|update|7|ret=-|"7" roString|n= 1
+PROBE|cv|string|index|true|ret=-|"1" roString|n= 1
+PROBE|cv|string|setField|true|ret=true|"1" roString|n= 1
+PROBE|cv|string|setFields|true|ret=true|"1" roString|n= 1
+PROBE|cv|string|update|true|ret=-|"1" roString|n= 1
+PROBE|cv|string|index|false|ret=-|"0" roString|n= 1
+PROBE|cv|string|setField|false|ret=true|"0" roString|n= 1
+PROBE|cv|string|setFields|false|ret=true|"0" roString|n= 1
+PROBE|cv|string|update|false|ret=-|"0" roString|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|string|index|{}|ret=-|"abc" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|string|setField|{}|ret=false|"abc" roString|n= 0
+PROBE|cv|string|setFields|{}|ret=true|"abc" roString|n= 0
+PROBE|cv|string|update|{}|ret=-|"abc" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|string|index|[1,2]|ret=-|"abc" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|string|setField|[1,2]|ret=false|"abc" roString|n= 0
+PROBE|cv|string|setFields|[1,2]|ret=true|"abc" roString|n= 0
+PROBE|cv|string|update|[1,2]|ret=-|"abc" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|string|index|[]|ret=-|"abc" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|string|setField|[]|ret=false|"abc" roString|n= 0
+PROBE|cv|string|setFields|[]|ret=true|"abc" roString|n= 0
+PROBE|cv|string|update|[]|ret=-|"abc" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|string|index|<Node>|ret=-|"abc" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|string|setField|<Node>|ret=false|"abc" roString|n= 0
+PROBE|cv|string|setFields|<Node>|ret=true|"abc" roString|n= 0
+PROBE|cv|string|update|<Node>|ret=-|"abc" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|"1"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|"1"|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|"1"|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|"1"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|"-2"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|"-2"|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|"-2"|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|"-2"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|"1.5"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|"1.5"|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|"1.5"|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|"1.5"|ret=-|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|index|" 1"|ret=-|" 1" roString|n= 1
+PROBE|cv|uri|setField|" 1"|ret=true|" 1" roString|n= 1
+PROBE|cv|uri|setFields|" 1"|ret=true|" 1" roString|n= 1
+PROBE|cv|uri|update|" 1"|ret=-|" 1" roString|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|"1 "|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|"1 "|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|"1 "|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|"1 "|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|"0x10"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|"0x10"|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|"0x10"|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|"0x10"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|"&h10"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|"&h10"|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|"&h10"|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|"&h10"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|"1e2"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|"1e2"|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|"1e2"|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|"1e2"|ret=-|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|index|""|ret=-|"" roString|n= 1
+PROBE|cv|uri|setField|""|ret=true|"" roString|n= 1
+PROBE|cv|uri|setFields|""|ret=true|"" roString|n= 1
+PROBE|cv|uri|update|""|ret=-|"" roString|n= 1
+PROBE|cv|uri|index|"abc"|ret=-|"abc" roString|n= 1
+PROBE|cv|uri|setField|"abc"|ret=true|"abc" roString|n= 1
+PROBE|cv|uri|setFields|"abc"|ret=true|"abc" roString|n= 1
+PROBE|cv|uri|update|"abc"|ret=-|"abc" roString|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|"12abc"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|"12abc"|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|"12abc"|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|"12abc"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|"true"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|"true"|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|"true"|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|"true"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|"TRUE"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|"TRUE"|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|"TRUE"|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|"TRUE"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|"True"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|"True"|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|"True"|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|"True"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|"false"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|"false"|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|"false"|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|"false"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|"0"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|"0"|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|"0"|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|"0"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|"#FF0000"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|"#FF0000"|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|"#FF0000"|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|"#FF0000"|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|7|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|7|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|7|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|7|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|7.5|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|7.5|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|7.5|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|7.5|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|7.5|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|7.5|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|7.5|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|7.5|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|7|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|7|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|7|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|7|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|true|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|true|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|true|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|true|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|false|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|false|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|false|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|false|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|{}|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|{}|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|{}|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|{}|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|[1,2]|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|[1,2]|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|[1,2]|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|[1,2]|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|[]|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|[]|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|[]|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|[]|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|uri|index|<Node>|ret=-|"pkg:/a.png" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|uri|setField|<Node>|ret=false|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|setFields|<Node>|ret=true|"pkg:/a.png" roString|n= 0
+PROBE|cv|uri|update|<Node>|ret=-|"pkg:/a.png" roString|n= 0
+PROBE|cv|color|index|"1"|ret=-|1 roInt|n= 1
+PROBE|cv|color|setField|"1"|ret=true|1 roInt|n= 1
+PROBE|cv|color|setFields|"1"|ret=true|1 roInt|n= 1
+PROBE|cv|color|update|"1"|ret=-|1 roInt|n= 1
+PROBE|cv|color|index|"-2"|ret=-|-2 roInt|n= 1
+PROBE|cv|color|setField|"-2"|ret=true|-2 roInt|n= 1
+PROBE|cv|color|setFields|"-2"|ret=true|-2 roInt|n= 1
+PROBE|cv|color|update|"-2"|ret=-|-2 roInt|n= 1
+PROBE|cv|color|index|"1.5"|ret=-|1 roInt|n= 1
+PROBE|cv|color|setField|"1.5"|ret=true|1 roInt|n= 1
+PROBE|cv|color|setFields|"1.5"|ret=true|1 roInt|n= 1
+PROBE|cv|color|update|"1.5"|ret=-|1 roInt|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|color|index|" 1"|ret=-|-16776961 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|color|setField|" 1"|ret=false|-16776961 roInt|n= 0
+PROBE|cv|color|setFields|" 1"|ret=true|-16776961 roInt|n= 0
+PROBE|cv|color|update|" 1"|ret=-|-16776961 roInt|n= 0
+PROBE|cv|color|index|"1 "|ret=-|1 roInt|n= 1
+PROBE|cv|color|setField|"1 "|ret=true|1 roInt|n= 1
+PROBE|cv|color|setFields|"1 "|ret=true|1 roInt|n= 1
+PROBE|cv|color|update|"1 "|ret=-|1 roInt|n= 1
+PROBE|cv|color|index|"0x10"|ret=-|4351 roInt|n= 1
+PROBE|cv|color|setField|"0x10"|ret=true|4351 roInt|n= 1
+PROBE|cv|color|setFields|"0x10"|ret=true|4351 roInt|n= 1
+PROBE|cv|color|update|"0x10"|ret=-|4351 roInt|n= 1
+PROBE|cv|color|index|"&h10"|ret=-|4351 roInt|n= 1
+PROBE|cv|color|setField|"&h10"|ret=true|4351 roInt|n= 1
+PROBE|cv|color|setFields|"&h10"|ret=true|4351 roInt|n= 1
+PROBE|cv|color|update|"&h10"|ret=-|4351 roInt|n= 1
+PROBE|cv|color|index|"1e2"|ret=-|100 roInt|n= 1
+PROBE|cv|color|setField|"1e2"|ret=true|100 roInt|n= 1
+PROBE|cv|color|setFields|"1e2"|ret=true|100 roInt|n= 1
+PROBE|cv|color|update|"1e2"|ret=-|100 roInt|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|color|index|""|ret=-|-16776961 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|color|setField|""|ret=false|-16776961 roInt|n= 0
+PROBE|cv|color|setFields|""|ret=true|-16776961 roInt|n= 0
+PROBE|cv|color|update|""|ret=-|-16776961 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|color|index|"abc"|ret=-|-16776961 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|color|setField|"abc"|ret=false|-16776961 roInt|n= 0
+PROBE|cv|color|setFields|"abc"|ret=true|-16776961 roInt|n= 0
+PROBE|cv|color|update|"abc"|ret=-|-16776961 roInt|n= 0
+PROBE|cv|color|index|"12abc"|ret=-|12 roInt|n= 1
+PROBE|cv|color|setField|"12abc"|ret=true|12 roInt|n= 1
+PROBE|cv|color|setFields|"12abc"|ret=true|12 roInt|n= 1
+PROBE|cv|color|update|"12abc"|ret=-|12 roInt|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|color|index|"true"|ret=-|-16776961 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|color|setField|"true"|ret=false|-16776961 roInt|n= 0
+PROBE|cv|color|setFields|"true"|ret=true|-16776961 roInt|n= 0
+PROBE|cv|color|update|"true"|ret=-|-16776961 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|color|index|"TRUE"|ret=-|-16776961 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|color|setField|"TRUE"|ret=false|-16776961 roInt|n= 0
+PROBE|cv|color|setFields|"TRUE"|ret=true|-16776961 roInt|n= 0
+PROBE|cv|color|update|"TRUE"|ret=-|-16776961 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|color|index|"True"|ret=-|-16776961 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|color|setField|"True"|ret=false|-16776961 roInt|n= 0
+PROBE|cv|color|setFields|"True"|ret=true|-16776961 roInt|n= 0
+PROBE|cv|color|update|"True"|ret=-|-16776961 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|color|index|"false"|ret=-|-16776961 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|color|setField|"false"|ret=false|-16776961 roInt|n= 0
+PROBE|cv|color|setFields|"false"|ret=true|-16776961 roInt|n= 0
+PROBE|cv|color|update|"false"|ret=-|-16776961 roInt|n= 0
+PROBE|cv|color|index|"0"|ret=-|0 roInt|n= 1
+PROBE|cv|color|setField|"0"|ret=true|0 roInt|n= 1
+PROBE|cv|color|setFields|"0"|ret=true|0 roInt|n= 1
+PROBE|cv|color|update|"0"|ret=-|0 roInt|n= 1
+PROBE|cv|color|index|"#FF0000"|ret=-|-16776961 roInt|n= 0
+PROBE|cv|color|setField|"#FF0000"|ret=true|-16776961 roInt|n= 0
+PROBE|cv|color|setFields|"#FF0000"|ret=true|-16776961 roInt|n= 0
+PROBE|cv|color|update|"#FF0000"|ret=-|-16776961 roInt|n= 0
+PROBE|cv|color|index|7|ret=-|7 roInt|n= 1
+PROBE|cv|color|setField|7|ret=true|7 roInt|n= 1
+PROBE|cv|color|setFields|7|ret=true|7 roInt|n= 1
+PROBE|cv|color|update|7|ret=-|7 roInt|n= 1
+PROBE|cv|color|index|7.5|ret=-|7 roInt|n= 1
+PROBE|cv|color|setField|7.5|ret=true|7 roInt|n= 1
+PROBE|cv|color|setFields|7.5|ret=true|7 roInt|n= 1
+PROBE|cv|color|update|7.5|ret=-|7 roInt|n= 1
+PROBE|cv|color|index|7.5|ret=-|7 roInt|n= 1
+PROBE|cv|color|setField|7.5|ret=true|7 roInt|n= 1
+PROBE|cv|color|setFields|7.5|ret=true|7 roInt|n= 1
+PROBE|cv|color|update|7.5|ret=-|7 roInt|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|color|index|7|ret=-|-16776961 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|color|setField|7|ret=false|-16776961 roInt|n= 0
+PROBE|cv|color|setFields|7|ret=true|-16776961 roInt|n= 0
+PROBE|cv|color|update|7|ret=-|-16776961 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|color|index|true|ret=-|-16776961 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|color|setField|true|ret=false|-16776961 roInt|n= 0
+PROBE|cv|color|setFields|true|ret=true|-16776961 roInt|n= 0
+PROBE|cv|color|update|true|ret=-|-16776961 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|color|index|false|ret=-|-16776961 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|color|setField|false|ret=false|-16776961 roInt|n= 0
+PROBE|cv|color|setFields|false|ret=true|-16776961 roInt|n= 0
+PROBE|cv|color|update|false|ret=-|-16776961 roInt|n= 0
+PROBE|cv|color|index|{}|ret=-|255 roInt|n= 1
+PROBE|cv|color|setField|{}|ret=true|255 roInt|n= 1
+PROBE|cv|color|setFields|{}|ret=true|255 roInt|n= 1
+PROBE|cv|color|update|{}|ret=-|255 roInt|n= 1
+PROBE|cv|color|index|[1,2]|ret=-|16908543 roInt|n= 1
+PROBE|cv|color|setField|[1,2]|ret=true|16908543 roInt|n= 1
+PROBE|cv|color|setFields|[1,2]|ret=true|16908543 roInt|n= 1
+PROBE|cv|color|update|[1,2]|ret=-|16908543 roInt|n= 1
+PROBE|cv|color|index|[]|ret=-|255 roInt|n= 1
+PROBE|cv|color|setField|[]|ret=true|255 roInt|n= 1
+PROBE|cv|color|setFields|[]|ret=true|255 roInt|n= 1
+PROBE|cv|color|update|[]|ret=-|255 roInt|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|color|index|<Node>|ret=-|-16776961 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|color|setField|<Node>|ret=false|-16776961 roInt|n= 0
+PROBE|cv|color|setFields|<Node>|ret=true|-16776961 roInt|n= 0
+PROBE|cv|color|update|<Node>|ret=-|-16776961 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|"1"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|"1"|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|"1"|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|"1"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|"-2"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|"-2"|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|"-2"|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|"-2"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|"1.5"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|"1.5"|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|"1.5"|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|"1.5"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|" 1"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|" 1"|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|" 1"|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|" 1"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|"1 "|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|"1 "|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|"1 "|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|"1 "|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|"0x10"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|"0x10"|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|"0x10"|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|"0x10"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|"&h10"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|"&h10"|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|"&h10"|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|"&h10"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|"1e2"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|"1e2"|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|"1e2"|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|"1e2"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|""|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|""|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|""|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|""|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|"abc"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|"abc"|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|"abc"|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|"abc"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|"12abc"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|"12abc"|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|"12abc"|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|"12abc"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|"true"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|"true"|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|"true"|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|"true"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|"TRUE"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|"TRUE"|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|"TRUE"|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|"TRUE"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|"True"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|"True"|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|"True"|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|"True"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|"false"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|"false"|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|"false"|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|"false"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|"0"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|"0"|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|"0"|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|"0"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|"#FF0000"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|"#FF0000"|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|"#FF0000"|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|"#FF0000"|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|7|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|7|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|7|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|7|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|7.5|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|7.5|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|7.5|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|7.5|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|7.5|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|7.5|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|7.5|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|7.5|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|7|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|7|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|7|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|7|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|true|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|true|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|true|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|true|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|false|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|false|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|false|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|false|ret=-|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|index|{}|ret=-|{} roAssociativeArray|n= 1
+PROBE|cv|assocarray|setField|{}|ret=true|{} roAssociativeArray|n= 1
+PROBE|cv|assocarray|setFields|{}|ret=true|{} roAssociativeArray|n= 1
+PROBE|cv|assocarray|update|{}|ret=-|{} roAssociativeArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|[1,2]|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|[1,2]|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|[1,2]|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|[1,2]|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|[]|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|[]|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|[]|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|[]|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|assocarray|index|<Node>|ret=-|{a=1} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|assocarray|setField|<Node>|ret=false|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|setFields|<Node>|ret=true|{a=1} roAssociativeArray|n= 0
+PROBE|cv|assocarray|update|<Node>|ret=-|{a=1} roAssociativeArray|n= 0
+PROBE|cv|array|index|"1"|ret=-|[1] roArray|n= 1
+PROBE|cv|array|setField|"1"|ret=true|[1] roArray|n= 1
+PROBE|cv|array|setFields|"1"|ret=true|[1] roArray|n= 1
+PROBE|cv|array|update|"1"|ret=-|[1] roArray|n= 1
+PROBE|cv|array|index|"-2"|ret=-|[-2] roArray|n= 1
+PROBE|cv|array|setField|"-2"|ret=true|[-2] roArray|n= 1
+PROBE|cv|array|setFields|"-2"|ret=true|[-2] roArray|n= 1
+PROBE|cv|array|update|"-2"|ret=-|[-2] roArray|n= 1
+PROBE|cv|array|index|"1.5"|ret=-|[1.5] roArray|n= 1
+PROBE|cv|array|setField|"1.5"|ret=true|[1.5] roArray|n= 1
+PROBE|cv|array|setFields|"1.5"|ret=true|[1.5] roArray|n= 1
+PROBE|cv|array|update|"1.5"|ret=-|[1.5] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|array|index|" 1"|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|array|setField|" 1"|ret=false|[9] roArray|n= 0
+PROBE|cv|array|setFields|" 1"|ret=true|[9] roArray|n= 0
+PROBE|cv|array|update|" 1"|ret=-|[9] roArray|n= 0
+PROBE|cv|array|index|"1 "|ret=-|[1] roArray|n= 1
+PROBE|cv|array|setField|"1 "|ret=true|[1] roArray|n= 1
+PROBE|cv|array|setFields|"1 "|ret=true|[1] roArray|n= 1
+PROBE|cv|array|update|"1 "|ret=-|[1] roArray|n= 1
+PROBE|cv|array|index|"0x10"|ret=-|[16] roArray|n= 1
+PROBE|cv|array|setField|"0x10"|ret=true|[16] roArray|n= 1
+PROBE|cv|array|setFields|"0x10"|ret=true|[16] roArray|n= 1
+PROBE|cv|array|update|"0x10"|ret=-|[16] roArray|n= 1
+PROBE|cv|array|index|"&h10"|ret=-|[16] roArray|n= 1
+PROBE|cv|array|setField|"&h10"|ret=true|[16] roArray|n= 1
+PROBE|cv|array|setFields|"&h10"|ret=true|[16] roArray|n= 1
+PROBE|cv|array|update|"&h10"|ret=-|[16] roArray|n= 1
+PROBE|cv|array|index|"1e2"|ret=-|[100] roArray|n= 1
+PROBE|cv|array|setField|"1e2"|ret=true|[100] roArray|n= 1
+PROBE|cv|array|setFields|"1e2"|ret=true|[100] roArray|n= 1
+PROBE|cv|array|update|"1e2"|ret=-|[100] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|array|index|""|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|array|setField|""|ret=false|[9] roArray|n= 0
+PROBE|cv|array|setFields|""|ret=true|[9] roArray|n= 0
+PROBE|cv|array|update|""|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|array|index|"abc"|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|array|setField|"abc"|ret=false|[9] roArray|n= 0
+PROBE|cv|array|setFields|"abc"|ret=true|[9] roArray|n= 0
+PROBE|cv|array|update|"abc"|ret=-|[9] roArray|n= 0
+PROBE|cv|array|index|"12abc"|ret=-|[12] roArray|n= 1
+PROBE|cv|array|setField|"12abc"|ret=true|[12] roArray|n= 1
+PROBE|cv|array|setFields|"12abc"|ret=true|[12] roArray|n= 1
+PROBE|cv|array|update|"12abc"|ret=-|[12] roArray|n= 1
+PROBE|cv|array|index|"true"|ret=-|[true] roArray|n= 1
+PROBE|cv|array|setField|"true"|ret=true|[true] roArray|n= 1
+PROBE|cv|array|setFields|"true"|ret=true|[true] roArray|n= 1
+PROBE|cv|array|update|"true"|ret=-|[true] roArray|n= 1
+PROBE|cv|array|index|"TRUE"|ret=-|[true] roArray|n= 1
+PROBE|cv|array|setField|"TRUE"|ret=true|[true] roArray|n= 1
+PROBE|cv|array|setFields|"TRUE"|ret=true|[true] roArray|n= 1
+PROBE|cv|array|update|"TRUE"|ret=-|[true] roArray|n= 1
+PROBE|cv|array|index|"True"|ret=-|[true] roArray|n= 1
+PROBE|cv|array|setField|"True"|ret=true|[true] roArray|n= 1
+PROBE|cv|array|setFields|"True"|ret=true|[true] roArray|n= 1
+PROBE|cv|array|update|"True"|ret=-|[true] roArray|n= 1
+PROBE|cv|array|index|"false"|ret=-|[false] roArray|n= 1
+PROBE|cv|array|setField|"false"|ret=true|[false] roArray|n= 1
+PROBE|cv|array|setFields|"false"|ret=true|[false] roArray|n= 1
+PROBE|cv|array|update|"false"|ret=-|[false] roArray|n= 1
+PROBE|cv|array|index|"0"|ret=-|[0] roArray|n= 1
+PROBE|cv|array|setField|"0"|ret=true|[0] roArray|n= 1
+PROBE|cv|array|setFields|"0"|ret=true|[0] roArray|n= 1
+PROBE|cv|array|update|"0"|ret=-|[0] roArray|n= 1
+PROBE|cv|array|index|"#FF0000"|ret=-|[16711680] roArray|n= 1
+PROBE|cv|array|setField|"#FF0000"|ret=true|[16711680] roArray|n= 1
+PROBE|cv|array|setFields|"#FF0000"|ret=true|[16711680] roArray|n= 1
+PROBE|cv|array|update|"#FF0000"|ret=-|[16711680] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|array|index|7|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|array|setField|7|ret=false|[9] roArray|n= 0
+PROBE|cv|array|setFields|7|ret=true|[9] roArray|n= 0
+PROBE|cv|array|update|7|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|array|index|7.5|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|array|setField|7.5|ret=false|[9] roArray|n= 0
+PROBE|cv|array|setFields|7.5|ret=true|[9] roArray|n= 0
+PROBE|cv|array|update|7.5|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|array|index|7.5|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|array|setField|7.5|ret=false|[9] roArray|n= 0
+PROBE|cv|array|setFields|7.5|ret=true|[9] roArray|n= 0
+PROBE|cv|array|update|7.5|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|array|index|7|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|array|setField|7|ret=false|[9] roArray|n= 0
+PROBE|cv|array|setFields|7|ret=true|[9] roArray|n= 0
+PROBE|cv|array|update|7|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|array|index|true|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|array|setField|true|ret=false|[9] roArray|n= 0
+PROBE|cv|array|setFields|true|ret=true|[9] roArray|n= 0
+PROBE|cv|array|update|true|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|array|index|false|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|array|setField|false|ret=false|[9] roArray|n= 0
+PROBE|cv|array|setFields|false|ret=true|[9] roArray|n= 0
+PROBE|cv|array|update|false|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|array|index|{}|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|array|setField|{}|ret=false|[9] roArray|n= 0
+PROBE|cv|array|setFields|{}|ret=true|[9] roArray|n= 0
+PROBE|cv|array|update|{}|ret=-|[9] roArray|n= 0
+PROBE|cv|array|index|[1,2]|ret=-|[1,2] roArray|n= 1
+PROBE|cv|array|setField|[1,2]|ret=true|[1,2] roArray|n= 1
+PROBE|cv|array|setFields|[1,2]|ret=true|[1,2] roArray|n= 1
+PROBE|cv|array|update|[1,2]|ret=-|[1,2] roArray|n= 1
+PROBE|cv|array|index|[]|ret=-|[] roArray|n= 1
+PROBE|cv|array|setField|[]|ret=true|[] roArray|n= 1
+PROBE|cv|array|setFields|[]|ret=true|[] roArray|n= 1
+PROBE|cv|array|update|[]|ret=-|[] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|array|index|<Node>|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|array|setField|<Node>|ret=false|[9] roArray|n= 0
+PROBE|cv|array|setFields|<Node>|ret=true|[9] roArray|n= 0
+PROBE|cv|array|update|<Node>|ret=-|[9] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|"1"|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|"1"|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|"1"|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|"1"|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|"-2"|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|"-2"|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|"-2"|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|"-2"|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|"1.5"|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|"1.5"|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|"1.5"|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|"1.5"|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|" 1"|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|" 1"|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|" 1"|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|" 1"|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|"1 "|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|"1 "|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|"1 "|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|"1 "|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|"0x10"|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|"0x10"|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|"0x10"|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|"0x10"|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|"&h10"|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|"&h10"|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|"&h10"|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|"&h10"|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|"1e2"|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|"1e2"|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|"1e2"|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|"1e2"|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|""|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|""|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|""|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|""|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|"abc"|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|"abc"|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|"abc"|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|"abc"|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|"12abc"|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|"12abc"|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|"12abc"|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|"12abc"|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|"true"|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|"true"|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|"true"|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|"true"|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|"TRUE"|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|"TRUE"|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|"TRUE"|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|"TRUE"|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|"True"|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|"True"|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|"True"|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|"True"|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|"false"|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|"false"|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|"false"|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|"false"|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|"0"|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|"0"|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|"0"|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|"0"|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|"#FF0000"|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|"#FF0000"|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|"#FF0000"|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|"#FF0000"|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|7|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|7|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|7|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|7|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|7.5|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|7.5|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|7.5|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|7.5|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|7.5|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|7.5|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|7.5|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|7.5|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|7|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|7|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|7|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|7|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|true|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|true|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|true|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|true|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|false|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|false|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|false|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|false|ret=-|invalid roInvalid|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|{}|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|{}|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|{}|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|{}|ret=-|<Node> roSGNode|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|[1,2]|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|[1,2]|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|[1,2]|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|[1,2]|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|node|index|[]|ret=-|<ContentNode> roSGNode|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|node|setField|[]|ret=false|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|setFields|[]|ret=true|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|update|[]|ret=-|<ContentNode> roSGNode|n= 0
+PROBE|cv|node|index|<Node>|ret=-|<Node> roSGNode|n= 1
+PROBE|cv|node|setField|<Node>|ret=true|<Node> roSGNode|n= 1
+PROBE|cv|node|setFields|<Node>|ret=true|<Node> roSGNode|n= 1
+PROBE|cv|node|update|<Node>|ret=-|<Node> roSGNode|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|"1"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|"1"|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|"1"|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|"1"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|"-2"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|"-2"|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|"-2"|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|"-2"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|"1.5"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|"1.5"|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|"1.5"|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|"1.5"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|" 1"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|" 1"|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|" 1"|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|" 1"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|"1 "|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|"1 "|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|"1 "|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|"1 "|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|"0x10"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|"0x10"|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|"0x10"|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|"0x10"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|"&h10"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|"&h10"|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|"&h10"|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|"&h10"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|"1e2"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|"1e2"|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|"1e2"|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|"1e2"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|""|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|""|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|""|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|""|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|"abc"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|"abc"|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|"abc"|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|"abc"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|"12abc"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|"12abc"|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|"12abc"|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|"12abc"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|"true"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|"true"|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|"true"|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|"true"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|"TRUE"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|"TRUE"|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|"TRUE"|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|"TRUE"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|"True"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|"True"|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|"True"|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|"True"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|"false"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|"false"|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|"false"|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|"false"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|"0"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|"0"|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|"0"|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|"0"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|"#FF0000"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|"#FF0000"|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|"#FF0000"|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|"#FF0000"|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|7|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|7|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|7|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|7|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|7.5|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|7.5|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|7.5|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|7.5|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|7.5|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|7.5|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|7.5|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|7.5|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|7|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|7|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|7|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|7|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|true|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|true|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|true|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|true|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|false|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|false|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|false|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|false|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|{}|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|{}|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|{}|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|{}|ret=-|[1,2] roArray|n= 0
+PROBE|cv|vector2d|index|[1,2]|ret=-|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setField|[1,2]|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|[1,2]|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|[1,2]|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|[]|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|[]|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|[]|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|[]|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|vector2d|index|<Node>|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|vector2d|setField|<Node>|ret=false|[1,2] roArray|n= 0
+PROBE|cv|vector2d|setFields|<Node>|ret=true|[1,2] roArray|n= 0
+PROBE|cv|vector2d|update|<Node>|ret=-|[1,2] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|"1"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|"1"|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|"1"|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|"1"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|"-2"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|"-2"|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|"-2"|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|"-2"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|"1.5"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|"1.5"|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|"1.5"|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|"1.5"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|" 1"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|" 1"|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|" 1"|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|" 1"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|"1 "|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|"1 "|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|"1 "|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|"1 "|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|"0x10"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|"0x10"|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|"0x10"|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|"0x10"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|"&h10"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|"&h10"|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|"&h10"|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|"&h10"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|"1e2"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|"1e2"|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|"1e2"|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|"1e2"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|""|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|""|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|""|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|""|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|"abc"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|"abc"|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|"abc"|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|"abc"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|"12abc"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|"12abc"|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|"12abc"|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|"12abc"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|"true"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|"true"|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|"true"|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|"true"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|"TRUE"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|"TRUE"|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|"TRUE"|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|"TRUE"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|"True"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|"True"|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|"True"|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|"True"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|"false"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|"false"|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|"false"|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|"false"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|"0"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|"0"|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|"0"|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|"0"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|"#FF0000"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|"#FF0000"|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|"#FF0000"|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|"#FF0000"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|7|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|7|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|7|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|7|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|7.5|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|7.5|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|7.5|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|7.5|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|7.5|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|7.5|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|7.5|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|7.5|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|7|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|7|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|7|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|7|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|true|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|true|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|true|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|true|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|false|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|false|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|false|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|false|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|{}|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|{}|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|{}|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|{}|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|[1,2]|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|[1,2]|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|[1,2]|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|[1,2]|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|[]|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|[]|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|[]|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|[]|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|rect2d|index|<Node>|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|rect2d|setField|<Node>|ret=false|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|setFields|<Node>|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|rect2d|update|<Node>|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 0
+PROBE|cv|floatarray|index|"1"|ret=-|[1] roArray|n= 1
+PROBE|cv|floatarray|setField|"1"|ret=true|[1] roArray|n= 1
+PROBE|cv|floatarray|setFields|"1"|ret=true|[1] roArray|n= 1
+PROBE|cv|floatarray|update|"1"|ret=-|[1] roArray|n= 1
+PROBE|cv|floatarray|index|"-2"|ret=-|[-2] roArray|n= 1
+PROBE|cv|floatarray|setField|"-2"|ret=true|[-2] roArray|n= 1
+PROBE|cv|floatarray|setFields|"-2"|ret=true|[-2] roArray|n= 1
+PROBE|cv|floatarray|update|"-2"|ret=-|[-2] roArray|n= 1
+PROBE|cv|floatarray|index|"1.5"|ret=-|[1.5] roArray|n= 0
+PROBE|cv|floatarray|setField|"1.5"|ret=true|[1.5] roArray|n= 0
+PROBE|cv|floatarray|setFields|"1.5"|ret=true|[1.5] roArray|n= 0
+PROBE|cv|floatarray|update|"1.5"|ret=-|[1.5] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|floatarray|index|" 1"|ret=-|[1.5] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|floatarray|setField|" 1"|ret=false|[1.5] roArray|n= 0
+PROBE|cv|floatarray|setFields|" 1"|ret=true|[1.5] roArray|n= 0
+PROBE|cv|floatarray|update|" 1"|ret=-|[1.5] roArray|n= 0
+PROBE|cv|floatarray|index|"1 "|ret=-|[1] roArray|n= 1
+PROBE|cv|floatarray|setField|"1 "|ret=true|[1] roArray|n= 1
+PROBE|cv|floatarray|setFields|"1 "|ret=true|[1] roArray|n= 1
+PROBE|cv|floatarray|update|"1 "|ret=-|[1] roArray|n= 1
+PROBE|cv|floatarray|index|"0x10"|ret=-|[16] roArray|n= 1
+PROBE|cv|floatarray|setField|"0x10"|ret=true|[16] roArray|n= 1
+PROBE|cv|floatarray|setFields|"0x10"|ret=true|[16] roArray|n= 1
+PROBE|cv|floatarray|update|"0x10"|ret=-|[16] roArray|n= 1
+PROBE|cv|floatarray|index|"&h10"|ret=-|[16] roArray|n= 1
+PROBE|cv|floatarray|setField|"&h10"|ret=true|[16] roArray|n= 1
+PROBE|cv|floatarray|setFields|"&h10"|ret=true|[16] roArray|n= 1
+PROBE|cv|floatarray|update|"&h10"|ret=-|[16] roArray|n= 1
+PROBE|cv|floatarray|index|"1e2"|ret=-|[100] roArray|n= 1
+PROBE|cv|floatarray|setField|"1e2"|ret=true|[100] roArray|n= 1
+PROBE|cv|floatarray|setFields|"1e2"|ret=true|[100] roArray|n= 1
+PROBE|cv|floatarray|update|"1e2"|ret=-|[100] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|floatarray|index|""|ret=-|[1.5] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|floatarray|setField|""|ret=false|[1.5] roArray|n= 0
+PROBE|cv|floatarray|setFields|""|ret=true|[1.5] roArray|n= 0
+PROBE|cv|floatarray|update|""|ret=-|[1.5] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|floatarray|index|"abc"|ret=-|[1.5] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|floatarray|setField|"abc"|ret=false|[1.5] roArray|n= 0
+PROBE|cv|floatarray|setFields|"abc"|ret=true|[1.5] roArray|n= 0
+PROBE|cv|floatarray|update|"abc"|ret=-|[1.5] roArray|n= 0
+PROBE|cv|floatarray|index|"12abc"|ret=-|[12] roArray|n= 1
+PROBE|cv|floatarray|setField|"12abc"|ret=true|[12] roArray|n= 1
+PROBE|cv|floatarray|setFields|"12abc"|ret=true|[12] roArray|n= 1
+PROBE|cv|floatarray|update|"12abc"|ret=-|[12] roArray|n= 1
+PROBE|cv|floatarray|index|"true"|ret=-|[1] roArray|n= 1
+PROBE|cv|floatarray|setField|"true"|ret=true|[1] roArray|n= 1
+PROBE|cv|floatarray|setFields|"true"|ret=true|[1] roArray|n= 1
+PROBE|cv|floatarray|update|"true"|ret=-|[1] roArray|n= 1
+PROBE|cv|floatarray|index|"TRUE"|ret=-|[1] roArray|n= 1
+PROBE|cv|floatarray|setField|"TRUE"|ret=true|[1] roArray|n= 1
+PROBE|cv|floatarray|setFields|"TRUE"|ret=true|[1] roArray|n= 1
+PROBE|cv|floatarray|update|"TRUE"|ret=-|[1] roArray|n= 1
+PROBE|cv|floatarray|index|"True"|ret=-|[1] roArray|n= 1
+PROBE|cv|floatarray|setField|"True"|ret=true|[1] roArray|n= 1
+PROBE|cv|floatarray|setFields|"True"|ret=true|[1] roArray|n= 1
+PROBE|cv|floatarray|update|"True"|ret=-|[1] roArray|n= 1
+PROBE|cv|floatarray|index|"false"|ret=-|[0] roArray|n= 1
+PROBE|cv|floatarray|setField|"false"|ret=true|[0] roArray|n= 1
+PROBE|cv|floatarray|setFields|"false"|ret=true|[0] roArray|n= 1
+PROBE|cv|floatarray|update|"false"|ret=-|[0] roArray|n= 1
+PROBE|cv|floatarray|index|"0"|ret=-|[0] roArray|n= 1
+PROBE|cv|floatarray|setField|"0"|ret=true|[0] roArray|n= 1
+PROBE|cv|floatarray|setFields|"0"|ret=true|[0] roArray|n= 1
+PROBE|cv|floatarray|update|"0"|ret=-|[0] roArray|n= 1
+PROBE|cv|floatarray|index|"#FF0000"|ret=-|[1.67117e+07] roArray|n= 1
+PROBE|cv|floatarray|setField|"#FF0000"|ret=true|[1.67117e+07] roArray|n= 1
+PROBE|cv|floatarray|setFields|"#FF0000"|ret=true|[1.67117e+07] roArray|n= 1
+PROBE|cv|floatarray|update|"#FF0000"|ret=-|[1.67117e+07] roArray|n= 1
+PROBE|cv|floatarray|index|7|ret=-|[7] roArray|n= 1
+PROBE|cv|floatarray|setField|7|ret=true|[7] roArray|n= 1
+PROBE|cv|floatarray|setFields|7|ret=true|[7] roArray|n= 1
+PROBE|cv|floatarray|update|7|ret=-|[7] roArray|n= 1
+PROBE|cv|floatarray|index|7.5|ret=-|[7.5] roArray|n= 1
+PROBE|cv|floatarray|setField|7.5|ret=true|[7.5] roArray|n= 1
+PROBE|cv|floatarray|setFields|7.5|ret=true|[7.5] roArray|n= 1
+PROBE|cv|floatarray|update|7.5|ret=-|[7.5] roArray|n= 1
+PROBE|cv|floatarray|index|7.5|ret=-|[7.5] roArray|n= 1
+PROBE|cv|floatarray|setField|7.5|ret=true|[7.5] roArray|n= 1
+PROBE|cv|floatarray|setFields|7.5|ret=true|[7.5] roArray|n= 1
+PROBE|cv|floatarray|update|7.5|ret=-|[7.5] roArray|n= 1
+PROBE|cv|floatarray|index|7|ret=-|[7] roArray|n= 1
+PROBE|cv|floatarray|setField|7|ret=true|[7] roArray|n= 1
+PROBE|cv|floatarray|setFields|7|ret=true|[7] roArray|n= 1
+PROBE|cv|floatarray|update|7|ret=-|[7] roArray|n= 1
+PROBE|cv|floatarray|index|true|ret=-|[1] roArray|n= 1
+PROBE|cv|floatarray|setField|true|ret=true|[1] roArray|n= 1
+PROBE|cv|floatarray|setFields|true|ret=true|[1] roArray|n= 1
+PROBE|cv|floatarray|update|true|ret=-|[1] roArray|n= 1
+PROBE|cv|floatarray|index|false|ret=-|[0] roArray|n= 1
+PROBE|cv|floatarray|setField|false|ret=true|[0] roArray|n= 1
+PROBE|cv|floatarray|setFields|false|ret=true|[0] roArray|n= 1
+PROBE|cv|floatarray|update|false|ret=-|[0] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|floatarray|index|{}|ret=-|[1.5] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|floatarray|setField|{}|ret=false|[1.5] roArray|n= 0
+PROBE|cv|floatarray|setFields|{}|ret=true|[1.5] roArray|n= 0
+PROBE|cv|floatarray|update|{}|ret=-|[1.5] roArray|n= 0
+PROBE|cv|floatarray|index|[1,2]|ret=-|[1,2] roArray|n= 1
+PROBE|cv|floatarray|setField|[1,2]|ret=true|[1,2] roArray|n= 1
+PROBE|cv|floatarray|setFields|[1,2]|ret=true|[1,2] roArray|n= 1
+PROBE|cv|floatarray|update|[1,2]|ret=-|[1,2] roArray|n= 1
+PROBE|cv|floatarray|index|[]|ret=-|[] roArray|n= 1
+PROBE|cv|floatarray|setField|[]|ret=true|[] roArray|n= 1
+PROBE|cv|floatarray|setFields|[]|ret=true|[] roArray|n= 1
+PROBE|cv|floatarray|update|[]|ret=-|[] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|floatarray|index|<Node>|ret=-|[1.5] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|floatarray|setField|<Node>|ret=false|[1.5] roArray|n= 0
+PROBE|cv|floatarray|setFields|<Node>|ret=true|[1.5] roArray|n= 0
+PROBE|cv|floatarray|update|<Node>|ret=-|[1.5] roArray|n= 0
+PROBE|cv|intarray|index|"1"|ret=-|[1] roArray|n= 1
+PROBE|cv|intarray|setField|"1"|ret=true|[1] roArray|n= 1
+PROBE|cv|intarray|setFields|"1"|ret=true|[1] roArray|n= 1
+PROBE|cv|intarray|update|"1"|ret=-|[1] roArray|n= 1
+PROBE|cv|intarray|index|"-2"|ret=-|[-2] roArray|n= 1
+PROBE|cv|intarray|setField|"-2"|ret=true|[-2] roArray|n= 1
+PROBE|cv|intarray|setFields|"-2"|ret=true|[-2] roArray|n= 1
+PROBE|cv|intarray|update|"-2"|ret=-|[-2] roArray|n= 1
+PROBE|cv|intarray|index|"1.5"|ret=-|[1] roArray|n= 1
+PROBE|cv|intarray|setField|"1.5"|ret=true|[1] roArray|n= 1
+PROBE|cv|intarray|setFields|"1.5"|ret=true|[1] roArray|n= 1
+PROBE|cv|intarray|update|"1.5"|ret=-|[1] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|intarray|index|" 1"|ret=-|[3] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|intarray|setField|" 1"|ret=false|[3] roArray|n= 0
+PROBE|cv|intarray|setFields|" 1"|ret=true|[3] roArray|n= 0
+PROBE|cv|intarray|update|" 1"|ret=-|[3] roArray|n= 0
+PROBE|cv|intarray|index|"1 "|ret=-|[1] roArray|n= 1
+PROBE|cv|intarray|setField|"1 "|ret=true|[1] roArray|n= 1
+PROBE|cv|intarray|setFields|"1 "|ret=true|[1] roArray|n= 1
+PROBE|cv|intarray|update|"1 "|ret=-|[1] roArray|n= 1
+PROBE|cv|intarray|index|"0x10"|ret=-|[16] roArray|n= 1
+PROBE|cv|intarray|setField|"0x10"|ret=true|[16] roArray|n= 1
+PROBE|cv|intarray|setFields|"0x10"|ret=true|[16] roArray|n= 1
+PROBE|cv|intarray|update|"0x10"|ret=-|[16] roArray|n= 1
+PROBE|cv|intarray|index|"&h10"|ret=-|[16] roArray|n= 1
+PROBE|cv|intarray|setField|"&h10"|ret=true|[16] roArray|n= 1
+PROBE|cv|intarray|setFields|"&h10"|ret=true|[16] roArray|n= 1
+PROBE|cv|intarray|update|"&h10"|ret=-|[16] roArray|n= 1
+PROBE|cv|intarray|index|"1e2"|ret=-|[100] roArray|n= 1
+PROBE|cv|intarray|setField|"1e2"|ret=true|[100] roArray|n= 1
+PROBE|cv|intarray|setFields|"1e2"|ret=true|[100] roArray|n= 1
+PROBE|cv|intarray|update|"1e2"|ret=-|[100] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|intarray|index|""|ret=-|[3] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|intarray|setField|""|ret=false|[3] roArray|n= 0
+PROBE|cv|intarray|setFields|""|ret=true|[3] roArray|n= 0
+PROBE|cv|intarray|update|""|ret=-|[3] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|intarray|index|"abc"|ret=-|[3] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|intarray|setField|"abc"|ret=false|[3] roArray|n= 0
+PROBE|cv|intarray|setFields|"abc"|ret=true|[3] roArray|n= 0
+PROBE|cv|intarray|update|"abc"|ret=-|[3] roArray|n= 0
+PROBE|cv|intarray|index|"12abc"|ret=-|[12] roArray|n= 1
+PROBE|cv|intarray|setField|"12abc"|ret=true|[12] roArray|n= 1
+PROBE|cv|intarray|setFields|"12abc"|ret=true|[12] roArray|n= 1
+PROBE|cv|intarray|update|"12abc"|ret=-|[12] roArray|n= 1
+PROBE|cv|intarray|index|"true"|ret=-|[1] roArray|n= 1
+PROBE|cv|intarray|setField|"true"|ret=true|[1] roArray|n= 1
+PROBE|cv|intarray|setFields|"true"|ret=true|[1] roArray|n= 1
+PROBE|cv|intarray|update|"true"|ret=-|[1] roArray|n= 1
+PROBE|cv|intarray|index|"TRUE"|ret=-|[1] roArray|n= 1
+PROBE|cv|intarray|setField|"TRUE"|ret=true|[1] roArray|n= 1
+PROBE|cv|intarray|setFields|"TRUE"|ret=true|[1] roArray|n= 1
+PROBE|cv|intarray|update|"TRUE"|ret=-|[1] roArray|n= 1
+PROBE|cv|intarray|index|"True"|ret=-|[1] roArray|n= 1
+PROBE|cv|intarray|setField|"True"|ret=true|[1] roArray|n= 1
+PROBE|cv|intarray|setFields|"True"|ret=true|[1] roArray|n= 1
+PROBE|cv|intarray|update|"True"|ret=-|[1] roArray|n= 1
+PROBE|cv|intarray|index|"false"|ret=-|[0] roArray|n= 1
+PROBE|cv|intarray|setField|"false"|ret=true|[0] roArray|n= 1
+PROBE|cv|intarray|setFields|"false"|ret=true|[0] roArray|n= 1
+PROBE|cv|intarray|update|"false"|ret=-|[0] roArray|n= 1
+PROBE|cv|intarray|index|"0"|ret=-|[0] roArray|n= 1
+PROBE|cv|intarray|setField|"0"|ret=true|[0] roArray|n= 1
+PROBE|cv|intarray|setFields|"0"|ret=true|[0] roArray|n= 1
+PROBE|cv|intarray|update|"0"|ret=-|[0] roArray|n= 1
+PROBE|cv|intarray|index|"#FF0000"|ret=-|[16711680] roArray|n= 1
+PROBE|cv|intarray|setField|"#FF0000"|ret=true|[16711680] roArray|n= 1
+PROBE|cv|intarray|setFields|"#FF0000"|ret=true|[16711680] roArray|n= 1
+PROBE|cv|intarray|update|"#FF0000"|ret=-|[16711680] roArray|n= 1
+PROBE|cv|intarray|index|7|ret=-|[7] roArray|n= 1
+PROBE|cv|intarray|setField|7|ret=true|[7] roArray|n= 1
+PROBE|cv|intarray|setFields|7|ret=true|[7] roArray|n= 1
+PROBE|cv|intarray|update|7|ret=-|[7] roArray|n= 1
+PROBE|cv|intarray|index|7.5|ret=-|[7] roArray|n= 1
+PROBE|cv|intarray|setField|7.5|ret=true|[7] roArray|n= 1
+PROBE|cv|intarray|setFields|7.5|ret=true|[7] roArray|n= 1
+PROBE|cv|intarray|update|7.5|ret=-|[7] roArray|n= 1
+PROBE|cv|intarray|index|7.5|ret=-|[7] roArray|n= 1
+PROBE|cv|intarray|setField|7.5|ret=true|[7] roArray|n= 1
+PROBE|cv|intarray|setFields|7.5|ret=true|[7] roArray|n= 1
+PROBE|cv|intarray|update|7.5|ret=-|[7] roArray|n= 1
+PROBE|cv|intarray|index|7|ret=-|[7] roArray|n= 1
+PROBE|cv|intarray|setField|7|ret=true|[7] roArray|n= 1
+PROBE|cv|intarray|setFields|7|ret=true|[7] roArray|n= 1
+PROBE|cv|intarray|update|7|ret=-|[7] roArray|n= 1
+PROBE|cv|intarray|index|true|ret=-|[1] roArray|n= 1
+PROBE|cv|intarray|setField|true|ret=true|[1] roArray|n= 1
+PROBE|cv|intarray|setFields|true|ret=true|[1] roArray|n= 1
+PROBE|cv|intarray|update|true|ret=-|[1] roArray|n= 1
+PROBE|cv|intarray|index|false|ret=-|[0] roArray|n= 1
+PROBE|cv|intarray|setField|false|ret=true|[0] roArray|n= 1
+PROBE|cv|intarray|setFields|false|ret=true|[0] roArray|n= 1
+PROBE|cv|intarray|update|false|ret=-|[0] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|intarray|index|{}|ret=-|[3] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|intarray|setField|{}|ret=false|[3] roArray|n= 0
+PROBE|cv|intarray|setFields|{}|ret=true|[3] roArray|n= 0
+PROBE|cv|intarray|update|{}|ret=-|[3] roArray|n= 0
+PROBE|cv|intarray|index|[1,2]|ret=-|[1,2] roArray|n= 1
+PROBE|cv|intarray|setField|[1,2]|ret=true|[1,2] roArray|n= 1
+PROBE|cv|intarray|setFields|[1,2]|ret=true|[1,2] roArray|n= 1
+PROBE|cv|intarray|update|[1,2]|ret=-|[1,2] roArray|n= 1
+PROBE|cv|intarray|index|[]|ret=-|[] roArray|n= 1
+PROBE|cv|intarray|setField|[]|ret=true|[] roArray|n= 1
+PROBE|cv|intarray|setFields|[]|ret=true|[] roArray|n= 1
+PROBE|cv|intarray|update|[]|ret=-|[] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|intarray|index|<Node>|ret=-|[3] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|intarray|setField|<Node>|ret=false|[3] roArray|n= 0
+PROBE|cv|intarray|setFields|<Node>|ret=true|[3] roArray|n= 0
+PROBE|cv|intarray|update|<Node>|ret=-|[3] roArray|n= 0
+PROBE|cv|boolarray|index|"1"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|setField|"1"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|"1"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|"1"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|index|"-2"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|setField|"-2"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|"-2"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|"-2"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|index|"1.5"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|setField|"1.5"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|"1.5"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|"1.5"|ret=-|[true] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|boolarray|index|" 1"|ret=-|[true] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|boolarray|setField|" 1"|ret=false|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|" 1"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|" 1"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|index|"1 "|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|setField|"1 "|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|"1 "|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|"1 "|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|index|"0x10"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|setField|"0x10"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|"0x10"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|"0x10"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|index|"&h10"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|setField|"&h10"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|"&h10"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|"&h10"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|index|"1e2"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|setField|"1e2"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|"1e2"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|"1e2"|ret=-|[true] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|boolarray|index|""|ret=-|[true] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|boolarray|setField|""|ret=false|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|""|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|""|ret=-|[true] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|boolarray|index|"abc"|ret=-|[true] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|boolarray|setField|"abc"|ret=false|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|"abc"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|"abc"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|index|"12abc"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|setField|"12abc"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|"12abc"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|"12abc"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|index|"true"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|setField|"true"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|"true"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|"true"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|index|"TRUE"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|setField|"TRUE"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|"TRUE"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|"TRUE"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|index|"True"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|setField|"True"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|"True"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|"True"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|index|"false"|ret=-|[false] roArray|n= 1
+PROBE|cv|boolarray|setField|"false"|ret=true|[false] roArray|n= 1
+PROBE|cv|boolarray|setFields|"false"|ret=true|[false] roArray|n= 1
+PROBE|cv|boolarray|update|"false"|ret=-|[false] roArray|n= 1
+PROBE|cv|boolarray|index|"0"|ret=-|[false] roArray|n= 1
+PROBE|cv|boolarray|setField|"0"|ret=true|[false] roArray|n= 1
+PROBE|cv|boolarray|setFields|"0"|ret=true|[false] roArray|n= 1
+PROBE|cv|boolarray|update|"0"|ret=-|[false] roArray|n= 1
+PROBE|cv|boolarray|index|"#FF0000"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|setField|"#FF0000"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|"#FF0000"|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|"#FF0000"|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|index|7|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|setField|7|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|7|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|7|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|index|7.5|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|setField|7.5|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|7.5|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|7.5|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|index|7.5|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|setField|7.5|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|7.5|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|7.5|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|index|7|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|setField|7|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|7|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|7|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|index|true|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|setField|true|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|true|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|true|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|index|false|ret=-|[false] roArray|n= 1
+PROBE|cv|boolarray|setField|false|ret=true|[false] roArray|n= 1
+PROBE|cv|boolarray|setFields|false|ret=true|[false] roArray|n= 1
+PROBE|cv|boolarray|update|false|ret=-|[false] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|boolarray|index|{}|ret=-|[true] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|boolarray|setField|{}|ret=false|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|{}|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|{}|ret=-|[true] roArray|n= 0
+PROBE|cv|boolarray|index|[1,2]|ret=-|[true,true] roArray|n= 1
+PROBE|cv|boolarray|setField|[1,2]|ret=true|[true,true] roArray|n= 1
+PROBE|cv|boolarray|setFields|[1,2]|ret=true|[true,true] roArray|n= 1
+PROBE|cv|boolarray|update|[1,2]|ret=-|[true,true] roArray|n= 1
+PROBE|cv|boolarray|index|[]|ret=-|[] roArray|n= 1
+PROBE|cv|boolarray|setField|[]|ret=true|[] roArray|n= 1
+PROBE|cv|boolarray|setFields|[]|ret=true|[] roArray|n= 1
+PROBE|cv|boolarray|update|[]|ret=-|[] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|boolarray|index|<Node>|ret=-|[true] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|boolarray|setField|<Node>|ret=false|[true] roArray|n= 0
+PROBE|cv|boolarray|setFields|<Node>|ret=true|[true] roArray|n= 0
+PROBE|cv|boolarray|update|<Node>|ret=-|[true] roArray|n= 0
+PROBE|cv|stringarray|index|"1"|ret=-|["1"] roArray|n= 1
+PROBE|cv|stringarray|setField|"1"|ret=true|["1"] roArray|n= 1
+PROBE|cv|stringarray|setFields|"1"|ret=true|["1"] roArray|n= 1
+PROBE|cv|stringarray|update|"1"|ret=-|["1"] roArray|n= 1
+PROBE|cv|stringarray|index|"-2"|ret=-|["-2"] roArray|n= 1
+PROBE|cv|stringarray|setField|"-2"|ret=true|["-2"] roArray|n= 1
+PROBE|cv|stringarray|setFields|"-2"|ret=true|["-2"] roArray|n= 1
+PROBE|cv|stringarray|update|"-2"|ret=-|["-2"] roArray|n= 1
+PROBE|cv|stringarray|index|"1.5"|ret=-|["1.5"] roArray|n= 1
+PROBE|cv|stringarray|setField|"1.5"|ret=true|["1.5"] roArray|n= 1
+PROBE|cv|stringarray|setFields|"1.5"|ret=true|["1.5"] roArray|n= 1
+PROBE|cv|stringarray|update|"1.5"|ret=-|["1.5"] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|stringarray|index|" 1"|ret=-|["x"] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|stringarray|setField|" 1"|ret=false|["x"] roArray|n= 0
+PROBE|cv|stringarray|setFields|" 1"|ret=true|["x"] roArray|n= 0
+PROBE|cv|stringarray|update|" 1"|ret=-|["x"] roArray|n= 0
+PROBE|cv|stringarray|index|"1 "|ret=-|["1"] roArray|n= 1
+PROBE|cv|stringarray|setField|"1 "|ret=true|["1"] roArray|n= 1
+PROBE|cv|stringarray|setFields|"1 "|ret=true|["1"] roArray|n= 1
+PROBE|cv|stringarray|update|"1 "|ret=-|["1"] roArray|n= 1
+PROBE|cv|stringarray|index|"0x10"|ret=-|["16"] roArray|n= 1
+PROBE|cv|stringarray|setField|"0x10"|ret=true|["16"] roArray|n= 1
+PROBE|cv|stringarray|setFields|"0x10"|ret=true|["16"] roArray|n= 1
+PROBE|cv|stringarray|update|"0x10"|ret=-|["16"] roArray|n= 1
+PROBE|cv|stringarray|index|"&h10"|ret=-|["16"] roArray|n= 1
+PROBE|cv|stringarray|setField|"&h10"|ret=true|["16"] roArray|n= 1
+PROBE|cv|stringarray|setFields|"&h10"|ret=true|["16"] roArray|n= 1
+PROBE|cv|stringarray|update|"&h10"|ret=-|["16"] roArray|n= 1
+PROBE|cv|stringarray|index|"1e2"|ret=-|["100"] roArray|n= 1
+PROBE|cv|stringarray|setField|"1e2"|ret=true|["100"] roArray|n= 1
+PROBE|cv|stringarray|setFields|"1e2"|ret=true|["100"] roArray|n= 1
+PROBE|cv|stringarray|update|"1e2"|ret=-|["100"] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|stringarray|index|""|ret=-|["x"] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|stringarray|setField|""|ret=false|["x"] roArray|n= 0
+PROBE|cv|stringarray|setFields|""|ret=true|["x"] roArray|n= 0
+PROBE|cv|stringarray|update|""|ret=-|["x"] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|stringarray|index|"abc"|ret=-|["x"] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|stringarray|setField|"abc"|ret=false|["x"] roArray|n= 0
+PROBE|cv|stringarray|setFields|"abc"|ret=true|["x"] roArray|n= 0
+PROBE|cv|stringarray|update|"abc"|ret=-|["x"] roArray|n= 0
+PROBE|cv|stringarray|index|"12abc"|ret=-|["12"] roArray|n= 1
+PROBE|cv|stringarray|setField|"12abc"|ret=true|["12"] roArray|n= 1
+PROBE|cv|stringarray|setFields|"12abc"|ret=true|["12"] roArray|n= 1
+PROBE|cv|stringarray|update|"12abc"|ret=-|["12"] roArray|n= 1
+PROBE|cv|stringarray|index|"true"|ret=-|["1"] roArray|n= 1
+PROBE|cv|stringarray|setField|"true"|ret=true|["1"] roArray|n= 1
+PROBE|cv|stringarray|setFields|"true"|ret=true|["1"] roArray|n= 1
+PROBE|cv|stringarray|update|"true"|ret=-|["1"] roArray|n= 1
+PROBE|cv|stringarray|index|"TRUE"|ret=-|["1"] roArray|n= 1
+PROBE|cv|stringarray|setField|"TRUE"|ret=true|["1"] roArray|n= 1
+PROBE|cv|stringarray|setFields|"TRUE"|ret=true|["1"] roArray|n= 1
+PROBE|cv|stringarray|update|"TRUE"|ret=-|["1"] roArray|n= 1
+PROBE|cv|stringarray|index|"True"|ret=-|["1"] roArray|n= 1
+PROBE|cv|stringarray|setField|"True"|ret=true|["1"] roArray|n= 1
+PROBE|cv|stringarray|setFields|"True"|ret=true|["1"] roArray|n= 1
+PROBE|cv|stringarray|update|"True"|ret=-|["1"] roArray|n= 1
+PROBE|cv|stringarray|index|"false"|ret=-|["0"] roArray|n= 1
+PROBE|cv|stringarray|setField|"false"|ret=true|["0"] roArray|n= 1
+PROBE|cv|stringarray|setFields|"false"|ret=true|["0"] roArray|n= 1
+PROBE|cv|stringarray|update|"false"|ret=-|["0"] roArray|n= 1
+PROBE|cv|stringarray|index|"0"|ret=-|["0"] roArray|n= 1
+PROBE|cv|stringarray|setField|"0"|ret=true|["0"] roArray|n= 1
+PROBE|cv|stringarray|setFields|"0"|ret=true|["0"] roArray|n= 1
+PROBE|cv|stringarray|update|"0"|ret=-|["0"] roArray|n= 1
+PROBE|cv|stringarray|index|"#FF0000"|ret=-|["16711680"] roArray|n= 1
+PROBE|cv|stringarray|setField|"#FF0000"|ret=true|["16711680"] roArray|n= 1
+PROBE|cv|stringarray|setFields|"#FF0000"|ret=true|["16711680"] roArray|n= 1
+PROBE|cv|stringarray|update|"#FF0000"|ret=-|["16711680"] roArray|n= 1
+PROBE|cv|stringarray|index|7|ret=-|["7"] roArray|n= 1
+PROBE|cv|stringarray|setField|7|ret=true|["7"] roArray|n= 1
+PROBE|cv|stringarray|setFields|7|ret=true|["7"] roArray|n= 1
+PROBE|cv|stringarray|update|7|ret=-|["7"] roArray|n= 1
+PROBE|cv|stringarray|index|7.5|ret=-|["7.5"] roArray|n= 1
+PROBE|cv|stringarray|setField|7.5|ret=true|["7.5"] roArray|n= 1
+PROBE|cv|stringarray|setFields|7.5|ret=true|["7.5"] roArray|n= 1
+PROBE|cv|stringarray|update|7.5|ret=-|["7.5"] roArray|n= 1
+PROBE|cv|stringarray|index|7.5|ret=-|["7.5"] roArray|n= 1
+PROBE|cv|stringarray|setField|7.5|ret=true|["7.5"] roArray|n= 1
+PROBE|cv|stringarray|setFields|7.5|ret=true|["7.5"] roArray|n= 1
+PROBE|cv|stringarray|update|7.5|ret=-|["7.5"] roArray|n= 1
+PROBE|cv|stringarray|index|7|ret=-|["7"] roArray|n= 1
+PROBE|cv|stringarray|setField|7|ret=true|["7"] roArray|n= 1
+PROBE|cv|stringarray|setFields|7|ret=true|["7"] roArray|n= 1
+PROBE|cv|stringarray|update|7|ret=-|["7"] roArray|n= 1
+PROBE|cv|stringarray|index|true|ret=-|["1"] roArray|n= 1
+PROBE|cv|stringarray|setField|true|ret=true|["1"] roArray|n= 1
+PROBE|cv|stringarray|setFields|true|ret=true|["1"] roArray|n= 1
+PROBE|cv|stringarray|update|true|ret=-|["1"] roArray|n= 1
+PROBE|cv|stringarray|index|false|ret=-|["0"] roArray|n= 1
+PROBE|cv|stringarray|setField|false|ret=true|["0"] roArray|n= 1
+PROBE|cv|stringarray|setFields|false|ret=true|["0"] roArray|n= 1
+PROBE|cv|stringarray|update|false|ret=-|["0"] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|stringarray|index|{}|ret=-|["x"] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|stringarray|setField|{}|ret=false|["x"] roArray|n= 0
+PROBE|cv|stringarray|setFields|{}|ret=true|["x"] roArray|n= 0
+PROBE|cv|stringarray|update|{}|ret=-|["x"] roArray|n= 0
+PROBE|cv|stringarray|index|[1,2]|ret=-|["1","2"] roArray|n= 1
+PROBE|cv|stringarray|setField|[1,2]|ret=true|["1","2"] roArray|n= 1
+PROBE|cv|stringarray|setFields|[1,2]|ret=true|["1","2"] roArray|n= 1
+PROBE|cv|stringarray|update|[1,2]|ret=-|["1","2"] roArray|n= 1
+PROBE|cv|stringarray|index|[]|ret=-|[] roArray|n= 1
+PROBE|cv|stringarray|setField|[]|ret=true|[] roArray|n= 1
+PROBE|cv|stringarray|setFields|[]|ret=true|[] roArray|n= 1
+PROBE|cv|stringarray|update|[]|ret=-|[] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(52)
+PROBE|cv|stringarray|index|<Node>|ret=-|["x"] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(54)
+PROBE|cv|stringarray|setField|<Node>|ret=false|["x"] roArray|n= 0
+PROBE|cv|stringarray|setFields|<Node>|ret=true|["x"] roArray|n= 0
+PROBE|cv|stringarray|update|<Node>|ret=-|["x"] roArray|n= 0
+PROBE|po|p1|before|"" "none" bitmap= 0 x 0 
+PROBE|po|p2|before|"pkg:/images/poster.png" "ready" bitmap= 66.6667 x 40 
+PROBE|po|p3|before|"pkg:/images/poster.png" "ready" bitmap= 66.6667 x 40 
+PROBE|po|p4|before|"pkg:/images/missing.png" "failed" bitmap= 0 x 0 
+PROBE|po|p5|before|"pkg:/images/poster.png" "ready" bitmap= 66.6667 x 40 
+PROBE|po|p1|empty, same step|"" "none" bitmap= 0 x 0 
+PROBE|po|p2|event|"loading"
+PROBE|po|p2|event|"failed"
+PROBE|po|p2|empty, same step|"" "failed" bitmap= 0 x 0 
+PROBE|po|p3|event|"loading"
+PROBE|po|p3|event|"failed"
+PROBE|po|p3|empty, same step|"" "failed" bitmap= 0 x 0 
+PROBE|po|p4|event|"loading"
+PROBE|po|p4|event|"failed"
+PROBE|po|p4|empty, same step|"" "failed" bitmap= 0 x 0 
+PROBE|po|p5|event|"loading"
+PROBE|po|p5|space, same step|" " "loading" bitmap= 0 x 0 
+PROBE|po|p5|event|"failed"
+PROBE|po|p1|later|"" "none" bitmap= 0 x 0 
+PROBE|po|p2|later|"" "failed" bitmap= 0 x 0 
+PROBE|po|p3|later|"" "failed" bitmap= 0 x 0 
+PROBE|po|p4|later|"" "failed" bitmap= 0 x 0 
+PROBE|po|p5|later|" " "failed" bitmap= 0 x 0 
+PROBE|po|p2|empty again, same step|"" "failed" bitmap= 0 x 0 
+PROBE|po|p2|empty again, later|"" "failed" bitmap= 0 x 0 
+PROBE|po|shot|p1 never loaded+failed, p2 loaded, p3 loaded+failed, p4 missing+failed, p5 loaded<-space
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "color": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Rectangle.color:color|index|"FF0000FF"|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Rectangle.color:color|setField|"FF0000FF"|ret=false|-1 roInt|n= 0
+PROBE|ex|Rectangle.color:color|setFields|"FF0000FF"|ret=true|-1 roInt|n= 0
+PROBE|ex|Rectangle.color:color|update|"FF0000FF"|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "color": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Label.color:color|index|"FF0000FF"|ret=-|-16843009 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Label.color:color|setField|"FF0000FF"|ret=false|-16843009 roInt|n= 0
+PROBE|ex|Label.color:color|setFields|"FF0000FF"|ret=true|-16843009 roInt|n= 0
+PROBE|ex|Label.color:color|update|"FF0000FF"|ret=-|-16843009 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:color|index|"FF0000FF"|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:color|setField|"FF0000FF"|ret=false|-1 roInt|n= 0
+PROBE|ex|Node.f:color|setFields|"FF0000FF"|ret=true|-1 roInt|n= 0
+PROBE|ex|Node.f:color|update|"FF0000FF"|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "color": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Rectangle.color:color|index|"FF0000"|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Rectangle.color:color|setField|"FF0000"|ret=false|-1 roInt|n= 0
+PROBE|ex|Rectangle.color:color|setFields|"FF0000"|ret=true|-1 roInt|n= 0
+PROBE|ex|Rectangle.color:color|update|"FF0000"|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "color": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Label.color:color|index|"FF0000"|ret=-|-16843009 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Label.color:color|setField|"FF0000"|ret=false|-16843009 roInt|n= 0
+PROBE|ex|Label.color:color|setFields|"FF0000"|ret=true|-16843009 roInt|n= 0
+PROBE|ex|Label.color:color|update|"FF0000"|ret=-|-16843009 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:color|index|"FF0000"|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:color|setField|"FF0000"|ret=false|-1 roInt|n= 0
+PROBE|ex|Node.f:color|setFields|"FF0000"|ret=true|-1 roInt|n= 0
+PROBE|ex|Node.f:color|update|"FF0000"|ret=-|-1 roInt|n= 0
+PROBE|ex|Rectangle.color:color|index|"0xFF0000FF"|ret=-|-16776961 roInt|n= 1
+PROBE|ex|Rectangle.color:color|setField|"0xFF0000FF"|ret=true|-16776961 roInt|n= 1
+PROBE|ex|Rectangle.color:color|setFields|"0xFF0000FF"|ret=true|-16776961 roInt|n= 1
+PROBE|ex|Rectangle.color:color|update|"0xFF0000FF"|ret=-|-16776961 roInt|n= 1
+PROBE|ex|Label.color:color|index|"0xFF0000FF"|ret=-|-16776961 roInt|n= 1
+PROBE|ex|Label.color:color|setField|"0xFF0000FF"|ret=true|-16776961 roInt|n= 1
+PROBE|ex|Label.color:color|setFields|"0xFF0000FF"|ret=true|-16776961 roInt|n= 1
+PROBE|ex|Label.color:color|update|"0xFF0000FF"|ret=-|-16776961 roInt|n= 1
+PROBE|ex|Node.f:color|index|"0xFF0000FF"|ret=-|-16776961 roInt|n= 1
+PROBE|ex|Node.f:color|setField|"0xFF0000FF"|ret=true|-16776961 roInt|n= 1
+PROBE|ex|Node.f:color|setFields|"0xFF0000FF"|ret=true|-16776961 roInt|n= 1
+PROBE|ex|Node.f:color|update|"0xFF0000FF"|ret=-|-16776961 roInt|n= 1
+PROBE|ex|Rectangle.color:color|index|"#FF000080"|ret=-|-16777088 roInt|n= 1
+PROBE|ex|Rectangle.color:color|setField|"#FF000080"|ret=true|-16777088 roInt|n= 1
+PROBE|ex|Rectangle.color:color|setFields|"#FF000080"|ret=true|-16777088 roInt|n= 1
+PROBE|ex|Rectangle.color:color|update|"#FF000080"|ret=-|-16777088 roInt|n= 1
+PROBE|ex|Label.color:color|index|"#FF000080"|ret=-|-16777088 roInt|n= 1
+PROBE|ex|Label.color:color|setField|"#FF000080"|ret=true|-16777088 roInt|n= 1
+PROBE|ex|Label.color:color|setFields|"#FF000080"|ret=true|-16777088 roInt|n= 1
+PROBE|ex|Label.color:color|update|"#FF000080"|ret=-|-16777088 roInt|n= 1
+PROBE|ex|Node.f:color|index|"#FF000080"|ret=-|-16777088 roInt|n= 1
+PROBE|ex|Node.f:color|setField|"#FF000080"|ret=true|-16777088 roInt|n= 1
+PROBE|ex|Node.f:color|setFields|"#FF000080"|ret=true|-16777088 roInt|n= 1
+PROBE|ex|Node.f:color|update|"#FF000080"|ret=-|-16777088 roInt|n= 1
+PROBE|ex|Rectangle.color:color|index|"0x80FF0000"|ret=-|-2130771968 roInt|n= 1
+PROBE|ex|Rectangle.color:color|setField|"0x80FF0000"|ret=true|-2130771968 roInt|n= 1
+PROBE|ex|Rectangle.color:color|setFields|"0x80FF0000"|ret=true|-2130771968 roInt|n= 1
+PROBE|ex|Rectangle.color:color|update|"0x80FF0000"|ret=-|-2130771968 roInt|n= 1
+PROBE|ex|Label.color:color|index|"0x80FF0000"|ret=-|-2130771968 roInt|n= 1
+PROBE|ex|Label.color:color|setField|"0x80FF0000"|ret=true|-2130771968 roInt|n= 1
+PROBE|ex|Label.color:color|setFields|"0x80FF0000"|ret=true|-2130771968 roInt|n= 1
+PROBE|ex|Label.color:color|update|"0x80FF0000"|ret=-|-2130771968 roInt|n= 1
+PROBE|ex|Node.f:color|index|"0x80FF0000"|ret=-|-2130771968 roInt|n= 1
+PROBE|ex|Node.f:color|setField|"0x80FF0000"|ret=true|-2130771968 roInt|n= 1
+PROBE|ex|Node.f:color|setFields|"0x80FF0000"|ret=true|-2130771968 roInt|n= 1
+PROBE|ex|Node.f:color|update|"0x80FF0000"|ret=-|-2130771968 roInt|n= 1
+PROBE|ex|Rectangle.color:color|index|"1"|ret=-|1 roInt|n= 1
+PROBE|ex|Rectangle.color:color|setField|"1"|ret=true|1 roInt|n= 1
+PROBE|ex|Rectangle.color:color|setFields|"1"|ret=true|1 roInt|n= 1
+PROBE|ex|Rectangle.color:color|update|"1"|ret=-|1 roInt|n= 1
+PROBE|ex|Label.color:color|index|"1"|ret=-|1 roInt|n= 1
+PROBE|ex|Label.color:color|setField|"1"|ret=true|1 roInt|n= 1
+PROBE|ex|Label.color:color|setFields|"1"|ret=true|1 roInt|n= 1
+PROBE|ex|Label.color:color|update|"1"|ret=-|1 roInt|n= 1
+PROBE|ex|Node.f:color|index|"1"|ret=-|1 roInt|n= 1
+PROBE|ex|Node.f:color|setField|"1"|ret=true|1 roInt|n= 1
+PROBE|ex|Node.f:color|setFields|"1"|ret=true|1 roInt|n= 1
+PROBE|ex|Node.f:color|update|"1"|ret=-|1 roInt|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "color": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Rectangle.color:color|index|""|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Rectangle.color:color|setField|""|ret=false|-1 roInt|n= 0
+PROBE|ex|Rectangle.color:color|setFields|""|ret=true|-1 roInt|n= 0
+PROBE|ex|Rectangle.color:color|update|""|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "color": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Label.color:color|index|""|ret=-|-16843009 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Label.color:color|setField|""|ret=false|-16843009 roInt|n= 0
+PROBE|ex|Label.color:color|setFields|""|ret=true|-16843009 roInt|n= 0
+PROBE|ex|Label.color:color|update|""|ret=-|-16843009 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:color|index|""|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:color|setField|""|ret=false|-1 roInt|n= 0
+PROBE|ex|Node.f:color|setFields|""|ret=true|-1 roInt|n= 0
+PROBE|ex|Node.f:color|update|""|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "color": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Rectangle.color:color|index|"abc"|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Rectangle.color:color|setField|"abc"|ret=false|-1 roInt|n= 0
+PROBE|ex|Rectangle.color:color|setFields|"abc"|ret=true|-1 roInt|n= 0
+PROBE|ex|Rectangle.color:color|update|"abc"|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "color": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Label.color:color|index|"abc"|ret=-|-16843009 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Label.color:color|setField|"abc"|ret=false|-16843009 roInt|n= 0
+PROBE|ex|Label.color:color|setFields|"abc"|ret=true|-16843009 roInt|n= 0
+PROBE|ex|Label.color:color|update|"abc"|ret=-|-16843009 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:color|index|"abc"|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:color|setField|"abc"|ret=false|-1 roInt|n= 0
+PROBE|ex|Node.f:color|setFields|"abc"|ret=true|-1 roInt|n= 0
+PROBE|ex|Node.f:color|update|"abc"|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "color": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Rectangle.color:color|index|"true"|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Rectangle.color:color|setField|"true"|ret=false|-1 roInt|n= 0
+PROBE|ex|Rectangle.color:color|setFields|"true"|ret=true|-1 roInt|n= 0
+PROBE|ex|Rectangle.color:color|update|"true"|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "color": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Label.color:color|index|"true"|ret=-|-16843009 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Label.color:color|setField|"true"|ret=false|-16843009 roInt|n= 0
+PROBE|ex|Label.color:color|setFields|"true"|ret=true|-16843009 roInt|n= 0
+PROBE|ex|Label.color:color|update|"true"|ret=-|-16843009 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:color|index|"true"|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:color|setField|"true"|ret=false|-1 roInt|n= 0
+PROBE|ex|Node.f:color|setFields|"true"|ret=true|-1 roInt|n= 0
+PROBE|ex|Node.f:color|update|"true"|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "color": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Rectangle.color:color|index|"#"|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Rectangle.color:color|setField|"#"|ret=false|-1 roInt|n= 0
+PROBE|ex|Rectangle.color:color|setFields|"#"|ret=true|-1 roInt|n= 0
+PROBE|ex|Rectangle.color:color|update|"#"|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "color": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Label.color:color|index|"#"|ret=-|-16843009 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Label.color:color|setField|"#"|ret=false|-16843009 roInt|n= 0
+PROBE|ex|Label.color:color|setFields|"#"|ret=true|-16843009 roInt|n= 0
+PROBE|ex|Label.color:color|update|"#"|ret=-|-16843009 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:color|index|"#"|ret=-|-1 roInt|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:color|setField|"#"|ret=false|-1 roInt|n= 0
+PROBE|ex|Node.f:color|setFields|"#"|ret=true|-1 roInt|n= 0
+PROBE|ex|Node.f:color|update|"#"|ret=-|-1 roInt|n= 0
+PROBE|ex|Rectangle.color:color|index|"0x"|ret=-|255 roInt|n= 1
+PROBE|ex|Rectangle.color:color|setField|"0x"|ret=true|255 roInt|n= 1
+PROBE|ex|Rectangle.color:color|setFields|"0x"|ret=true|255 roInt|n= 1
+PROBE|ex|Rectangle.color:color|update|"0x"|ret=-|255 roInt|n= 1
+PROBE|ex|Label.color:color|index|"0x"|ret=-|255 roInt|n= 1
+PROBE|ex|Label.color:color|setField|"0x"|ret=true|255 roInt|n= 1
+PROBE|ex|Label.color:color|setFields|"0x"|ret=true|255 roInt|n= 1
+PROBE|ex|Label.color:color|update|"0x"|ret=-|255 roInt|n= 1
+PROBE|ex|Node.f:color|index|"0x"|ret=-|255 roInt|n= 1
+PROBE|ex|Node.f:color|setField|"0x"|ret=true|255 roInt|n= 1
+PROBE|ex|Node.f:color|setFields|"0x"|ret=true|255 roInt|n= 1
+PROBE|ex|Node.f:color|update|"0x"|ret=-|255 roInt|n= 1
+PROBE|ex|Node.f:integer|index|"0xFFFFFFFF"|ret=-|-1 roInt|n= 1
+PROBE|ex|Node.f:integer|setField|"0xFFFFFFFF"|ret=true|-1 roInt|n= 1
+PROBE|ex|Node.f:integer|setFields|"0xFFFFFFFF"|ret=true|-1 roInt|n= 1
+PROBE|ex|Node.f:integer|update|"0xFFFFFFFF"|ret=-|-1 roInt|n= 1
+PROBE|ex|Node.f:integer|index|"4294967295"|ret=-|2147483647 roInt|n= 1
+PROBE|ex|Node.f:integer|setField|"4294967295"|ret=true|2147483647 roInt|n= 1
+PROBE|ex|Node.f:integer|setFields|"4294967295"|ret=true|2147483647 roInt|n= 1
+PROBE|ex|Node.f:integer|update|"4294967295"|ret=-|2147483647 roInt|n= 1
+PROBE|ex|Node.f:integer|index|"-0x10"|ret=-|0 roInt|n= 0
+PROBE|ex|Node.f:integer|setField|"-0x10"|ret=true|0 roInt|n= 0
+PROBE|ex|Node.f:integer|setFields|"-0x10"|ret=true|0 roInt|n= 0
+PROBE|ex|Node.f:integer|update|"-0x10"|ret=-|0 roInt|n= 0
+PROBE|ex|Node.f:integer|index|"+5"|ret=-|5 roInt|n= 1
+PROBE|ex|Node.f:integer|setField|"+5"|ret=true|5 roInt|n= 1
+PROBE|ex|Node.f:integer|setFields|"+5"|ret=true|5 roInt|n= 1
+PROBE|ex|Node.f:integer|update|"+5"|ret=-|5 roInt|n= 1
+PROBE|ex|Node.f:integer|index|".5"|ret=-|0 roInt|n= 0
+PROBE|ex|Node.f:integer|setField|".5"|ret=true|0 roInt|n= 0
+PROBE|ex|Node.f:integer|setFields|".5"|ret=true|0 roInt|n= 0
+PROBE|ex|Node.f:integer|update|".5"|ret=-|0 roInt|n= 0
+PROBE|ex|Node.f:integer|index|"0x"|ret=-|0 roInt|n= 0
+PROBE|ex|Node.f:integer|setField|"0x"|ret=true|0 roInt|n= 0
+PROBE|ex|Node.f:integer|setFields|"0x"|ret=true|0 roInt|n= 0
+PROBE|ex|Node.f:integer|update|"0x"|ret=-|0 roInt|n= 0
+PROBE|ex|Node.f:integer|index|"1e"|ret=-|1 roInt|n= 1
+PROBE|ex|Node.f:integer|setField|"1e"|ret=true|1 roInt|n= 1
+PROBE|ex|Node.f:integer|setFields|"1e"|ret=true|1 roInt|n= 1
+PROBE|ex|Node.f:integer|update|"1e"|ret=-|1 roInt|n= 1
+PROBE|ex|Node.f:integer|index|"1.5e1x"|ret=-|15 roInt|n= 1
+PROBE|ex|Node.f:integer|setField|"1.5e1x"|ret=true|15 roInt|n= 1
+PROBE|ex|Node.f:integer|setFields|"1.5e1x"|ret=true|15 roInt|n= 1
+PROBE|ex|Node.f:integer|update|"1.5e1x"|ret=-|15 roInt|n= 1
+PROBE|ex|Node.f:integer|index|"trueabc"|ret=-|1 roInt|n= 1
+PROBE|ex|Node.f:integer|setField|"trueabc"|ret=true|1 roInt|n= 1
+PROBE|ex|Node.f:integer|setFields|"trueabc"|ret=true|1 roInt|n= 1
+PROBE|ex|Node.f:integer|update|"trueabc"|ret=-|1 roInt|n= 1
+PROBE|ex|Node.f:integer|index|"true "|ret=-|1 roInt|n= 1
+PROBE|ex|Node.f:integer|setField|"true "|ret=true|1 roInt|n= 1
+PROBE|ex|Node.f:integer|setFields|"true "|ret=true|1 roInt|n= 1
+PROBE|ex|Node.f:integer|update|"true "|ret=-|1 roInt|n= 1
+PROBE|ex|Node.f:integer|index|"-1.5"|ret=-|-1 roInt|n= 1
+PROBE|ex|Node.f:integer|setField|"-1.5"|ret=true|-1 roInt|n= 1
+PROBE|ex|Node.f:integer|setFields|"-1.5"|ret=true|-1 roInt|n= 1
+PROBE|ex|Node.f:integer|update|"-1.5"|ret=-|-1 roInt|n= 1
+PROBE|ex|Node.f:boolean|index|"0.0"|ret=-|false roBoolean|n= 0
+PROBE|ex|Node.f:boolean|setField|"0.0"|ret=true|false roBoolean|n= 0
+PROBE|ex|Node.f:boolean|setFields|"0.0"|ret=true|false roBoolean|n= 0
+PROBE|ex|Node.f:boolean|update|"0.0"|ret=-|false roBoolean|n= 0
+PROBE|ex|Node.f:boolean|index|"0x0"|ret=-|false roBoolean|n= 0
+PROBE|ex|Node.f:boolean|setField|"0x0"|ret=true|false roBoolean|n= 0
+PROBE|ex|Node.f:boolean|setFields|"0x0"|ret=true|false roBoolean|n= 0
+PROBE|ex|Node.f:boolean|update|"0x0"|ret=-|false roBoolean|n= 0
+PROBE|ex|Node.f:boolean|index|"trueabc"|ret=-|true roBoolean|n= 1
+PROBE|ex|Node.f:boolean|setField|"trueabc"|ret=true|true roBoolean|n= 1
+PROBE|ex|Node.f:boolean|setFields|"trueabc"|ret=true|true roBoolean|n= 1
+PROBE|ex|Node.f:boolean|update|"trueabc"|ret=-|true roBoolean|n= 1
+PROBE|ex|Node.f:boolean|index|"true "|ret=-|true roBoolean|n= 1
+PROBE|ex|Node.f:boolean|setField|"true "|ret=true|true roBoolean|n= 1
+PROBE|ex|Node.f:boolean|setFields|"true "|ret=true|true roBoolean|n= 1
+PROBE|ex|Node.f:boolean|update|"true "|ret=-|true roBoolean|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:boolean|index|"yes"|ret=-|false roBoolean|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:boolean|setField|"yes"|ret=false|false roBoolean|n= 0
+PROBE|ex|Node.f:boolean|setFields|"yes"|ret=true|false roBoolean|n= 0
+PROBE|ex|Node.f:boolean|update|"yes"|ret=-|false roBoolean|n= 0
+PROBE|ex|Node.f:boolean|index|"-0"|ret=-|false roBoolean|n= 0
+PROBE|ex|Node.f:boolean|setField|"-0"|ret=true|false roBoolean|n= 0
+PROBE|ex|Node.f:boolean|setFields|"-0"|ret=true|false roBoolean|n= 0
+PROBE|ex|Node.f:boolean|update|"-0"|ret=-|false roBoolean|n= 0
+PROBE|ex|Node.f:time|index|-2|ret=-|1.84467e+16 Double|n= 1
+PROBE|ex|Node.f:time|setField|-2|ret=true|1.84467e+16 Double|n= 1
+PROBE|ex|Node.f:time|setFields|-2|ret=true|1.84467e+16 Double|n= 1
+PROBE|ex|Node.f:time|update|-2|ret=-|1.84467e+16 Double|n= 1
+PROBE|ex|Node.f:time|index|-2.5|ret=-|0 Double|n= 0
+PROBE|ex|Node.f:time|setField|-2.5|ret=true|0 Double|n= 0
+PROBE|ex|Node.f:time|setFields|-2.5|ret=true|0 Double|n= 0
+PROBE|ex|Node.f:time|update|-2.5|ret=-|0 Double|n= 0
+PROBE|ex|Node.f:time|index|"-2.5"|ret=-|0 Double|n= 0
+PROBE|ex|Node.f:time|setField|"-2.5"|ret=true|0 Double|n= 0
+PROBE|ex|Node.f:time|setFields|"-2.5"|ret=true|0 Double|n= 0
+PROBE|ex|Node.f:time|update|"-2.5"|ret=-|0 Double|n= 0
+PROBE|ex|Node.f:time|index|1e+20|ret=-|1.84467e+16 Double|n= 1
+PROBE|ex|Node.f:time|setField|1e+20|ret=true|1.84467e+16 Double|n= 1
+PROBE|ex|Node.f:time|setFields|1e+20|ret=true|1.84467e+16 Double|n= 1
+PROBE|ex|Node.f:time|update|1e+20|ret=-|1.84467e+16 Double|n= 1
+PROBE|ex|Node.f:intarray|index|"[1,2]"|ret=-|[1,2] roArray|n= 1
+PROBE|ex|Node.f:intarray|setField|"[1,2]"|ret=true|[1,2] roArray|n= 1
+PROBE|ex|Node.f:intarray|setFields|"[1,2]"|ret=true|[1,2] roArray|n= 1
+PROBE|ex|Node.f:intarray|update|"[1,2]"|ret=-|[1,2] roArray|n= 1
+PROBE|ex|Node.f:intarray|index|"[1, 2, 3, 4]"|ret=-|[1,2,3,4] roArray|n= 1
+PROBE|ex|Node.f:intarray|setField|"[1, 2, 3, 4]"|ret=true|[1,2,3,4] roArray|n= 1
+PROBE|ex|Node.f:intarray|setFields|"[1, 2, 3, 4]"|ret=true|[1,2,3,4] roArray|n= 1
+PROBE|ex|Node.f:intarray|update|"[1, 2, 3, 4]"|ret=-|[1,2,3,4] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:intarray|index|"{}"|ret=-|[] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:intarray|setField|"{}"|ret=false|[] roArray|n= 0
+PROBE|ex|Node.f:intarray|setFields|"{}"|ret=true|[] roArray|n= 0
+PROBE|ex|Node.f:intarray|update|"{}"|ret=-|[] roArray|n= 0
+PROBE|ex|Node.f:intarray|index|"[]"|ret=-|[] roArray|n= 0
+PROBE|ex|Node.f:intarray|setField|"[]"|ret=true|[] roArray|n= 0
+PROBE|ex|Node.f:intarray|setFields|"[]"|ret=true|[] roArray|n= 0
+PROBE|ex|Node.f:intarray|update|"[]"|ret=-|[] roArray|n= 0
+PROBE|ex|Node.f:vector2d|index|"[1,2]"|ret=-|[1,2] roArray|n= 1
+PROBE|ex|Node.f:vector2d|setField|"[1,2]"|ret=true|[1,2] roArray|n= 1
+PROBE|ex|Node.f:vector2d|setFields|"[1,2]"|ret=true|[1,2] roArray|n= 1
+PROBE|ex|Node.f:vector2d|update|"[1,2]"|ret=-|[1,2] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:vector2d|index|"[1, 2, 3, 4]"|ret=-|[0,0] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:vector2d|setField|"[1, 2, 3, 4]"|ret=false|[0,0] roArray|n= 0
+PROBE|ex|Node.f:vector2d|setFields|"[1, 2, 3, 4]"|ret=true|[0,0] roArray|n= 0
+PROBE|ex|Node.f:vector2d|update|"[1, 2, 3, 4]"|ret=-|[0,0] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:vector2d|index|"{}"|ret=-|[0,0] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:vector2d|setField|"{}"|ret=false|[0,0] roArray|n= 0
+PROBE|ex|Node.f:vector2d|setFields|"{}"|ret=true|[0,0] roArray|n= 0
+PROBE|ex|Node.f:vector2d|update|"{}"|ret=-|[0,0] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:vector2d|index|"[]"|ret=-|[0,0] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:vector2d|setField|"[]"|ret=false|[0,0] roArray|n= 0
+PROBE|ex|Node.f:vector2d|setFields|"[]"|ret=true|[0,0] roArray|n= 0
+PROBE|ex|Node.f:vector2d|update|"[]"|ret=-|[0,0] roArray|n= 0
+PROBE|ex|Node.f:array|index|"[1,2]"|ret=-|[1,2] roArray|n= 1
+PROBE|ex|Node.f:array|setField|"[1,2]"|ret=true|[1,2] roArray|n= 1
+PROBE|ex|Node.f:array|setFields|"[1,2]"|ret=true|[1,2] roArray|n= 1
+PROBE|ex|Node.f:array|update|"[1,2]"|ret=-|[1,2] roArray|n= 1
+PROBE|ex|Node.f:array|index|"[1, 2, 3, 4]"|ret=-|[1,2,3,4] roArray|n= 1
+PROBE|ex|Node.f:array|setField|"[1, 2, 3, 4]"|ret=true|[1,2,3,4] roArray|n= 1
+PROBE|ex|Node.f:array|setFields|"[1, 2, 3, 4]"|ret=true|[1,2,3,4] roArray|n= 1
+PROBE|ex|Node.f:array|update|"[1, 2, 3, 4]"|ret=-|[1,2,3,4] roArray|n= 1
+PROBE|ex|Node.f:array|index|"{}"|ret=-|[{}] roArray|n= 1
+PROBE|ex|Node.f:array|setField|"{}"|ret=true|[{}] roArray|n= 1
+PROBE|ex|Node.f:array|setFields|"{}"|ret=true|[{}] roArray|n= 1
+PROBE|ex|Node.f:array|update|"{}"|ret=-|[{}] roArray|n= 1
+PROBE|ex|Node.f:array|index|"[]"|ret=-|[] roArray|n= 1
+PROBE|ex|Node.f:array|setField|"[]"|ret=true|[] roArray|n= 1
+PROBE|ex|Node.f:array|setFields|"[]"|ret=true|[] roArray|n= 1
+PROBE|ex|Node.f:array|update|"[]"|ret=-|[] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:assocarray|index|"[1,2]"|ret=-|invalid Invalid|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:assocarray|setField|"[1,2]"|ret=false|invalid Invalid|n= 0
+PROBE|ex|Node.f:assocarray|setFields|"[1,2]"|ret=true|invalid Invalid|n= 0
+PROBE|ex|Node.f:assocarray|update|"[1,2]"|ret=-|invalid Invalid|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:assocarray|index|"[1, 2, 3, 4]"|ret=-|invalid Invalid|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:assocarray|setField|"[1, 2, 3, 4]"|ret=false|invalid Invalid|n= 0
+PROBE|ex|Node.f:assocarray|setFields|"[1, 2, 3, 4]"|ret=true|invalid Invalid|n= 0
+PROBE|ex|Node.f:assocarray|update|"[1, 2, 3, 4]"|ret=-|invalid Invalid|n= 0
+PROBE|ex|Node.f:assocarray|index|"{}"|ret=-|{} roAssociativeArray|n= 1
+PROBE|ex|Node.f:assocarray|setField|"{}"|ret=true|{} roAssociativeArray|n= 1
+PROBE|ex|Node.f:assocarray|setFields|"{}"|ret=true|{} roAssociativeArray|n= 1
+PROBE|ex|Node.f:assocarray|update|"{}"|ret=-|{} roAssociativeArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:assocarray|index|"[]"|ret=-|invalid Invalid|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:assocarray|setField|"[]"|ret=false|invalid Invalid|n= 0
+PROBE|ex|Node.f:assocarray|setFields|"[]"|ret=true|invalid Invalid|n= 0
+PROBE|ex|Node.f:assocarray|update|"[]"|ret=-|invalid Invalid|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:rect2d|index|"[1,2]"|ret=-|{height=0,width=0,x=2.14748e+09,y=2.14748e+09} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:rect2d|setField|"[1,2]"|ret=false|{height=0,width=0,x=2.14748e+09,y=2.14748e+09} roAssociativeArray|n= 0
+PROBE|ex|Node.f:rect2d|setFields|"[1,2]"|ret=true|{height=0,width=0,x=2.14748e+09,y=2.14748e+09} roAssociativeArray|n= 0
+PROBE|ex|Node.f:rect2d|update|"[1,2]"|ret=-|{height=0,width=0,x=2.14748e+09,y=2.14748e+09} roAssociativeArray|n= 0
+PROBE|ex|Node.f:rect2d|index|"[1, 2, 3, 4]"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 1
+PROBE|ex|Node.f:rect2d|setField|"[1, 2, 3, 4]"|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 1
+PROBE|ex|Node.f:rect2d|setFields|"[1, 2, 3, 4]"|ret=true|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 1
+PROBE|ex|Node.f:rect2d|update|"[1, 2, 3, 4]"|ret=-|{height=4,width=3,x=1,y=2} roAssociativeArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:rect2d|index|"{}"|ret=-|{height=0,width=0,x=2.14748e+09,y=2.14748e+09} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:rect2d|setField|"{}"|ret=false|{height=0,width=0,x=2.14748e+09,y=2.14748e+09} roAssociativeArray|n= 0
+PROBE|ex|Node.f:rect2d|setFields|"{}"|ret=true|{height=0,width=0,x=2.14748e+09,y=2.14748e+09} roAssociativeArray|n= 0
+PROBE|ex|Node.f:rect2d|update|"{}"|ret=-|{height=0,width=0,x=2.14748e+09,y=2.14748e+09} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:rect2d|index|"[]"|ret=-|{height=0,width=0,x=2.14748e+09,y=2.14748e+09} roAssociativeArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:rect2d|setField|"[]"|ret=false|{height=0,width=0,x=2.14748e+09,y=2.14748e+09} roAssociativeArray|n= 0
+PROBE|ex|Node.f:rect2d|setFields|"[]"|ret=true|{height=0,width=0,x=2.14748e+09,y=2.14748e+09} roAssociativeArray|n= 0
+PROBE|ex|Node.f:rect2d|update|"[]"|ret=-|{height=0,width=0,x=2.14748e+09,y=2.14748e+09} roAssociativeArray|n= 0
+PROBE|ex|Node.f:stringarray|index|"[1,2]"|ret=-|["1","2"] roArray|n= 1
+PROBE|ex|Node.f:stringarray|setField|"[1,2]"|ret=true|["1","2"] roArray|n= 1
+PROBE|ex|Node.f:stringarray|setFields|"[1,2]"|ret=true|["1","2"] roArray|n= 1
+PROBE|ex|Node.f:stringarray|update|"[1,2]"|ret=-|["1","2"] roArray|n= 1
+PROBE|ex|Node.f:stringarray|index|"[1, 2, 3, 4]"|ret=-|["1","2","3","4"] roArray|n= 1
+PROBE|ex|Node.f:stringarray|setField|"[1, 2, 3, 4]"|ret=true|["1","2","3","4"] roArray|n= 1
+PROBE|ex|Node.f:stringarray|setFields|"[1, 2, 3, 4]"|ret=true|["1","2","3","4"] roArray|n= 1
+PROBE|ex|Node.f:stringarray|update|"[1, 2, 3, 4]"|ret=-|["1","2","3","4"] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:stringarray|index|"{}"|ret=-|[] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:stringarray|setField|"{}"|ret=false|[] roArray|n= 0
+PROBE|ex|Node.f:stringarray|setFields|"{}"|ret=true|[] roArray|n= 0
+PROBE|ex|Node.f:stringarray|update|"{}"|ret=-|[] roArray|n= 0
+PROBE|ex|Node.f:stringarray|index|"[]"|ret=-|[] roArray|n= 0
+PROBE|ex|Node.f:stringarray|setField|"[]"|ret=true|[] roArray|n= 0
+PROBE|ex|Node.f:stringarray|setFields|"[]"|ret=true|[] roArray|n= 0
+PROBE|ex|Node.f:stringarray|update|"[]"|ret=-|[] roArray|n= 0
+PROBE|ex|Node.f:floatarray|index|"[1,2]"|ret=-|[1,2] roArray|n= 1
+PROBE|ex|Node.f:floatarray|setField|"[1,2]"|ret=true|[1,2] roArray|n= 1
+PROBE|ex|Node.f:floatarray|setFields|"[1,2]"|ret=true|[1,2] roArray|n= 1
+PROBE|ex|Node.f:floatarray|update|"[1,2]"|ret=-|[1,2] roArray|n= 1
+PROBE|ex|Node.f:floatarray|index|"[1, 2, 3, 4]"|ret=-|[1,2,3,4] roArray|n= 1
+PROBE|ex|Node.f:floatarray|setField|"[1, 2, 3, 4]"|ret=true|[1,2,3,4] roArray|n= 1
+PROBE|ex|Node.f:floatarray|setFields|"[1, 2, 3, 4]"|ret=true|[1,2,3,4] roArray|n= 1
+PROBE|ex|Node.f:floatarray|update|"[1, 2, 3, 4]"|ret=-|[1,2,3,4] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:floatarray|index|"{}"|ret=-|[] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:floatarray|setField|"{}"|ret=false|[] roArray|n= 0
+PROBE|ex|Node.f:floatarray|setFields|"{}"|ret=true|[] roArray|n= 0
+PROBE|ex|Node.f:floatarray|update|"{}"|ret=-|[] roArray|n= 0
+PROBE|ex|Node.f:floatarray|index|"[]"|ret=-|[] roArray|n= 0
+PROBE|ex|Node.f:floatarray|setField|"[]"|ret=true|[] roArray|n= 0
+PROBE|ex|Node.f:floatarray|setFields|"[]"|ret=true|[] roArray|n= 0
+PROBE|ex|Node.f:floatarray|update|"[]"|ret=-|[] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:uri|index|"1.png"|ret=-|"" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:uri|setField|"1.png"|ret=false|"" roString|n= 0
+PROBE|ex|Node.f:uri|setFields|"1.png"|ret=true|"" roString|n= 0
+PROBE|ex|Node.f:uri|update|"1.png"|ret=-|"" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Poster.uri:uri|index|"1.png"|ret=-|"" roString "none"|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Poster.uri:uri|setField|"1.png"|ret=false|"" roString "none"|n= 0
+PROBE|ex|Poster.uri:uri|setFields|"1.png"|ret=true|"" roString "none"|n= 0
+PROBE|ex|Poster.uri:uri|update|"1.png"|ret=-|"" roString "none"|n= 0
+PROBE|ex|Node.f:uri|index|"pkg:/1.png"|ret=-|"pkg:/1.png" roString|n= 1
+PROBE|ex|Node.f:uri|setField|"pkg:/1.png"|ret=true|"pkg:/1.png" roString|n= 1
+PROBE|ex|Node.f:uri|setFields|"pkg:/1.png"|ret=true|"pkg:/1.png" roString|n= 1
+PROBE|ex|Node.f:uri|update|"pkg:/1.png"|ret=-|"pkg:/1.png" roString|n= 1
+PROBE|ex|Poster.uri:uri|index|"pkg:/1.png"|ret=-|"pkg:/1.png" roString "loading"|n= 1
+PROBE|ex|Poster.uri:uri|setField|"pkg:/1.png"|ret=true|"pkg:/1.png" roString "loading"|n= 1
+PROBE|ex|Poster.uri:uri|setFields|"pkg:/1.png"|ret=true|"pkg:/1.png" roString "loading"|n= 1
+PROBE|ex|Poster.uri:uri|update|"pkg:/1.png"|ret=-|"pkg:/1.png" roString "loading"|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:uri|index|"1"|ret=-|"" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:uri|setField|"1"|ret=false|"" roString|n= 0
+PROBE|ex|Node.f:uri|setFields|"1"|ret=true|"" roString|n= 0
+PROBE|ex|Node.f:uri|update|"1"|ret=-|"" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Poster.uri:uri|index|"1"|ret=-|"" roString "none"|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Poster.uri:uri|setField|"1"|ret=false|"" roString "none"|n= 0
+PROBE|ex|Poster.uri:uri|setFields|"1"|ret=true|"" roString "none"|n= 0
+PROBE|ex|Poster.uri:uri|update|"1"|ret=-|"" roString "none"|n= 0
+PROBE|ex|Node.f:uri|index|"http://x/1.png"|ret=-|"http://x/1.png" roString|n= 1
+PROBE|ex|Node.f:uri|setField|"http://x/1.png"|ret=true|"http://x/1.png" roString|n= 1
+PROBE|ex|Node.f:uri|setFields|"http://x/1.png"|ret=true|"http://x/1.png" roString|n= 1
+PROBE|ex|Node.f:uri|update|"http://x/1.png"|ret=-|"http://x/1.png" roString|n= 1
+PROBE|ex|Poster.uri:uri|index|"http://x/1.png"|ret=-|"http://x/1.png" roString "loading"|n= 1
+PROBE|ex|Poster.uri:uri|setField|"http://x/1.png"|ret=true|"http://x/1.png" roString "loading"|n= 1
+PROBE|ex|Poster.uri:uri|setFields|"http://x/1.png"|ret=true|"http://x/1.png" roString "loading"|n= 1
+PROBE|ex|Poster.uri:uri|update|"http://x/1.png"|ret=-|"http://x/1.png" roString "loading"|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "f": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Node.f:uri|index|"0"|ret=-|"" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Node.f:uri|setField|"0"|ret=false|"" roString|n= 0
+PROBE|ex|Node.f:uri|setFields|"0"|ret=true|"" roString|n= 0
+PROBE|ex|Node.f:uri|update|"0"|ret=-|"" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "uri": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Poster.uri:uri|index|"0"|ret=-|"" roString "none"|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Poster.uri:uri|setField|"0"|ret=false|"" roString "none"|n= 0
+PROBE|ex|Poster.uri:uri|setFields|"0"|ret=true|"" roString "none"|n= 0
+PROBE|ex|Poster.uri:uri|update|"0"|ret=-|"" roString "none"|n= 0
+PROBE|ex|Node.f:uri|index|"-"|ret=-|"-" roString|n= 1
+PROBE|ex|Node.f:uri|setField|"-"|ret=true|"-" roString|n= 1
+PROBE|ex|Node.f:uri|setFields|"-"|ret=true|"-" roString|n= 1
+PROBE|ex|Node.f:uri|update|"-"|ret=-|"-" roString|n= 1
+PROBE|ex|Poster.uri:uri|index|"-"|ret=-|"-" roString "loading"|n= 1
+PROBE|ex|Poster.uri:uri|setField|"-"|ret=true|"-" roString "loading"|n= 1
+PROBE|ex|Poster.uri:uri|setFields|"-"|ret=true|"-" roString "loading"|n= 1
+PROBE|ex|Poster.uri:uri|update|"-"|ret=-|"-" roString "loading"|n= 1
+PROBE|ex|Group.translation:vector2d|index|"[1,2]"|ret=-|[1,2] roArray|n= 1
+PROBE|ex|Group.translation:vector2d|setField|"[1,2]"|ret=true|[1,2] roArray|n= 1
+PROBE|ex|Group.translation:vector2d|setFields|"[1,2]"|ret=true|[1,2] roArray|n= 1
+PROBE|ex|Group.translation:vector2d|update|"[1,2]"|ret=-|[1,2] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "translation": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Group.translation:vector2d|index|"1"|ret=-|[0,0] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Group.translation:vector2d|setField|"1"|ret=false|[0,0] roArray|n= 0
+PROBE|ex|Group.translation:vector2d|setFields|"1"|ret=true|[0,0] roArray|n= 0
+PROBE|ex|Group.translation:vector2d|update|"1"|ret=-|[0,0] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "translation": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Group.translation:vector2d|index|"abc"|ret=-|[0,0] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Group.translation:vector2d|setField|"abc"|ret=false|[0,0] roArray|n= 0
+PROBE|ex|Group.translation:vector2d|setFields|"abc"|ret=true|[0,0] roArray|n= 0
+PROBE|ex|Group.translation:vector2d|update|"abc"|ret=-|[0,0] roArray|n= 0
+PROBE|ex|Group.translation:vector2d|index|[1,2]|ret=-|[1,2] roArray|n= 1
+PROBE|ex|Group.translation:vector2d|setField|[1,2]|ret=true|[1,2] roArray|n= 1
+PROBE|ex|Group.translation:vector2d|setFields|[1,2]|ret=true|[1,2] roArray|n= 1
+PROBE|ex|Group.translation:vector2d|update|[1,2]|ret=-|[1,2] roArray|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "translation": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Group.translation:vector2d|index|5|ret=-|[0,0] roArray|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Group.translation:vector2d|setField|5|ret=false|[0,0] roArray|n= 0
+PROBE|ex|Group.translation:vector2d|setFields|5|ret=true|[0,0] roArray|n= 0
+PROBE|ex|Group.translation:vector2d|update|5|ret=-|[0,0] roArray|n= 0
+PROBE|ex|Label.text:string|index|5|ret=-|"5" roString|n= 1
+PROBE|ex|Label.text:string|setField|5|ret=true|"5" roString|n= 1
+PROBE|ex|Label.text:string|setFields|5|ret=true|"5" roString|n= 1
+PROBE|ex|Label.text:string|update|5|ret=-|"5" roString|n= 1
+PROBE|ex|Label.horizAlign:string|index|5|ret=-|"" roString|n= 1
+PROBE|ex|Label.horizAlign:string|setField|5|ret=true|"" roString|n= 1
+PROBE|ex|Label.horizAlign:string|setFields|5|ret=true|"" roString|n= 1
+PROBE|ex|Label.horizAlign:string|update|5|ret=-|"" roString|n= 1
+PROBE|ex|Label.text:string|index|true|ret=-|"1" roString|n= 1
+PROBE|ex|Label.text:string|setField|true|ret=true|"1" roString|n= 1
+PROBE|ex|Label.text:string|setFields|true|ret=true|"1" roString|n= 1
+PROBE|ex|Label.text:string|update|true|ret=-|"1" roString|n= 1
+BRIGHTSCRIPT: ERROR: roSGNode.AddReplace: "horizAlign": Type mismatch: pkg:/components/MainScene.brs(196)
+PROBE|ex|Label.horizAlign:string|index|true|ret=-|"left" roString|n= 0
+BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: pkg:/components/MainScene.brs(198)
+PROBE|ex|Label.horizAlign:string|setField|true|ret=false|"left" roString|n= 0
+PROBE|ex|Label.horizAlign:string|setFields|true|ret=true|"left" roString|n= 0
+PROBE|ex|Label.horizAlign:string|update|true|ret=-|"left" roString|n= 0
+PROBE|ex|Label.text:string|index|"abc"|ret=-|"abc" roString|n= 1
+PROBE|ex|Label.text:string|setField|"abc"|ret=true|"abc" roString|n= 1
+PROBE|ex|Label.text:string|setFields|"abc"|ret=true|"abc" roString|n= 1
+PROBE|ex|Label.text:string|update|"abc"|ret=-|"abc" roString|n= 1
+PROBE|ex|Label.horizAlign:string|index|"abc"|ret=-|"" roString|n= 1
+PROBE|ex|Label.horizAlign:string|setField|"abc"|ret=true|"" roString|n= 1
+PROBE|ex|Label.horizAlign:string|setFields|"abc"|ret=true|"" roString|n= 1
+PROBE|ex|Label.horizAlign:string|update|"abc"|ret=-|"" roString|n= 1
+PROBE|ex|Label.text:string|index|"1"|ret=-|"1" roString|n= 1
+PROBE|ex|Label.text:string|setField|"1"|ret=true|"1" roString|n= 1
+PROBE|ex|Label.text:string|setFields|"1"|ret=true|"1" roString|n= 1
+PROBE|ex|Label.text:string|update|"1"|ret=-|"1" roString|n= 1
+PROBE|ex|Label.horizAlign:string|index|"1"|ret=-|"" roString|n= 1
+PROBE|ex|Label.horizAlign:string|setField|"1"|ret=true|"" roString|n= 1
+PROBE|ex|Label.horizAlign:string|setFields|"1"|ret=true|"" roString|n= 1
+PROBE|ex|Label.horizAlign:string|update|"1"|ret=-|"" roString|n= 1
+PROBE|done

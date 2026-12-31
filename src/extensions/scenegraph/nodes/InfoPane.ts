@@ -7,13 +7,11 @@ import {
     IfDraw2D,
     Interpreter,
     RoArray,
-    RoFont,
     isBrsString,
 } from "brs-engine";
 import { Group } from "./Group";
 import type { Label } from "./Label";
 import type { Poster } from "./Poster";
-import { Font } from "./Font";
 import { FieldKind, FieldModel } from "../SGTypes";
 import { SGNodeType } from ".";
 import { jsValueOf } from "../factory/Serializer";
@@ -196,18 +194,10 @@ export class InfoPane extends Group {
         this.bulletLabel.setValue("text", new BrsString(bulletText));
         this.secondaryLabel.setValue("text", new BrsString(infoText2));
 
-        const infoMeasured = this.infoLabel.getMeasured();
-        const bulletMeasured = this.bulletLabel.getMeasured();
-        const secondaryMeasured = this.secondaryLabel.getMeasured();
-
-        const infoHeight = this.getBlockHeight(this.infoLabel, infoText, infoMeasured.height, contentWidth);
-        const bulletHeight = this.getBlockHeight(this.bulletLabel, bulletText, bulletMeasured.height, contentWidth);
-        const secondaryHeight = this.getBlockHeight(
-            this.secondaryLabel,
-            infoText2,
-            secondaryMeasured.height,
-            contentWidth
-        );
+        // An empty label is still one line tall.
+        const infoHeight = infoText ? this.infoLabel.getMeasured().height : 0;
+        const bulletHeight = bulletText ? this.bulletLabel.getMeasured().height : 0;
+        const secondaryHeight = infoText2 ? this.secondaryLabel.getMeasured().height : 0;
 
         this.infoLabel.setValue("visible", BrsBoolean.from(infoText.length > 0));
         this.bulletLabel.setValue("visible", BrsBoolean.from(bulletText.length > 0));
@@ -286,26 +276,5 @@ export class InfoPane extends Group {
         label.setValueSilent("lineSpacing", new Float(lineSpacing));
         label.setValueSilent("visible", BrsBoolean.False);
         return label;
-    }
-
-    private getBlockHeight(label: Label, text: string, measuredHeight: number, width: number): number {
-        if (!text.length) {
-            return 0;
-        }
-        const wrap = (label.getValueJS("wrap") as boolean) ?? false;
-        if (!wrap || width <= 0) {
-            return measuredHeight;
-        }
-        const drawFont = Font.drawFontOf(label.getValue("font"));
-        if (!(drawFont instanceof RoFont)) {
-            return measuredHeight;
-        }
-        const lines = this.breakTextIntoLines(text, drawFont, width);
-        if (!lines.length) {
-            return measuredHeight;
-        }
-        const lineHeight = drawFont.measureTextHeight();
-        const spacing = (label.getValueJS("lineSpacing") as number) ?? 0;
-        return lineHeight * lines.length + spacing * (lines.length - 1);
     }
 }

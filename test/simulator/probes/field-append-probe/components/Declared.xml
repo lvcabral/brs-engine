@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="Declared" extends="Group">
+    <interface>
+        <field id="plain" type="string" />
+        <field id="count" type="integer" value="3" />
+    </interface>
+</component>

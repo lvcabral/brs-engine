@@ -38,6 +38,8 @@ export type FieldModel = {
     alwaysNotify?: boolean;
     system?: boolean;
     hidden?: boolean;
+    /** Maps a string written to the field to the value it stores (an option field's canonical spelling). */
+    normalize?: (value: string) => string;
 };
 
 /** Represents a field entry with its display name and Field object. */

@@ -151,7 +151,7 @@ export class IfArray {
                     }
                 }
                 elem.push(...noGap);
-                this.component.updateNext(true, 0);
+                comp.updateCapacity?.();
             }
             return BrsInvalid.Instance;
         },
@@ -256,7 +256,7 @@ export interface BrsArray extends BrsIterable {
 
     clear(): void;
 
-    updateNext(grow?: boolean, index?: number): void;
+    updateCapacity?(growthFactor?: number): void;
 
     tail(): number;
 

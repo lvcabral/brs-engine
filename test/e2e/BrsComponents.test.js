@@ -1,5 +1,7 @@
 const { execute, createMockStreams, resourceFile, allArgs } = require("./E2ETests");
 const fakeTimer = require("@sinonjs/fake-timers");
+const fs = require("fs");
+const path = require("path");
 
 describe("end to end brightscript functions", () => {
     let outputStreams;
@@ -96,7 +98,7 @@ describe("end to end brightscript functions", () => {
             "a",
             "b",
             "c",
-            "d",
+            "c", // read again: Unshift with the enumeration on the last entry (dim-probe, unshiftPushed)
             "testing Linked List",
             "isEmpty = true",
             "isNext Empty = false",
@@ -627,6 +629,43 @@ describe("end to end brightscript functions", () => {
             "PROBE|json|[null,1,null,3]",
             "PROBE|done",
         ]);
+    });
+
+    test("components/dim-array.brs", async () => {
+        const probe = path.join("test", "simulator", "probes", "dim-probe");
+        const cases = path.join(probe, "source", "cases.brs");
+        await execute([resourceFile("components", "dim-array.brs"), cases], outputStreams);
+
+        expect(allArgs(outputStreams.stdout.write).map((arg) => arg.trimEnd())).toEqual(
+            fs.readFileSync(path.join(probe, "device-trace.txt"), "utf8").trimEnd().split("\n")
+        );
+    });
+
+    test("components/boxed-args.brs", async () => {
+        await execute([resourceFile("components", "boxed-args.brs")], outputStreams);
+
+        // Device trace: test/simulator/probes/boxed-args-probe/device-trace.txt
+        const expected = [
+            "5 abc",
+            "abc",
+            "[5,7,9]",
+            "[3,4,5,5]",
+            '[5,7,"abc","b",true]',
+            "[7,5,4,3]",
+            '[{"k":5},{"k":7},{"k":9}]',
+            "05",
+            "0501",
+            "0005",
+            "0005",
+            "5x5",
+            "abc",
+            "false",
+            "false",
+            "true",
+        ];
+        expect(allArgs(outputStreams.stdout.write).map((arg) => arg.trimEnd())).toEqual(
+            expected.map((result) => `${result}|${result}`)
+        );
     });
 
     test("components/numeric-args.brs", async () => {
@@ -1288,6 +1327,8 @@ describe("end to end brightscript functions", () => {
             "Keyboard? false",
             "GamePad? false",
             "Multi Controllers? true",
+            "Mouse Controls? true",
+            "Mouse Movement:  0 0 0",
         ]);
     });
 

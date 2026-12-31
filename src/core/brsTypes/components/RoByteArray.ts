@@ -1,4 +1,4 @@
-import { BrsType, Float, Int32, isBrsNumber, jsValueOf, omittedArg, toArrayIndex, toIntegerArg } from "..";
+import { BrsType, Int32, isAnyNumber, jsValueOf, omittedArg, toArrayIndex, toIntegerArg, unboxIfNumber } from "..";
 import { BrsValue, ValueKind, BrsBoolean, BrsInvalid, BrsString } from "../BrsType";
 import { BrsComponent, BrsIterable } from "./BrsComponent";
 import { Callable, StdlibArgument } from "../Callable";
@@ -16,14 +16,14 @@ export class RoByteArray extends BrsComponent implements BrsValue, BrsIterable {
     maxSize = 0;
     resizable = true;
     elements: Uint8Array;
-    enumIndex: number;
+    /** Position of the enumeration; it ends at the length of the array, so bytes added there resume it. */
+    enumIndex = 0;
 
     constructor();
     constructor(elementsParam: Uint8Array);
     constructor(elementsParam?: Uint8Array) {
         super("roByteArray");
         this.elements = elementsParam ?? new Uint8Array();
-        this.enumIndex = this.elements.length ? 0 : -1;
         const ifEnum = new IfEnum(this);
         this.registerMethods({
             ifByteArray: [
@@ -105,6 +105,7 @@ export class RoByteArray extends BrsComponent implements BrsValue, BrsIterable {
 
     set(index: BrsType, value: BrsType) {
         const idx = toArrayIndex(index);
+        value = unboxIfNumber(value);
         if (idx !== undefined && idx >= 0 && value.kind === ValueKind.Int32) {
             // Expand the array if the index is out of bounds
             if (idx >= this.elements.length) {
@@ -118,31 +119,20 @@ export class RoByteArray extends BrsComponent implements BrsValue, BrsIterable {
     }
 
     hasNext() {
-        return BrsBoolean.from(this.enumIndex >= 0);
+        return BrsBoolean.from(this.enumIndex < this.elements.length);
     }
 
     getNext() {
-        const index = this.enumIndex;
-        if (index >= 0) {
-            this.enumIndex++;
-            if (this.enumIndex >= this.elements.length) {
-                this.enumIndex = -1;
-            }
+        if (this.enumIndex >= this.elements.length) {
+            return BrsInvalid.Instance;
         }
-        return index >= 0 ? new Int32(this.elements[index]) : BrsInvalid.Instance;
-    }
-
-    updateNext() {
-        const hasItems = this.elements.length > 0;
-        if (this.enumIndex === -1 && hasItems) {
-            this.enumIndex = 0;
-        } else if (this.enumIndex >= this.elements.length || !hasItems) {
-            this.enumIndex = -1;
-        }
+        const value = this.elements[this.enumIndex];
+        this.enumIndex++;
+        return new Int32(value);
     }
 
     resetNext() {
-        this.enumIndex = this.elements.length > 0 ? 0 : -1;
+        this.enumIndex = 0;
     }
 
     updateCapacity(growthFactor = 0) {
@@ -192,7 +182,6 @@ export class RoByteArray extends BrsComponent implements BrsValue, BrsIterable {
                     }
                     if (this.resizable || array.length <= this.maxSize) {
                         this.elements = array;
-                        this.updateNext();
                         this.updateCapacity();
                         return BrsBoolean.True;
                     }
@@ -282,7 +271,6 @@ export class RoByteArray extends BrsComponent implements BrsValue, BrsIterable {
             const array = new Uint8Array(Buffer.from(asciiStr.value, "utf8"));
             if (this.resizable || array.length <= this.maxSize) {
                 this.elements = array;
-                this.updateNext();
                 this.updateCapacity();
             }
             return BrsInvalid.Instance;
@@ -309,7 +297,6 @@ export class RoByteArray extends BrsComponent implements BrsValue, BrsIterable {
             const value = hexStr.value.replaceAll(/[^0-9A-Fa-f]/g, "0");
             if (value.length % 2 === 0 && (this.resizable || value.length / 2 <= this.maxSize)) {
                 this.elements = new Uint8Array(Buffer.from(value, "hex"));
-                this.updateNext();
                 this.updateCapacity();
             }
             return BrsInvalid.Instance;
@@ -338,7 +325,6 @@ export class RoByteArray extends BrsComponent implements BrsValue, BrsIterable {
             const array = new Uint8Array(Buffer.from(hexStr.value, "base64"));
             if (this.resizable || array.length <= this.maxSize) {
                 this.elements = array;
-                this.updateNext();
                 this.updateCapacity();
             }
             return BrsInvalid.Instance;
@@ -485,14 +471,13 @@ export class RoByteArray extends BrsComponent implements BrsValue, BrsIterable {
             args: [new StdlibArgument("byte", ValueKind.Dynamic)],
             returns: ValueKind.Void,
         },
-        impl: (interpreter: Interpreter, byte: Int32 | Float | BrsInvalid) => {
-            if (isBrsNumber(byte)) {
+        impl: (interpreter: Interpreter, byte: BrsType) => {
+            if (isAnyNumber(byte)) {
                 if (this.resizable || this.elements.length < this.maxSize) {
                     let array = new Uint8Array(this.elements.length + 1);
                     array.set(this.elements, 0);
-                    array[this.elements.length] = byte.getValue();
+                    array[this.elements.length] = jsValueOf(byte);
                     this.elements = array;
-                    this.updateNext();
                     this.updateCapacity(1.5);
                 } else {
                     BrsDevice.stderr.write(
@@ -534,7 +519,7 @@ export class RoByteArray extends BrsComponent implements BrsValue, BrsIterable {
             returns: ValueKind.Void,
         },
         impl: (interpreter: Interpreter, byte: BrsType) => {
-            if (isBrsNumber(byte)) {
+            if (isAnyNumber(byte)) {
                 if (this.resizable || this.elements.length < this.maxSize) {
                     let array = new Uint8Array(this.elements.length + 1);
                     array[0] = jsValueOf(byte);
@@ -595,7 +580,7 @@ export class RoByteArray extends BrsComponent implements BrsValue, BrsIterable {
         },
         impl: (_: Interpreter) => {
             this.elements = new Uint8Array();
-            this.enumIndex = -1;
+            this.enumIndex = 0;
             return BrsInvalid.Instance;
         },
     });
@@ -615,7 +600,6 @@ export class RoByteArray extends BrsComponent implements BrsValue, BrsIterable {
             }
             if (this.resizable || this.elements.length + array.elements.length <= this.maxSize) {
                 this.elements = new Uint8Array([...this.elements, ...array.elements]);
-                this.updateNext();
                 this.updateCapacity();
             }
             return BrsInvalid.Instance;
@@ -632,7 +616,7 @@ export class RoByteArray extends BrsComponent implements BrsValue, BrsIterable {
         },
         impl: (interpreter: Interpreter, index: BrsType, value: BrsType) => {
             const writable = isWritableIndex(interpreter, this, index);
-            if (!isBrsNumber(value)) {
+            if (!isAnyNumber(value)) {
                 BrsDevice.stderr.write(
                     `warning,BRIGHTSCRIPT: ERROR: roByteArray.SetEntry: set ignored for non-numeric value: ${interpreter.formatLocation()}`
                 );

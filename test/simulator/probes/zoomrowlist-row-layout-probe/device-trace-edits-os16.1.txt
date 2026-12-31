@@ -1,0 +1,663 @@
+PROBE|000|boot|start|
+PROBE|000|boot|device|model=Roku Express 4K+ os=16.1
+PROBE|001|case|editFocused|{}
+PROBE|002|state|editFocused|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|003|rest|editFocused|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|004|step|editFocused|["jump",1,4]
+PROBE|005|event|editFocused|rowUnfocused=0
+PROBE|006|event|editFocused|rowFocused=1
+PROBE|007|event|editFocused|rowItemFocused=[1,0]
+PROBE|008|event|editFocused|rowItemFocused=[1,4]
+PROBE|009|state|editFocused|rowItemFocused=[1,4] rowFocused=1 cur=1 rows=R0,R1,R2,R3,R4,
+PROBE|010|rest|editFocused|cur=1 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|011|step|editFocused|["jump",2,5]
+PROBE|012|event|editFocused|rowUnfocused=1
+PROBE|013|event|editFocused|rowFocused=2
+PROBE|014|event|editFocused|rowItemFocused=[2,0]
+PROBE|015|event|editFocused|rowItemFocused=[2,5]
+PROBE|016|state|editFocused|rowItemFocused=[2,5] rowFocused=2 cur=2 rows=R0,R1,R2,R3,R4,
+PROBE|017|rest|editFocused|cur=2 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|018|step|editFocused|["insert",0,1]
+PROBE|019|event|editFocused|rowUnfocused=2
+PROBE|020|event|editFocused|rowFocused=3
+PROBE|021|event|editFocused|rowItemFocused=[3,0]
+PROBE|022|sync|editFocused|rowItemFocused=[3,0] rowFocused=3 cur=3
+PROBE|023|state|editFocused|rowItemFocused=[3,0] rowFocused=3 cur=3 rows=N1,R0,R1,R2,R3,R4,
+PROBE|024|rest|editFocused|cur=3 R3:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|025|step|editFocused|["insert",3,1]
+PROBE|026|event|editFocused|rowUnfocused=3
+PROBE|027|event|editFocused|rowFocused=4
+PROBE|028|event|editFocused|rowItemFocused=[4,0]
+PROBE|029|sync|editFocused|rowItemFocused=[4,0] rowFocused=4 cur=4
+PROBE|030|state|editFocused|rowItemFocused=[4,0] rowFocused=4 cur=4 rows=N1,R0,R1,N2,R2,R3,R4,
+PROBE|031|rest|editFocused|cur=4 R3:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|032|step|editFocused|["insert",5,1]
+PROBE|033|sync|editFocused|rowItemFocused=[4,0] rowFocused=4 cur=4
+PROBE|034|state|editFocused|rowItemFocused=[4,0] rowFocused=4 cur=4 rows=N1,R0,R1,N2,R2,N3,R3,R4,
+PROBE|035|rest|editFocused|cur=4 R3:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 N3:y=100,h=200,fp=0,hp=0,o=1
+PROBE|036|step|editFocused|["insert",0,2]
+PROBE|037|event|editFocused|rowUnfocused=4
+PROBE|038|event|editFocused|rowFocused=5
+PROBE|039|event|editFocused|rowItemFocused=[5,0]
+PROBE|040|event|editFocused|rowUnfocused=5
+PROBE|041|event|editFocused|rowFocused=6
+PROBE|042|event|editFocused|rowItemFocused=[6,0]
+PROBE|043|sync|editFocused|rowItemFocused=[6,0] rowFocused=6 cur=6
+PROBE|044|state|editFocused|rowItemFocused=[6,0] rowFocused=6 cur=6 rows=N5,N4,N1,R0,R1,N2,R2,N3,R3,R4,
+PROBE|045|rest|editFocused|cur=6 R3:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 N3:y=100,h=200,fp=0,hp=0,o=1
+PROBE|046|step|editFocused|["jumpRow",5]
+PROBE|047|event|editFocused|rowUnfocused=6
+PROBE|048|event|editFocused|rowFocused=5
+PROBE|049|event|editFocused|rowItemFocused=[5,0]
+PROBE|050|state|editFocused|rowItemFocused=[5,0] rowFocused=5 cur=5 rows=N5,N4,N1,R0,R1,N2,R2,N3,R3,R4,
+PROBE|051|rest|editFocused|cur=5 R4:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 N3:y=100,h=200,fp=0,hp=0,o=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 N2:y=100,h=320,fp=1,hp=1,o=1
+PROBE|052|step|editFocused|["jumpRow",6]
+PROBE|053|event|editFocused|rowUnfocused=5
+PROBE|054|event|editFocused|rowFocused=6
+PROBE|055|event|editFocused|rowItemFocused=[6,0]
+PROBE|056|state|editFocused|rowItemFocused=[6,0] rowFocused=6 cur=6 rows=N5,N4,N1,R0,R1,N2,R2,N3,R3,R4,
+PROBE|057|rest|editFocused|cur=6 R4:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 N3:y=100,h=200,fp=0,hp=0,o=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 N2:y=100,h=320,fp=1,hp=1,o=1
+PROBE|058|step|editFocused|["remove",0,2]
+PROBE|059|event|editFocused|rowUnfocused=6
+PROBE|060|event|editFocused|rowFocused=4
+PROBE|061|event|editFocused|rowItemFocused=[4,0]
+PROBE|062|sync|editFocused|rowItemFocused=[4,0] rowFocused=4 cur=4
+PROBE|063|state|editFocused|rowItemFocused=[4,0] rowFocused=4 cur=4 rows=N1,R0,R1,N2,R2,N3,R3,R4,
+PROBE|064|rest|editFocused|cur=4 R3:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 N3:y=100,h=200,fp=0,hp=0,o=1
+PROBE|065|step|editFocused|["remove",6,1]
+PROBE|066|sync|editFocused|rowItemFocused=[4,0] rowFocused=4 cur=4
+PROBE|067|state|editFocused|rowItemFocused=[4,0] rowFocused=4 cur=4 rows=N1,R0,R1,N2,R2,N3,R4,
+PROBE|068|rest|editFocused|cur=4 R4:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 N3:y=100,h=200,fp=0,hp=0,o=1
+PROBE|069|case|editRemoveFocused|{}
+PROBE|070|state|editRemoveFocused|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|071|rest|editRemoveFocused|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|072|step|editRemoveFocused|["jump",2,5]
+PROBE|073|event|editRemoveFocused|rowUnfocused=0
+PROBE|074|event|editRemoveFocused|rowFocused=2
+PROBE|075|event|editRemoveFocused|rowItemFocused=[2,0]
+PROBE|076|event|editRemoveFocused|rowItemFocused=[2,5]
+PROBE|077|state|editRemoveFocused|rowItemFocused=[2,5] rowFocused=2 cur=2 rows=R0,R1,R2,R3,R4,
+PROBE|078|rest|editRemoveFocused|cur=2 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|079|step|editRemoveFocused|["remove",2,1]
+PROBE|080|event|editRemoveFocused|rowUnfocused=2
+PROBE|081|event|editRemoveFocused|rowFocused=0
+PROBE|082|event|editRemoveFocused|rowItemFocused=[0,0]
+PROBE|083|sync|editRemoveFocused|rowItemFocused=[0,0] rowFocused=0 cur=0
+PROBE|084|state|editRemoveFocused|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R3,R4,
+PROBE|085|rest|editRemoveFocused|cur=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|086|step|editRemoveFocused|["remove",1,2]
+PROBE|087|sync|editRemoveFocused|rowItemFocused=[0,0] rowFocused=0 cur=0
+PROBE|088|state|editRemoveFocused|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R4,
+PROBE|089|rest|editRemoveFocused|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0
+PROBE|090|step|editRemoveFocused|["jump",1,3]
+PROBE|091|event|editRemoveFocused|rowUnfocused=0
+PROBE|092|event|editRemoveFocused|rowFocused=1
+PROBE|093|event|editRemoveFocused|rowItemFocused=[1,0]
+PROBE|094|event|editRemoveFocused|rowItemFocused=[1,3]
+PROBE|095|state|editRemoveFocused|rowItemFocused=[1,3] rowFocused=1 cur=1 rows=R0,R4,
+PROBE|096|rest|editRemoveFocused|cur=1 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=320,fp=1,hp=1,o=1,iy=0,ih=140,ifp=0,ihp=0
+PROBE|097|step|editRemoveFocused|["remove",1,1]
+PROBE|098|event|editRemoveFocused|rowItemFocused=[0,0]
+PROBE|099|sync|editRemoveFocused|rowItemFocused=[0,0] rowFocused=1 cur=0
+PROBE|100|state|editRemoveFocused|rowItemFocused=[0,0] rowFocused=1 cur=0 rows=R0,
+PROBE|101|rest|editRemoveFocused|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|102|step|editRemoveFocused|["insert",0,1]
+PROBE|103|event|editRemoveFocused|rowUnfocused=1
+PROBE|104|event|editRemoveFocused|rowFocused=1
+PROBE|105|event|editRemoveFocused|rowItemFocused=[1,0]
+PROBE|106|sync|editRemoveFocused|rowItemFocused=[1,0] rowFocused=1 cur=1
+PROBE|107|state|editRemoveFocused|rowItemFocused=[1,0] rowFocused=1 cur=1 rows=N6,R0,
+PROBE|108|rest|editRemoveFocused|cur=1 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|109|case|editRemoveLast|{}
+PROBE|110|state|editRemoveLast|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|111|rest|editRemoveLast|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|112|step|editRemoveLast|["jump",4,5]
+PROBE|113|event|editRemoveLast|rowUnfocused=0
+PROBE|114|event|editRemoveLast|rowFocused=4
+PROBE|115|event|editRemoveLast|rowItemFocused=[4,0]
+PROBE|116|event|editRemoveLast|rowItemFocused=[4,5]
+PROBE|117|state|editRemoveLast|rowItemFocused=[4,5] rowFocused=4 cur=4 rows=R0,R1,R2,R3,R4,
+PROBE|118|rest|editRemoveLast|cur=4 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|119|step|editRemoveLast|["remove",4,1]
+PROBE|120|event|editRemoveLast|rowUnfocused=4
+PROBE|121|event|editRemoveLast|rowFocused=0
+PROBE|122|event|editRemoveLast|rowItemFocused=[0,0]
+PROBE|123|sync|editRemoveLast|rowItemFocused=[0,0] rowFocused=0 cur=0
+PROBE|124|state|editRemoveLast|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R2,R3,
+PROBE|125|rest|editRemoveLast|cur=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|126|step|editRemoveLast|["remove",2,2]
+PROBE|127|sync|editRemoveLast|rowItemFocused=[0,0] rowFocused=0 cur=0
+PROBE|128|state|editRemoveLast|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,
+PROBE|129|rest|editRemoveLast|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|130|case|editReplace|{}
+PROBE|131|state|editReplace|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|132|rest|editReplace|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|133|step|editReplace|["jump",2,5]
+PROBE|134|event|editReplace|rowUnfocused=0
+PROBE|135|event|editReplace|rowFocused=2
+PROBE|136|event|editReplace|rowItemFocused=[2,0]
+PROBE|137|event|editReplace|rowItemFocused=[2,5]
+PROBE|138|state|editReplace|rowItemFocused=[2,5] rowFocused=2 cur=2 rows=R0,R1,R2,R3,R4,
+PROBE|139|rest|editReplace|cur=2 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|140|step|editReplace|["replace",2]
+PROBE|141|sync|editReplace|rowItemFocused=[2,5] rowFocused=2 cur=2
+PROBE|142|state|editReplace|rowItemFocused=[2,5] rowFocused=2 cur=2 rows=R0,R1,N7,R3,R4,
+PROBE|143|rest|editReplace|cur=2 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 N7:y=100,h=320,fp=1,hp=1,o=1 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|144|step|editReplace|["replace",0]
+PROBE|145|sync|editReplace|rowItemFocused=[2,5] rowFocused=2 cur=2
+PROBE|146|state|editReplace|rowItemFocused=[2,5] rowFocused=2 cur=2 rows=N8,R1,N7,R3,R4,
+PROBE|147|rest|editReplace|cur=2 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 N7:y=100,h=320,fp=1,hp=1,o=1 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|148|case|editRefill|{}
+PROBE|149|state|editRefill|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|150|rest|editRefill|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|151|step|editRefill|["jump",2,5]
+PROBE|152|event|editRefill|rowUnfocused=0
+PROBE|153|event|editRefill|rowFocused=2
+PROBE|154|event|editRefill|rowItemFocused=[2,0]
+PROBE|155|event|editRefill|rowItemFocused=[2,5]
+PROBE|156|state|editRefill|rowItemFocused=[2,5] rowFocused=2 cur=2 rows=R0,R1,R2,R3,R4,
+PROBE|157|rest|editRefill|cur=2 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|158|step|editRefill|["refill"]
+PROBE|159|event|editRefill|rowUnfocused=2
+PROBE|160|event|editRefill|rowFocused=1
+PROBE|161|event|editRefill|rowItemFocused=[1,0]
+PROBE|162|event|editRefill|rowUnfocused=1
+PROBE|163|event|editRefill|rowFocused=2
+PROBE|164|event|editRefill|rowItemFocused=[2,0]
+PROBE|165|event|editRefill|rowUnfocused=2
+PROBE|166|event|editRefill|rowFocused=3
+PROBE|167|event|editRefill|rowItemFocused=[3,0]
+PROBE|168|event|editRefill|rowUnfocused=3
+PROBE|169|event|editRefill|rowFocused=4
+PROBE|170|event|editRefill|rowItemFocused=[4,0]
+PROBE|171|sync|editRefill|rowItemFocused=[4,0] rowFocused=4 cur=4
+PROBE|172|state|editRefill|rowItemFocused=[4,0] rowFocused=4 cur=4 rows=N13,N12,N11,N10,N9,
+PROBE|173|rest|editRefill|cur=4 N9:y=100,h=320,fp=1,hp=1,o=1
+PROBE|174|step|editRefill|["clear"]
+PROBE|175|sync|editRefill|rowItemFocused=[4,0] rowFocused=4 cur=4
+PROBE|176|state|editRefill|rowItemFocused=[4,0] rowFocused=4 cur=4 rows=
+PROBE|177|rest|editRefill|cur=4
+PROBE|178|step|editRefill|["insert",0,2]
+PROBE|179|event|editRefill|rowUnfocused=4
+PROBE|180|event|editRefill|rowFocused=1
+PROBE|181|event|editRefill|rowItemFocused=[1,0]
+PROBE|182|sync|editRefill|rowItemFocused=[1,0] rowFocused=1 cur=1
+PROBE|183|state|editRefill|rowItemFocused=[1,0] rowFocused=1 cur=1 rows=N15,N14,
+PROBE|184|rest|editRefill|cur=1 N14:y=100,h=320,fp=1,hp=1,o=1
+PROBE|185|case|editUnfocused|{}
+PROBE|186|state|editUnfocused|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|187|rest|editUnfocused|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|188|step|editUnfocused|["jump",2,5]
+PROBE|189|event|editUnfocused|rowUnfocused=0
+PROBE|190|event|editUnfocused|rowFocused=2
+PROBE|191|event|editUnfocused|rowItemFocused=[2,0]
+PROBE|192|event|editUnfocused|rowItemFocused=[2,5]
+PROBE|193|state|editUnfocused|rowItemFocused=[2,5] rowFocused=2 cur=2 rows=R0,R1,R2,R3,R4,
+PROBE|194|rest|editUnfocused|cur=2 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|195|step|editUnfocused|["blur"]
+PROBE|196|state|editUnfocused|rowItemFocused=[2,5] rowFocused=2 cur=2 rows=R0,R1,R2,R3,R4,
+PROBE|197|rest|editUnfocused|cur=2 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|198|step|editUnfocused|["insert",0,1]
+PROBE|199|event|editUnfocused|rowUnfocused=2
+PROBE|200|event|editUnfocused|rowFocused=3
+PROBE|201|sync|editUnfocused|rowItemFocused=[2,5] rowFocused=3 cur=3
+PROBE|202|state|editUnfocused|rowItemFocused=[2,5] rowFocused=3 cur=3 rows=N16,R0,R1,R2,R3,R4,
+PROBE|203|rest|editUnfocused|cur=3 R3:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|204|step|editUnfocused|["remove",0,1]
+PROBE|205|event|editUnfocused|rowUnfocused=3
+PROBE|206|event|editUnfocused|rowFocused=2
+PROBE|207|sync|editUnfocused|rowItemFocused=[2,5] rowFocused=2 cur=2
+PROBE|208|state|editUnfocused|rowItemFocused=[2,5] rowFocused=2 cur=2 rows=R0,R1,R2,R3,R4,
+PROBE|209|rest|editUnfocused|cur=2 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|210|step|editUnfocused|["remove",2,1]
+PROBE|211|event|editUnfocused|rowUnfocused=2
+PROBE|212|event|editUnfocused|rowFocused=0
+PROBE|213|sync|editUnfocused|rowItemFocused=[2,5] rowFocused=0 cur=0
+PROBE|214|state|editUnfocused|rowItemFocused=[2,5] rowFocused=0 cur=0 rows=R0,R1,R3,R4,
+PROBE|215|rest|editUnfocused|cur=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|216|step|editUnfocused|["insert",0,1]
+PROBE|217|event|editUnfocused|rowUnfocused=0
+PROBE|218|event|editUnfocused|rowFocused=1
+PROBE|219|sync|editUnfocused|rowItemFocused=[2,5] rowFocused=1 cur=1
+PROBE|220|state|editUnfocused|rowItemFocused=[2,5] rowFocused=1 cur=1 rows=N17,R0,R1,R3,R4,
+PROBE|221|rest|editUnfocused|cur=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|222|step|editUnfocused|["focus"]
+PROBE|223|event|editUnfocused|rowItemFocused=[1,0]
+PROBE|224|state|editUnfocused|rowItemFocused=[1,0] rowFocused=1 cur=1 rows=N17,R0,R1,R3,R4,
+PROBE|225|rest|editUnfocused|cur=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|226|case|editNever|{"nofocus":true}
+PROBE|227|state|editNever|rowItemFocused=[] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|228|rest|editNever|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|229|step|editNever|["insert",0,1]
+PROBE|230|event|editNever|rowUnfocused=0
+PROBE|231|event|editNever|rowFocused=1
+PROBE|232|sync|editNever|rowItemFocused=[] rowFocused=1 cur=1
+PROBE|233|state|editNever|rowItemFocused=[] rowFocused=1 cur=1 rows=N18,R0,R1,R2,R3,R4,
+PROBE|234|rest|editNever|cur=1 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|235|step|editNever|["focus"]
+PROBE|236|event|editNever|rowItemFocused=[1,0]
+PROBE|237|state|editNever|rowItemFocused=[1,0] rowFocused=1 cur=1 rows=N18,R0,R1,R2,R3,R4,
+PROBE|238|rest|editNever|cur=1 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|239|case|editMotion|{}
+PROBE|240|state|editMotion|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|241|rest|editMotion|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|242|step|editMotion|["goInsert",3,0]
+PROBE|243|event|editMotion|rowUnfocused=0
+PROBE|244|frame|editMotion|cur=0.054 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|245|frame|editMotion|cur=0.133 R0:y=100,h=320,fp=0.946,hp=1,o=1,iy=180,ih=240,ifp=0.946,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=206.441,fp=0.054,hp=0.054,o=1,iy=161.074,ih=145.368,ifp=0.054,ihp=0.054 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|246|frame|editMotion|cur=0.412 R0:y=100,h=320,fp=0.867,hp=1,o=1,iy=180,ih=240,ifp=0.867,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=215.958,fp=0.133,hp=0.133,o=1,iy=162.66,ih=153.299,ifp=0.133,ihp=0.133 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|247|frame|editMotion|cur=0.472 R0:y=100,h=320,fp=0.588,hp=1,o=1,iy=180,ih=240,ifp=0.588,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=249.391,fp=0.412,hp=0.412,o=1,iy=168.232,ih=181.16,ifp=0.412,ihp=0.412 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|248|frame|editMotion|cur=0.591 R0:y=100,h=320,fp=0.528,hp=1,o=1,iy=180,ih=240,ifp=0.528,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=256.675,fp=0.472,hp=0.472,o=1,iy=169.446,ih=187.229,ifp=0.472,ihp=0.472 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|249|frame|editMotion|cur=0.773 R0:y=100,h=320,fp=0.409,hp=1,o=1,iy=180,ih=240,ifp=0.409,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=270.898,fp=0.591,hp=0.591,o=1,iy=171.816,ih=199.082,ifp=0.591,ihp=0.591 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|250|frame|editMotion|cur=0.956 R0:y=100,h=320,fp=0.227,hp=1,o=1,iy=180,ih=240,ifp=0.227,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=292.719,fp=0.773,hp=0.773,o=1,iy=175.453,ih=217.266,ifp=0.773,ihp=0.773 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|251|frame|editMotion|cur=1.138 R0:y=100,h=320,fp=0.044,hp=1,o=1,iy=180,ih=240,ifp=0.044,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=314.67,fp=0.956,hp=0.956,o=1,iy=179.112,ih=235.558,ifp=0.956,ihp=0.956 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|252|frame|editMotion|cur=1.291 R0:y=100,h=320,fp=0.044,hp=1,o=1,iy=180,ih=240,ifp=0.044,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=0.862,hp=1,o=1,iy=180,ih=240,ifp=0.862,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=216.566,fp=0.138,hp=0.138,o=1,iy=162.761,ih=153.805,ifp=0.138,ihp=0.138
+PROBE|253|frame|editMotion|cur=1.444 R0:y=100,h=320,fp=0.044,hp=1,o=1,iy=180,ih=240,ifp=0.044,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=0.709,hp=1,o=1,iy=180,ih=240,ifp=0.709,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=234.9,fp=0.291,hp=0.291,o=1,iy=165.817,ih=169.083,ifp=0.291,ihp=0.291
+PROBE|254|frame|editMotion|cur=1.579 R0:y=100,h=320,fp=0.044,hp=1,o=1,iy=180,ih=240,ifp=0.044,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=0.556,hp=1,o=1,iy=180,ih=240,ifp=0.556,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=253.25,fp=0.444,hp=0.444,o=1,iy=168.875,ih=184.375,ifp=0.444,ihp=0.444
+PROBE|255|edit|editMotion|1.579
+PROBE|256|event|editMotion|rowUnfocused=-1
+PROBE|257|frame|editMotion|cur=3
+PROBE|258|event|editMotion|rowFocused=3
+PROBE|259|event|editMotion|rowItemFocused=[3,0]
+PROBE|260|frame|editMotion|cur=2
+PROBE|261|event|editMotion|rowFocused=2
+PROBE|262|event|editMotion|rowItemFocused=[2,0]
+PROBE|263|sync|editMotion|rowItemFocused=[2,0] rowFocused=2 cur=2
+PROBE|264|state|editMotion|rowItemFocused=[2,0] rowFocused=2 cur=2 rows=N19,R0,R1,R2,R3,R4,
+PROBE|265|rest|editMotion|cur=2 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R1:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=0.421,ihp=1
+PROBE|266|step|editMotion|["goRemove",1,0]
+PROBE|267|event|editMotion|rowUnfocused=2
+PROBE|268|frame|editMotion|cur=1.956 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R1:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=0.421,ihp=1
+PROBE|269|frame|editMotion|cur=1.913 R0:y=100,h=320,fp=0.044,hp=1,o=1,iy=180,ih=240,ifp=0.044,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=314.681,fp=0.956,hp=0.956,o=1,iy=180,ih=240,ifp=0.044,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=179.113,ih=235.567,ifp=0.956,ihp=0.956
+PROBE|270|frame|editMotion|cur=1.871 R0:y=100,h=320,fp=0.087,hp=1,o=1,iy=180,ih=240,ifp=0.044,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=309.521,fp=0.913,hp=0.913,o=1,iy=180,ih=240,ifp=0.087,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=178.253,ih=231.267,ifp=0.913,ihp=0.913
+PROBE|271|frame|editMotion|cur=1.754 R0:y=100,h=320,fp=0.129,hp=1,o=1,iy=180,ih=240,ifp=0.044,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=304.518,fp=0.871,hp=0.871,o=1,iy=180,ih=240,ifp=0.129,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=177.42,ih=227.098,ifp=0.871,ihp=0.871
+PROBE|272|frame|editMotion|cur=1.634 R0:y=100,h=320,fp=0.246,hp=1,o=1,iy=180,ih=240,ifp=0.044,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=290.429,fp=0.754,hp=0.754,o=1,iy=180,ih=240,ifp=0.246,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=175.071,ih=215.357,ifp=0.754,ihp=0.754
+PROBE|273|frame|editMotion|cur=1.528 R0:y=100,h=320,fp=0.366,hp=1,o=1,iy=180,ih=240,ifp=0.044,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=276.061,fp=0.634,hp=0.634,o=1,iy=180,ih=240,ifp=0.366,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=172.677,ih=203.384,ifp=0.634,ihp=0.634
+PROBE|274|frame|editMotion|cur=1.439 R0:y=100,h=320,fp=0.472,hp=1,o=1,iy=180,ih=240,ifp=0.044,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=263.302,fp=0.528,hp=0.528,o=1,iy=180,ih=240,ifp=0.472,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=170.55,ih=192.751,ifp=0.528,ihp=0.528
+PROBE|275|frame|editMotion|cur=1.361 R0:y=100,h=320,fp=0.561,hp=1,o=1,iy=180,ih=240,ifp=0.044,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=252.677,fp=0.439,hp=0.439,o=1,iy=180,ih=240,ifp=0.561,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=168.78,ih=183.898,ifp=0.439,ihp=0.439
+PROBE|276|frame|editMotion|cur=1.289 R0:y=100,h=320,fp=0.639,hp=1,o=1,iy=180,ih=240,ifp=0.044,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=243.313,fp=0.361,hp=0.361,o=1,iy=180,ih=240,ifp=0.639,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=167.219,ih=176.094,ifp=0.361,ihp=0.361
+PROBE|277|frame|editMotion|cur=1.227 R0:y=100,h=320,fp=0.711,hp=1,o=1,iy=180,ih=240,ifp=0.044,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=234.657,fp=0.289,hp=0.289,o=1,iy=180,ih=240,ifp=0.711,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=165.776,ih=168.88,ifp=0.289,ihp=0.289
+PROBE|278|frame|editMotion|cur=1.175 R0:y=100,h=320,fp=0.773,hp=1,o=1,iy=180,ih=240,ifp=0.044,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=227.238,fp=0.227,hp=0.227,o=1,iy=180,ih=240,ifp=0.773,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=164.54,ih=162.698,ifp=0.227,ihp=0.227
+PROBE|279|edit|editMotion|1.175
+PROBE|280|event|editMotion|rowUnfocused=-1
+PROBE|281|frame|editMotion|cur=1
+PROBE|282|event|editMotion|rowFocused=1
+PROBE|283|event|editMotion|rowItemFocused=[1,0]
+PROBE|284|frame|editMotion|cur=0
+PROBE|285|event|editMotion|rowFocused=0
+PROBE|286|event|editMotion|rowItemFocused=[0,0]
+PROBE|287|sync|editMotion|rowItemFocused=[0,0] rowFocused=0 cur=0
+PROBE|288|state|editMotion|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|289|rest|editMotion|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|290|case|editMotionLeft|{}
+PROBE|291|state|editMotionLeft|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|292|rest|editMotionLeft|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|293|step|editMotionLeft|["goInsert",1,1]
+PROBE|294|event|editMotionLeft|rowUnfocused=0
+PROBE|295|frame|editMotionLeft|cur=0.044 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|296|frame|editMotionLeft|cur=0.087 R0:y=100,h=320,fp=0.956,hp=1,o=1,iy=180,ih=240,ifp=0.956,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=205.319,fp=0.044,hp=0.044,o=1,iy=160.887,ih=144.433,ifp=0.044,ihp=0.044 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|297|frame|editMotionLeft|cur=0.129 R0:y=100,h=320,fp=0.913,hp=1,o=1,iy=180,ih=240,ifp=0.913,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=210.479,fp=0.087,hp=0.087,o=1,iy=161.747,ih=148.733,ifp=0.087,ihp=0.087 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|298|frame|editMotionLeft|cur=0.231 R0:y=100,h=320,fp=0.871,hp=1,o=1,iy=180,ih=240,ifp=0.871,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=215.482,fp=0.129,hp=0.129,o=1,iy=162.58,ih=152.902,ifp=0.129,ihp=0.129 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|299|frame|editMotionLeft|cur=0.353 R0:y=100,h=320,fp=0.769,hp=1,o=1,iy=180,ih=240,ifp=0.769,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=227.771,fp=0.231,hp=0.231,o=1,iy=164.629,ih=163.142,ifp=0.231,ihp=0.231 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|300|frame|editMotionLeft|cur=0.461 R0:y=100,h=320,fp=0.647,hp=1,o=1,iy=180,ih=240,ifp=0.647,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=242.334,fp=0.353,hp=0.353,o=1,iy=167.056,ih=175.279,ifp=0.353,ihp=0.353 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|301|frame|editMotionLeft|cur=0.556 R0:y=100,h=320,fp=0.539,hp=1,o=1,iy=180,ih=240,ifp=0.539,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=255.278,fp=0.461,hp=0.461,o=1,iy=169.213,ih=186.065,ifp=0.461,ihp=0.461 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|302|frame|editMotionLeft|cur=0.634 R0:y=100,h=320,fp=0.444,hp=1,o=1,iy=180,ih=240,ifp=0.444,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=266.697,fp=0.556,hp=0.556,o=1,iy=171.116,ih=195.581,ifp=0.556,ihp=0.556 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|303|frame|editMotionLeft|cur=0.707 R0:y=100,h=320,fp=0.366,hp=1,o=1,iy=180,ih=240,ifp=0.366,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=276.137,fp=0.634,hp=0.634,o=1,iy=172.689,ih=203.447,ifp=0.634,ihp=0.634 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|304|frame|editMotionLeft|cur=0.766 R0:y=100,h=320,fp=0.293,hp=1,o=1,iy=180,ih=240,ifp=0.293,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=284.869,fp=0.707,hp=0.707,o=1,iy=174.145,ih=210.725,ifp=0.707,ihp=0.707 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|305|frame|editMotionLeft|cur=0.822 R0:y=100,h=320,fp=0.234,hp=1,o=1,iy=180,ih=240,ifp=0.234,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=291.951,fp=0.766,hp=0.766,o=1,iy=175.325,ih=216.626,ifp=0.766,ihp=0.766 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|306|edit|editMotionLeft|0.822
+PROBE|307|sync|editMotionLeft|rowItemFocused=[0,0] rowFocused=0 cur=0.822
+PROBE|308|frame|editMotionLeft|cur=0.864
+PROBE|309|frame|editMotionLeft|cur=0.908 R0:y=100,h=320,fp=0.136,hp=1,o=1,iy=180,ih=240,ifp=0.136,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 N20:y=100,h=303.704,fp=0.864,hp=0.864,o=1 R1:y=100,h=200,fp=0,hp=0,o=1,iy=177.284,ih=226.42,ifp=0.864,ihp=0.864 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|310|frame|editMotionLeft|cur=0.93 R0:y=100,h=320,fp=0.092,hp=1,o=1,iy=180,ih=240,ifp=0.092,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 N20:y=100,h=308.992,fp=0.908,hp=0.908,o=1 R1:y=100,h=200,fp=0,hp=0,o=1,iy=178.165,ih=230.827,ifp=0.908,ihp=0.908 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|311|frame|editMotionLeft|cur=0.952 R0:y=100,h=320,fp=0.07,hp=1,o=1,iy=180,ih=240,ifp=0.07,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 N20:y=100,h=311.608,fp=0.93,hp=0.93,o=1 R1:y=100,h=200,fp=0,hp=0,o=1,iy=178.601,ih=233.007,ifp=0.93,ihp=0.93 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|312|frame|editMotionLeft|cur=0.969 R0:y=100,h=320,fp=0.048,hp=1,o=1,iy=180,ih=240,ifp=0.048,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 N20:y=100,h=314.213,fp=0.952,hp=0.952,o=1 R1:y=100,h=200,fp=0,hp=0,o=1,iy=179.035,ih=235.177,ifp=0.952,ihp=0.952 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|313|frame|editMotionLeft|cur=0.982 R0:y=100,h=320,fp=0.031,hp=1,o=1,iy=180,ih=240,ifp=0.031,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 N20:y=100,h=316.32,fp=0.969,hp=0.969,o=1 R1:y=100,h=200,fp=0,hp=0,o=1,iy=179.387,ih=236.934,ifp=0.969,ihp=0.969 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|314|frame|editMotionLeft|cur=0.99 R0:y=100,h=320,fp=0.018,hp=1,o=1,iy=180,ih=240,ifp=0.018,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 N20:y=100,h=317.842,fp=0.982,hp=0.982,o=1 R1:y=100,h=200,fp=0,hp=0,o=1,iy=179.64,ih=238.202,ifp=0.982,ihp=0.982 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|315|frame|editMotionLeft|cur=0.996 R0:y=100,h=320,fp=0.01,hp=1,o=1,iy=180,ih=240,ifp=0.01,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 N20:y=100,h=318.824,fp=0.99,hp=0.99,o=1 R1:y=100,h=200,fp=0,hp=0,o=1,iy=179.804,ih=239.02,ifp=0.99,ihp=0.99 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|316|frame|editMotionLeft|cur=0.999 R0:y=100,h=320,fp=0.004,hp=1,o=1,iy=180,ih=240,ifp=0.004,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 N20:y=100,h=319.48,fp=0.996,hp=0.996,o=1 R1:y=100,h=200,fp=0,hp=0,o=1,iy=179.913,ih=239.567,ifp=0.996,ihp=0.996 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|317|frame|editMotionLeft|cur=1 R0:y=100,h=320,fp=0.001,hp=1,o=1,iy=180,ih=240,ifp=0.001,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 N20:y=100,h=319.831,fp=0.999,hp=0.999,o=1 R1:y=100,h=200,fp=0,hp=0,o=1,iy=179.972,ih=239.86,ifp=0.999,ihp=0.999 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|318|frame|editMotionLeft|cur=1 R0:y=100,h=320,fp=0,hp=1,o=1,iy=180,ih=240,ifp=0,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 N20:y=100,h=319.969,fp=1,hp=1,o=1 R1:y=100,h=200,fp=0,hp=0,o=1,iy=179.995,ih=239.974,ifp=1,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|319|frame|editMotionLeft|cur=1 R0:y=100,h=320,fp=0,hp=1,o=1,iy=180,ih=240,ifp=0,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 N20:y=100,h=320,fp=1,hp=1,o=1 R1:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|320|event|editMotionLeft|rowFocused=1
+PROBE|321|event|editMotionLeft|rowItemFocused=[1,0]
+PROBE|322|state|editMotionLeft|rowItemFocused=[1,0] rowFocused=1 cur=1 rows=R0,N20,R1,R2,R3,R4,
+PROBE|323|rest|editMotionLeft|cur=1 R0:y=100,h=320,fp=0,hp=1,o=1,iy=180,ih=240,ifp=0,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 N20:y=100,h=320,fp=1,hp=1,o=1 R1:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|324|case|editWrap|{"wrap":true}
+PROBE|325|state|editWrap|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|326|rest|editWrap|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|327|step|editWrap|["jump",2,5]
+PROBE|328|event|editWrap|rowUnfocused=0
+PROBE|329|event|editWrap|rowFocused=2
+PROBE|330|event|editWrap|rowItemFocused=[2,0]
+PROBE|331|event|editWrap|rowItemFocused=[2,5]
+PROBE|332|state|editWrap|rowItemFocused=[2,5] rowFocused=2 cur=2 rows=R0,R1,R2,R3,R4,
+PROBE|333|rest|editWrap|cur=2 R0:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|334|step|editWrap|["insert",0,1]
+PROBE|335|event|editWrap|rowUnfocused=2
+PROBE|336|event|editWrap|rowFocused=3
+PROBE|337|event|editWrap|rowItemFocused=[3,0]
+PROBE|338|sync|editWrap|rowItemFocused=[3,0] rowFocused=3 cur=3
+PROBE|339|state|editWrap|rowItemFocused=[3,0] rowFocused=3 cur=3 rows=N21,R0,R1,R2,R3,R4,
+PROBE|340|rest|editWrap|cur=3 N21:y=100,h=200,fp=0,hp=0,o=1 R0:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R2:y=100,h=320,fp=1,hp=1,o=1,iy=160,ih=240,ifp=0,ihp=0
+PROBE|341|step|editWrap|["remove",0,1]
+PROBE|342|event|editWrap|rowUnfocused=3
+PROBE|343|event|editWrap|rowFocused=2
+PROBE|344|event|editWrap|rowItemFocused=[2,5]
+PROBE|345|sync|editWrap|rowItemFocused=[2,5] rowFocused=2 cur=2
+PROBE|346|state|editWrap|rowItemFocused=[2,5] rowFocused=2 cur=2 rows=R0,R1,R2,R3,R4,
+PROBE|347|rest|editWrap|cur=2 R0:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|348|done|editWrap|
+PROBE|999|boot|end|
+PROBE|000|boot|start|
+PROBE|000|boot|device|model=Roku Express 4K+ os=16.1
+PROBE|001|case|editMove|{}
+PROBE|002|state|editMove|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|003|rest|editMove|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|004|step|editMove|["jump",2,5]
+PROBE|005|event|editMove|rowUnfocused=0
+PROBE|006|event|editMove|rowFocused=2
+PROBE|007|event|editMove|rowItemFocused=[2,0]
+PROBE|008|event|editMove|rowItemFocused=[2,5]
+PROBE|009|state|editMove|rowItemFocused=[2,5] rowFocused=2 cur=2 rows=R0,R1,R2,R3,R4,
+PROBE|010|rest|editMove|cur=2 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|011|step|editMove|["move",2,0]
+PROBE|012|event|editMove|rowUnfocused=2
+PROBE|013|event|editMove|rowFocused=0
+PROBE|014|event|editMove|rowItemFocused=[0,0]
+PROBE|015|event|editMove|rowUnfocused=0
+PROBE|016|event|editMove|rowFocused=1
+PROBE|017|event|editMove|rowItemFocused=[1,0]
+PROBE|018|sync|editMove|rowItemFocused=[1,0] rowFocused=1 cur=1
+PROBE|019|state|editMove|rowItemFocused=[1,0] rowFocused=1 cur=1 rows=R2,R0,R1,R3,R4,
+PROBE|020|rest|editMove|cur=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|021|step|editMove|["jump",2,5]
+PROBE|022|event|editMove|rowUnfocused=1
+PROBE|023|event|editMove|rowFocused=2
+PROBE|024|event|editMove|rowItemFocused=[2,5]
+PROBE|025|event|editMove|rowItemFocused=[2,5]
+PROBE|026|state|editMove|rowItemFocused=[2,5] rowFocused=2 cur=2 rows=R2,R0,R1,R3,R4,
+PROBE|027|rest|editMove|cur=2 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|028|step|editMove|["move",0,4]
+PROBE|029|event|editMove|rowUnfocused=2
+PROBE|030|event|editMove|rowFocused=1
+PROBE|031|event|editMove|rowItemFocused=[1,0]
+PROBE|032|sync|editMove|rowItemFocused=[1,0] rowFocused=1 cur=1
+PROBE|033|state|editMove|rowItemFocused=[1,0] rowFocused=1 cur=1 rows=R0,R1,R3,R4,R2,
+PROBE|034|rest|editMove|cur=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0,iy=0,ih=140,ifp=0,ihp=0,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|035|step|editMove|["jump",2,5]
+PROBE|036|event|editMove|rowUnfocused=1
+PROBE|037|event|editMove|rowFocused=2
+PROBE|038|event|editMove|rowItemFocused=[2,5]
+PROBE|039|event|editMove|rowItemFocused=[2,5]
+PROBE|040|state|editMove|rowItemFocused=[2,5] rowFocused=2 cur=2 rows=R0,R1,R3,R4,R2,
+PROBE|041|rest|editMove|cur=2 R3:y=100,h=320,fp=1,hp=1,o=1,iy=160,ih=140,ifp=0,ihp=0 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0,iy=0,ih=140,ifp=0,ihp=0,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R1:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|042|step|editMove|["move",4,0]
+PROBE|043|event|editMove|rowUnfocused=2
+PROBE|044|event|editMove|rowFocused=3
+PROBE|045|event|editMove|rowItemFocused=[3,0]
+PROBE|046|sync|editMove|rowItemFocused=[3,0] rowFocused=3 cur=3
+PROBE|047|state|editMove|rowItemFocused=[3,0] rowFocused=3 cur=3 rows=R2,R0,R1,R3,R4,
+PROBE|048|rest|editMove|cur=3 R3:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0,iy=0,ih=140,ifp=0,ihp=0,iy=0,ih=140,ifp=0,ihp=0,iy=160,ih=140,ifp=0,ihp=0
+PROBE|049|step|editMove|["jump",2,5]
+PROBE|050|event|editMove|rowUnfocused=3
+PROBE|051|event|editMove|rowFocused=2
+PROBE|052|event|editMove|rowItemFocused=[2,5]
+PROBE|053|event|editMove|rowItemFocused=[2,5]
+PROBE|054|state|editMove|rowItemFocused=[2,5] rowFocused=2 cur=2 rows=R2,R0,R1,R3,R4,
+PROBE|055|rest|editMove|cur=2 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0,iy=0,ih=140,ifp=0,ihp=0,iy=0,ih=140,ifp=0,ihp=0,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|056|step|editMove|["append",2]
+PROBE|057|event|editMove|rowUnfocused=2
+PROBE|058|event|editMove|rowFocused=0
+PROBE|059|event|editMove|rowItemFocused=[0,0]
+PROBE|060|sync|editMove|rowItemFocused=[0,0] rowFocused=0 cur=0
+PROBE|061|state|editMove|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R2,R0,R3,R4,R1,
+PROBE|062|rest|editMove|cur=0 R0:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0,iy=0,ih=140,ifp=0,ihp=0,iy=0,ih=140,ifp=0,ihp=0,iy=0,ih=140,ifp=0,ihp=0,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=320,fp=1,hp=1,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|063|case|editEmpty|{}
+PROBE|064|state|editEmpty|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|065|rest|editEmpty|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|066|step|editEmpty|["jump",2,5]
+PROBE|067|event|editEmpty|rowUnfocused=0
+PROBE|068|event|editEmpty|rowFocused=2
+PROBE|069|event|editEmpty|rowItemFocused=[2,0]
+PROBE|070|event|editEmpty|rowItemFocused=[2,5]
+PROBE|071|state|editEmpty|rowItemFocused=[2,5] rowFocused=2 cur=2 rows=R0,R1,R2,R3,R4,
+PROBE|072|rest|editEmpty|cur=2 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|073|step|editEmpty|["clear"]
+PROBE|074|sync|editEmpty|rowItemFocused=[2,5] rowFocused=2 cur=2
+PROBE|075|state|editEmpty|rowItemFocused=[2,5] rowFocused=2 cur=2 rows=
+PROBE|076|rest|editEmpty|cur=2
+PROBE|077|step|editEmpty|["insert",0,1]
+PROBE|078|sync|editEmpty|rowItemFocused=[2,5] rowFocused=2 cur=0
+PROBE|079|state|editEmpty|rowItemFocused=[2,5] rowFocused=2 cur=0 rows=N1,
+PROBE|080|rest|editEmpty|cur=0 N1:y=100,h=320,fp=1,hp=1,o=1
+PROBE|081|step|editEmpty|["insert",1,1]
+PROBE|082|sync|editEmpty|rowItemFocused=[2,5] rowFocused=2 cur=0
+PROBE|083|state|editEmpty|rowItemFocused=[2,5] rowFocused=2 cur=0 rows=N1,N2,
+PROBE|084|rest|editEmpty|cur=0 N2:y=100,h=200,fp=0,hp=0,o=1 N1:y=100,h=320,fp=1,hp=1,o=1
+PROBE|085|step|editEmpty|["clear"]
+PROBE|086|sync|editEmpty|rowItemFocused=[2,5] rowFocused=2 cur=0
+PROBE|087|state|editEmpty|rowItemFocused=[2,5] rowFocused=2 cur=0 rows=
+PROBE|088|rest|editEmpty|cur=0
+PROBE|089|step|editEmpty|["blur"]
+PROBE|090|state|editEmpty|rowItemFocused=[2,5] rowFocused=2 cur=0 rows=
+PROBE|091|rest|editEmpty|cur=0
+PROBE|092|step|editEmpty|["insert",0,1]
+PROBE|093|sync|editEmpty|rowItemFocused=[2,5] rowFocused=2 cur=0
+PROBE|094|state|editEmpty|rowItemFocused=[2,5] rowFocused=2 cur=0 rows=N3,
+PROBE|095|rest|editEmpty|cur=0 N3:y=100,h=320,fp=1,hp=1,o=1
+PROBE|096|step|editEmpty|["insert",0,1]
+PROBE|097|event|editEmpty|rowUnfocused=2
+PROBE|098|event|editEmpty|rowFocused=1
+PROBE|099|sync|editEmpty|rowItemFocused=[2,5] rowFocused=1 cur=1
+PROBE|100|state|editEmpty|rowItemFocused=[2,5] rowFocused=1 cur=1 rows=N4,N3,
+PROBE|101|rest|editEmpty|cur=1 N3:y=100,h=320,fp=1,hp=1,o=1
+PROBE|102|step|editEmpty|["focus"]
+PROBE|103|event|editEmpty|rowItemFocused=[1,0]
+PROBE|104|state|editEmpty|rowItemFocused=[1,0] rowFocused=1 cur=1 rows=N4,N3,
+PROBE|105|rest|editEmpty|cur=1 N3:y=100,h=320,fp=1,hp=1,o=1
+PROBE|106|case|editToOne|{}
+PROBE|107|state|editToOne|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|108|rest|editToOne|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|109|step|editToOne|["jump",0,3]
+PROBE|110|event|editToOne|rowItemFocused=[0,0]
+PROBE|111|event|editToOne|rowItemFocused=[0,3]
+PROBE|112|state|editToOne|rowItemFocused=[0,3] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|113|rest|editToOne|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|114|step|editToOne|["remove",1,4]
+PROBE|115|sync|editToOne|rowItemFocused=[0,3] rowFocused=0 cur=0
+PROBE|116|state|editToOne|rowItemFocused=[0,3] rowFocused=0 cur=0 rows=R0,
+PROBE|117|rest|editToOne|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|118|step|editToOne|["insert",0,1]
+PROBE|119|event|editToOne|rowUnfocused=0
+PROBE|120|event|editToOne|rowFocused=1
+PROBE|121|event|editToOne|rowItemFocused=[1,0]
+PROBE|122|sync|editToOne|rowItemFocused=[1,0] rowFocused=1 cur=1
+PROBE|123|state|editToOne|rowItemFocused=[1,0] rowFocused=1 cur=1 rows=N5,R0,
+PROBE|124|rest|editToOne|cur=1 R0:y=100,h=320,fp=1,hp=1,o=1
+PROBE|125|step|editToOne|["jump",1,2]
+PROBE|126|event|editToOne|rowItemFocused=[1,0]
+PROBE|127|event|editToOne|rowItemFocused=[1,2]
+PROBE|128|state|editToOne|rowItemFocused=[1,2] rowFocused=1 cur=1 rows=N5,R0,
+PROBE|129|rest|editToOne|cur=1 R0:y=100,h=320,fp=1,hp=1,o=1
+PROBE|130|step|editToOne|["remove",0,1]
+PROBE|131|event|editToOne|rowItemFocused=[0,3]
+PROBE|132|sync|editToOne|rowItemFocused=[0,3] rowFocused=1 cur=0
+PROBE|133|state|editToOne|rowItemFocused=[0,3] rowFocused=1 cur=0 rows=R0,
+PROBE|134|rest|editToOne|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1
+PROBE|135|case|editFirst|{}
+PROBE|136|state|editFirst|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|137|rest|editFirst|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|138|step|editFirst|["jump",0,3]
+PROBE|139|event|editFirst|rowItemFocused=[0,0]
+PROBE|140|event|editFirst|rowItemFocused=[0,3]
+PROBE|141|state|editFirst|rowItemFocused=[0,3] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|142|rest|editFirst|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|143|step|editFirst|["remove",0,1]
+PROBE|144|event|editFirst|rowItemFocused=[0,3]
+PROBE|145|sync|editFirst|rowItemFocused=[0,3] rowFocused=0 cur=0
+PROBE|146|state|editFirst|rowItemFocused=[0,3] rowFocused=0 cur=0 rows=R1,R2,R3,R4,
+PROBE|147|rest|editFirst|cur=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=1,hp=1,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|148|step|editFirst|["jump",3,2]
+PROBE|149|event|editFirst|rowUnfocused=0
+PROBE|150|event|editFirst|rowFocused=3
+PROBE|151|event|editFirst|rowItemFocused=[3,0]
+PROBE|152|event|editFirst|rowItemFocused=[3,2]
+PROBE|153|state|editFirst|rowItemFocused=[3,2] rowFocused=3 cur=3 rows=R1,R2,R3,R4,
+PROBE|154|rest|editFirst|cur=3 R3:y=100,h=200,fp=0,hp=0,o=1,iy=180,ih=140,ifp=1,ihp=1 R4:y=100,h=320,fp=1,hp=1,o=1,iy=0,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=1,hp=1,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|155|step|editFirst|["remove",1,3]
+PROBE|156|event|editFirst|rowItemFocused=[0,3]
+PROBE|157|sync|editFirst|rowItemFocused=[0,3] rowFocused=3 cur=0
+PROBE|158|state|editFirst|rowItemFocused=[0,3] rowFocused=3 cur=0 rows=R1,
+PROBE|159|rest|editFirst|cur=0 R1:y=100,h=320,fp=1,hp=1,o=1,iy=0,ih=140,ifp=0,ihp=0
+PROBE|160|case|editMotionTop|{}
+PROBE|161|state|editMotionTop|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|162|rest|editMotionTop|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|163|step|editMotionTop|["goRemove",3,1]
+PROBE|164|event|editMotionTop|rowUnfocused=0
+PROBE|165|frame|editMotionTop|cur=0.067 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|166|frame|editMotionTop|cur=0.185 R0:y=100,h=320,fp=0.933,hp=1,o=1,iy=180,ih=240,ifp=0.933,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=208.039,fp=0.067,hp=0.067,o=1,iy=161.34,ih=146.7,ifp=0.067,ihp=0.067 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|167|frame|editMotionTop|cur=0.375 R0:y=100,h=320,fp=0.815,hp=1,o=1,iy=180,ih=240,ifp=0.815,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=222.207,fp=0.185,hp=0.185,o=1,iy=163.701,ih=158.506,ifp=0.185,ihp=0.185 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|168|frame|editMotionTop|cur=0.448 R0:y=100,h=320,fp=0.625,hp=1,o=1,iy=180,ih=240,ifp=0.625,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=244.966,fp=0.375,hp=0.375,o=1,iy=167.494,ih=177.472,ifp=0.375,ihp=0.375 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|169|frame|editMotionTop|cur=0.602 R0:y=100,h=320,fp=0.552,hp=1,o=1,iy=180,ih=240,ifp=0.552,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=253.775,fp=0.448,hp=0.448,o=1,iy=168.963,ih=184.813,ifp=0.448,ihp=0.448 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|170|frame|editMotionTop|cur=0.795 R0:y=100,h=320,fp=0.398,hp=1,o=1,iy=180,ih=240,ifp=0.398,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=272.296,fp=0.602,hp=0.602,o=1,iy=172.049,ih=200.246,ifp=0.602,ihp=0.602 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|171|frame|editMotionTop|cur=0.976 R0:y=100,h=320,fp=0.205,hp=1,o=1,iy=180,ih=240,ifp=0.205,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=295.367,fp=0.795,hp=0.795,o=1,iy=175.894,ih=219.472,ifp=0.795,ihp=0.795 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|172|frame|editMotionTop|cur=1.337 R0:y=100,h=320,fp=0.024,hp=1,o=1,iy=180,ih=240,ifp=0.024,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=317.171,fp=0.976,hp=0.976,o=1,iy=179.528,ih=237.642,ifp=0.976,ihp=0.976 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|173|frame|editMotionTop|cur=1.391 R0:y=100,h=320,fp=0.024,hp=1,o=1,iy=180,ih=240,ifp=0.024,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=0.663,hp=1,o=1,iy=180,ih=240,ifp=0.663,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=240.416,fp=0.337,hp=0.337,o=1,iy=166.736,ih=173.68,ifp=0.337,ihp=0.337
+PROBE|174|frame|editMotionTop|cur=1.452 R0:y=100,h=320,fp=0.024,hp=1,o=1,iy=180,ih=240,ifp=0.024,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=0.609,hp=1,o=1,iy=180,ih=240,ifp=0.609,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=246.904,fp=0.391,hp=0.391,o=1,iy=167.817,ih=179.087,ifp=0.391,ihp=0.391
+PROBE|175|frame|editMotionTop|cur=1.587 R0:y=100,h=320,fp=0.024,hp=1,o=1,iy=180,ih=240,ifp=0.024,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=0.548,hp=1,o=1,iy=180,ih=240,ifp=0.548,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=254.294,fp=0.452,hp=0.452,o=1,iy=169.049,ih=185.245,ifp=0.452,ihp=0.452
+PROBE|176|edit|editMotionTop|1.587
+PROBE|177|event|editMotionTop|rowUnfocused=-1
+PROBE|178|frame|editMotionTop|cur=3
+PROBE|179|event|editMotionTop|rowFocused=3
+PROBE|180|event|editMotionTop|rowItemFocused=[3,0]
+PROBE|181|frame|editMotionTop|cur=0
+PROBE|182|event|editMotionTop|rowFocused=0
+PROBE|183|event|editMotionTop|rowItemFocused=[0,0]
+PROBE|184|sync|editMotionTop|rowItemFocused=[0,0] rowFocused=0 cur=0
+PROBE|185|state|editMotionTop|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R2,R3,R4,
+PROBE|186|rest|editMotionTop|cur=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|187|step|editMotionTop|["go",0]
+PROBE|188|state|editMotionTop|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R2,R3,R4,
+PROBE|189|rest|editMotionTop|cur=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|190|step|editMotionTop|["goInsert",3,1]
+PROBE|191|event|editMotionTop|rowUnfocused=0
+PROBE|192|frame|editMotionTop|cur=0.054 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|193|frame|editMotionTop|cur=0.146 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.946,hp=1,o=1,iy=180,ih=240,ifp=0.946,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0 R2:y=100,h=206.441,fp=0.054,hp=0.054,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|194|frame|editMotionTop|cur=0.236 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.854,hp=1,o=1,iy=180,ih=240,ifp=0.854,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0 R2:y=100,h=217.528,fp=0.146,hp=0.146,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|195|frame|editMotionTop|cur=0.375 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.764,hp=1,o=1,iy=180,ih=240,ifp=0.764,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0 R2:y=100,h=228.38,fp=0.236,hp=0.236,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|196|frame|editMotionTop|cur=0.567 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.625,hp=1,o=1,iy=180,ih=240,ifp=0.625,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0 R2:y=100,h=244.966,fp=0.375,hp=0.375,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|197|frame|editMotionTop|cur=0.762 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.433,hp=1,o=1,iy=180,ih=240,ifp=0.433,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0 R2:y=100,h=268.09,fp=0.567,hp=0.567,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|198|frame|editMotionTop|cur=0.945 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.238,hp=1,o=1,iy=180,ih=240,ifp=0.238,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0 R2:y=100,h=291.389,fp=0.762,hp=0.762,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|199|frame|editMotionTop|cur=1.108 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.055,hp=1,o=1,iy=180,ih=240,ifp=0.055,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0 R2:y=100,h=313.413,fp=0.945,hp=0.945,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|200|frame|editMotionTop|cur=1.272 R3:y=100,h=213.011,fp=0.108,hp=0.108,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.055,hp=1,o=1,iy=180,ih=240,ifp=0.055,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0 R2:y=100,h=320,fp=0.892,hp=1,o=1,iy=162.168,ih=150.842,ifp=0.108,ihp=0.108
+PROBE|201|frame|editMotionTop|cur=1.417 R3:y=100,h=232.665,fp=0.272,hp=0.272,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.055,hp=1,o=1,iy=180,ih=240,ifp=0.055,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0 R2:y=100,h=320,fp=0.728,hp=1,o=1,iy=165.444,ih=167.221,ifp=0.272,ihp=0.272
+PROBE|202|frame|editMotionTop|cur=1.563 R3:y=100,h=250.095,fp=0.417,hp=0.417,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.055,hp=1,o=1,iy=180,ih=240,ifp=0.055,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0 R2:y=100,h=320,fp=0.583,hp=1,o=1,iy=168.349,ih=181.746,ifp=0.417,ihp=0.417
+PROBE|203|edit|editMotionTop|1.563
+PROBE|204|event|editMotionTop|rowUnfocused=-1
+PROBE|205|frame|editMotionTop|cur=3
+PROBE|206|event|editMotionTop|rowFocused=3
+PROBE|207|event|editMotionTop|rowItemFocused=[3,0]
+PROBE|208|frame|editMotionTop|cur=2
+PROBE|209|event|editMotionTop|rowFocused=2
+PROBE|210|event|editMotionTop|rowItemFocused=[2,0]
+PROBE|211|sync|editMotionTop|rowItemFocused=[2,0] rowFocused=2 cur=2
+PROBE|212|state|editMotionTop|rowItemFocused=[2,0] rowFocused=2 cur=2 rows=R0,N6,R2,R3,R4,
+PROBE|213|rest|editMotionTop|cur=2 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R4:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|214|case|editMotionEnd|{}
+PROBE|215|state|editMotionEnd|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R2,R3,R4,
+PROBE|216|rest|editMotionEnd|cur=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|217|step|editMotionEnd|["goRemove",4,4]
+PROBE|218|event|editMotionEnd|rowUnfocused=0
+PROBE|219|frame|editMotionEnd|cur=0.089 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|220|frame|editMotionEnd|cur=0.195 R0:y=100,h=320,fp=0.911,hp=1,o=1,iy=180,ih=240,ifp=0.911,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=210.719,fp=0.089,hp=0.089,o=1,iy=161.787,ih=148.933,ifp=0.089,ihp=0.089 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|221|frame|editMotionEnd|cur=0.298 R0:y=100,h=320,fp=0.805,hp=1,o=1,iy=180,ih=240,ifp=0.805,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=223.37,fp=0.195,hp=0.195,o=1,iy=163.895,ih=159.475,ifp=0.195,ihp=0.195 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|222|frame|editMotionEnd|cur=0.5 R0:y=100,h=320,fp=0.702,hp=1,o=1,iy=180,ih=240,ifp=0.702,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=235.792,fp=0.298,hp=0.298,o=1,iy=165.965,ih=169.826,ifp=0.298,ihp=0.298 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|223|frame|editMotionEnd|cur=0.757 R0:y=100,h=320,fp=0.5,hp=1,o=1,iy=180,ih=240,ifp=0.5,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=259.955,fp=0.5,hp=0.5,o=1,iy=169.992,ih=189.962,ifp=0.5,ihp=0.5 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|224|frame|editMotionEnd|cur=1.015 R0:y=100,h=320,fp=0.243,hp=1,o=1,iy=180,ih=240,ifp=0.243,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=290.787,fp=0.757,hp=0.757,o=1,iy=175.131,ih=215.656,ifp=0.757,ihp=0.757 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|225|frame|editMotionEnd|cur=1.26 R0:y=100,h=320,fp=0.243,hp=1,o=1,iy=180,ih=240,ifp=0.243,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=0.985,hp=1,o=1,iy=180,ih=240,ifp=0.985,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=201.852,fp=0.015,hp=0.015,o=1,iy=160.309,ih=141.543,ifp=0.015,ihp=0.015
+PROBE|226|frame|editMotionEnd|cur=1.478 R0:y=100,h=320,fp=0.243,hp=1,o=1,iy=180,ih=240,ifp=0.243,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=0.74,hp=1,o=1,iy=180,ih=240,ifp=0.74,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=231.218,fp=0.26,hp=0.26,o=1,iy=165.203,ih=166.015,ifp=0.26,ihp=0.26
+PROBE|227|frame|editMotionEnd|cur=1.696 R0:y=100,h=320,fp=0.243,hp=1,o=1,iy=180,ih=240,ifp=0.243,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=0.522,hp=1,o=1,iy=180,ih=240,ifp=0.522,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=257.348,fp=0.478,hp=0.478,o=1,iy=169.558,ih=187.79,ifp=0.478,ihp=0.478
+PROBE|228|frame|editMotionEnd|cur=1.89 R0:y=100,h=320,fp=0.243,hp=1,o=1,iy=180,ih=240,ifp=0.243,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=0.304,hp=1,o=1,iy=180,ih=240,ifp=0.304,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=283.553,fp=0.696,hp=0.696,o=1,iy=173.926,ih=209.628,ifp=0.696,ihp=0.696
+PROBE|229|frame|editMotionEnd|cur=2.083 R0:y=100,h=320,fp=0.243,hp=1,o=1,iy=180,ih=240,ifp=0.243,ihp=1 R4:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=0.11,hp=1,o=1,iy=180,ih=240,ifp=0.11,ihp=1 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=306.793,fp=0.89,hp=0.89,o=1,iy=177.799,ih=228.994,ifp=0.89,ihp=0.89
+PROBE|230|edit|editMotionEnd|2.083
+PROBE|231|frame|editMotionEnd|cur=3
+PROBE|232|sync|editMotionEnd|rowItemFocused=[0,0] rowFocused=0 cur=3
+PROBE|233|event|editMotionEnd|rowFocused=3
+PROBE|234|event|editMotionEnd|rowItemFocused=[3,0]
+PROBE|235|state|editMotionEnd|rowItemFocused=[3,0] rowFocused=3 cur=3 rows=R0,R1,R2,R3,
+PROBE|236|rest|editMotionEnd|cur=3 R3:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|237|step|editMotionEnd|["go",0]
+PROBE|238|event|editMotionEnd|rowUnfocused=3
+PROBE|239|frame|editMotionEnd|cur=2.973 R3:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1
+PROBE|240|frame|editMotionEnd|cur=2.906 R3:y=100,h=316.77,fp=0.973,hp=0.973,o=1,iy=179.462,ih=237.308,ifp=0.973,ihp=0.973 R2:y=100,h=320,fp=0.027,hp=1,o=1,iy=180,ih=240,ifp=0.027,ihp=1
+PROBE|241|frame|editMotionEnd|cur=2.841 R3:y=100,h=308.779,fp=0.906,hp=0.906,o=1,iy=178.13,ih=230.649,ifp=0.906,ihp=0.906 R2:y=100,h=320,fp=0.094,hp=1,o=1,iy=180,ih=240,ifp=0.094,ihp=1
+PROBE|242|frame|editMotionEnd|cur=2.675 R3:y=100,h=300.908,fp=0.841,hp=0.841,o=1,iy=176.818,ih=224.09,ifp=0.841,ihp=0.841 R2:y=100,h=320,fp=0.159,hp=1,o=1,iy=180,ih=240,ifp=0.159,ihp=1
+PROBE|243|frame|editMotionEnd|cur=2.48 R3:y=100,h=281,fp=0.675,hp=0.675,o=1,iy=173.5,ih=207.5,ifp=0.675,ihp=0.675 R2:y=100,h=320,fp=0.325,hp=1,o=1,iy=180,ih=240,ifp=0.325,ihp=1
+PROBE|244|frame|editMotionEnd|cur=2.272 R3:y=100,h=257.581,fp=0.48,hp=0.48,o=1,iy=169.597,ih=187.984,ifp=0.48,ihp=0.48 R2:y=100,h=320,fp=0.52,hp=1,o=1,iy=180,ih=240,ifp=0.52,ihp=1
+PROBE|245|frame|editMotionEnd|cur=2.097 R3:y=100,h=232.629,fp=0.272,hp=0.272,o=1,iy=165.438,ih=167.191,ifp=0.272,ihp=0.272 R2:y=100,h=320,fp=0.728,hp=1,o=1,iy=180,ih=240,ifp=0.728,ihp=1
+PROBE|246|frame|editMotionEnd|cur=1.922 R3:y=100,h=211.656,fp=0.097,hp=0.097,o=1,iy=161.943,ih=149.713,ifp=0.097,ihp=0.097 R2:y=100,h=320,fp=0.903,hp=1,o=1,iy=180,ih=240,ifp=0.903,ihp=1
+PROBE|247|frame|editMotionEnd|cur=1.756 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=310.581,fp=0.922,hp=0.922,o=1,iy=178.43,ih=232.151,ifp=0.922,ihp=0.922 R1:y=100,h=320,fp=0.078,hp=1,o=1,iy=180,ih=240,ifp=0.078,ihp=1
+PROBE|248|frame|editMotionEnd|cur=1.6 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=290.717,fp=0.756,hp=0.756,o=1,iy=175.12,ih=215.598,ifp=0.756,ihp=0.756 R1:y=100,h=320,fp=0.244,hp=1,o=1,iy=180,ih=240,ifp=0.244,ihp=1
+PROBE|249|frame|editMotionEnd|cur=1.454 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=272.028,fp=0.6,hp=0.6,o=1,iy=172.005,ih=200.024,ifp=0.6,ihp=0.6 R1:y=100,h=320,fp=0.4,hp=1,o=1,iy=180,ih=240,ifp=0.4,ihp=1
+PROBE|250|frame|editMotionEnd|cur=1.325 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=254.478,fp=0.454,hp=0.454,o=1,iy=169.08,ih=185.398,ifp=0.454,ihp=0.454 R1:y=100,h=320,fp=0.546,hp=1,o=1,iy=180,ih=240,ifp=0.546,ihp=1
+PROBE|251|frame|editMotionEnd|cur=1.196 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=238.969,fp=0.325,hp=0.325,o=1,iy=166.495,ih=172.474,ifp=0.325,ihp=0.325 R1:y=100,h=320,fp=0.675,hp=1,o=1,iy=180,ih=240,ifp=0.675,ihp=1
+PROBE|252|frame|editMotionEnd|cur=1.076 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=223.528,fp=0.196,hp=0.196,o=1,iy=163.921,ih=159.606,ifp=0.196,ihp=0.196 R1:y=100,h=320,fp=0.804,hp=1,o=1,iy=180,ih=240,ifp=0.804,ihp=1
+PROBE|253|frame|editMotionEnd|cur=0.964 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R2:y=100,h=209.12,fp=0.076,hp=0.076,o=1,iy=161.52,ih=147.6,ifp=0.076,ihp=0.076 R1:y=100,h=320,fp=0.924,hp=1,o=1,iy=180,ih=240,ifp=0.924,ihp=1
+PROBE|254|frame|editMotionEnd|cur=0.861 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.036,hp=1,o=1,iy=180,ih=240,ifp=0.036,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=315.711,fp=0.964,hp=0.964,o=1,iy=179.285,ih=236.426,ifp=0.964,ihp=0.964
+PROBE|255|frame|editMotionEnd|cur=0.77 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.139,hp=1,o=1,iy=180,ih=240,ifp=0.139,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=303.264,fp=0.861,hp=0.861,o=1,iy=177.211,ih=226.053,ifp=0.861,ihp=0.861
+PROBE|256|frame|editMotionEnd|cur=0.681 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.23,hp=1,o=1,iy=180,ih=240,ifp=0.23,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=292.395,fp=0.77,hp=0.77,o=1,iy=175.399,ih=216.996,ifp=0.77,ihp=0.77
+PROBE|257|frame|editMotionEnd|cur=0.599 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.319,hp=1,o=1,iy=180,ih=240,ifp=0.319,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=281.713,fp=0.681,hp=0.681,o=1,iy=173.619,ih=208.094,ifp=0.681,ihp=0.681
+PROBE|258|frame|editMotionEnd|cur=0.524 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.401,hp=1,o=1,iy=180,ih=240,ifp=0.401,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=271.888,fp=0.599,hp=0.599,o=1,iy=171.981,ih=199.907,ifp=0.599,ihp=0.599
+PROBE|259|frame|editMotionEnd|cur=0.459 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.476,hp=1,o=1,iy=180,ih=240,ifp=0.476,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=262.884,fp=0.524,hp=0.524,o=1,iy=170.481,ih=192.403,ifp=0.524,ihp=0.524
+PROBE|260|frame|editMotionEnd|cur=0.397 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.541,hp=1,o=1,iy=180,ih=240,ifp=0.541,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=255.127,fp=0.459,hp=0.459,o=1,iy=169.188,ih=185.939,ifp=0.459,ihp=0.459
+PROBE|261|frame|editMotionEnd|cur=0.34 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.603,hp=1,o=1,iy=180,ih=240,ifp=0.603,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=247.614,fp=0.397,hp=0.397,o=1,iy=167.936,ih=179.678,ifp=0.397,ihp=0.397
+PROBE|262|frame|editMotionEnd|cur=0.292 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.66,hp=1,o=1,iy=180,ih=240,ifp=0.66,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=240.817,fp=0.34,hp=0.34,o=1,iy=166.803,ih=174.014,ifp=0.34,ihp=0.34
+PROBE|263|frame|editMotionEnd|cur=0.246 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.708,hp=1,o=1,iy=180,ih=240,ifp=0.708,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=235.041,fp=0.292,hp=0.292,o=1,iy=165.84,ih=169.201,ifp=0.292,ihp=0.292
+PROBE|264|frame|editMotionEnd|cur=0.205 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.754,hp=1,o=1,iy=180,ih=240,ifp=0.754,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=229.531,fp=0.246,hp=0.246,o=1,iy=164.922,ih=164.609,ifp=0.246,ihp=0.246
+PROBE|265|frame|editMotionEnd|cur=0.169 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.795,hp=1,o=1,iy=180,ih=240,ifp=0.795,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=224.63,fp=0.205,hp=0.205,o=1,iy=164.105,ih=160.525,ifp=0.205,ihp=0.205
+PROBE|266|frame|editMotionEnd|cur=0.139 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.831,hp=1,o=1,iy=180,ih=240,ifp=0.831,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=220.305,fp=0.169,hp=0.169,o=1,iy=163.384,ih=156.921,ifp=0.169,ihp=0.169
+PROBE|267|frame|editMotionEnd|cur=0.112 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.861,hp=1,o=1,iy=180,ih=240,ifp=0.861,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=216.726,fp=0.139,hp=0.139,o=1,iy=162.788,ih=153.939,ifp=0.139,ihp=0.139
+PROBE|268|frame|editMotionEnd|cur=0.088 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.888,hp=1,o=1,iy=180,ih=240,ifp=0.888,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=213.414,fp=0.112,hp=0.112,o=1,iy=162.236,ih=151.178,ifp=0.112,ihp=0.112
+PROBE|269|frame|editMotionEnd|cur=0.068 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.912,hp=1,o=1,iy=180,ih=240,ifp=0.912,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=210.57,fp=0.088,hp=0.088,o=1,iy=161.762,ih=148.808,ifp=0.088,ihp=0.088
+PROBE|270|frame|editMotionEnd|cur=0.052 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.932,hp=1,o=1,iy=180,ih=240,ifp=0.932,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=208.159,fp=0.068,hp=0.068,o=1,iy=161.36,ih=146.8,ifp=0.068,ihp=0.068
+PROBE|271|frame|editMotionEnd|cur=0.038 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.948,hp=1,o=1,iy=180,ih=240,ifp=0.948,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=206.255,fp=0.052,hp=0.052,o=1,iy=161.042,ih=145.212,ifp=0.052,ihp=0.052
+PROBE|272|frame|editMotionEnd|cur=0.027 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.962,hp=1,o=1,iy=180,ih=240,ifp=0.962,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=204.583,fp=0.038,hp=0.038,o=1,iy=160.764,ih=143.819,ifp=0.038,ihp=0.038
+PROBE|273|frame|editMotionEnd|cur=0.019 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.973,hp=1,o=1,iy=180,ih=240,ifp=0.973,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=203.24,fp=0.027,hp=0.027,o=1,iy=160.54,ih=142.7,ifp=0.027,ihp=0.027
+PROBE|274|frame|editMotionEnd|cur=0.012 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.981,hp=1,o=1,iy=180,ih=240,ifp=0.981,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=202.243,fp=0.019,hp=0.019,o=1,iy=160.374,ih=141.869,ifp=0.019,ihp=0.019
+PROBE|275|frame|editMotionEnd|cur=0.007 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.988,hp=1,o=1,iy=180,ih=240,ifp=0.988,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=201.433,fp=0.012,hp=0.012,o=1,iy=160.239,ih=141.195,ifp=0.012,ihp=0.012
+PROBE|276|frame|editMotionEnd|cur=0.004 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.993,hp=1,o=1,iy=180,ih=240,ifp=0.993,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200.847,fp=0.007,hp=0.007,o=1,iy=160.141,ih=140.706,ifp=0.007,ihp=0.007
+PROBE|277|frame|editMotionEnd|cur=0.002 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.996,hp=1,o=1,iy=180,ih=240,ifp=0.996,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200.466,fp=0.004,hp=0.004,o=1,iy=160.078,ih=140.389,ifp=0.004,ihp=0.004
+PROBE|278|frame|editMotionEnd|cur=0.001 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.998,hp=1,o=1,iy=180,ih=240,ifp=0.998,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200.21,fp=0.002,hp=0.002,o=1,iy=160.035,ih=140.175,ifp=0.002,ihp=0.002
+PROBE|279|frame|editMotionEnd|cur=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.999,hp=1,o=1,iy=180,ih=240,ifp=0.999,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200.07,fp=0.001,hp=0.001,o=1,iy=160.012,ih=140.059,ifp=0.001,ihp=0.001
+PROBE|280|frame|editMotionEnd|cur=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200.014,fp=0,hp=0,o=1,iy=160.002,ih=140.012,ifp=0,ihp=0
+PROBE|281|frame|editMotionEnd|cur=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|282|event|editMotionEnd|rowFocused=0
+PROBE|283|event|editMotionEnd|rowItemFocused=[0,0]
+PROBE|284|state|editMotionEnd|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R0,R1,R2,R3,
+PROBE|285|rest|editMotionEnd|cur=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|286|step|editMotionEnd|["goRemove",2,0]
+PROBE|287|event|editMotionEnd|rowUnfocused=0
+PROBE|288|frame|editMotionEnd|cur=0.045 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=1,hp=1,o=1,iy=180,ih=240,ifp=1,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|289|frame|editMotionEnd|cur=0.089 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.955,hp=1,o=1,iy=180,ih=240,ifp=0.955,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=205.36,fp=0.045,hp=0.045,o=1,iy=160.893,ih=144.466,ifp=0.045,ihp=0.045
+PROBE|290|frame|editMotionEnd|cur=0.141 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.911,hp=1,o=1,iy=180,ih=240,ifp=0.911,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=210.639,fp=0.089,hp=0.089,o=1,iy=161.773,ih=148.866,ifp=0.089,ihp=0.089
+PROBE|291|frame|editMotionEnd|cur=0.233 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.859,hp=1,o=1,iy=180,ih=240,ifp=0.859,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=216.869,fp=0.141,hp=0.141,o=1,iy=162.811,ih=154.057,ifp=0.141,ihp=0.141
+PROBE|292|frame|editMotionEnd|cur=0.363 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.767,hp=1,o=1,iy=180,ih=240,ifp=0.767,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=227.995,fp=0.233,hp=0.233,o=1,iy=164.666,ih=163.329,ifp=0.233,ihp=0.233
+PROBE|293|frame|editMotionEnd|cur=0.493 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.637,hp=1,o=1,iy=180,ih=240,ifp=0.637,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=243.509,fp=0.363,hp=0.363,o=1,iy=167.252,ih=176.258,ifp=0.363,ihp=0.363
+PROBE|294|frame|editMotionEnd|cur=0.616 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.507,hp=1,o=1,iy=180,ih=240,ifp=0.507,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=259.143,fp=0.493,hp=0.493,o=1,iy=169.857,ih=189.286,ifp=0.493,ihp=0.493
+PROBE|295|frame|editMotionEnd|cur=0.726 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.384,hp=1,o=1,iy=180,ih=240,ifp=0.384,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=273.925,fp=0.616,hp=0.616,o=1,iy=172.321,ih=201.604,ifp=0.616,ihp=0.616
+PROBE|296|frame|editMotionEnd|cur=0.836 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.274,hp=1,o=1,iy=180,ih=240,ifp=0.274,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=287.08,fp=0.726,hp=0.726,o=1,iy=174.513,ih=212.567,ifp=0.726,ihp=0.726
+PROBE|297|frame|editMotionEnd|cur=0.939 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.164,hp=1,o=1,iy=180,ih=240,ifp=0.164,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=300.276,fp=0.836,hp=0.836,o=1,iy=176.713,ih=223.563,ifp=0.836,ihp=0.836
+PROBE|298|frame|editMotionEnd|cur=1.031 R3:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R0:y=100,h=320,fp=0.061,hp=1,o=1,iy=180,ih=240,ifp=0.061,ihp=1 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=312.69,fp=0.939,hp=0.939,o=1,iy=178.782,ih=233.909,ifp=0.939,ihp=0.939
+PROBE|299|edit|editMotionEnd|1.031
+PROBE|300|event|editMotionEnd|rowUnfocused=-1
+PROBE|301|frame|editMotionEnd|cur=2
+PROBE|302|event|editMotionEnd|rowFocused=2
+PROBE|303|event|editMotionEnd|rowItemFocused=[2,0]
+PROBE|304|frame|editMotionEnd|cur=0
+PROBE|305|event|editMotionEnd|rowFocused=0
+PROBE|306|event|editMotionEnd|rowItemFocused=[0,0]
+PROBE|307|sync|editMotionEnd|rowItemFocused=[0,0] rowFocused=0 cur=0
+PROBE|308|state|editMotionEnd|rowItemFocused=[0,0] rowFocused=0 cur=0 rows=R1,R2,R3,
+PROBE|309|rest|editMotionEnd|cur=0 R3:y=100,h=200,fp=0,hp=0,o=1,iy=0,ih=140,ifp=0,ihp=0 R2:y=100,h=200,fp=0,hp=0,o=1,iy=160,ih=140,ifp=0,ihp=0 R1:y=100,h=320,fp=1,hp=1,o=1,iy=160,ih=140,ifp=0,ihp=0
+PROBE|999|boot|end|

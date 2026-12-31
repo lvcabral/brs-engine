@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ContentAlias" extends="Group">
+    <interface>
+        <field id="aliasTitle" type="string" alias="item.title" />
+    </interface>
+    <children>
+        <ContentNode id="item" />
+    </children>
+</component>

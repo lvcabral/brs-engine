@@ -9,6 +9,7 @@ const {
     Int32,
     RoAnimatedImage,
     RoAssociativeArray,
+    RoInt,
     RoMessagePort,
     RoBitmap,
     RoScreen,
@@ -117,6 +118,22 @@ describe("RoAnimatedImage", () => {
             expect(port.getMethod("getMessage").call(interpreter)).toEqual(BrsInvalid.Instance);
             expect(animg.getMethod("getState").call(interpreter)).toEqual(new BrsString("invalid"));
             expect(animg.getMethod("isValid").call(interpreter)).toEqual(BrsBoolean.False);
+        });
+
+        it("reads the load size from plain and boxed numbers", () => {
+            const read = vi.spyOn(brs.BrsDevice.fileSystem, "readFileSync").mockReturnValue(fs.readFileSync(fixture));
+            for (const size of [new Int32(2), new RoInt(new Int32(2))]) {
+                const animg = new RoAnimatedImage();
+                const content = new RoAssociativeArray([
+                    { name: new BrsString("uri"), value: new BrsString("pkg:/images/animated.webp") },
+                    { name: new BrsString("loadWidth"), value: size },
+                    { name: new BrsString("loadHeight"), value: size },
+                ]);
+                animg.getMethod("setContent").call(interpreter, content);
+                expect(animg.getMethod("getWidth").call(interpreter)).toEqual(new Int32(2));
+                expect(animg.getMethod("getHeight").call(interpreter)).toEqual(new Int32(2));
+            }
+            read.mockRestore();
         });
 
         it("drops the earlier content: the image is 0x0 and its draws report false", () => {

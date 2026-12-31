@@ -427,11 +427,9 @@ Two counter-intuitive consequences, both easy to "simplify" away:
    apps' menu bars (this is exactly the bug that prompted the probe).
 
 `horizontal`/`vertical` are **not** aliases, despite reading like the obvious long forms; the engine
-used to accept them and mapped `vertical` → vert, the opposite of hardware. Canonicalization happens on
-write (`canonicalizeEnumField`, applied in `setValue`, `setValueSilent`, and `registerInitializedFields`
-— the last because XML/deserialized fields are written straight into the field map, bypassing
-`setValue`); `getLayoutDirection` then only has to ask whether the stored value is `"vert"`. Use
-`isBrsString`, not `instanceof BrsString`, so a boxed `roString` normalizes too. `ButtonGroup` extends
+used to accept them and mapped `vertical` → vert, the opposite of hardware. The field canonicalizes on
+every write path through `FieldModel.normalize` (see "Option string fields normalize in the `Field`"), so
+`getLayoutDirection` only has to ask whether the stored value is `"vert"`. `ButtonGroup` extends
 `LayoutGroup` and inherits all of this while keeping its `vert` default. Regression:
 `test/extensions/scenegraph/LayoutDirection.test.js`.
 
@@ -440,7 +438,7 @@ write (`canonicalizeEnumField`, applied in `setValue`, `setValueSilent`, and `re
 **Device-measured** (probe channel: `Samples/layoutalign-probe`, 48 cases — 12 spellings × the four
 `layoutDirection`/field combinations × 3 passes; the engine now reproduces all 48 rows exactly).
 
-Storage works exactly like `layoutDirection` and shares `canonicalizeEnumField`: documented values
+Storage works exactly like `layoutDirection` (an `optionNormalizer` per field): documented values
 (`left`/`center`/`right`/`custom`, `top`/`center`/`bottom`/`custom`) match case-insensitively and store
 lowercase; anything else is rejected to `""`; a rejected write clobbers a valid one. A value belonging
 to the **sibling** field is rejected too (`horizAlignment = "top"` → `""`), so the two fields do **not**
@@ -508,18 +506,40 @@ Regression: `test/extensions/scenegraph/LayoutSpacing.test.js`.
 When `addFields` builds a custom component's fields, a `<field>` whose name already exists is handled by
 **who defined the existing field**:
 
--   Inherited from a **built-in base type** (`Group`, `Label`, …) → a **system** field (`field.isSystem()`,
-    set by `registerDefaultFields`). Roku lets a component **redeclare** it: the redeclaration re-applies
-    the XML default/type and `addFields` continues, so a field declared _after_ it is still added. Guard:
-    `else if (field && !field.isSystem())` — don't treat this as a duplicate.
+-   Inherited from a **built-in base type** (`Group`, `Poster`, `Label`, …) → a **system** field
+    (`field.isSystem()`, set by `registerDefaultFields`). DEVICE-MEASURED
+    (`test/simulator/probes/poster-displaymode-probe`): a device **ignores the whole `<field>`** without an
+    error. Its `value` is not applied (opacity stays 1, a redeclared `loadDisplayMode` reads `noscale`), its
+    `type` doesn't change the field, and its `onChange` is never attached. The fields declared after it are
+    still added, so `addFields` skips it with `continue`, not `return`.
 -   Defined in an **ancestor XML component's** `<interface>` → _not_ system (added via `addNodeField`,
     `system=false`). Redeclaring it **is** a genuine duplicate: `addFields` writes
     `Attempt to add duplicate field "…"` to `BrsDevice.stderr` and **returns early**, so trailing fields in
-    that component are never added (they read back `invalid`).
+    that component are never added (they read back `invalid`). A device goes further and fails to create
+    the component at all (`CreateObject` returns `invalid`); the engine doesn't reproduce that yet.
 
-`addNodeField` is a no-op when the field exists, so a redeclared system field keeps its `Field` instance;
-the XML default is applied by the subsequent `setValueSilent`. Regression:
-`duplicate-system-field-app` in `test/cli/cli-scenegraph.test.js`.
+A ContentNode's hidden metadata fields are system fields too, but `Node.declareField` swaps one an XML
+interface declares for a non-system field with the XML's type, value and onChange. So redeclaring it again in a
+derived component is a duplicate, as on a device (`field-append-probe`). An alias to a child's metadata un-hides
+it (`addNodeFieldAlias`), so both nodes have the field. Regression: `duplicate-system-field-app` in `test/cli/cli-scenegraph.test.js`.
+
+## Option string fields normalize in the `Field` (`FieldModel.normalize`)
+
+A built-in option field that a device stores in a canonical spelling declares `normalize` in its
+`FieldModel`, usually built by `optionNormalizer` (`SGUtil.ts`). `Field.convertValue` applies it, so every
+write path stores the canonical value, including an **alias**, which shares the child's `Field`. Observers
+compare normalized values: a write that normalizes to the stored value doesn't notify, and an alias write
+notifies once with the canonical value. Don't canonicalize in a node's `setValue` instead: the alias would
+store and notify the raw spelling first, then notify again when the child normalized it.
+
+- `Poster.loadDisplayMode` (DEVICE-MEASURED, `test/simulator/probes/poster-displaymode-probe`) removes
+  **every** whitespace character before matching (`" Scale To Fit"` → `scaletofit`). Options:
+  `noscale`/`scaletofit`/`scaletofill`/`scaletozoom`/`limitsize`; `""` draws like `noscale`.
+- `LayoutGroup`'s `layoutDirection`/`horizAlignment`/`vertAlignment` (sections above) match without
+  stripping whitespace, which wasn't probed.
+
+Regressions: `PosterLoadDisplayMode.test.js`, `LayoutDirection.test.js`, `poster-display-mode-app` in
+`test/cli/cli-scenegraph.test.js`.
 
 ## Assigning `invalid` to a field — resolved BEFORE the node's `setValue`
 
@@ -536,6 +556,52 @@ logs a type mismatch (`uri`, `vector2d`, `vector2darray`, `rect2d`, strings that
   `invalid` changes the field without its side effect: `Video.mute` reads false and the player stays muted.
 
 Regression: `test/extensions/scenegraph/InvalidScalarField.test.js`.
+
+## A value of another type — the field converts it by its DECLARED type, or rejects it
+
+DEVICE-MEASURED (`test/simulator/probes/field-coercion-probe`, full rules in its README). Every write path stores the
+same value; what differs is the report:
+
+| Path | Mismatch returns | Mismatch logs |
+| --- | --- | --- |
+| `node.f = x` | — | yes (`AddReplace`) |
+| `setField` | **false** | yes |
+| `setFields` | true | no |
+| `update` | — | no |
+
+(`invalid` keeps its own rule above: it logs on every path.)
+
+- A **string** written to a numeric, boolean, `color`, `uri` or array field is read by `parseFieldString` (`SGUtil.ts`):
+  the number at its start, C-style (`"12abc"` 12, `"1 "` 1, `"1e2"` 100), hex after `0x`/`&h`/`#`, or a leading
+  `true`/`false`. No number (`""`, `" 1"`, `"abc"`) is a mismatch. `Field.fromString` then applies the type's quirks: a
+  `uri` takes only a string that does NOT start with a number (`"1.png"` is rejected), `color` hex is RGB(A) and
+  `"FF0000"` without a prefix is rejected, array types also read a `"[...]"` literal. These types are
+  `StringReadingKinds`; a `Group` must not parse color strings itself.
+- Other types with a literal form (`vector2d` `"[1,2]"`, `assocarray` `"{}"`, `font`) go through `Node.fromLiteral`, used
+  by both `setValue` and `canAcceptValue`. A literal that doesn't parse stays a string so it is rejected; never fall back
+  to the current value, which hides the mismatch.
+- Numbers and booleans convert by the field's **declared type** (`Field.acceptsScalar`), not by the type of the value
+  it holds: `time` and `color` reject longinteger and boolean, `uri` rejects both.
+- A node that reacts to a field before `super.setValue` validates it (`Poster.uri`, `SoundEffect.uri`, `Font.uri`,
+  `ScrollableText`'s scrollbar uris) must check `canAcceptValue` first, or a rejected write still changes the node.
+- `Node.assignValue`, the funnel of every app write, hands a number or boolean field's `setValue` the converted value
+  (`Field.scalarValueFor`), as it does for `invalid`. An override (`Video.mute`, `ArrayGrid.jumpToItem`, …) can then
+  test the value's type; don't convert again in the override.
+- `node.addFields(aa)` and `node.append(aa)` only add the fields the node lacks (`Node.hasExposedField`,
+  `field-append-probe`): they never write an existing one, not even a built-in nothing has written, and ignore a node
+  argument. A ContentNode's `hidden` metadata is lacking until the app names it (reads, writes, observes, `hasField`,
+  `doesExist`, `addField`, an XML declaration or alias), so `addFields({ title: ... })` on a new ContentNode does set it. Never test this with
+  `hasNodeField`, which counts hidden defaults. A Task mirrors the added fields (`addField` too)
+  on its copy (`mirrorField`) but never marks them fresh: the owner may have kept another value. Regression: `AddFields.test.js`.
+- Every new `Poster.uri` first notifies `bitmapWidth`, `bitmapHeight` and `bitmapMargins` as 0, whether the load then
+  works or not (`field-append-probe`).
+- A string that reaches `convertValue` without validation (`setValueSilent`) and doesn't parse keeps the field's value; it
+  must never be stored as a string in a typed field. A `longinteger` string is built with `Int64.fromString` (all 64
+  bits): an `Int64` made from this bundle's `Long` fails the engine's `instanceof Long` and loses precision.
+- Parse a literal with `readFieldLiteral` (`NodeFactory.ts`), never by comparing `getBrsValueFromFieldType`'s result
+  with the current value: a field holding `invalid` gets back `[]`, which looks like a parse.
+
+Regression: `test/extensions/scenegraph/FieldCoercion.test.js`.
 
 ## A channel component named after a built-in shadows it everywhere
 
@@ -940,10 +1006,11 @@ per-instance costs used to be paid eagerly and could exhaust V8's young generati
    (`Node.hiddenSpecCache`, a `WeakMap<constructor, Map<name, FieldModel>>`; only `ContentNode` populates
    it). Non-hidden defaults are still materialized in the constructor. **`resolveField(mapKey)`** builds
    the real `Field` on first read/write/observe/probe, preserving `system`+`hidden` flags — so a
-   type-check-only resolve (`canAcceptValue`) does **not** un-hide it, while a genuine read/write does.
+   type-check-only resolve (`canAcceptValue`) does **not** un-hide it, nor does the engine's own read
+   (`getValue`/`getValueJS`, e.g. a list drawing the node), while an app's read (`get`) or a write does.
    Any by-name lookup that must see hidden metadata goes through public **`resolveField`** (not
    `this.fields.get`) and spec-aware **`hasNodeField`** (not `this.fields.has`) — routed sites: `Node`
-   get/getValue/setValue/observers, `ContentNode.hasField`, and `NodeFactory` paths (`addFields`,
+   get/getValue/setValue/observers, `exposeField` (`hasField`, `addField`), and `NodeFactory` paths (`addFields`,
    `addAliases`, `addChildren`, `populateNodeFromAA`, `linkField`). A fresh `ContentNode` materializes ~4
    fields instead of ~107. Regression: `test/extensions/scenegraph/HiddenFields.test.js`.
 
@@ -1196,7 +1263,9 @@ PanelSet specifics (all device-measured, see `test/simulator/probes/panelset-sli
 -   a 40 px HD gap;
 -   `isGoingBack` is a pulse;
 -   a full-screen panel counts twice in `numPanels`;
--   `replaceChild` indexes panels, not children (the arrow Posters are children 0–1).
+-   `replaceChild` indexes panels, not children (the arrow Posters are children 0–1), and replaces only the
+    last one: at any other index it returns `true` and changes nothing. A panel already in the set isn't taken
+    out, so it is listed twice (`move-child-probe`, `PanelSetReplaceChild.test.js`).
 
 List and grid focus motion (`LabelList`, `MarkupList`, `MarkupGrid`, `PosterGrid`, via
 `ArrayGrid.focusMotionEnabled()`; device-measured, see the `list-focus-motion-probe` and
@@ -1316,7 +1385,7 @@ Row lists (RowList, ZoomRowList; `rowlist-focus-motion-probe`) reuse the same en
 `startFocusMotion` takes the target cell and an `apply` callback, and `openMotion` /
 `emitMotionFrame` / `publishMotionSettle` / `directionFieldFor` / `onMotionPaused` are overridden.
 `motionRowWeight`, `motionCellPercentIn`, `emitRowMotionFrame` and `settleRowMotionPercents` write
-`rowFocusPercent` (ZoomRowList also `rowHeightPercent`, same values) and `focusPercent` over the
+`rowFocusPercent` (ZoomRowList also `rowHeightPercent`, see `rowZoomWeight`) and `focusPercent` over the
 `rowItemComps` matrix. Device facts that look like bugs but are not:
 
 -   **The settle order differs per node and axis:**
@@ -1360,6 +1429,52 @@ Row lists (RowList, ZoomRowList; `rowlist-focus-motion-probe`) reuse the same en
     clip. `ZoomRowList.renderRow` pushes that clip whenever the row's items start left of the row.
     Regression: "a row sliding under the fixed focus is cut at the row's left edge" in
     `RowListFocusMotion.test.js`.
+-   **ZoomRowList row decorations** (`rowDecorationComponentName`; `zoomrowlist-decoration-probe`):
+    -   An on-top focus ring is drawn after every row and decoration, at rest (`settledIndicator`) as in motion.
+        Drawing it with its item puts it under the decoration at rest and over it while moving.
+    -   `rowContent` is written after the other fields.
+    -   `rowFocus` never points past a row's items: `refreshContent` puts such a column on the last item for new
+        `content`, and back to 0, unpublished, for items removed in place.
+    -   Every path that moves the focus or the motion calls `publishRowZoom`: a row that scrolls off the list
+        stops being drawn before the motion lands.
+    -   Drop instances through `discardRowDecorations`, which releases their `rowContent`. Clearing the cache
+        alone leaves them observing the row.
+    -   Regression: `ZoomRowListDecoration.test.js`.
+-   **ZoomRowList rows above the focus and new content** (`zoomrowlist-row-layout-probe`):
+    -   `rowFocusPercent` follows the focus (`motionRowWeight`), `rowHeightPercent` and the row's size follow
+        `rowZoomWeight`. They differ: a row above the focus keeps its zoom (`remainZoomedAboveFocus`), so it
+        scrolls off at full height. Not when it doesn't zoom, and on a wrapping list only while it moves.
+    -   The leaving row fades with its focus weight (`fadeOutAboveFocus`). `focusIsAtTop` applies both fields
+        only while the top of `itemClippingRect` is 0. The ring neither fades nor resizes.
+    -   New content keeps the focused row and column. It publishes `rowFocused`, and `rowItemFocused` only in
+        the focus chain; a focus gain publishes that alone. `itemFocused` is never written, so
+        `focusGainIndex` must not read it: that sent every focus gain back to row 0.
+    -   Rows edited in place move the focus with its row, synchronously at each edit (`contentChildrenChanged`,
+        `followFocusedRow`): removing the focused row goes to row 0, replacing it changes nothing, and moving a
+        row is a removal plus an insertion. The remembered columns stay with the row INDEX. In a row change the
+        row followed is the one at the top (`topMotionRow`), and a shift lands the motion on its target first.
+        An emptied list and its first new row publish nothing.
+    -   Observers can move the focus while these paths publish. `rowItemFocused` is written from the live focus
+        (`publishRowItemFocused`), so a move made on `rowFocused` stands. A move made before an edit has placed
+        the focus is dropped along with its motion.
+    -   With `rowItemYOffset`/`rowItemZoomYOffset` set, the row title and counter reserve no space: items sit at
+        the offset even when they overlap them.
+    -   `animateToRow` never wraps; a key does.
+    -   Regression: `ZoomRowListDecoration.test.js`.
+-   **ZoomRowList default layout** (`zoomrowlist-defaults-probe`), for lists that leave the layout fields unset:
+    -   The title space comes from the default row **height**, not from the drawing: an unset `rowHeight` is the
+        item height plus `titleBand`, and an unset offset is `rowHeight - itemHeight`. Dropping the band puts the
+        posters over the titles. Adding it at draw time moves the items of lists that set their own layout.
+    -   The band is the tallest line of the title and counter the row shows, plus 6 px (14 zoomed) in HD or 9 px
+        (21 zoomed) in FHD. An empty title or a title offset doesn't change it.
+    -   Explicit heights are used as they are. Items taller than the row start above it (negative offset).
+    -   The space between items scales with the item height. 0 and negative values are valid. `spacingAfterRow`
+        defaults to 28 (HD) or 42 (FHD), also when it is 0.
+    -   Items are cut at the row's left edge, and items, titles and decorations at the list top (`topCut`), at
+        rest as in motion. The focus ring is never cut, so draw it outside those clips.
+    -   `renderRows` stops at the first row whose top is below the screen, as a device does, even if that row's
+        items would start above it.
+    -   Regression: "ZoomRowList zoom defaults" in `ZoomRowList.test.js`.
 -   A device ZoomRowList is not an ArrayGrid: it has no `vertFocusDirection`, `horizFocusDirection`,
     `skipFocusAnimations` or `numRows`. The engine keeps them, but doesn't emit the direction fields.
     `animateToRow` takes ~265 ms per row against ~330 ms for key steps.
@@ -1953,8 +2068,8 @@ LabelList/MarkupList (and the grids, which share the code). RowList, ZoomRowList
 `listFocusModel()` to keep their older behavior until they are measured.
 
 -   **A focus gain re-applies the focus where it is.** The item's `itemHasFocus` (if it changes) and then
-    `itemFocused`; never `itemUnfocused`, also not -1 on the first focus. `setNodeFocus` sets `gainingFocus`
-    around its `setFocusedItem` call.
+    `itemFocused`; never `itemUnfocused`, also not -1 on the first focus. `applyFocusGain` sets
+    `gainingFocus` around its `setFocusedItem` call; ZoomRowList overrides it.
 -   **A move** (`jumpToItem`, an instant key): the old item's `itemHasFocus` false, `itemUnfocused`, the
     direction, then the new item's `itemHasFocus` true, `currFocusRow`/`Column` and `itemFocused`.
 -   **An unfocused `jumpToItem`** publishes `itemUnfocused` -1 at once, on every write (the field is
@@ -2030,6 +2145,13 @@ nothing under the scene holds the focus; otherwise the detached focus stays in i
 (see "Disconnected trees" below). The drop is deliberately not in
 `removeParent`: Scene's `dialog = invalid` calls that too, and dialog focus is unmodeled. Regression:
 `FocusOnRemoval.test.js`.
+
+**Moving a child within its parent is a full removal first** (DEVICE-MEASURED, OS 16.1,
+`test/simulator/probes/move-child-probe`): `insertChild`, `replaceChild` and `appendChild` take it out, with
+the `remove` change, no parent and the focus lost, even if it was already at that index. The target index then
+counts the children left. The call doesn't look again after the `remove` observers: a child one of them attached
+elsewhere is still placed, its parent is the node of the call, and the other place keeps listing it. Regression:
+`Reparent.test.js`.
 
 **A `ButtonGroup` rebuilds its children when `buttons` changes** (same probe): a different array removes
 every child, custom ones included, through `removeChildrenAtIndex` (one `remove(0, n-1)` change, the
@@ -2260,16 +2382,33 @@ Regression: `focus-steal-app`, `container-redirect-focus-app` and `dialog-button
 `test/cli/`, and `Focus.test.js` (port observers stand in for BrightScript ones; the tests set
 `sgRoot.setLastFocusTarget` where a BrightScript `setFocus` would).
 
-## `MultiStyleLabel` lines are not `Label` lines
+## `Label` and `MultiStyleLabel` lay out lines differently
 
-The `LabelBase` reference describes one layout for both nodes. A device has two, so do not merge them or "fix"
-`MultiStyleLabel` to the reference:
+The `LabelBase` reference describes one layout for both nodes. A device has two, so do not merge them or "fix" either to
+the reference:
 
 -   **Newlines.** `MultiStyleLabel` starts a line at every newline whatever `wrap` is, and without `wrap` ellipsizes each
-    line on its own. `Label` without `wrap` draws only the text before the first newline.
+    line on its own. `Label` without `wrap` draws only the text before the first newline, but without a `width` it
+    measures the whole text.
 -   **Line height.** Each `MultiStyleLabel` line is as tall as its own tallest span, plus a fixed 12 FHD / 8 HD gap.
--   **Cut lines.** `numLines`/`maxLines` never add an ellipsis to a `MultiStyleLabel`; `height` adds one only when it cuts
-    a wrapped paragraph in the middle. `Label` always adds one.
--   **Baseline.** Lines are placed with `RoFont.getBaselineOffset()`, so the text sits at the same height as in a `Label`.
+-   **Newline at the end.** `Label` drops it. `MultiStyleLabel` adds a line without height, after the gap.
+-   **Cut lines.** `Label` cuts the lines first, adds an ellipsis, and aligns what is left. `MultiStyleLabel` aligns all
+    the lines as one block and skips those that end below `height`; only a wrapped paragraph that is cut gets an
+    ellipsis, never `numLines`/`maxLines`.
+-   **Baseline.** `MultiStyleLabel` lines are placed with `RoFont.getBaselineOffset()`, so the text sits at the same
+    height as in a `Label`.
 
-Regression: "MultiStyleLabel lines" in `MultiStyleLabel.test.js`. Evidence: `test/simulator/probes/label-newline-probe`.
+Shared by both: `numLines` reserves height, a `height` below one line is the label's height, and text taller than the box
+is still aligned and starts above it. `displayPartialLines` clips to the `width`/`height` **fields**, so a label without
+one of them draws nothing (`Group.withTextBox`). An empty wrapped `Label` is one line tall, which is also what an empty
+`StdDlgTextItem` measures on a device.
+
+`Label` caches its layout by the values it depends on (`TextSpec`), not by `isDirty`: that flag stays set through
+measure passes. Add any new layout input to `TextSpec`.
+
+`breakTextIntoLines` is shared by `Label` and `ScrollableText`. It drops the one space a line breaks at, and the blanks at
+the end of the text. Keep both rules there: a scrollable `StdDlgTextItem` sizes its `ScrollableText` with a `Label`, and
+scrolls when the two disagree.
+
+Regression: "Label layout" in `Label.test.js` and "MultiStyleLabel lines" in `MultiStyleLabel.test.js`. Evidence:
+`test/simulator/probes/label-newline-probe`.

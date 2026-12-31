@@ -420,7 +420,7 @@ describe("Int32", () => {
             expect(six.and(new Float(5.32323))).toEqual(new Int32(4));
         });
 
-        it("ANDs with Int64 right-hand sides", () => {
+        it("ANDs with Double right-hand sides", () => {
             expect(six.and(new Double(5.32323))).toEqual(new Int32(4));
         });
 
@@ -444,7 +444,7 @@ describe("Int32", () => {
             expect(six.or(new Float(3.4444))).toEqual(new Int32(7));
         });
 
-        it("ORs with Int64 right-hand sides", () => {
+        it("ORs with Double right-hand sides", () => {
             expect(six.or(new Double(3.4444))).toEqual(new Int32(7));
         });
 

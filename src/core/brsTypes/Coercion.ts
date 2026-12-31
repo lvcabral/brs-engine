@@ -11,7 +11,7 @@ import {
     Uninitialized,
     toArrayIndex,
 } from ".";
-import { isBoxable, isUnboxable } from "./Boxing";
+import { asDeclaredType, isBoxable, isUnboxable } from "./Boxing";
 import type { Interpreter } from "../interpreter";
 import { RuntimeError, RuntimeErrorDetail } from "../error/BrsError";
 import { Int32 } from "./Int32";
@@ -27,9 +27,11 @@ import { Double } from "./Double";
  * @returns Coerced value if conversion is possible, undefined if uncastable
  */
 export function tryCoerce(value: BrsType, target: ValueKind): BrsType | undefined {
-    if (value.kind === target || target === ValueKind.Dynamic) {
-        // `value` is already the correct type; return it immediately
+    if (target === ValueKind.Dynamic) {
         return value;
+    }
+    if (value.kind === target) {
+        return asDeclaredType(value);
     }
 
     if (target === ValueKind.Object) {

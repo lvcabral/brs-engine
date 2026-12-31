@@ -466,7 +466,7 @@ function createNodeByTypeDef(typeDef: ComponentDefinition, subtype: string): Nod
                 if (!(fieldValue instanceof Object)) {
                     continue;
                 }
-                node.addNodeField(fieldName, fieldValue.type, fieldValue.alwaysNotify === "true", false);
+                node.declareField(fieldName, fieldValue.type, fieldValue.alwaysNotify === "true");
             }
             // Flat/deserialized nodes skip initializeNode(), so establish the `m` context here
             // (top/global) that a custom component's script functions expect. Without it, invoking
@@ -882,15 +882,14 @@ function addFields(interpreter: Interpreter, node: Node, typeDef: ComponentDefin
                 node.setValueSilent(fieldName, getBrsValueFromFieldType(aliasField.getType(), fieldValue.value));
             }
         } else {
-            // resolveField materializes a ContentNode hidden metadata default so a component that
-            // redeclares one (e.g. "title") is still detected and routed through replaceField.
-            const field = node.resolveField(fieldName.toLowerCase());
-            if (node instanceof ContentNode && field?.isHidden()) {
-                const defaultValue = fieldValue.value
-                    ? getBrsValueFromFieldType(fieldValue.type, fieldValue.value)
-                    : undefined;
-                node.replaceField(fieldName, fieldValue.type, defaultValue, fieldValue.alwaysNotify === "true");
-            } else if (field && !field.isSystem()) {
+            // A ContentNode's hidden metadata isn't a field the node has yet: declareField replaces it.
+            const field = node.getNodeFields().get(fieldName.toLowerCase());
+            if (field && !field.isHidden()) {
+                if (field.isSystem()) {
+                    // A device ignores a <field> that redeclares a built-in one: its type, value and
+                    // onChange (DEVICE-MEASURED, `poster-displaymode-probe`). Later fields are still added.
+                    continue;
+                }
                 let msg = `warning,Error creating XML component ${node.nodeSubtype}\n`;
                 msg += `-- Attempt to add duplicate field "${fieldName}" to RokuML component "${node.nodeSubtype}"\n`;
                 msg += `---- Extends node type "${typeDef.extends}" already has a field named ${fieldName}\n`;
@@ -898,7 +897,7 @@ function addFields(interpreter: Interpreter, node: Node, typeDef: ComponentDefin
                 BrsDevice.stderr.write(msg);
                 return;
             }
-            node.addNodeField(fieldName, fieldValue.type, fieldValue.alwaysNotify === "true", false);
+            node.declareField(fieldName, fieldValue.type, fieldValue.alwaysNotify === "true");
             // set default value if it was specified in xml
             if (fieldValue.value) {
                 node.setValueSilent(fieldName, getBrsValueFromFieldType(fieldValue.type, fieldValue.value));
@@ -1247,6 +1246,20 @@ export function getBrsValueFromFieldType(type: string, value?: string, defaultVa
     }
 
     return returnValue;
+}
+
+/**
+ * Reads a string as a literal of a field type (`"[1, 2]"`, `"{}"`, `"font:..."`).
+ * @param type Field type to read it as.
+ * @param text String the app wrote.
+ * @returns Undefined when the string is not such a literal.
+ */
+export function readFieldLiteral(type: FieldKind, text: string): BrsType | undefined {
+    // The parser hands back the fallback it was given for a literal it can't read, or invalid for an `assocarray`.
+    const unread = new RoArray([]);
+    const parsed = getBrsValueFromFieldType(type, text, unread);
+    const failed = parsed === unread || (isInvalid(parsed) && type !== FieldKind.Font);
+    return failed ? undefined : parsed;
 }
 
 /**

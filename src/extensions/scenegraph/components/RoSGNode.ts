@@ -7,7 +7,6 @@ import {
     BrsValue,
     Int32,
     isBrsString,
-    isInvalid,
     ISGNode,
     RoArray,
     RoAssociativeArray,
@@ -21,6 +20,7 @@ import {
     Interpreter,
     BrsDevice,
     Rect,
+    callFuncResult,
 } from "brs-engine";
 import { sgRoot } from "../SGRoot";
 import { createNode, getNodeType, isSubtypeCheck, subtypeHierarchy } from "../factory/NodeFactory";
@@ -207,7 +207,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
     abstract getValue(fieldName: string): BrsType;
     abstract getValues(): BrsType[];
     abstract setValue(index: string, value: BrsType, alwaysNotify?: boolean, kind?: FieldKind, sync?: boolean): void;
-    abstract assignValue(fieldName: string, value: BrsType, alwaysNotify?: boolean): void;
+    abstract assignValue(fieldName: string, value: BrsType, alwaysNotify?: boolean, quiet?: boolean): void;
     abstract setValueSilent(fieldName: string, value: BrsType, alwaysNotify?: boolean): void;
     abstract addNodeField(
         fieldName: string,
@@ -250,8 +250,10 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
     protected abstract canGetFieldByRef(fieldName: string): boolean;
     protected abstract getFieldByRef(fieldName: string): RoAssociativeArray | string;
     protected abstract updateFields(interpreter: Interpreter, content: BrsType, createFields: boolean): void;
-    protected abstract appendNodeFields(fieldsToAppend: BrsType): void;
-    protected abstract setNodeFields(fieldsToAppend: BrsType, addFields?: boolean, silent?: boolean): void;
+    protected abstract exposeField(fieldName: string): boolean;
+    protected abstract addMissingFields(fields: RoAssociativeArray): void;
+    protected abstract mirrorMissingFields(fields: RoAssociativeArray): void;
+    protected abstract setNodeFields(fieldsToSet: RoAssociativeArray): void;
     protected abstract removeFieldEntry(fieldName: string): boolean;
     protected abstract getNodeFieldsAsAA(): RoAssociativeArray;
     protected abstract getNodeFieldTypes(): RoAssociativeArray;
@@ -302,7 +304,8 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                 impl: (interpreter: Interpreter, functionName: BrsString, ...functionArgs: BrsType[]) => {
                     const remote = this.rendezvousCallFunc(interpreter, functionName, functionArgs);
                     if (remote !== undefined) {
-                        return remote;
+                        // The transport between threads drops how the result reports its type.
+                        return callFuncResult(remote);
                     }
                     return this.callFunction(
                         interpreter,
@@ -408,7 +411,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
         });
     }
 
-    /** Appends a new node to another. If two keys are the same, the value of the original AA is replaced with the new one. */
+    /** Adds the fields of an associative array the node doesn't have, keeping the value of the ones it has. */
     protected get append(): Callable {
         return new Callable("append", {
             signature: {
@@ -418,9 +421,16 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
             impl: (interpreter: Interpreter, obj: BrsType) => {
                 const remote = this.rendezvousCall(interpreter, "append", [obj]);
                 if (remote !== undefined) {
+                    // Mirror the fields on this thread's copy (see addField).
+                    if (obj instanceof RoAssociativeArray) {
+                        this.mirrorMissingFields(obj);
+                    }
                     return remote;
                 }
-                this.appendNodeFields(obj);
+                if (obj instanceof RoAssociativeArray) {
+                    this.location = interpreter.formatLocation();
+                    this.addMissingFields(obj);
+                }
                 return Uninitialized.Instance;
             },
         });
@@ -529,7 +539,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                     // Mirror the fields on this thread's copy (see addField) — silently, so the local
                     // copy is visible without re-notifying observers already notified by the owner.
                     if (fields instanceof RoAssociativeArray) {
-                        this.setNodeFields(fields, true, true);
+                        this.mirrorMissingFields(fields);
                     }
                     return remote;
                 }
@@ -537,7 +547,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                     return BrsBoolean.False;
                 }
                 this.location = interpreter.formatLocation();
-                this.setNodeFields(fields, true);
+                this.addMissingFields(fields);
                 return BrsBoolean.True;
             },
         });
@@ -779,7 +789,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                 if (remote !== undefined) {
                     return remote;
                 }
-                return BrsBoolean.from(this.hasNodeField(fieldName.getValue()));
+                return BrsBoolean.from(this.exposeField(fieldName.getValue()));
             },
         });
     }
@@ -990,18 +1000,13 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                 if (!(fieldNames instanceof RoArray)) {
                     return BrsBoolean.False;
                 }
-                const elements = fieldNames.getElements();
-                if (elements.length === 0) {
-                    return BrsBoolean.False;
-                }
-                let removedAny = false;
-                for (const fieldName of elements) {
-                    if (!isBrsString(fieldName)) {
-                        continue;
+                for (const fieldName of fieldNames.getElements()) {
+                    if (isBrsString(fieldName)) {
+                        this.removeFieldEntry(fieldName.getValue());
                     }
-                    removedAny ||= this.removeFieldEntry(fieldName.getValue());
                 }
-                return BrsBoolean.from(removedAny);
+                // Even when it removed none (DEVICE-MEASURED, `field-append-probe`).
+                return BrsBoolean.True;
             },
         });
     }
@@ -1033,11 +1038,9 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                     return BrsBoolean.False;
                 } else if (!this.canAcceptValue(name, value)) {
                     BrsDevice.stderr.write(
-                        `warning,BRIGHTSCRIPT: ERROR: roSGNode.setField: Type mismatch: ${this.location}`
+                        `warning,BRIGHTSCRIPT: ERROR: roSGNode.SetField: Type mismatch: ${this.location}`
                     );
-                    // A rejected `invalid` returns false, as on a device (invalid-field-probe). Other mismatches
-                    // still return true, since strings a device converts are also rejected here.
-                    return BrsBoolean.from(!isInvalid(value));
+                    return BrsBoolean.False;
                 }
                 this.assignValue(name, value);
                 return BrsBoolean.True;
@@ -1061,7 +1064,7 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                     return BrsBoolean.False;
                 }
                 this.location = interpreter.formatLocation();
-                this.setNodeFields(fields, false);
+                this.setNodeFields(fields);
                 return BrsBoolean.True;
             },
         });
@@ -1374,8 +1377,6 @@ export abstract class RoSGNode extends BrsComponent implements BrsValue, ISGNode
                     if (childNodesElements.length !== 0) {
                         for (const childNode of childNodesElements) {
                             if (childNode instanceof RoSGNode) {
-                                // Remove if it exists to re-append
-                                this.removeChildByReference(childNode);
                                 this.appendChildToParent(childNode);
                             }
                         }

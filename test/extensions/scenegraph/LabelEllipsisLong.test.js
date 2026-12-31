@@ -45,7 +45,7 @@ describe("Label ellipsis", () => {
     it("cuts ordinary text at the same places for several widths", () => {
         const text = "Ellipsis keeps the start of a sentence that is far too long for this box";
         const cuts = [40, 100, 150, 233].map((width) => narrowLabel(text, width).getMeasured().text);
-        expect(cuts).toEqual(["El...", "Ellipsis ...", "Ellipsis keep...", "Ellipsis keeps the st..."]);
+        expect(cuts).toEqual(["El...", "Ellipsis...", "Ellipsis keep...", "Ellipsis keeps the st..."]);
     });
 
     it("does not ellipsize a text that fits", () => {

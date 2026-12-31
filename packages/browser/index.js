@@ -155,6 +155,7 @@ async function main() {
         debugToConsole: true,
         customKeys: customKeys,
         showStats: true,
+        enableMouse: true, // Only apps with `mouse_controls=1` in the manifest capture the mouse
     });
 }
 // File selector
@@ -297,7 +298,8 @@ function closeApp() {
 // Display Fullscreen control
 display.addEventListener("dblclick", function (event) {
     event.preventDefault();
-    if (currentApp.running) {
+    // While the mouse is captured, fast clicks belong to the app
+    if (currentApp.running && !brs.isMouseCaptured()) {
         if (document.fullscreenElement) {
             document.exitFullscreen().catch((err) => {
                 console.error(`Error attempting to exit fullscreen mode: ${err.message} (${err.name})`);

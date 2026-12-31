@@ -536,7 +536,7 @@ export function toSGNode(obj: any, type: string, subtype: string, child?: boolea
     // this pass (`nodeMap`) or via the scene/global/task trees (or, for a true orphan, the
     // cross-thread registry, via `sgRoot.resolveLiveNode`) — must be reused in place instead of
     // minting a second instance sharing its address. Reference-based reconciliation elsewhere
-    // (e.g. `Node.appendChildToParent`'s `indexOf`) can't recognize a fresh duplicate as "the node
+    // (e.g. `Node.removeChildByReference`'s `indexOf`) can't recognize a fresh duplicate as "the node
     // already there". Mirrors the resolution order `restoreScriptScopeM`/`Task.resolveNode` already
     // establish for this codebase's cross-thread node identity.
     const address: string | undefined = obj["_address_"];
@@ -966,7 +966,7 @@ export function fromSGNode(
 
     for (const [name, field] of fields) {
         if (!field.isHidden()) {
-            let fieldValue = field.getValue(false);
+            let fieldValue = field.getValue();
             if (isUnboxable(fieldValue)) {
                 fieldValue = fieldValue.unbox();
             }
@@ -1161,7 +1161,7 @@ export function fromContentNode(contentNode: ContentNode): RoAssociativeArray {
     // force every consumer to read back through a case-insensitive lookup. This matches how the base
     // `Node.getElements`/`getNodeFieldsAsAA` already expose field names.
     for (const field of contentNode.getNodeFields().values()) {
-        result.set(new BrsString(field.getName()), field.getValue(false));
+        result.set(new BrsString(field.getName()), field.getValue());
     }
 
     return result;

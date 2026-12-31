@@ -789,12 +789,14 @@ describe("RowList focus motion", () => {
             list.validateRenderPrerequisites = () => true;
             list.setValue("translation", new RoArray([new Float(193), new Float(110)]));
             const leftClips = () => paintClips(list).filter((clip) => clip.x === 193 && clip.width < 100000);
-            expect(leftClips()).toEqual([]);
+            // Every row is cut there, at rest too (zoomrowlist-defaults-probe).
+            const atRest = leftClips();
+            expect(atRest.length).toBeGreaterThan(0);
             tap(list, "right");
             advance(100);
-            expect(leftClips()).toHaveLength(1);
+            expect(leftClips()).toEqual(atRest);
             advance(500);
-            expect(leftClips()).toEqual([]);
+            expect(leftClips()).toEqual(atRest);
         });
 
         test("an animateToRow written from a settle observer keeps its ~265 ms per row", () => {

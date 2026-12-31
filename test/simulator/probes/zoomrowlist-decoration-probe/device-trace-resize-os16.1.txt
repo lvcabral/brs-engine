@@ -1,0 +1,68 @@
+PROBE|000|boot|start|
+PROBE|000|boot|device|model=Roku Express 4K+ os=16.1
+PROBE|001|deco|DecoA#1|init= row=
+PROBE|002|deco|DecoA#1|rowFocusPercent=1 row=
+PROBE|003|deco|DecoA#1|rowHeightPercent=1 row=
+PROBE|004|deco|DecoA#1|height=320 row=
+PROBE|005|deco|DecoA#1|width=1720 row=
+PROBE|006|deco|DecoA#1|rowCounterText=1 of 12 row=
+PROBE|007|deco|DecoA#1|rowFocused=0 row=
+PROBE|008|deco|DecoA#1|rowContent=a0 parent=Group row=a0
+PROBE|009|deco|DecoA#2|init= row=
+PROBE|010|deco|DecoA#2|rowFocusPercent=0 row=
+PROBE|011|deco|DecoA#2|rowHeightPercent=0 row=
+PROBE|012|deco|DecoA#2|height=200 row=
+PROBE|013|deco|DecoA#2|width=1720 row=
+PROBE|014|deco|DecoA#2|rowCounterText=1 of 12 row=
+PROBE|015|deco|DecoA#2|rowFocused=0 row=
+PROBE|016|deco|DecoA#2|rowContent=a1 parent=Group row=a1
+PROBE|017|deco|DecoA#3|init= row=
+PROBE|018|deco|DecoA#3|rowFocusPercent=0 row=
+PROBE|019|deco|DecoA#3|rowHeightPercent=0 row=
+PROBE|020|deco|DecoA#3|height=200 row=
+PROBE|021|deco|DecoA#3|width=1720 row=
+PROBE|022|deco|DecoA#3|rowCounterText=1 of 12 row=
+PROBE|023|deco|DecoA#3|rowFocused=0 row=
+PROBE|024|deco|DecoA#3|rowContent=a2 parent=Group row=a2
+PROBE|025|deco|DecoA#4|init= row=
+PROBE|026|deco|DecoA#4|rowFocusPercent=0 row=
+PROBE|027|deco|DecoA#4|rowHeightPercent=0 row=
+PROBE|028|deco|DecoA#4|height=200 row=
+PROBE|029|deco|DecoA#4|width=1720 row=
+PROBE|030|deco|DecoA#4|rowCounterText=1 of 12 row=
+PROBE|031|deco|DecoA#4|rowFocused=0 row=
+PROBE|032|deco|DecoA#4|rowContent=a3 parent=Group row=a3
+PROBE|033|deco|DecoA#5|init= row=
+PROBE|034|jump|to|value=[1,7]
+PROBE|035|list|rowItemFocused|value=[1,0]
+PROBE|036|deco|DecoA#2|rowFocused=7 row=a1
+PROBE|037|list|rowItemFocused|value=[1,7]
+PROBE|038|deco|DecoA#2|rowFocusPercent=1 row=a1
+PROBE|039|deco|DecoA#2|rowHeightPercent=1 row=a1
+PROBE|040|deco|DecoA#2|height=320 row=a1
+PROBE|041|deco|DecoA#5|rowFocusPercent=0 row=
+PROBE|042|deco|DecoA#5|rowHeightPercent=0 row=
+PROBE|043|deco|DecoA#5|height=200 row=
+PROBE|044|deco|DecoA#5|width=1720 row=
+PROBE|045|deco|DecoA#5|rowCounterText=1 of 12 row=
+PROBE|046|deco|DecoA#5|rowFocused=0 row=
+PROBE|047|deco|DecoA#5|rowContent=a4 parent=Group row=a4
+PROBE|048|deco|DecoA#6|init= row=
+PROBE|049|resize|row1|count=10
+PROBE|050|deco|DecoA#2|rowCounterText=8 of 10 row=a1
+PROBE|051|deco|DecoA#2|rowContent=a1 parent=Group row=a1
+PROBE|052|keep10|state|rowItemFocused=[1,7]
+PROBE|053|resize|row1|count=8
+PROBE|054|deco|DecoA#2|rowCounterText=8 of 8 row=a1
+PROBE|055|deco|DecoA#2|rowContent=a1 parent=Group row=a1
+PROBE|056|keep8|state|rowItemFocused=[1,7]
+PROBE|057|resize|row1|count=7
+PROBE|058|deco|DecoA#2|rowFocused=0 row=a1
+PROBE|059|deco|DecoA#2|rowCounterText=1 of 7 row=a1
+PROBE|060|deco|DecoA#2|rowContent=a1 parent=Group row=a1
+PROBE|061|drop7|state|rowItemFocused=[1,7]
+PROBE|062|await|shot|name=drop7
+PROBE|063|await|Select|
+PROBE|064|list|rowItemSelected|value=[1,0]
+PROBE|065|done|end|
+PROBE|999|boot|end|

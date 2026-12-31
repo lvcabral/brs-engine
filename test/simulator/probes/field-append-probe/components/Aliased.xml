@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="Aliased" extends="Group">
+    <interface>
+        <field id="aliasTitle" type="string" alias="content.title" />
+        <field id="aliasText" type="string" alias="label.text" />
+    </interface>
+    <children>
+        <ContentNode id="content" />
+        <Label id="label" />
+    </children>
+</component>

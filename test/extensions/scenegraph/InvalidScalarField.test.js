@@ -128,7 +128,7 @@ describe("invalid assigned to a SceneGraph field", () => {
 
         test.each([
             ["Label", "horizAlign", new BrsString("center"), "center"],
-            ["Poster", "loadDisplayMode", new BrsString("limitSize"), "limitSize"],
+            ["Poster", "loadDisplayMode", new BrsString("limitSize"), "limitsize"],
             ["LabelList", "focusBitmapUri", new BrsString("pkg:/images/a.png"), "pkg:/images/a.png"],
             ["Group", "translation", floats(10, 20), [10, 20]],
             ["Group", "scale", floats(2, 3), [2, 3]],

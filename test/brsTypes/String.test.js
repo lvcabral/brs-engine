@@ -18,8 +18,8 @@ describe("String", () => {
             test("greater than", () => {
                 expect(a.greaterThan(b)).toBe(BrsBoolean.False);
                 expect(b.greaterThan(a)).toBe(BrsBoolean.True);
-                expect(a.lessThan(capitalB)).toBe(BrsBoolean.False);
-                expect(capitalB.lessThan(a)).toBe(BrsBoolean.True);
+                expect(a.greaterThan(capitalB)).toBe(BrsBoolean.True);
+                expect(capitalB.greaterThan(a)).toBe(BrsBoolean.False);
             });
 
             test("equal to", () => {
@@ -46,8 +46,8 @@ describe("String", () => {
             test("greater than", () => {
                 expect(a.greaterThan(b)).toBe(BrsBoolean.False);
                 expect(b.greaterThan(a)).toBe(BrsBoolean.True);
-                expect(a.lessThan(capitalB)).toBe(BrsBoolean.False);
-                expect(capitalB.lessThan(a)).toBe(BrsBoolean.True);
+                expect(a.greaterThan(capitalB)).toBe(BrsBoolean.True);
+                expect(capitalB.greaterThan(a)).toBe(BrsBoolean.False);
             });
 
             test("equal to", () => {

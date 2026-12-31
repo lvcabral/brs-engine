@@ -72,6 +72,18 @@ describe("focus when the focused node leaves its parent", () => {
         expectNothingFocused(scene, holder, leaf);
     });
 
+    test.each([
+        ["insertChild", (holder, leaf) => holder.insertChildAtIndex(leaf, 0)],
+        ["replaceChild", (holder, leaf) => holder.replaceChildAtIndex(leaf, 0)],
+        ["appendChild", (holder, leaf) => holder.appendChildToParent(leaf)],
+    ])("moving the focused node within its parent with %s", (_name, move) => {
+        const { scene, holder, leaf } = build();
+        holder.appendChildToParent(SGNodeFactory.createNode("Group"));
+        expect(move(holder, leaf)).toBe(true);
+        expect(leaf.getNodeParent()).toBe(holder);
+        expectNothingFocused(scene, holder, leaf);
+    });
+
     test("appending the focused node to another parent", () => {
         const { scene, holder, leaf } = build();
         const other = SGNodeFactory.createNode("Group");

@@ -47,10 +47,11 @@ describe("Poster bitmap load notifications", () => {
         expect(firstWidth).toBeGreaterThan(0);
         expect(received.length).toBe(1);
 
-        // A different image that scales to the same dimensions must still fire the observer.
+        // A different image that scales to the same dimensions still fires the observer: 0 as the load starts, then
+        // the size (field-append-probe).
         poster.setValue("uri", new BrsString("common:/images/icon_options_off.png"));
         expect(poster.getValueJS("bitmapWidth")).toBe(firstWidth);
-        expect(received.length).toBe(2);
+        expect(received.map((event) => event.fieldValue.getValue())).toEqual([firstWidth, 0, firstWidth]);
     });
 });
 
