@@ -18,6 +18,10 @@ export class RoFunction extends BrsComponent implements BrsValue, Unboxable {
         super("roFunction");
 
         this.intrinsic = sub ?? new Callable(undefined);
+    }
+
+    /** Built on the first method access: boxing a value (e.g. an "object" argument) allocates one of these. */
+    protected buildMethods() {
         this.registerMethods({
             ifFunction: [this.getSub, this.setSub],
             ifToStr: [new IfToStr(this, /[<>]/g).toStr],
@@ -40,24 +44,28 @@ export class RoFunction extends BrsComponent implements BrsValue, Unboxable {
         return this.intrinsic.toString();
     }
 
-    private readonly getSub = new Callable("getSub", {
-        signature: {
-            args: [],
-            returns: ValueKind.Callable,
-        },
-        impl: (_: Interpreter) => {
-            return this.intrinsic;
-        },
-    });
+    private get getSub(): Callable {
+        return new Callable("getSub", {
+            signature: {
+                args: [],
+                returns: ValueKind.Callable,
+            },
+            impl: (_: Interpreter) => {
+                return this.intrinsic;
+            },
+        });
+    }
 
-    private readonly setSub = new Callable("setSub", {
-        signature: {
-            args: [new StdlibArgument("value", ValueKind.Callable)],
-            returns: ValueKind.Void,
-        },
-        impl: (_interpreter, value: Callable) => {
-            this.intrinsic = value;
-            return BrsInvalid.Instance;
-        },
-    });
+    private get setSub(): Callable {
+        return new Callable("setSub", {
+            signature: {
+                args: [new StdlibArgument("value", ValueKind.Callable)],
+                returns: ValueKind.Void,
+            },
+            impl: (_interpreter, value: Callable) => {
+                this.intrinsic = value;
+                return BrsInvalid.Instance;
+            },
+        });
+    }
 }
