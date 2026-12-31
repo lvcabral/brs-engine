@@ -1,4 +1,4 @@
-import { Identifier } from "../lexer";
+import { Identifier, lowerText } from "../lexer";
 import { Location } from "../lexer/Token";
 import { BrsComponent, BrsType, Int32, RoAssociativeArray } from "../brsTypes";
 import type { ISGNode } from "../extensions";
@@ -82,9 +82,14 @@ export class Environment {
      * @param value the value of the variable to define
      * @param location the location in the source file where this variable was defined (optional)
      */
-    public define(scope: Scope, name: string, value: BrsType, location?: Location): void {
+    public define(
+        scope: Scope,
+        name: string,
+        value: BrsType,
+        location?: Location,
+        lowercaseName: string = name.toLowerCase()
+    ): void {
         let destination: Map<string, BrsType>;
-        const lowercaseName = name.toLowerCase();
         switch (scope) {
             case Scope.Function: {
                 destination = this.function;
@@ -207,7 +212,7 @@ export class Environment {
      * @returns the value stored for `name`, if any
      */
     public lookup(name: Identifier): BrsType | undefined {
-        const lowercaseName = name.text.toLowerCase();
+        const lowercaseName = lowerText(name);
         // the special "LINE_NUM" variable always resolves to the line number on which it appears
         if (lowercaseName === "line_num") {
             return new Int32(name.location.start.line);

@@ -47,7 +47,7 @@ import {
 import { BrsExtension, ISGNode, isSceneGraphNode } from "../extensions";
 import { tryCoerce } from "../brsTypes/Coercion";
 import { isWritableIndex } from "../brsTypes/interfaces/IfArray";
-import { Lexeme, GlobalFunctions } from "../lexer";
+import { Lexeme, GlobalFunctions, lowerText } from "../lexer";
 import { isToken, Location } from "../lexer/Token";
 import { Expr, Stmt } from "../parser";
 import { BrsDevice } from "../device/BrsDevice";
@@ -680,7 +680,13 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
             );
         }
         try {
-            this.environment.define(Scope.Function, statement.name.text, value, statement.name.location);
+            this.environment.define(
+                Scope.Function,
+                statement.name.text,
+                value,
+                statement.name.location,
+                lowerText(statement.name)
+            );
         } catch (err: any) {
             this.addError(err);
         }
@@ -1397,7 +1403,10 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
 
         if (isCollection(source)) {
             try {
-                const target = source.get(new BrsString(expression.name.text));
+                const target =
+                    source instanceof RoAssociativeArray
+                        ? source.getMember(lowerText(expression.name))
+                        : source.get(new BrsString(expression.name.text));
                 if (isBrsCallable(target) && source instanceof RoAssociativeArray) {
                     target.setContext(source);
                 }
