@@ -632,11 +632,12 @@ describe("end to end brightscript functions", () => {
     });
 
     test("components/dim-array.brs", async () => {
-        await execute([resourceFile("components", "dim-array.brs")], outputStreams);
+        const probe = path.join("test", "simulator", "probes", "dim-probe");
+        const cases = path.join(probe, "source", "cases.brs");
+        await execute([resourceFile("components", "dim-array.brs"), cases], outputStreams);
 
-        const trace = path.join(__dirname, "../simulator/probes/dim-probe/device-trace.txt");
         expect(allArgs(outputStreams.stdout.write).map((arg) => arg.trimEnd())).toEqual(
-            fs.readFileSync(trace, "utf8").trimEnd().split("\n")
+            fs.readFileSync(path.join(probe, "device-trace.txt"), "utf8").trimEnd().split("\n")
         );
     });
 

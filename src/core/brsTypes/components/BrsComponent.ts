@@ -237,11 +237,6 @@ export interface BrsIterable extends BrsCollection {
      * Resets the iteration sequence to the beginning of the iterable component.
      */
     resetNext(): void;
-
-    /**
-     * Update the iteration index to the next element in the iteration sequence.
-     */
-    updateNext(): void;
 }
 
 /** Whether `name` can be an interface name (ifArray, ifDraw2D, ...): "if" in any case, followed by more. */

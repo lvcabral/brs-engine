@@ -14,6 +14,7 @@ import {
     isBrsBoolean,
     isBrsCallable,
     isIterable,
+    toArrayIndex,
     isInvalid,
     isComparable,
     isBoxable,
@@ -680,7 +681,7 @@ export class Interpreter implements Expr.Visitor<BrsType>, Stmt.Visitor<BrsType>
             if (val.kind !== ValueKind.Int32 && val.kind !== ValueKind.Float) {
                 this.addError(new RuntimeError(RuntimeErrorDetail.NonNumericArrayIndex, expr.location));
             }
-            const maxIndex = Math.trunc(val.getValue());
+            const maxIndex = toArrayIndex(val) ?? 0;
             if (maxIndex < 0) {
                 this.addError(new RuntimeError(RuntimeErrorDetail.BadFunctionOrArrayParam, expr.location));
             }

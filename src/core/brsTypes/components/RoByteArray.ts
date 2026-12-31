@@ -131,9 +131,6 @@ export class RoByteArray extends BrsComponent implements BrsValue, BrsIterable {
         return new Int32(value);
     }
 
-    /** Nothing to do when the contents change: the enumeration keeps its index (see `enumIndex`). */
-    updateNext() {}
-
     resetNext() {
         this.enumIndex = 0;
     }

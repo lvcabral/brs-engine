@@ -22,7 +22,7 @@ Device: Roku Express 4K+, OS 16.1.4 (`device-trace.txt`). Engine: `engine-trace.
 
 The engine trace matches the device.
 
-`test/e2e/resources/components/dim-array.brs` pins the device output.
+`test/e2e/resources/components/dim-array.brs` runs the same `source/cases.brs` and pins the device output.
 
 ## Running
 

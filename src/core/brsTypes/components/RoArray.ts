@@ -116,15 +116,14 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
         element = this.addChildRef(element, store);
         if (onTail) {
             this.elements.push(element);
-            this.updateNext(true);
         } else {
             // The enumeration stays on the same element, except on the last of several: there a device keeps the index.
             if (this.enumIndex === 0 || this.enumIndex !== this.tail()) {
                 this.enumIndex++;
             }
             this.elements.unshift(element);
-            this.updateCapacity(1.25);
         }
+        this.updateCapacity(1.25);
     }
 
     /** With `keepPosition` (`Delete`), the enumeration stays on the same element; `Pop` and `Shift` keep the index. */
@@ -240,14 +239,7 @@ export class RoArray extends BrsComponent implements BrsValue, BrsArray {
         this.enumIndex = 0;
     }
 
-    /** Updates the capacity after entries were added; the enumeration needs no change (see `enumIndex`). */
-    updateNext(grow?: boolean, factor?: number) {
-        if (grow) {
-            this.updateCapacity(factor ?? 1.25);
-        }
-    }
-
-    private updateCapacity(growthFactor = 0) {
+    updateCapacity(growthFactor = 0) {
         if (this.resizable && growthFactor > 0) {
             if (this.elements.length > 0 && this.elements.length > this.maxSize) {
                 let count = this.elements.length - 1;

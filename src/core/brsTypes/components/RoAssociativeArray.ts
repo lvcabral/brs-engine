@@ -243,7 +243,7 @@ export class RoAssociativeArray extends BrsComponent implements BrsValue, BrsIte
         this.enumIndex = this.elements.size > 0 ? 0 : -1;
     }
 
-    updateNext() {
+    private updateNext() {
         const keys = Array.from(this.elements.keys());
         const hasItems = keys.length > 0;
         if (this.enumIndex === -1 && hasItems) {

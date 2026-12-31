@@ -204,8 +204,7 @@ export function isIterable(value: BrsType): value is BrsType & BrsIterable {
         "set" in value &&
         "hasNext" in value &&
         "getNext" in value &&
-        "resetNext" in value &&
-        "updateNext" in value
+        "resetNext" in value
     );
 }
 
