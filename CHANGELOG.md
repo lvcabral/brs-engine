@@ -2,6 +2,73 @@
 
 All notable changes to this project will be documented in this file.
 
+<a name="v2.7.4"></a>
+
+## [v2.7.4 - Mouse Controls, Faster Interpreter and Device-faithful Fields and Text](https://github.com/lvcabral/brs-engine/releases/tag/v2.7.4) - 31 December 2026
+
+This release adds mouse controls for games, makes the interpreter faster and brings SceneGraph fields, text and `ZoomRowList` closer to a real Roku device, with most of the behavior measured by probe apps under `test/simulator/probes/`. In the **core engine**, variable reads, function calls, object creation and tinted region draws do much less work and allocate less memory. `dim` creates an empty array as on a device, a `throw` no longer affects the errors thrown after it, and `brs-node` sends an app's `Cookie` header and returns every `Set-Cookie`. In the **SceneGraph** extension, a value of another type, or `invalid`, written to a field is now converted, reset or rejected by the device's rules, `addFields` and `append` never overwrite an existing field, and moving a child places it at the given index. `Label` and `MultiStyleLabel` lay out newlines, `numLines`, partial lines, alignment and rotation as on a device, system font names work in a `Font` uri, and text is never cut inside an emoji or accented character. `ZoomRowList` draws row decorations and matches the device's row zoom, focus and default layout. Bitmaps stored in `m` during `init()` are no longer released, and two memory leaks are fixed. **Apps may notice:** `setField` returns `false` on a type mismatch, `append` no longer overwrites fields, an app that added one to the `insertChild` index to work around the old behavior is now off by one, and labels using `numLines`, newlines or wrapped `MultiStyleLabel` text can measure larger, all as on a device. Read the full release notes below for more details.
+
+### Highlight: Mouse Controls (experimental, simulator only)
+
+Games running in the browser can now use the mouse, for example to look around while moving with the keyboard. Clicking the display captures the mouse, and Esc releases it.
+
+* **Apps** opt in with `mouse_controls=1` in the `manifest`, read the movement and wheel with `roRemoteInfo.GetMouseMovement()`, and get the mouse buttons as `roUniversalControlEvent`s from the remote `MS:1`. Add `multi_key_events=1` to hold more than one key or button at a time.
+* **Host pages** enable it with the `enableMouse` option of `initialize()` or with `setControlMode({ mouse: true })`, and can use `isMouseCaptured()`, `releaseMouse()` and the `mouseCapture` event.
+
+Real Roku devices have no equivalent, and this API may change in future versions. See [Mouse Controls](https://github.com/lvcabral/brs-engine/blob/master/docs/remote-control.md#mouse-controls) for the details and an example.
+
+### Release Changes
+
+#### Core Engine
+
+* (api) Added experimental, simulator-only mouse input with pointer-lock capture: `mouse_controls=1` in the manifest, the `enableMouse` option, the `mouseCapture` event and `roRemoteInfo.GetMouseMovement()` by [@markwpearce](https://github.com/markwpearce) in [#1396](https://github.com/lvcabral/brs-engine/pull/1396)
+* (brs) Faster variable, field and function access: a field lookup no longer builds a component's methods, scopes no longer allocate throwaway maps, and names are lowercased once by [@markwpearce](https://github.com/markwpearce) in [#1372](https://github.com/lvcabral/brs-engine/pull/1372) and [#1374](https://github.com/lvcabral/brs-engine/pull/1374) and [#1408](https://github.com/lvcabral/brs-engine/pull/1408)
+* (brs) Faster calls: built-in functions run without a sub-environment for their arguments, `return` no longer builds an `Error`, and calls, assignments and binary operations allocate much less by [@markwpearce](https://github.com/markwpearce) in [#1375](https://github.com/lvcabral/brs-engine/pull/1375) and [#1406](https://github.com/lvcabral/brs-engine/pull/1406) and [#1407](https://github.com/lvcabral/brs-engine/pull/1407)
+* (brs) The shared control array is polled every 64 statements instead of every statement, except in a debug session by [@markwpearce](https://github.com/markwpearce) in [#1373](https://github.com/lvcabral/brs-engine/pull/1373)
+* (brs) Anonymous functions are cheaper to create, kept in a fixed ring instead of a `Map` by [@markwpearce](https://github.com/markwpearce) in [#1376](https://github.com/lvcabral/brs-engine/pull/1376)
+* (brs) `roAssociativeArray`, `roArray` and boxed types build their methods on first use, so creating them is faster by [@markwpearce](https://github.com/markwpearce) in [#1409](https://github.com/lvcabral/brs-engine/pull/1409)
+* (brs) `dim` now creates an empty array with reserved capacity, and `IsNext()`/`Next()` match the device when the array changes during the enumeration by [@lvcabral](https://github.com/lvcabral) in [#1437](https://github.com/lvcabral/brs-engine/pull/1437)
+* (brs) A `throw` with its own `number` or `message` no longer changes the errors thrown after it by [@lvcabral](https://github.com/lvcabral) in [#1433](https://github.com/lvcabral/brs-engine/pull/1433)
+* (draw2d) A tinted `roRegion` tints only the area around it instead of its whole bitmap, and region settings no longer discard the tinted copies by [@markwpearce](https://github.com/markwpearce) in [#1370](https://github.com/lvcabral/brs-engine/pull/1370)
+* (node) An app's `Cookie` header is now sent, and every `Set-Cookie` header is returned in the response headers by [@KonstantinChu](https://github.com/KonstantinChu) in [#1402](https://github.com/lvcabral/brs-engine/pull/1402)
+* (cli) Printing very long lines no longer takes seconds in the e-mail and URL coloring by [@Ramon-Lobo](https://github.com/Ramon-Lobo) in [#1383](https://github.com/lvcabral/brs-engine/pull/1383)
+
+#### SceneGraph Extension (`brs-scenegraph` release v0.7.4)
+
+* (rsg) A value of another type written to a field is converted or rejected as on the device, and `setField` returns `false` on a type mismatch by [@lvcabral](https://github.com/lvcabral) in [#1414](https://github.com/lvcabral/brs-engine/pull/1414)
+* (rsg) Assigning `invalid` to a field resets it to its type's default, or is rejected, as on the device by [@Ramon-Lobo](https://github.com/Ramon-Lobo) in [#1381](https://github.com/lvcabral/brs-engine/pull/1381)
+* (rsg) `addFields` and `append` only add the fields a node lacks, and never overwrite an existing one by [@lvcabral](https://github.com/lvcabral) in [#1416](https://github.com/lvcabral/brs-engine/pull/1416)
+* (rsg) The elements of `rect2d`, `vector2d`, `vector2darray` and `floatarray` fields are always `Float` by [@Ramon-Lobo](https://github.com/Ramon-Lobo) in [#1380](https://github.com/lvcabral/brs-engine/pull/1380)
+* (rsg) `callFunc` return values are converted to the function's declared return type by [@priscila225](https://github.com/priscila225) in [#1428](https://github.com/lvcabral/brs-engine/pull/1428)
+* (rsg) `insertChild`, `replaceChild` and their array versions place a child that is already in the parent at the given index by [@lvcabral](https://github.com/lvcabral) in [#1420](https://github.com/lvcabral/brs-engine/pull/1420)
+* (rsg) `Poster.loadDisplayMode` reads back in lowercase by [@Ramon-Lobo](https://github.com/Ramon-Lobo) in [#1382](https://github.com/lvcabral/brs-engine/pull/1382)
+* (rsg) `Label` size, alignment, partial lines, trailing blanks and rotation match the device by [@lvcabral](https://github.com/lvcabral) in [#1401](https://github.com/lvcabral/brs-engine/pull/1401)
+* (rsg) `MultiStyleLabel` starts a new line at every newline, with the device's line gap, `numLines`/`maxLines`, partial lines and rotation by [@lvcabral](https://github.com/lvcabral) in [#1399](https://github.com/lvcabral/brs-engine/pull/1399)
+* (rsg) `font:SystemFontFile`, `font:BoldSystemFontFile` and the other system font names are drawn as on the device in `Font`, `SimpleLabel` and `MultiStyleLabel` by [@lvcabral](https://github.com/lvcabral) in [#1397](https://github.com/lvcabral/brs-engine/pull/1397)
+* (rsg) Text is cut between whole characters, so emoji and accents are never split, and `ScrollingLabel` at rest is cut like a `Label` by [@lvcabral](https://github.com/lvcabral) in [#1391](https://github.com/lvcabral/brs-engine/pull/1391)
+* (rsg) A very long text in a narrow `Label` is ellipsized in milliseconds instead of seconds by [@Ramon-Lobo](https://github.com/Ramon-Lobo) in [#1378](https://github.com/lvcabral/brs-engine/pull/1378)
+* (rsg) `ZoomRowList` now draws `rowDecorationComponentName` components by [@KonstantinChu](https://github.com/KonstantinChu) in [#1404](https://github.com/lvcabral/brs-engine/pull/1404)
+* (rsg) `ZoomRowList` row zoom and fade, focus after content changes, row counter and default layout match the device by [@lvcabral](https://github.com/lvcabral) in [#1419](https://github.com/lvcabral/brs-engine/pull/1419) and [#1422](https://github.com/lvcabral/brs-engine/pull/1422)
+* (rsg) A bitmap or other component stored in `m` during `init()` is no longer released after the call by [@lvcabral](https://github.com/lvcabral) in [#1385](https://github.com/lvcabral/brs-engine/pull/1385)
+* (rsg) Fixed two memory leaks: events queued on a `Task`'s port, and lists focused before being mounted and then dropped by [@lvcabral](https://github.com/lvcabral) in [#1387](https://github.com/lvcabral/brs-engine/pull/1387)
+
+#### Chores, Build and Dependencies
+
+* Upgraded `canvas` to 4.0.0-rc5 and fixed dependency security alerts by [@lvcabral](https://github.com/lvcabral) in [#1411](https://github.com/lvcabral/brs-engine/pull/1411)
+* Bumped `ws` to 8.23.4 (fixes two remote denial-of-service vulnerabilities), `http-proxy-middleware`, `cross-spawn`, `terser`, `minimatch`, `glob` and `js-yaml` by [@dependabot](https://github.com/dependabot) in [#1365](https://github.com/lvcabral/brs-engine/pull/1365), [#1366](https://github.com/lvcabral/brs-engine/pull/1366), [#1367](https://github.com/lvcabral/brs-engine/pull/1367), [#1368](https://github.com/lvcabral/brs-engine/pull/1368), [#1429](https://github.com/lvcabral/brs-engine/pull/1429), [#1434](https://github.com/lvcabral/brs-engine/pull/1434), [#1435](https://github.com/lvcabral/brs-engine/pull/1435), [#1436](https://github.com/lvcabral/brs-engine/pull/1436)
+* Updated the Rooibos guide: `@SGNode` suites no longer hang on current releases by [@Ramon-Lobo](https://github.com/Ramon-Lobo) in [#1358](https://github.com/lvcabral/brs-engine/pull/1358)
+* Made the CLI tests about twice as fast and removed duplicates by [@lvcabral](https://github.com/lvcabral) in [#1421](https://github.com/lvcabral/brs-engine/pull/1421)
+* Excluded the external submodules from the SonarCloud analysis by [@lvcabral](https://github.com/lvcabral) in [#1438](https://github.com/lvcabral/brs-engine/pull/1438)
+* Bumped versions and the `brs-scenegraph` → `brs-engine` peer dependency to v2.7.4, and updated the limitations documentation by [@lvcabral](https://github.com/lvcabral) in [#1439](https://github.com/lvcabral/brs-engine/pull/1439)
+
+### New Contributors
+
+* @Ramon-Lobo made their first contribution in [#1358](https://github.com/lvcabral/brs-engine/pull/1358) - welcome to the project!
+* @KonstantinChu made their first contribution in [#1402](https://github.com/lvcabral/brs-engine/pull/1402) - welcome to the project!
+* @priscila225 made their first contribution in [#1428](https://github.com/lvcabral/brs-engine/pull/1428) - welcome to the project!
+
+[Full Changelog][v2.7.4]
+
 <a name="v2.7.3"></a>
 
 ## [v2.7.3 - Detached Focus, LayoutGroup Re-entry and Draw 2D Alpha](https://github.com/lvcabral/brs-engine/releases/tag/v2.7.3) - 27 November 2026
@@ -2126,6 +2193,7 @@ The following is the list of components implemented (some partially or just mock
 
 [Full Changelog][v0.1.0-emu]
 
+[v2.7.4]: https://github.com/lvcabral/brs-engine/compare/v2.7.3...v2.7.4
 [v2.7.3]: https://github.com/lvcabral/brs-engine/compare/v2.7.2...v2.7.3
 [v2.7.2]: https://github.com/lvcabral/brs-engine/compare/v2.7.1...v2.7.2
 [v2.7.1]: https://github.com/lvcabral/brs-engine/compare/v2.7.0...v2.7.1
